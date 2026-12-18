@@ -6779,8 +6779,11 @@ function avMake(o){const k=AVK[o.s||0],kd=avMix(k,-.18),kl=avMix(k,.25),hc=o.hc|
  if(o.h==='long'||o.h==='wavy')b+=`<path d="M28 40C24 16 76 16 72 40L77 76C70 84 30 84 23 76Z" fill="${HC}"/>`;
  if(o.h==='pony')b+=`<path d="M66 30C86 36 84 64 72 74C77 58 74 44 63 38Z" fill="${HC}"/>`;
  // cuerpo
- b+=`<path d="M11 100C13 80 30 71 50 71S87 80 89 100Z" fill="url(#sh)"/>`;
- b+=`<path d="M41 71L50 82L59 71" fill="${avMix(sh,-.42)}" opacity=".55"/><path d="M40 70.5L50 80L60 70.5" fill="none" stroke="${avMix(sh,.3)}" stroke-width="1.4" opacity=".7"/>`;
+ if(o.fit){b+=`<path d="M3 100C5 77 26 68 50 68S95 77 97 100Z" fill="${o.fit==='tank'?'url(#sk)':'url(#sh)'}"/>`;
+  if(o.fit==='tank'){b+=`<path d="M3 100C5 77 26 68 50 68S95 77 97 100Z" fill="#000" opacity=".06"/><path d="M33 70.5C36 80 40 82 50 82S64 80 67 70.5L72 100H28Z" fill="url(#sh)"/><path d="M33 70.5C36 80 40 82 50 82S64 80 67 70.5" fill="none" stroke="${avMix(sh,.35)}" stroke-width="1.3"/>`+(o.mus?`<path d="M20 86Q24 80 30 82M80 86Q76 80 70 82" stroke="${kd}" stroke-width="1.2" fill="none" opacity=".8"/>`:'')}
+  else b+=`<path d="M41 69L50 78L59 69" fill="${avMix(sh,-.42)}" opacity=".55"/><path d="M14 84Q20 74 31 72M86 84Q80 74 69 72" stroke="#fff" stroke-width="3.2" fill="none" opacity=".85"/><text x="50" y="96" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#fff" opacity=".9">${o.num||10}</text>`+(o.mus?`<path d="M40 86Q50 89 60 86" stroke="#000" stroke-opacity=".18" stroke-width="1.3" fill="none"/>`:'')}
+ else{b+=`<path d="M11 100C13 80 30 71 50 71S87 80 89 100Z" fill="url(#sh)"/>`;
+ b+=`<path d="M41 71L50 82L59 71" fill="${avMix(sh,-.42)}" opacity=".55"/><path d="M40 70.5L50 80L60 70.5" fill="none" stroke="${avMix(sh,.3)}" stroke-width="1.4" opacity=".7"/>`}
  if(o.v)b+=`<path d="M29 74 40 100H30L20 81ZM71 74 60 100H70L80 81Z" fill="#facc15"/><path d="M24 85H36M64 85H76" stroke="#f1f5f9" stroke-width="3.2"/><path d="M24 85H36M64 85H76" stroke="#94a3b8" stroke-width=".6" stroke-dasharray="1 2"/>`;
  // cuello
  b+=`<path d="M43 57h14v15c-4 3.5-10 3.5-14 0z" fill="${kd}"/><path d="M43 62c4 4 10 4 14 0v-4H43z" fill="#000" opacity=".12"/>`;if(o.tt)b+=`<g fill="none" stroke="#1e293b" stroke-opacity=".75" stroke-width=".9" stroke-linecap="round"><path d="M45 66c2-3 5-3 6 0s-2 4-3 2"/><path d="M53 64l2.5 2.5M55.5 64 53 66.5"/><path d="M46 70q4 2 8 0"/></g><g fill="none" stroke="#1e293b" stroke-opacity=".6" stroke-width="1.1"><path d="M24 86q4-4 8 0t8 0"/><path d="M27 92q3-3 6 0"/><circle cx="74" cy="90" r="2.6"/></g>`;
@@ -6795,6 +6798,7 @@ function avMake(o){const k=AVK[o.s||0],kd=avMix(k,-.18),kl=avMix(k,.25),hc=o.hc|
  b+=`<path d="M39.5 39Q43.5 36.6 47 38.6M53 38.6Q56.5 36.6 60.5 39" stroke="${bc}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
  // ojos
  b+=`<g><ellipse cx="43.5" cy="44.6" rx="3.4" ry="2.7" fill="#fff"/><ellipse cx="56.5" cy="44.6" rx="3.4" ry="2.7" fill="#fff"/><circle cx="43.8" cy="44.8" r="2.1" fill="${eye}"/><circle cx="56.8" cy="44.8" r="2.1" fill="${eye}"/><circle cx="43.8" cy="44.8" r="1" fill="#111"/><circle cx="56.8" cy="44.8" r="1" fill="#111"/><circle cx="44.5" cy="44" r=".6" fill="#fff"/><circle cx="57.5" cy="44" r=".6" fill="#fff"/><path d="M40 43.4Q43.5 41 47 43.4M53 43.4Q56.5 41 60 43.4" stroke="#1f2937" stroke-width="${o.lip?1.3:.9}" fill="none" stroke-linecap="round"/></g>`;
+ if(o.lash)b+=`<path d="M39.6 43.2l-1.6-1.4M41 41.9l-1-1.8M46.4 41.9l1-1.8M53.6 41.9l-1-1.8M59 41.9l1-1.8M60.4 43.2l1.6-1.4" stroke="#111" stroke-width=".8" stroke-linecap="round"/>`;
  // nariz, mejillas y boca
  b+=`<path d="M50 46.5Q48.2 51 49 52.2Q50.2 53 51.6 52.2" stroke="${kd}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
  b+=`<ellipse cx="38" cy="52" rx="3.2" ry="2" fill="#f43f5e" opacity=".13"/><ellipse cx="62" cy="52" rx="3.2" ry="2" fill="#f43f5e" opacity=".13"/>`;
@@ -6845,6 +6849,10 @@ var AVG=[['Hombres',[
  {s:4,h:'bald',hc:'#111',bd:1,tt:1,sh:'#111827',bg:'#e5e7eb'},{s:1,capf:'#1e3a8a',h:'short',hc:'#2b1d14',bd:1,sh:'#334155',v:1,bg:'#dbeafe'},{s:2,h:'bald',hc:'#111',sg:'#111827',ep:1,sh:'#7c2d12',bg:'#ffedd5'},{s:0,hb:'#ef4444',h:'long',hc:'#2b1d14',lip:1,e:1,sh:'#111827',bg:'#fee2e2'},
  {s:3,capf:'#facc15',h:'short',hc:'#111',mu:1,sh:'#1f2937',v:1,bg:'#fef9c3'},{s:5,h:'bald',hc:'#111',lip:1,e:1,np:1,sh:'#7c3aed',bg:'#ede9fe'},{s:1,hb:'#3b82f6',h:'curly',hc:'#111',bd:1,sh:'#0f766e',bg:'#dbeafe'},{s:2,cap:'#22c55e',h:'short',hc:'#111',hp:'#111827',sh:'#14532d',bg:'#dcfce7'},
  {s:0,h:'bald',hc:'#6b4423',bd:1,gl:1,sh:'#334155',v:1,bg:'#f1f5f9'},{s:4,hb:'#f472b6',h:'afro',hc:'#111',lip:1,e:1,sh:'#9d174d',bg:'#fce7f3'},{s:3,capf:'#ef4444',h:'pony',hc:'#2b1d14',lip:1,e:1,sh:'#111827',bg:'#fee2e2'},{s:1,hb:'#111827',h:'bald',hc:'#111',bd:1,sg:'#ef4444',sh:'#1e3a8a',v:1,bg:'#e0e7ff'}]],
+['Deportivos 💪',[
+ {s:0,h:'wavy',hc:'#f3d27a',ey:'#3b82f6',lip:1,lash:1,e:1,fit:'tank',sh:'#ec4899',bg:'#fce7f3'},{s:0,h:'short',hc:'#e9c46a',ey:'#2563eb',fit:'tank',mus:1,sh:'#111827',bg:'#dbeafe'},{s:0,h:'pony',hc:'#f5d68a',ey:'#3b82f6',lip:1,lash:1,hb:'#ec4899',fit:'jersey',num:7,sh:'#0ea5e9',bg:'#e0f2fe'},{s:1,h:'undercut',hc:'#d9b45a',ey:'#3b82f6',bd:1,fit:'jersey',num:23,mus:1,sh:'#dc2626',bg:'#fee2e2'},
+ {s:0,h:'long',hc:'#f7e1a0',ey:'#60a5fa',lip:1,lash:1,e:1,sg:'#111827',fit:'tank',sh:'#111827',bg:'#fef9c3'},{s:0,capf:'#111827',h:'short',hc:'#e9c46a',ey:'#3b82f6',fit:'tank',mus:1,sh:'#2563eb',bg:'#dbeafe'},{s:3,h:'pony',hc:'#111',lip:1,lash:1,e:1,fit:'tank',sh:'#7c3aed',bg:'#ede9fe'},{s:4,h:'buzz',hc:'#111',bd:1,fit:'tank',mus:1,sh:'#f97316',bg:'#ffedd5'},
+ {s:2,h:'bun',hc:'#2b1d14',lip:1,lash:1,hp:'#f8fafc',fit:'jersey',num:9,sh:'#16a34a',bg:'#dcfce7'},{s:5,h:'bald',hc:'#111',fit:'jersey',num:1,mus:1,sh:'#facc15',bg:'#fef9c3'}]],
 ['Sin definir',[
  {s:0,hat:'#facc15',hc:'#111',sh:'#1e3a8a',v:1,bg:'#dbeafe'},{s:2,hat:'#ffffff',hc:'#111',sh:'#334155',v:1,bg:'#f1f5f9'},{s:4,hat:'#f97316',hc:'#111',sh:'#0f766e',v:1,bg:'#ccfbf1'},{s:1,h:'buzz',hc:'#6b4423',sh:'#6d28d9',bg:'#ede9fe'},
  {s:3,h:'side',hc:'#111',gl:1,sh:'#0369a1',bg:'#e0f2fe'},{s:5,hat:'#22c55e',hc:'#111',sh:'#1f2937',v:1,bg:'#dcfce7'}]]];
