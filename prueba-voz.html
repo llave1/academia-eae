@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba de voz</title>
 <style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:18px;margin:0}button{width:100%;font-size:20px;font-weight:800;padding:18px;border:0;border-radius:14px;background:#facc15;color:#0f172a;margin:8px 0}#r{background:#1e293b;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px}</style></head>
 <body><h2>🔊 Prueba de voz de Lina</h2><p>Sube el volumen y toca cada botón. Luego dile a Claude cuál sonó.</p>
-<button id="b1">1. Hablar ahora</button><button id="b2">2. Hablar en 3 segundos</button><button id="b3">3. Audio grabado de Lina</button><button id="b4">4. Grabar 3 s y luego hablar</button><button id="b5">5. Grabar 3 s, limpiar y luego hablar</button>
+<button id="b1">1. Hablar ahora</button><button id="b2">2. Hablar en 3 segundos</button><button id="b3">3. Audio grabado de Lina</button><button id="b4">4. Grabar 3 s y luego hablar</button><button id="b5">5. Grabar 3 s, limpiar y luego hablar</button><button id="b6" style="background:#22c55e;color:#fff">6. NUEVA: despertar voz, grabar y hablar</button>
 <div id="r">Cargando…</div>
 <script>
 const R=document.getElementById('r');const log=t=>{R.textContent+='\n'+t};
@@ -19,4 +19,7 @@ async function grabar(limpiar){log('🎤 Grabando 3 segundos…');let ctx=null;c
 }
 b4.onclick=async()=>{try{await grabar(false);hablar(4)}catch(e){log('❌ '+e.name)}};
 b5.onclick=async()=>{try{await grabar(true);hablar(5)}catch(e){log('❌ '+e.name)}};
+
+b6.onclick=()=>{const u=new SpeechSynthesisUtterance('Te escucho');u.lang='es-MX';u.volume=1;u.onstart=()=>log('✅ Prueba 6: voz despierta');speechSynthesis.speak(u);
+ setTimeout(async()=>{try{await grabar(false);setTimeout(()=>hablar(6),300)}catch(e){log('❌ '+e.name)}},1200)};
 </script></body></html>
