@@ -1210,6 +1210,103 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 
 .tlfilters{margin:4px 0 10px}.tlfilters button{border-radius:999px}
 .tlhide{display:none!important}
+
+/* GB-192 certificados en la Oficina */
+.oftabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media (max-width:420px){.oftb{font-size:10.5px!important;padding:8px 1px!important}.oftb .ofi{font-size:18px}}
+.cfic{margin:8px 0;padding:10px 12px;border:1px solid rgba(148,163,184,.25);border-left:5px solid #16a34a;border-radius:12px;background:rgba(22,163,74,.06)}
+.cfic h4{margin:0 0 6px}
+.cfline{margin:4px 0}
+.cchip{display:inline-block;padding:3px 9px;border-radius:999px;font:800 12.5px Montserrat,sans-serif;border:1px solid transparent}
+.cchip.ok{background:#dcfce7;color:#166534;border-color:#86efac}.cchip.no{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.cchip.alu{background:#dbeafe;color:#1e40af;border-color:#93c5fd}.cchip.man{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.pchip.certok{background:#dcfce7;color:#166534}
+.cacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.cacts .cactl{flex-basis:100%;font-weight:800;font-size:13px}
+.cacts button,.cacts a.btn{font-size:13.5px;padding:8px 10px;min-height:40px}
+.cacts .cdel{border-color:#dc2626;color:#dc2626}
+.cacts a.btn{color:inherit;border:2px solid rgba(100,116,139,.7);background:transparent;text-decoration:none}
+#dlg .cacts button:not(.pri){color:#0f172a}
+.cacts .cmsg{flex-basis:100%;font-weight:700}
+.cmform{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cmform .cfield{text-align:left;margin:0}.cmform .cmwide{grid-column:1/-1}
+.cmform .cin,.cmform select{width:100%;box-sizing:border-box;font-size:16px}
+@media (max-width:420px){.cmform{grid-template-columns:1fr}}
+.crow2{border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:10px 12px;margin:8px 0}
+.crow2.new{border-color:#16a34a;border-width:2px}
+.crh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crm{margin-top:4px;font-size:14px;color:#94a3b8}
+#carch{margin-top:8px}
+
+/* GB-192 Módulo 6 */
+#m6idx .m1c{cursor:pointer}
+.v6prog{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.v6ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.v6ph b{font-size:15px}.v6ph span{font-size:12.5px;color:var(--mut)}
+.v6prog .lvl{background:var(--line)}
+.v6pk{margin:0 0 12px;border:2px solid #facc15;border-radius:16px;background:#fffbeb;color:#0f172a}
+.v6pk summary{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;list-style:none;min-height:48px}
+.v6pk summary::-webkit-details-marker{display:none}
+.v6pk summary b{font-size:16px}.v6pk summary small{color:#475569;margin-left:auto;font-size:12px}
+.v6pk[open] summary{border-bottom:1px dashed #fcd34d}
+.v6pk h4{margin:10px 14px 4px;font-size:14.5px}
+.v6t{display:grid;grid-template-columns:repeat(3,auto 1fr);gap:4px 6px;margin:0 14px;align-items:center}
+.v6t b{color:#b45309;font-size:17px}
+.v6tb{margin:4px 14px 6px;width:calc(100% - 28px);font-size:13.5px}
+.v6tb th,.v6tb td{padding:5px 6px;color:#0f172a}
+.v6n{margin:4px 14px 12px;font-size:12.5px;color:#475569!important}
+.vlist li{position:relative}
+.v6ok{display:inline-block;margin:4px 0 0 6px;padding:2px 8px;border-radius:99px;background:#dcfce7;color:#166534;border:1px solid #86efac;font:800 12px Montserrat,sans-serif}
+.vlist li.v6seen>a{border-color:#86efac}
+.v6emb{margin:8px 0 4px}
+.v6fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.v6fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.v6foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.v6yt{font-size:13px;color:var(--mut);text-decoration:underline}
+.v6cl{font-size:13px;padding:6px 10px;min-height:36px}
+
+/* GB-192 Módulo 7 */
+.m7card{margin:12px 0}.m7card h3{margin-top:0}
+.m7tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.m7tab{min-height:52px;padding:6px 4px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#0f172a;font:800 12.5px Montserrat,sans-serif;cursor:pointer;line-height:1.2}
+.m7tab[aria-selected=true]{background:#0f172a;border-color:#0f172a;color:#facc15}
+.m7svg{display:block;width:100%;height:auto;margin:6px 0}
+.m7q{margin:8px 0 6px}
+.m7opts{display:grid;gap:8px}
+.m7opts button{text-align:left;min-height:48px;padding:10px 12px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;color:#0f172a;font:600 14.5px Montserrat,sans-serif;cursor:pointer;line-height:1.35}
+.m7opts button.ok{border-color:#16a34a;background:#dcfce7;color:#14532d}
+.m7opts button.no{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+.m7opts button:disabled{opacity:1;cursor:default}
+.m7tip{margin-top:10px}.m7tip .chb{padding:8px 12px;border:1px solid #facc15;border-radius:14px 14px 4px 14px;background:#fef9c3;color:#0f172a}
+.m7again{margin-top:8px;font-size:13.5px}
+.m7adds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.m7adds button{min-height:46px;min-width:64px;padding:8px 12px;border-radius:12px;border:2px solid #0f172a;background:#fff;color:#0f172a;font:800 15px Montserrat,sans-serif;cursor:pointer}
+.m7adds [data-m7add]{background:#facc15;border-color:#eab308}
+.m7chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:34px;margin:6px 0}
+.m7chips span{padding:3px 9px;border-radius:99px;background:#0f172a;color:#facc15;font:800 13px Montserrat,sans-serif}
+.m7chips span.mut{background:transparent;color:var(--mut);font-weight:600;padding-left:0}
+.m7chips i{font-style:normal;color:var(--mut);font-weight:800}
+.m7tot{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:4px 0}
+.m7tot b{font:400 52px/1 Anton,Impact,sans-serif}
+.m7tot small{color:var(--mut);font-weight:700}
+.m7tot b.g,.m7bar.g i{color:#16a34a}.m7bar.g i{background:#22c55e}
+.m7tot b.y{color:#ca8a04}.m7bar.y i{background:#facc15}
+.m7tot b.r{color:#dc2626}.m7bar.r i{background:#ef4444}
+.m7bar{position:relative;height:20px;border-radius:10px;background:rgba(148,163,184,.25);margin:14px 0 4px;overflow:visible}
+.m7bar i{display:block;height:100%;border-radius:10px;width:0;transition:width .25s}
+.m7lim{position:absolute;top:-6px;bottom:-6px;width:2px;background:#64748b}
+.m7lim b{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap}
+.m7lim[style*="100%"]{left:calc(100% - 2px)!important}
+.m7scale{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-bottom:4px}
+.m7msg{margin:6px 0 0;padding:8px 10px;border-radius:10px;font-weight:800}
+.m7msg.g{background:#dcfce7;color:#14532d}.m7msg.y{background:#fef9c3;color:#713f12}.m7msg.r{background:#fee2e2;color:#7f1d1d}
+
+/* GB-192 examen final */
+.exbrk{margin:12px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.exbrk h4{margin:0 0 6px}
+.exbr{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-weight:700;font-size:14px}
+.exbr .lvl{background:var(--line);margin:0}.exbr b{text-align:right}
+.rfex{border-color:#facc15!important}
 </style>
 </head>
 <body>
@@ -1256,7 +1353,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
       <a class="mod" href="#repaso" style="--c:#dc2626" data-rfd><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#fee2e2"/><path d="M15 26a11 11 0 1 0 4-8.5" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/><path d="m14 12 1 8 8-1" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/></svg><div><b>Repasar mis fallos</b><span class="errn">Nada pendiente ✓</span></div></a>
       <a class="mod" href="#buscar" style="--c:#0f172a"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="21" fill="#facc15"/><circle cx="23" cy="23" r="9" fill="none" stroke="#0f172a" stroke-width="4"/><path d="m30 30 8 8" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/></svg><div><b>Diccionario de obra</b><span>Busca cualquier palabra en inglés o español</span></div></a>
     </div>
-    <p class="mut" style="margin-top:16px">Tu progreso se guarda en este teléfono y, si abriste la academia con tu cuenta, también lo ve tu encargado. Al terminar todos los módulos, aprobar el examen final y tu prueba práctica real con asesoramiento del instructor (presencial o en línea), recibes un certificado digital. Esta academia es una introducción: no reemplaza la capacitación de tu empresa, OSHA ni una licencia.</p>
+    <p class="mut" style="margin-top:16px">Tu progreso se guarda en este teléfono y, si abriste la academia con tu cuenta, también lo ve tu encargado. Al terminar todos los módulos, aprobar el examen final y tu prueba práctica real con asesoramiento del instructor (virtual en vivo desde cualquier lugar, o presencial solamente en Charlotte, Carolina del Norte), recibes un certificado digital. Esta academia es una introducción: no reemplaza la capacitación de tu empresa, OSHA ni una licencia.</p>
     <button id="reset" class="danger" style="font-size:14px;min-height:40px">Borrar mi progreso</button>
   </div></div>
 </section>
@@ -1762,7 +1859,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div class="ofhero"><div><p class="ofk">Centro de control</p><h2>Mi oficina</h2><p class="ofsub">Academia EAE · solo tú ves esta página</p></div><div class="ofclock" id="ofclock"></div></div>
   <div id="panelin">
   <div class="vivocard" id="vivocard"></div><div class="ofkpis" id="ofkpis"></div><div class="ofalert" id="ofalert"><h3>⚡ Para resolver</h3><div id="ofalin"><p class="mut">Cargando…</p></div></div>
-  <div class="oftabs" role="tablist" aria-label="Secciones de tu oficina"><button type="button" role="tab" class="oftb" data-t="sol" aria-selected="false"><span class="ofi">🆕</span><span>Registros</span><b class="ofn" id="ofn" hidden></b></button><button type="button" role="tab" class="oftb" data-t="per" aria-selected="false"><span class="ofi">👥</span><span>Alumnos</span></button><button type="button" role="tab" class="oftb" data-t="pra" aria-selected="false"><span class="ofi">🛠️</span><span>Prácticas</span></button><button type="button" role="tab" class="oftb" data-t="adm" aria-selected="false"><span class="ofi">⚙️</span><span>Administración</span></button></div>
+  <div class="oftabs" role="tablist" aria-label="Secciones de tu oficina"><button type="button" role="tab" class="oftb" data-t="sol" aria-selected="false"><span class="ofi">🆕</span><span>Registros</span><b class="ofn" id="ofn" hidden></b></button><button type="button" role="tab" class="oftb" data-t="per" aria-selected="false"><span class="ofi">👥</span><span>Alumnos</span></button><button type="button" role="tab" class="oftb" data-t="pra" aria-selected="false"><span class="ofi">🛠️</span><span>Prácticas</span></button><button type="button" role="tab" class="oftb" data-t="cer" aria-selected="false"><span class="ofi">🎓</span><span>Certificados</span></button><button type="button" role="tab" class="oftb" data-t="adm" aria-selected="false"><span class="ofi">⚙️</span><span>Administración</span></button></div>
   <div class="ofpane" data-p="sol" role="tabpanel"><div class="card regcard"><h3>🆕 Registros de alumnos</h3><p class="mut">Cada persona que se registra entra sola con su código de 6 dígitos y queda guardada aquí. También te llega el aviso por Telegram.</p><div id="regsum"></div><input id="regq" type="search" placeholder="🔎 Buscar por nombre, correo o teléfono" autocomplete="off"><div id="reglist"><p class="mut">Cargando…</p></div></div><div class="card" style="margin:8px 0;border-top:6px solid #2563eb;display:none" id="rqcard"><h3 style="margin-top:0">Solicitudes de acceso <span id="rqn" class="tst stop" hidden></span></h3><p class="mut">Envía el enlace de la academia a quien quieras. Si su correo no está en tu lista, llena una solicitud con su correo, su nombre y cómo nos conoció. Aquí la apruebas: su correo entra solo a la lista y puedes avisarle por WhatsApp que ya puede entrar.</p><p id="rqst" aria-live="polite" style="font-weight:700"></p><div id="rqlist"><p class="mut">Cargando…</p></div></div></div>
   <div class="ofpane" data-p="per" role="tabpanel"><div class="pzone"><details class="tdb"><summary><span class="tdbi">🗂️</span><span><b>Base de datos de alumnos</b><small>Ábrela y busca por nombre o correo</small></span><span class="tdbn" id="tdbn"></span></summary><div class="row" style="margin:10px 0 4px"><input id="tsearch" class="cin" type="search" placeholder="🔎 Buscar por nombre o correo…" aria-label="Buscar alumno" style="flex:1;min-width:200px;font-size:17px"></div><p class="mut" id="tsres" aria-live="polite"></p><div class="chips" id="teamsum"></div><div class="tgrid" id="tgrid"></div></details></div>
   <div class="card" hidden style="margin:8px 0"><h3 style="margin-top:0">Avance del equipo</h3><p class="mut">El avance real de cada persona: se guarda solo cuando aprueban cada parte, con la fecha.</p>
@@ -1776,7 +1873,8 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div id="team"></div>
   
   </div>
-  <div class="ofpane" data-p="pra" role="tabpanel"><div class="card" style="margin:8px 0;border-top:6px solid #facc15"><h3 style="margin-top:0">Prueba práctica con asesoramiento</h3><p class="mut">Aquí aparecen quienes ya aprobaron el examen final en línea. Abre a cada persona para ver qué días puede, anotar cada sesión de práctica, llenar su hoja de evaluación y dejarle un comentario. Cuando termine su práctica (presencial o en línea) y apruebe todos los puntos (mínimo 10 horas), toca “Aprobar y emitir certificado”: se activa su certificado con las horas que registraste, se le envía por correo y su QR queda verificable.</p><p id="pracst" aria-live="polite" style="font-weight:700"></p><div id="praclist"></div></div><div class="card" style="margin:8px 0"><h3 style="margin-top:0">Verificar un certificado</h3><p class="mut">Escribe el código que aparece en el certificado (por ejemplo EAE-1BLJ-P8W7).</p><div class="row"><input id="vcode" class="cin" placeholder="EAE-XXXX-XXXX" autocomplete="off" style="flex:1;min-width:200px;text-transform:uppercase"><button class="pri" id="vbtn">Verificar</button></div><div id="vres" class="fb" style="margin-top:8px" aria-live="polite"></div></div></div>
+  <div class="ofpane" data-p="pra" role="tabpanel"><div class="card" style="margin:8px 0;border-top:6px solid #facc15"><h3 style="margin-top:0">Prueba práctica con asesoramiento</h3><p class="mut">Aquí aparecen quienes ya aprobaron el examen final en línea. Abre a cada persona para ver qué días puede, anotar cada sesión de práctica, llenar su hoja de evaluación y dejarle un comentario. Cuando termine su práctica (virtual en vivo desde cualquier lugar, o presencial solamente en Charlotte, Carolina del Norte) y apruebe todos los puntos (mínimo 10 horas), toca “Aprobar y emitir certificado”: se activa su certificado con las horas que registraste, se le envía por correo y su QR queda verificable.</p><p id="pracst" aria-live="polite" style="font-weight:700"></p><div id="praclist"></div></div><div class="card" style="margin:8px 0"><h3 style="margin-top:0">Verificar un certificado</h3><p class="mut">Escribe el código que aparece en el certificado (por ejemplo EAE-1BLJ-P8W7).</p><div class="row"><input id="vcode" class="cin" placeholder="EAE-XXXX-XXXX" autocomplete="off" style="flex:1;min-width:200px;text-transform:uppercase"><button class="pri" id="vbtn">Verificar</button></div><div id="vres" class="fb" style="margin-top:8px" aria-live="polite"></div></div></div>
+  <div class="ofpane" data-p="cer" role="tabpanel"></div>
   <div class="ofpane" data-p="adm" role="tabpanel"><div class="admhead"><h3>⚙️ Administración</h3><p class="mut">Aquí pones y quitas los correos que pueden entrar a la academia, y das más días de plazo.</p></div><div class="card" style="margin:8px 0;border-top:6px solid #16a34a"><h3 style="margin-top:0">✅ Quién puede entrar</h3><p class="mut">Escribe el correo de cada persona y toca <b>Agregar</b>. Después envíale el enlace de la academia: al entrar escribe su correo y su nombre. Si su correo no está en esta lista, no puede entrar.</p><div class="row"><input id="acin" type="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="correo@ejemplo.com" aria-label="Correo para dar acceso" style="flex:1;min-width:200px;font-size:17px"><button class="pri" id="acadd" type="button">Agregar</button></div><p class="mut" id="acst">Cargando la lista…</p><ul id="aclist" class="aclist"></ul><button type="button" id="acall" hidden></button></div><p class="tinv"><b>El enlace:</b> la lista de arriba decide quién entra. El alumno entra con su correo y el PIN que él mismo crea.</p></div>
   <div class="ofpane" data-p="msj" role="tabpanel"><div class="card" style="margin:8px 0;border-top:6px solid #7c3aed"><h3 style="margin-top:0">Mensajes con tus alumnos</h3><p class="mut">Escríbele a cualquier alumno: el mensaje le aparece en la academia y, si quieres, también le llega a su correo. Ellos te pueden responder desde la academia con el botón 💬.</p><div class="row"><input id="msearch" class="cin" type="search" placeholder="Buscar alumno para escribirle…" aria-label="Buscar alumno para escribirle" style="flex:1;min-width:200px"></div><div id="msglist" style="margin-top:8px"><p class="mut">Cargando…</p></div></div></div>
   <div class="ofpane" data-p="cor" role="tabpanel"><div class="card" style="margin:8px 0"><h3 style="margin-top:0">Certificados por correo</h3><p class="mut">Cuando apruebas la prueba práctica de alguien, su certificado queda listo en su cuenta para descargarlo, y puedes avisarle por WhatsApp.</p><p id="sendst" aria-live="polite" style="font-weight:700"></p><div id="certsend"></div></div><div class="card" style="margin:8px 0"><h3 style="margin-top:0">Recordatorios por correo</h3><p class="mut">Personas que no han empezado o llevan más de 3 días sin avanzar. Al tocar el botón le escribes por WhatsApp un mensaje amable con su siguiente paso. Solo se envía cuando tú lo pides, y como máximo uno cada 3 días por persona.</p><button class="pri" id="remall" hidden></button><p id="remst" aria-live="polite" style="font-weight:700"></p><div id="remlist"></div></div></div>
@@ -1934,7 +2032,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 <section class="view" id="v-examen"><div class="band"><div class="wrap">
   <a class="back" href="#inicio">‹ Inicio</a>
   <h2>Examen final</h2>
-  <p>30 preguntas de todos los módulos: electricidad, seguridad, cinta, herramientas, materiales y doblado. Con <b>24 o más</b> aciertos apruebas y ganas la insignia. Después haces tu <b>prueba práctica real con asesoramiento</b> del instructor (presencial o en línea) y, al aprobarla, recibes tu <b>certificado digital</b>.</p>
+  <p>30 preguntas de todos los módulos: electricidad, seguridad, cinta, herramientas, materiales y doblado. Con <b>24 o más</b> aciertos apruebas y ganas la insignia. Después haces tu <b>prueba práctica real con asesoramiento</b> del instructor (virtual en vivo desde cualquier lugar, o presencial solamente en Charlotte, Carolina del Norte) y, al aprobarla, recibes tu <b>certificado digital</b>.</p>
   <div class="card" id="exam"></div>
 </div></div></section>
 
@@ -3684,7 +3782,7 @@ function certSVG(name,info,score){const ph=info&&info.ph!=null?+info.ph||0:((P.p
    <g transform="translate(550 688) scale(.82)" filter="url(#emb)"><path d="${star}" fill="url(#cgold)" stroke="#7a5c0e" stroke-width="1.2"/><circle r="64" fill="none" stroke="#fff6cc" stroke-width="1.6" opacity=".9"/><circle r="62" fill="url(#cgold2)" stroke="#7a5c0e" stroke-width="1"/>
     <path id="carc" d="M-50 0A50 50 0 1 1 50 0A50 50 0 1 1 -50 0" fill="none"/><text font-family="Arial,sans-serif" font-weight="700" font-size="8.6" letter-spacing="1.3" fill="#5c4810"><textPath href="#carc">EL APRENDIZ ELÉCTRICO ★ ACADEMY ★ COMPLETION ★</textPath></text>
     ${dots}<circle r="36.5" fill="none" stroke="url(#cgold)" stroke-width="3"/><circle r="35" fill="url(#sdome)" stroke="#5c4810" stroke-width="1"/><path d="M5-25-12 3h10l-5 21 20-29H3z" fill="#facc15" stroke="#8a6a1c" stroke-width=".8"/></g>`;
-  const det=[['TOTAL HOURS',ph?`${ONLINE_HOURS+ph} hours`:`${ONLINE_HOURS} h + practical`],['MENTORED PRACTICAL',ph?`${ph} h · Passed`:'Pending'],['DATE COMPLETED',dt]];
+  const det=[['TOTAL HOURS',ph?`${ONLINE_HOURS+ph} hours`:`${ONLINE_HOURS} h + practical`],['MENTORED PRACTICAL',ph?`${ph} h · Passed`:info&&info.man?'Passed':'Pending'],['DATE COMPLETED',dt]];
   const detail=det.map((d,i)=>{const x=550+(i-(det.length-1)/2)*290;return`${i?`<path d="M${x-150} 560V604" stroke="#c9a227" stroke-width="1"/>`:''}<text x="${x}" y="574" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#8a6d1d">${d[0]}</text><text x="${x}" y="598" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#0f172a">${d[1]}</text>`}).join('');
   const L=Math.max(6,String(name||'').length),nfs=Math.min(86,Math.round(1560/L)),nw=L*nfs*.45,nfit=nw>660?' textLength="660" lengthAdjust="spacingAndGlyphs"':'';
   const corner=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H96M0 0V96" stroke="#a9802a" stroke-width="1.6" fill="none"/><path d="M11 11H62M11 11V62" stroke="#a9802a" stroke-width=".8" fill="none"/><path d="M11 30C24 30 30 24 30 11" stroke="#a9802a" stroke-width="1" fill="none"/><path d="M11 44C34 44 44 34 44 11" stroke="#a9802a" stroke-width=".6" fill="none" opacity=".8"/><path d="M30 30l5 5-5 5-5-5z" fill="#a9802a"/><circle r="6" fill="#0f1b33" stroke="#d4af37" stroke-width="1.6"/><circle r="2" fill="#d4af37"/></g>`;
@@ -4047,17 +4145,26 @@ const EX=[
  {q:'En un three-way, ¿qué une los dos interruptores?',o:['Los travelers','El neutro','La tierra','El common']},
  {q:'¿Qué medida marca la flecha?',o:['1 3/4″','1 5/8″','1 7/8″','1 1/2″'],tape:1.75},
  {q:'¿Qué medida marca la flecha?',o:['2 3/8″','2 5/16″','2 1/2″','2 1/4″'],tape:2.375},
- {q:'¿Qué medida marca la flecha?',o:['3 1/8″','3 1/4″','3 3/16″','3 1/16″'],tape:3.125}];
+ {q:'¿Qué medida marca la flecha?',o:['3 1/8″','3 1/4″','3 3/16″','3 1/16″'],tape:3.125},
+ {q:'En la regla «Vivo–Muerto–Vivo», ¿qué haces primero?',o:['Pruebas el medidor en una fuente viva conocida para confirmar que funciona','Pruebas el circuito que vas a trabajar','Pones tu candado','Avisas al inspector'],e:'Primero Vivo: compruebas que el medidor sí marca. Luego Muerto: pruebas el circuito. Al final Vivo: vuelves a probar el medidor en la fuente conocida.',ar:'seg'},
+ {q:'«Quemar una pulgada» (burn an inch): empiezas a medir desde la raya de 1″ y la cinta marca 7 3/8″ al final. ¿Cuánto mide de verdad?',o:['6 3/8″','7 3/8″','8 3/8″','6 5/8″'],e:'7 3/8 − 1 = 6 3/8.',ar:'cin'},
+ {q:'Según el NEC 358.26, ¿cuál es el máximo de grados sumados en dobleces entre dos cajas o condulets en EMT?',o:['360°','180°','270°','450°'],e:'La suma de todos los dobleces entre pull points no pasa de 360°. Si te pasas, se instala una pull box / caja de jalado.',ar:'dob'},
+ {q:'En un offset, ¿qué es un dog-leg (pata de perro)?',o:['Cuando los dos dobleces no quedan en el mismo plano y el tubo sale torcido hacia un lado','Un offset de 45°','Una curva aplastada','Un doblez de más de 90°'],e:'Pasa cuando el mango no va alineado con el tubo. Apoya el tubo en el piso plano para detectarlo y corregirlo.',ar:'dob'}];
 let exState=null;
 function examStart(){const el=$('#exam');const toQ=q=>({q:q.q,o:q.o.map(esc),a:q.o[0],img:q.img,t:q.t,e:q.t.en+' = '+q.t.es});
-  const qs=shuf([...shuf(EX).slice(0,18),...shuf(mcBank(TL,'h')).slice(0,6).map(toQ),...shuf(mcBank(ML,'m')).slice(0,6).map(toQ)]);const N=qs.length,PASS=Math.ceil(N*.8);let i=0,ok=0;const wrong=[];
+  const exArea=q=>q.ar||(q.tape!=null||/pulgada|pie|cinta|flecha|fracci/i.test(q.q)?'cin':/dobl|offset|stub|saddle|back to back|dog-leg|360°|dobladora|kick/i.test(q.q)?'dob':/OSHA|LOTO|candado|caídas|Focus Four|panel abierto|Vivo/i.test(q.q)?'seg':'ele');
+  const qs=shuf([...shuf(EX).slice(0,18).map(q=>({...q,ar:exArea(q)})),...shuf(mcBank(TL,'h')).slice(0,6).map(q=>({...toQ(q),ar:'her'})),...shuf(mcBank(ML,'m')).slice(0,6).map(q=>({...toQ(q),ar:'mat'}))]);const N=qs.length,PASS=Math.ceil(N*.8);let i=0,ok=0;const wrong=[],wrongQ=[];const area={};
   const show=()=>{if(i>=qs.length){const pass=ok>=PASS;bestScore('examen',ok);if(pass){addXP(50,'examen');setTimeout(()=>afirmShow('af8'),1800);P.badge=1;certInfo();save()}
-      el.innerHTML=`<p class="kpi">${ok}/${N}</p>${pass?`<svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="52" r="40" fill="#facc15" stroke="#0f172a" stroke-width="4"/><path d="M42 90 34 116l26-12 26 12-8-26" fill="#0f172a"/><path d="M64 26 46 56h12l-6 24 22-32H62z" fill="#0f172a"/></svg><h3>¡Aprobaste! Ganaste la insignia de la academia.</h3><p>Ya puedes ver y descargar tu certificado.</p><div class="row"><a class="btn pri btnlink" href="#certificado">Ver mi certificado</a></div>`:`<p>Necesitas ${PASS}. Repasa estos temas y vuelve a intentarlo:</p>`}${wrong.length?`<ul>${wrong.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}<button class="pri" id="exr" style="margin-top:8px">Hacer otro examen</button>`;$('#exr').onclick=examStart;return}
+      const AN={ele:'⚡ Electricidad',seg:'🦺 Seguridad',cin:'📏 Cinta',her:'🔧 Herramientas',mat:'📦 Materiales',dob:'📐 Doblado'};
+      const brk=`<div class="exbrk"><h4>📊 Tu resultado por área</h4>${['ele','seg','cin','her','mat','dob'].filter(k=>area[k]).map(k=>{const a=area[k],p=Math.round(a.ok/a.n*100);return `<div class="exbr"><span>${AN[k]}</span><span class="lvl"><i style="width:${p}%;background:${p>=80?'#16a34a':p>=50?'#facc15':'#dc2626'}"></i></span><b>${a.ok}/${a.n}</b></div>`}).join('')}</div>`;
+      if(wrongQ.length){wrongQ.forEach(w=>{try{logErr('Examen final',w.q,w.o,w.e)}catch(er){}})}
+      const rf=wrongQ.length?`<div class="row" style="margin-top:8px"><a class="btn btnlink rfex" href="#repaso">🔁 Repasar mis fallos (${wrongQ.length})</a></div>`:'';
+      el.innerHTML=`<p class="kpi">${ok}/${N}</p>${pass?`<svg viewBox="0 0 120 120" width="120"><circle cx="60" cy="52" r="40" fill="#facc15" stroke="#0f172a" stroke-width="4"/><path d="M42 90 34 116l26-12 26 12-8-26" fill="#0f172a"/><path d="M64 26 46 56h12l-6 24 22-32H62z" fill="#0f172a"/></svg><h3>¡Aprobaste! Ganaste la insignia de la academia.</h3><p><b>¡Aprobaste la parte en línea!</b> Ahora coordina tu práctica con tu instructor (virtual en vivo desde cualquier lugar, o presencial solamente en Charlotte, Carolina del Norte) para desbloquear tu certificado digital.</p><div class="row"><a class="btn pri btnlink" href="#certificado">Ver mi certificado</a><a class="btn btnlink" href="#clases">💬 Ir a la Sala</a></div>`:`<p>Necesitas ${PASS}. Repasa estos temas y vuelve a intentarlo:</p>`}${brk}${wrong.length?`<ul>${wrong.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}${rf}<button class="pri" id="exr" style="margin-top:8px">Hacer otro examen</button>`;$('#exr').onclick=examStart;return}
     const q=qs[i];const o=shuf(q.o.map((t,k)=>({t,k})));
     el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="mut">Pregunta ${i+1} de ${N}</span><span class="mut">Aciertos: ${ok} · aprueba con ${PASS}</span></div><div class="lvl" style="background:var(--line)"><i style="width:${i/N*100}%"></i></div>${q.tape!=null?'<div class="svgbox" style="margin:10px 0"><svg id="extape"></svg></div>':''}${q.img?`<div style="max-width:280px;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden">${media(q.t)}</div>`:''}<p><b>${q.q}</b></p><div class="opts">${o.map(x=>`<button data-k="${x.k}">${x.t}</button>`).join('')}</div><div class="fb"></div>`;
     if(q.tape!=null)tapeSVG($('#extape'),Math.floor(q.tape)-0,2,q.tape,{labels:false});
     const ans=q.a||q.o[0];
-    let lock=0;el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=1;const r=b.dataset.k==='0';if(r)ok++;else wrong.push(q.q.replace(/<[^>]+>/g,'')+' → '+esc(ans));
+    let lock=0;el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=1;const r=b.dataset.k==='0';const ak=q.ar||'ele';area[ak]=area[ak]||{ok:0,n:0};area[ak].n++;if(r){ok++;area[ak].ok++}else{wrong.push(q.q.replace(/<[^>]+>/g,'')+' → '+esc(ans));wrongQ.push({q:q.q,o:[ans,...q.o.filter(x=>x!==ans)],e:q.e})}
       el.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.k==='0')x.classList.add('ok');else if(x===b)x.classList.add('no')});
       const f=el.querySelector('.fb');f.className='fb '+(r?'ok':'no');f.textContent=(r?'Correcto. ':'Respuesta: '+ans+'. ')+(q.e||'');
       const nb=document.createElement('button');nb.className='pri';nb.textContent=i<N-1?'Siguiente':'Ver resultado';nb.onclick=()=>{i++;show()};el.appendChild(nb);nb.focus()}};
@@ -4780,8 +4887,8 @@ function drawPracList(){const el=$('#praclist');if(!el)return;const rows=TEAMROW
       <h4>Nombre para el certificado</h4><p style="margin:0">${cnOk(x)?'<span class="tst fin">✓ Confirmado</span>':'<span class="tst stop">⚠ Falta que lo confirme</span>'} <b>${esc(cname(x))}</b></p><div class="sesform"><input id="pnm-${esc(id)}" maxlength="60" placeholder="Corregir el nombre (solo si te lo pide)"><button data-pname="${esc(id)}">Corregir</button></div>
       <h4>Disponibilidad</h4><p class="mut" style="margin:0">${ag?esc(ag):'Todavía no indicó qué días puede.'}</p>
       <h4>Horas de práctica · ${h} de ${PRACH} h</h4>
-      ${(d.sessions||[]).length?`<ul class="sess">${d.sessions.map((s,i)=>`<li><span><b>${esc(fdate(new Date(s.d+'T12:00').getTime()))}</b> · ${+s.h} h · ${s.m==='v'?'💻 Virtual':'🏗️ Presencial'}${s.n?' · '+esc(s.n):''}</span>${d.ok?'':`<button class="xs" data-delses="${esc(id)}|${i}" aria-label="Borrar sesión">✕</button>`}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">Sin sesiones registradas.</p>'}
-      ${d.ok?'':`<div class="sesform"><input type="date" id="pd-${esc(id)}" value="${today}" max="${today}"><select id="ph-${esc(id)}">${[1,2,3,4,5,6,7,8].map(v=>`<option ${v===2?'selected':''}>${v}</option>`).join('')}</select><span class="mut">horas</span><select id="pm-${esc(id)}" aria-label="Modalidad"><option value="p">🏗️ Presencial</option><option value="v">💻 Virtual (videollamada)</option></select><input id="pn-${esc(id)}" maxlength="60" placeholder="Qué practicaron (opcional)"><button data-addses="${esc(id)}">Agregar sesión</button></div><div class="sesform"><select id="pr-${esc(id)}" aria-label="Doblez del reto">${RETOK.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select><button data-reto="${esc(id)}">🎯 Reto para la videollamada</button></div>`}
+      ${(d.sessions||[]).length?`<ul class="sess">${d.sessions.map((s,i)=>`<li><span><b>${esc(fdate(new Date(s.d+'T12:00').getTime()))}</b> · ${+s.h} h · ${s.m==='v'?'💻 Virtual':'🏗️ Presencial (Charlotte, NC)'}${s.n?' · '+esc(s.n):''}</span>${d.ok?'':`<button class="xs" data-delses="${esc(id)}|${i}" aria-label="Borrar sesión">✕</button>`}</li>`).join('')}</ul>`:'<p class="mut" style="margin:0">Sin sesiones registradas.</p>'}
+      ${d.ok?'':`<div class="sesform"><input type="date" id="pd-${esc(id)}" value="${today}" max="${today}"><select id="ph-${esc(id)}">${[1,2,3,4,5,6,7,8].map(v=>`<option ${v===2?'selected':''}>${v}</option>`).join('')}</select><span class="mut">horas</span><select id="pm-${esc(id)}" aria-label="Modalidad"><option value="p">🏗️ Presencial (Charlotte, NC)</option><option value="v">💻 Virtual (videollamada)</option></select><input id="pn-${esc(id)}" maxlength="60" placeholder="Qué practicaron (opcional)"><button data-addses="${esc(id)}">Agregar sesión</button></div><div class="sesform"><select id="pr-${esc(id)}" aria-label="Doblez del reto">${RETOK.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join('')}</select><button data-reto="${esc(id)}">🎯 Reto para la videollamada</button></div>`}
       <h4>Hoja de evaluación</h4>
       <div class="rub">${RUB.map(r=>{const v=(d.rubric||{})[r[0]];return`<div class="rrow"><div><b>${r[1]}</b><small>${r[2]}</small></div><div class="rbtn"><button class="${v==='ok'?'on ok':''}" data-rub="${esc(id)}|${r[0]}|ok" ${d.ok?'disabled':''}>✓ Aprobado</button><button class="${v==='mas'?'on mas':''}" data-rub="${esc(id)}|${r[0]}|mas" ${d.ok?'disabled':''}>↻ Practicar más</button></div></div>`}).join('')}</div>
       <h4>Comentario para el alumno</h4><textarea data-fb="${esc(id)}" rows="3" maxlength="400" placeholder="Ej.: Buen pulso doblando. Practica más el saddle.">${esc(fb)}</textarea><div class="row"><button data-savefb="${esc(id)}">Guardar comentario</button></div>
@@ -4844,11 +4951,11 @@ function drawMyPrac(){const el=$('#myprac');if(!el)return;const d=P.pdoc||null,h
   if(P.prac){el.innerHTML=`<div class="card pdone"><h3 style="margin-top:0">✔ Prueba práctica aprobada</h3><p>Completaste tu práctica con asesoramiento${h?` (<b>${h} horas</b>)`:''} y aprobaste todos los puntos de la evaluación.</p>${fb}<ul class="myrub">${items}</ul></div>`;return}
   el.innerHTML=`<div class="card" style="border-top:6px solid #facc15"><h3 style="margin-top:0">Tu prueba práctica</h3>
     <div class="pmini"><span>${ic('clock')} <b>${h}</b> horas de práctica</span><span>✓ <b>${rubOk(d)} de ${RUB.length}</b> puntos aprobados</span></div><div class="lvl" style="background:var(--line)"><i style="width:${Math.round(rubOk(d)/RUB.length*100)}%"></i></div>
-    ${(d&&d.sessions||[]).length?`<ul class="sess">${d.sessions.map(s=>`<li><span><b>${esc(fdate(new Date(s.d+'T12:00').getTime()))}</b> · ${+s.h} h · ${s.m==='v'?'💻 Virtual':'🏗️ Presencial'}${s.n?' · '+esc(s.n):''}</span></li>`).join('')}</ul>`:''}
+    ${(d&&d.sessions||[]).length?`<ul class="sess">${d.sessions.map(s=>`<li><span><b>${esc(fdate(new Date(s.d+'T12:00').getTime()))}</b> · ${+s.h} h · ${s.m==='v'?'💻 Virtual':'🏗️ Presencial (Charlotte, NC)'}${s.n?' · '+esc(s.n):''}</span></li>`).join('')}</ul>`:''}
     ${fb}<h4>Lo que te van a evaluar</h4><ul class="myrub">${items}</ul></div>
-  <div class="card"><h3 style="margin-top:0">Cómo prepararte</h3><p>Es una <b>práctica real con asesoramiento</b> de Jesús Moreno: presencial o por videollamada, según dónde estés. Son <b>10 horas en total</b> (por ejemplo, 5 sesiones de 2 horas). Esto es lo que vas a practicar:</p><ul class="bring"><li>Cinta: medir y marcar</li><li>Herramientas y materiales</li><li>Doblez de 90° (stub)</li><li>Offset y offset de caja (box offset)</li><li>Saddle de 3 y de 4 puntos</li><li>Back to back y kick</li><li>Evaluación final y comentarios</li></ul>
+  <div class="card"><h3 style="margin-top:0">Cómo prepararte</h3><p>Es una <b>práctica real con asesoramiento</b> de Jesús Moreno: puede ser <b>virtual en vivo desde cualquier lugar</b> o <b>presencial solamente en Charlotte, Carolina del Norte</b>, según se coordine con tu instructor. Son <b>10 horas en total</b> (por ejemplo, 5 sesiones de 2 horas). Esto es lo que vas a practicar:</p><ul class="bring"><li>Cinta: medir y marcar</li><li>Herramientas y materiales</li><li>Doblez de 90° (stub)</li><li>Offset y offset de caja (box offset)</li><li>Saddle de 3 y de 4 puntos</li><li>Back to back y kick</li><li>Evaluación final y comentarios</li></ul>
     <h4>¿Estás lejos? Haz tu práctica por videollamada</h4><p style="margin:0 0 6px">Tu instructor te ve en vivo por WhatsApp o Zoom mientras mides, marcas y doblas. Ten listo:</p><ul class="bring"><li>Cinta métrica</li><li>Tubo EMT de 1/2″ (2 o 3 tramos)</li><li>Dobladora de 1/2″</li><li>Lápiz o marcador</li><li>Nivel torpedo</li><li>Teléfono en un soporte, con buena luz</li></ul>
-    <h4>Qué traer (si es presencial)</h4><ul class="bring"><li>Botas de seguridad</li><li>Lentes de seguridad</li><li>Guantes de trabajo</li><li>Tu cinta métrica</li><li>Lápiz o marcador</li><li>Agua</li></ul>
+    <h4>Qué traer (si es presencial, solamente en Charlotte, Carolina del Norte)</h4><ul class="bring"><li>Botas de seguridad</li><li>Lentes de seguridad</li><li>Guantes de trabajo</li><li>Tu cinta métrica</li><li>Lápiz o marcador</li><li>Agua</li></ul>
     <h4>Repasa antes de ir</h4><div class="row"><a class="btn" href="#cinta">Cinta métrica</a><a class="btn" href="#herramientas">Herramientas</a><a class="btn" href="#materiales">Materiales</a><a class="btn" href="#doblado">Simulador de doblado</a></div></div>
   <div class="card"><h3 style="margin-top:0">¿Cuándo puedes hacer la práctica?</h3><p class="mut">Tu instructor lo verá en su panel para ponerse de acuerdo contigo. También puedes escribirle directo.</p><div class="row" style="margin-bottom:8px"><a class="btn wabtn" href="${waUrl(`Hola Jesús${P.alias?', soy '+P.alias:''}. Ya aprobé el examen en línea de la Academia El Aprendiz Eléctrico y quiero agendar mi prueba práctica.`)}" target="_blank" rel="noopener">Agendar por WhatsApp</a></div>
     <p style="margin-bottom:4px"><b>Días</b></p><div class="chips wrapc" id="agd">${DIAS.map(x=>`<button data-v="${x}" class="${(a.dias||[]).includes(x)?'on':''}">${x}</button>`).join('')}</div>
@@ -5496,7 +5603,7 @@ function instSheet(next){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)
 const ONB=[
   ['Bienvenido a la academia','Aquí aprendes lo básico antes de llegar a la obra, desde tu teléfono y a tu ritmo. Todo en español, con las palabras en inglés que vas a oír en el trabajo.','<rect x="10" y="10" width="100" height="100" rx="26" fill="#facc15"/><path d="M66 22 38 66h18l-6 32 32-46H62z" fill="#0f172a"/>'],
   ['9 módulos, uno tras otro','Cada módulo tiene sus lecciones en una lista. Toca “Continuar” y lee una lección a la vez; abajo está el botón “Siguiente”. Al final de cada módulo hay un repaso o un juego: apruébalo y se abre el siguiente.','<rect x="14" y="20" width="92" height="18" rx="9" fill="#16a34a"/><rect x="14" y="51" width="92" height="18" rx="9" fill="#facc15"/><rect x="14" y="82" width="92" height="18" rx="9" fill="#94a3b8"/><path d="m22 29 5 5 9-10" stroke="#fff" stroke-width="4" fill="none"/>'],
-  ['Tu certificado','Al terminar todos los módulos, aprobar el examen final y tu prueba práctica real con asesoramiento del instructor (presencial o en línea), recibes un certificado digital. Escribe tu nombre como quieres que salga en él.','<rect x="12" y="22" width="96" height="70" rx="8" fill="#fff" stroke="#0f172a" stroke-width="4"/><path d="M28 42h64M28 56h44" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="84" r="16" fill="#facc15" stroke="#0f172a" stroke-width="4"/>']];
+  ['Tu certificado','Al terminar todos los módulos, aprobar el examen final y tu prueba práctica real con asesoramiento del instructor (virtual en vivo desde cualquier lugar, o presencial solamente en Charlotte, Carolina del Norte), recibes un certificado digital. Escribe tu nombre como quieres que salga en él.','<rect x="12" y="22" width="96" height="70" rx="8" fill="#fff" stroke="#0f172a" stroke-width="4"/><path d="M28 42h64M28 56h44" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="84" r="16" fill="#facc15" stroke="#0f172a" stroke-width="4"/>']];
 function chkData(){const n=$('#onbname').value.replace(/\s+/g,' ').trim(),m=$('#onbmail').value.replace(/\s+/g,'').toLowerCase(),er=$('#onbnerr');
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(m)){er.textContent='Escribe tu correo completo (ej.: juan@gmail.com).';er.style.display='block';$('#onbmail').focus();return false}
   if(!OWNER&&!allowed(m)){if(ALLOW===null)er.textContent=window.dbGone?'No pudimos revisar tu acceso. Revisa tu internet y vuelve a abrir la página.':'Estamos revisando tu acceso… toca otra vez en unos segundos.';else{NEEDNAME=false;$('#dlg').close();if(MYREQ&&String(MYREQ.email||'')===m){P.alias=P.alias||String(MYREQ.name||n).slice(0,60);P.email=m;save();setTimeout(reqWait,0)}else setTimeout(()=>reqForm(m,n),0);return false}er.style.display='block';$('#onbmail').focus();return false}
@@ -5697,7 +5804,7 @@ const fd=t=>t?new Date(t).toLocaleDateString('es-US',{day:'numeric',month:'short
 function reqOf(uid,email){return (REQS||[]).find(q=>q.id===uid)||(REQS||[]).find(q=>email&&String(q.email||'').toLowerCase()===String(email).toLowerCase())||null}
 function fichaHtml(uid,x){const q=reqOf(uid,x.email),n=NOTAS[uid]||{};
   return`<div class="ficha" data-fu="${esc(uid)}">${codeBox(uid,x.email)}<h4>📋 Ficha</h4><p class="mut" style="margin:0 0 6px">${q?`Nos conoció: <b>${esc(q.via||'—')}</b>${q.ref?` · Lo recomendó: <b>${esc(q.ref)}</b>`:''}<br>Pidió acceso: ${fd(q.at)}${q.rev&&q.st==='ok'?` · Aprobado: ${fd(q.rev)}`:''}`:'Entró por tu lista de correos (sin solicitud).'}<br>Empezó: ${fd(x.r.startedAt)} · Última visita: ${fd(x.r.lastSeen)}</p>
-  <label class="cfield" style="text-align:left">📝 Notas privadas (solo tú las ves)<textarea data-nota="${esc(uid)}" maxlength="1000" placeholder="Ej.: trabaja de noche, lo recomendó Carlos…">${esc(n.x||'')}</textarea></label><div class="row" style="margin-top:6px"><button class="pri" data-nsave="${esc(uid)}">Guardar nota</button><button data-chat="${esc(uid)}">💬 Escribirle</button><span class="mut" data-nst="${esc(uid)}">${n.at?'Guardada '+whenTxt(n.at):''}</span></div></div>`}
+  ${certFichaHtml(uid)}<label class="cfield" style="text-align:left">📝 Notas privadas (solo tú las ves)<textarea data-nota="${esc(uid)}" maxlength="1000" placeholder="Ej.: trabaja de noche, lo recomendó Carlos…">${esc(n.x||'')}</textarea></label><div class="row" style="margin-top:6px"><button class="pri" data-nsave="${esc(uid)}">Guardar nota</button><button data-chat="${esc(uid)}">💬 Escribirle</button><span class="mut" data-nst="${esc(uid)}">${n.at?'Guardada '+whenTxt(n.at):''}</span></div></div>`}
 function tsFilter(){const i=$('#tsearch');if(!i)return;const q=i.value.trim().toLowerCase();let c=0;$$('#team details.tm').forEach(d=>{const ok=!q||d.dataset.q.includes(q);d.hidden=!ok});$$('#tgrid .pcard').forEach(d=>{const ok=!q||d.dataset.q.includes(q);d.hidden=!ok;if(ok)c++});$('#tsres').textContent=q?(c?`${c} resultado(s)`:'No encontré a nadie con eso.'):''}
 document.addEventListener('input',e=>{if(e.target.id==='tsearch')tsFilter();if(e.target.id==='msearch')drawMsgList()});
 function drawOrigen(){const el=$('#origenin');if(!el)return;const c={};(REQS||[]).forEach(q=>{const v=q.via||'Otro';c[v]=(c[v]||0)+1});const t=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!t.length){el.innerHTML='<p class="mut">Cuando lleguen solicitudes, aquí verás cuántos vienen de cada lugar.</p>';return}const mx=t[0][1],tot=(REQS||[]).length;
@@ -5855,7 +5962,7 @@ function ofMatch(x,f){if(f==='todos')return true;if(f==='nuevos')return ofIsNew(
 function ofChips(rows){return [['todos','Todos'],['nuevos','Nuevos'],['activos','Activos'],['inactivos','Inactivos (+7d)'],['cert','Certificados']].map(([k,l])=>`<button type="button" data-f="${k}" class="${tfil===k?'on':''}"><b>${rows.filter(x=>ofMatch(x,k)).length}</b> ${l}</button>`).join('')+(tfil==='inactivos'?'<p class="mut" style="flex-basis:100%;margin:4px 0 0">Alumnos que llevan más de 7 días sin entrar. Abre su ficha para escribirles.</p>':'')}
 function drawGrid(){const g=$('#tgrid');if(!g)return;const rows=TEAMROWS||[];
   const list=rows.filter(x=>ofMatch(x,tfil)).sort((a,b)=>({stop:0,nuevo:1,go:2,fin:3}[a.st[0]]-{stop:0,nuevo:1,go:2,fin:3}[b.st[0]])||rPct(b.r)-rPct(a.r));
-  g.innerHTML=list.length?list.map(x=>{const r=x.r,c=stChip(x),u=unreadOf(r.id);return`<button type="button" class="pcard" data-prof="${esc(r.id)}" data-q="${esc((x.name+' '+(x.alias||'')+' '+x.email).toLowerCase())}">${avHtml(x)}<span class="pci"><b>${esc(x.name)}</b><small>${esc(x.email||'sin correo')}</small><span class="pcm">${x.cur?'Va en <b>'+esc(x.cur[1])+'</b>':'🏁 Terminó los módulos'} · ${ago(r.lastSeen||r.updatedAt)}</span><span class="pchips"><span class="pchip ${c[0]}">${c[1]}</span>${u?`<span class="pchip msg">💬 ${u}</span>`:''}${(NOTAS[r.id]&&NOTAS[r.id].x)?'<span class="pchip nt">📝</span>':''}</span></span>${ringH(rPct(r))}</button>`}).join(''):'<p class="mut">Todavía no hay alumnos aquí.</p>';
+  g.innerHTML=list.length?list.map(x=>{const r=x.r,c=stChip(x),u=unreadOf(r.id);return`<button type="button" class="pcard" data-prof="${esc(r.id)}" data-q="${esc((x.name+' '+(x.alias||'')+' '+x.email).toLowerCase())}">${avHtml(x)}<span class="pci"><b>${esc(x.name)}</b><small>${esc(x.email||'sin correo')}</small><span class="pcm">${x.cur?'Va en <b>'+esc(x.cur[1])+'</b>':'🏁 Terminó los módulos'} · ${ago(r.lastSeen||r.updatedAt)}</span><span class="pchips"><span class="pchip ${c[0]}">${c[1]}</span>${u?`<span class="pchip msg">💬 ${u}</span>`:''}${(NOTAS[r.id]&&NOTAS[r.id].x)?'<span class="pchip nt">📝</span>':''}${certCardChip(x)}</span></span>${ringH(rPct(r))}</button>`}).join(''):'<p class="mut">Todavía no hay alumnos aquí.</p>';
   tsFilter()}
 function ofLast(x){const r=x.r||x;return Math.max(r.lastSeen||0,r.updatedAt||0,r.startedAt||0)}
 function ofActive7(x){return Date.now()-ofLast(x)<7*864e5}
@@ -5888,7 +5995,7 @@ function openProfile(uid){const x=(TEAMROWS||[]).find(z=>z.r.id===uid);if(!x)ret
   <h4>Ruta del curso</h4><ul class="ptl">${tl}</ul>
   <h4>Calificaciones</h4><div class="pscore"><span>Herramientas <b>${s.herramientas!=null?s.herramientas+'/30':'—'}</b>${a.herramientas?` <small>${a.herramientas} int.</small>`:''}</span><span>Materiales <b>${s.materiales!=null?s.materiales+'/30':'—'}</b>${a.materiales?` <small>${a.materiales} int.</small>`:''}</span><span>Doblado <b>${r.sims|0} tipos</b></span><span>Videos <b>${r.vw|0}</b></span><span>Examen <b>${s.examen!=null?s.examen+'/30':'—'}</b>${a.examen?` <small>${a.examen} int.</small>`:''}</span></div>
   ${nu?`<h4>🤔 No entendió</h4><ul class="pnu">${nu}</ul>`:''}
-  ${codeBox(uid,x.email)}<h4>Ficha</h4><p class="mut" style="margin:0 0 8px">${rq?`Nos conoció: <b>${esc(rq.via||'—')}</b>${rq.ref?` · Lo recomendó: <b>${esc(rq.ref)}</b>`:''} · Pidió acceso: ${fd(rq.at)}${rq.rev&&rq.st==='ok'?` · Aprobado: ${fd(rq.rev)}`:''}`:'Entró por tu lista de correos.'} · Empezó: ${fd(r.startedAt)}</p>
+  ${certFichaHtml(uid)}${codeBox(uid,x.email)}<h4>Ficha</h4><p class="mut" style="margin:0 0 8px">${rq?`Nos conoció: <b>${esc(rq.via||'—')}</b>${rq.ref?` · Lo recomendó: <b>${esc(rq.ref)}</b>`:''} · Pidió acceso: ${fd(rq.at)}${rq.rev&&rq.st==='ok'?` · Aprobado: ${fd(rq.rev)}`:''}`:'Entró por tu lista de correos.'} · Empezó: ${fd(r.startedAt)}</p>
   <label class="cfield" style="text-align:left">📝 Notas privadas<textarea id="pnota" maxlength="1000" placeholder="Ej.: trabaja de noche, lo recomendó Carlos…">${esc(n.x||'')}</textarea></label><div class="row" style="margin-top:6px"><button class="pri" id="pnsave">Guardar nota</button><span class="mut" id="pnst">${n.at?'Guardada '+whenTxt(n.at):''}</span></div></div>`);
   $('#pnsave').onclick=async()=>{const d={x:$('#pnota').value.slice(0,1000),at:Date.now()};try{await DB.doc('notas/'+uid).set(d);NOTAS[uid]=d;$('#pnst').textContent='✅ Guardada';const t=document.querySelector(`textarea[data-nota="${CSS.escape(uid)}"]`);if(t)t.value=d.x;drawGrid()}catch(e){$('#pnst').textContent='No se pudo guardar.'}}}
 document.addEventListener('click',async e=>{if(!OWNER)return;
@@ -6046,6 +6153,176 @@ $('#lnvoz').addEventListener('click',()=>{LINA.voz=!LINA.voz;$('#lnvoz').textCon
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#linabox').hidden)lnClose()});
 setTimeout(linaInit,1500);
 
+
+/* ---------- GB-192: gestión de certificados en la Oficina (solo instructor) ---------- */
+var CMAN=[],CMANLOADED=false,cmanUnsub=null;
+const CMANPATH='acceso/certs_manuales';
+const cDay=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
+const cFdl=t=>t?new Date(t).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'}):'—';
+function certGot(x){return !!(x&&x.r&&x.r.cert&&PRAC[x.r.id])}
+function certEndAt(x){const r=x.r,p=PRAC[r.id];if(p&&p.at)return p.at;if(r.certAt)return r.certAt;const da=r.doneAt||{};if(r.done&&r.done.examen&&da.examen)return da.examen;
+  const ts=Object.keys(da).map(k=>+da[k]||0).filter(Boolean);return ts.length?Math.max(...ts):0}
+function tiempoTxt(x){const r=x.r,st=stuOf(r.id,x.email);const s=r.startedAt||(st&&regT(st))||0;if(!s)return 'No se sabe cuándo empezó';
+  const got=certGot(x),fin=got||!!(r.done&&r.done.examen);const e=fin?certEndAt(x):Date.now();if(!e)return 'Sin fecha de término';
+  const d=Math.max(0,Math.round((cDay(e)-cDay(s))/864e5));
+  if(fin)return d===0?'Terminó el mismo día':`Terminó en ${d} día${d===1?'':'s'}`;
+  return d===0?'Todavía no termina (empezó hoy)':`Todavía no termina (lleva ${d} día${d===1?'':'s'})`}
+function cmanStart(){if(!OWNER||!DB||cmanUnsub)return;try{cmanUnsub=DB.doc(CMANPATH).onSnapshot(s=>{const d=s&&s.exists?s.data():null;CMAN=d&&Array.isArray(d.list)?d.list.filter(c=>c&&c.id):[];CMANLOADED=true;try{drawCertsPane()}catch(e){}},()=>{})}catch(e){}}
+async function cmanSave(list){await DB.doc(CMANPATH).set({list,upd:Date.now()});CMAN=list;CMANLOADED=true}
+function certAll(){const A=[];
+  certRows().forEach(x=>{const i=infoOf(x.r);A.push({key:'a:'+x.r.id,src:'Alumno',uid:x.r.id,name:cname(x),code:x.r.cert,date:i.date,tiempo:tiempoTxt(x),vu:vuOf(pdoc(x.r.id)),signed:sigOk(x),x})});
+  (CMAN||[]).forEach(c=>A.push({key:'m:'+c.id,src:'Manual',id:c.id,name:c.name,code:c.code,date:c.date,tiempo:'',vu:c.vd&&c.sig?GHV+'#'+c.vd+'.'+c.sig:'',signed:!!(c.vd&&c.sig),c}));
+  return A.sort((a,b)=>(b.date||0)-(a.date||0))}
+function certFind(k){return certAll().find(c=>c.key===k)||null}
+function certPhone(c){if(c.src!=='Alumno')return '';const x=c.x,st=stuOf(x.r.id,x.email);return st&&st.phone||''}
+function certActs(c,compact){const k=esc(c.key);const ph=certPhone(c);const wa=ph?waTo(ph,''):'https://wa.me/';
+  return `<div class="cacts">${c.src==='Alumno'&&!compact?'<span class="cactl">Recuperar / reenviar certificado:</span>':''}<button type="button" class="pri" data-cdl="${k}">⬇️ Descargar certificado (PNG)</button><button type="button" data-ccopy="${k}">🔗 Copiar enlace de verificación</button><a class="btn" data-cwa="${k}" target="_blank" rel="noopener" href="${esc(wa)}">📲 Enviar por WhatsApp</a>${c.vu?`<a class="btn" target="_blank" rel="noopener" href="${esc(c.vu)}">🔎 Abrir verificación QR</a>`:''}${c.src==='Manual'?`<button type="button" class="cdel" data-cdel="${k}">🗑️ Eliminar</button>`:''}<span class="mut cmsg" data-cmsg="${k}" aria-live="polite"></span></div>`}
+function certFichaHtml(uid){if(!OWNER)return '';const x=(TEAMROWS||[]).find(z=>z.r.id===uid);if(!x)return '';const got=certGot(x);const i=got?infoOf(x.r):null;
+  const c=got?certAll().find(z=>z.key==='a:'+uid):null;
+  return `<div class="cfic" data-cfic="${esc(uid)}"><h4>🎓 Certificado</h4><p class="cfline">${got?`<span class="cchip ok">✅ Obtuvo su certificado</span> <code>${esc(x.r.cert)}</code> <span class="mut">· ${cFdl(i.date)}</span>${c&&!c.signed?' <span class="tst stop">⏳ QR sin firmar</span>':''}`:`<span class="cchip no">⏳ Todavía no lo obtiene</span>`}</p>
+  <p class="cfline"><b>⏱️ Tiempo en terminar:</b> ${esc(tiempoTxt(x))}${x.r.startedAt?` <span class="mut">· empezó el ${cFdl(x.r.startedAt)}</span>`:''}</p>${got&&c?certActs(c):''}</div>`}
+function certCardChip(x){return certGot(x)?'<span class="pchip certok">🎓 Certificado</span>':''}
+async function certInfoFor(c){if(c.src==='Manual'){const m=c.c;return{name:m.name,info:{code:m.code,date:m.date,fmt:({1:'Online coursework + in-person mentored practical',2:'Online coursework + live online mentored practical',3:'Online coursework + in-person & live online mentored practical'})[+m.fmt||0]||'',vu:c.vu,ph:+m.hours||0,man:1},score:30}}
+  const x=c.x;let vu=c.vu;try{const g=await ensureSig(x);vu=GHV+'#'+g.vd+'.'+g.sig}catch(e){}
+  const info=infoOf(x.r);info.ph=+((pdoc(x.r.id)||{}).hours)||0;info.vu=vu;return{name:cname(x),info,score:(x.r.scores||{}).examen||0}}
+async function certVuFor(c){if(c.src==='Manual')return c.vu;const x=c.x;try{const g=await ensureSig(x);return GHV+'#'+g.vd+'.'+g.sig}catch(e){return c.vu||GHV}}
+const cFile=n=>'Certificate_'+String(n||'').replace(/[^\wÁÉÍÓÚÑáéíóúñ ]/g,'').replace(/\s+/g,'_');
+function cMsg(k,t){document.querySelectorAll(`[data-cmsg="${CSS.escape(k)}"]`).forEach(e=>e.textContent=t)}
+function cmanCode(name,date){const used=new Set(certAll().map(c=>c.code));let n=0,code;
+  do{const h=hashStr('manual|'+name+'|'+date+'|'+Date.now()+'|'+(n++)+'|'+Math.random()).toString(36).toUpperCase().padStart(7,'0');code='EAE-'+h.slice(0,4)+'-'+h.slice(4,8).padEnd(4,'7')}while(used.has(code)&&n<50);return code}
+function certPaneHtml(){const t=new Date();const today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+  return `<div class="card" style="margin:8px 0;border-top:6px solid #16a34a" id="cmancard"><h3 style="margin-top:0">🎓 Crear y validar certificado</h3><p class="mut">Tu casilla especial: crea un certificado firmado para cualquier persona (por ejemplo, para ti o para alguien que hizo el curso fuera de la app). Sale en inglés, con su código y su QR firmado que se verifica en llave1.github.io/verify. Queda guardado en el archivo de abajo.</p>
+  <div class="cmform"><label class="cfield">Nombre completo *<input id="cmname" class="cin" maxlength="60" autocomplete="off" placeholder="Ej.: John Smith"></label>
+  <label class="cfield">Fecha de emisión<input id="cmdate" class="cin" type="date" value="${today}"></label>
+  <label class="cfield">Horas prácticas (opcional)<input id="cmhours" class="cin" type="number" min="0" max="200" step="0.5" value="0" inputmode="decimal"></label>
+  <label class="cfield">Formato de la práctica<select id="cmfmt" class="cin"><option value="0">Sin especificar</option><option value="1">Presencial (in-person)</option><option value="2">En línea en vivo (live online)</option><option value="3">Presencial y en línea en vivo</option></select></label>
+  <label class="cfield cmwide">Nota interna / correo (opcional, no sale en el certificado)<input id="cmnote" class="cin" maxlength="200" autocomplete="off" placeholder="Ej.: correo o comentario para ti"></label></div>
+  <div class="row" style="margin-top:8px"><button type="button" class="pri" id="cmgo">✅ Crear y validar certificado</button></div><p id="cmst" aria-live="polite" style="font-weight:700"></p><div id="cmprev" hidden></div></div>
+  <div class="card" style="margin:8px 0;border-top:6px solid #facc15" id="carchcard"><h3 style="margin-top:0">📚 Archivo de todos los certificados emitidos <span class="tst" id="carchn"></span></h3><p class="mut">Aquí están los certificados de los alumnos que aprobaste en la app y los que creaste a mano. Si alguien perdió el suyo, búscalo y vuelve a descargarlo o a enviárselo.</p><input id="cq" class="cin" type="search" placeholder="🔎 Buscar por nombre o código…" autocomplete="off" aria-label="Buscar certificado" style="width:100%;font-size:17px"><div id="carch"></div></div>`}
+function drawCertsPane(){const p=document.querySelector('.ofpane[data-p="cer"]');if(!p||!OWNER)return;
+  if(!p.dataset.built){p.innerHTML=certPaneHtml();p.dataset.built='1';const v=document.querySelector('.ofpane[data-p="pra"] .card #vcode');if(v){const card=v.closest('.card');p.appendChild(card)}}
+  drawCertArch()}
+function drawCertArch(){const el=$('#carch');if(!el)return;const all=certAll();const q=(($('#cq')||{}).value||'').trim().toLowerCase();
+  const L=all.filter(c=>!q||String(c.name||'').toLowerCase().includes(q)||String(c.code||'').toLowerCase().includes(q));
+  const n=$('#carchn');if(n)n.textContent=all.length+' en total';
+  el.innerHTML=L.length?L.map(c=>`<div class="crow2" data-ck="${esc(c.key)}"><div class="crh"><b>${esc(c.name)}</b> <span class="cchip ${c.src==='Manual'?'man':'alu'}">${c.src}</span> ${c.signed?'<span class="tst fin">🔏 QR firmado</span>':'<span class="tst stop">⏳ QR sin firmar</span>'}</div>
+   <div class="crm"><code>${esc(c.code)}</code> · Emitido: ${cFdl(c.date)}${c.tiempo?` · ⏱️ ${esc(c.tiempo)}`:''}${c.c&&c.c.note?` · 📝 ${esc(c.c.note)}`:''}${c.c?` · ${ONLINE_HOURS+(+c.c.hours||0)} horas`:''}</div>${certActs(c,1)}</div>`).join(''):`<p class="mut">${q?'No encontré certificados con eso.':'Todavía no hay certificados emitidos.'}</p>`}
+async function cmanCreate(){const st=$('#cmst'),btn=$('#cmgo');const name=$('#cmname').value.trim().replace(/\s+/g,' ');
+  if(name.length<2){st.textContent='Escribe el nombre completo.';$('#cmname').focus();return}
+  const dv=$('#cmdate').value;const [y,m,d]=(dv||'').split('-').map(Number);const date=y?new Date(y,m-1,d,12).getTime():Date.now();
+  const hours=Math.max(0,Math.min(200,+($('#cmhours').value)||0));const fmt=+($('#cmfmt').value)||0;const note=$('#cmnote').value.trim().slice(0,200);
+  btn.disabled=true;st.textContent='Firmando el certificado…';
+  try{if(!DB)throw 0;const k=await signKey();try{await regKey(k)}catch(e){}
+    const code=cmanCode(name,date);const dt=new Date(date);
+    const arr=[1,k.kid,code,name,ONLINE_HOURS+hours,hours,dt.getFullYear()*10000+(dt.getMonth()+1)*100+dt.getDate(),fmt];
+    const vd=b64u(new TextEncoder().encode(JSON.stringify(arr)));const sig=b64u(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k.priv,new TextEncoder().encode(vd))));
+    const rec={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,code,date,hours,fmt,note,vd,sig,kid:k.kid,createdAt:Date.now()};
+    let list=CMAN;try{const s=await DB.doc(CMANPATH).get();const dd=s.exists?s.data():null;if(dd&&Array.isArray(dd.list))list=dd.list}catch(e){}
+    await cmanSave([...(list||[]),rec]);
+    st.textContent=`✅ Certificado creado y validado: ${code}`;
+    ['#cmname','#cmnote'].forEach(s=>{$(s).value=''});$('#cmhours').value='0';
+    drawCertArch();const pv=$('#cmprev');const c=certFind('m:'+rec.id);if(pv&&c){pv.hidden=false;pv.innerHTML=`<div class="crow2 new"><div class="crh"><b>${esc(c.name)}</b> <span class="cchip man">Manual</span> <span class="tst fin">🔏 QR firmado</span></div><div class="crm"><code>${esc(c.code)}</code> · Emitido: ${cFdl(c.date)}</div>${certActs(c,1)}</div>`}
+  }catch(e){st.textContent='No se pudo crear el certificado. Revisa tu conexión y que este navegador permita guardar tu llave de firma.'}
+  btn.disabled=false}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='cq')drawCertArch()});
+document.addEventListener('click',async e=>{if(!OWNER)return;const t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='cmgo'){e.preventDefault();await cmanCreate();return}
+  if(t.dataset.cwa!=null){const c=certFind(t.dataset.cwa);if(!c)return;e.preventDefault();const u=await certVuFor(c);const ph=certPhone(c);
+    const msg=`Hola ${c.name}, aquí tienes tu certificado de El Aprendiz Eléctrico Academy.\nCódigo: ${c.code}\nVerifícalo aquí: ${u}\n(Si necesitas la imagen del certificado, pídemela y te la envío.)`;
+    window.open((ph?waTo(ph,'').split('?')[0]:'https://wa.me/')+'?text='+encodeURIComponent(msg),'_blank','noopener');return}
+  if(t.dataset.cdl!=null){const c=certFind(t.dataset.cdl);if(!c)return;cMsg(c.key,'Preparando el PNG…');
+    try{const f=await certInfoFor(c);const blob=await certBlob(f.name,f.info,f.score,'image/png',2200);const dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:cFile(f.name)+'.png',data:blob});cMsg(c.key,'✅ PNG descargado');try{drawCertArch()}catch(er){}}
+    catch(er){cMsg(c.key,er&&er.code==='declined'?'Descarga cancelada.':'No se pudo descargar.')}return}
+  if(t.dataset.ccopy!=null){const c=certFind(t.dataset.ccopy);if(!c)return;const u=await certVuFor(c);try{await navigator.clipboard.writeText(u);cMsg(c.key,'✅ Enlace copiado')}catch(er){prompt('Copia este enlace:',u)}return}
+  if(t.dataset.cdel!=null){const c=certFind(t.dataset.cdel);if(!c||c.src!=='Manual')return;if(!confirm('¿Eliminar el certificado manual de '+c.name+' ('+c.code+')? Se borra del archivo.'))return;
+    try{await cmanSave((CMAN||[]).filter(m=>m.id!==c.id));drawCertArch();const pv=$('#cmprev');if(pv&&pv.querySelector(`[data-cdel="m:${CSS.escape(c.id)}"]`)){pv.hidden=true;pv.innerHTML=''}const s=$('#cmst');if(s)s.textContent='🗑️ Certificado eliminado del archivo.'}catch(er){cMsg(c.key,'No se pudo eliminar.')}return}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('.oftb[data-t="cer"]');if(b)setTimeout(()=>{try{cmanStart();drawCertsPane()}catch(er){}},0)});
+setInterval(()=>{if(OWNER&&location.hash==='#panel'){try{cmanStart();if(OFTAB==='cer')drawCertsPane()}catch(e){}}},3000);
+
+
+/* ---------- GB-192: Módulo 6 (Videoteca) — reproductor embebido, ✓ Visto, contador, índice y tabla de bolsillo ---------- */
+(function m6Init(){const vids=$('#vids');if(!vids)return;
+  const cards=[...vids.querySelectorAll('.card.vid')];
+  cards.forEach((c,k)=>{c.id='v6b'+k});
+  const links=()=>[...vids.querySelectorAll('a[href*="watch?v="]')];
+  const vidOf=a=>(a.href.split('v=')[1]||'').split('&')[0];
+  const idx=document.createElement('nav');idx.className='m1idx';idx.id='m6idx';idx.setAttribute('aria-label','Índice de la Videoteca');
+  idx.innerHTML='<b>Índice rápido · toca un doblez para ir directo</b><div class="m1chips">'+cards.map((c,k)=>`<button type="button" class="m1c" data-m6go="v6b${k}"><i>${k+1}</i>${esc(VIDS[k]?VIDS[k][1]:'')}</button>`).join('')+'</div>';
+  const prog=document.createElement('div');prog.className='v6prog';prog.id='v6prog';
+  const pk=document.createElement('details');pk.className='v6pk';pk.id='v6pk';
+  pk.innerHTML=`<summary><span>📋</span><b>Tabla de bolsillo de doblado</b><small>Para consultar rápido en obra</small></summary>
+   <h4>Deducción del 90° (stub)</h4><div class="v6t"><span>EMT 1/2″</span><b>5″</b><span>EMT 3/4″</span><b>6″</b><span>EMT 1″</span><b>8″</b></div>
+   <h4>Offset: multiplicador y encogimiento</h4><table class="tbl v6tb"><tr><th>Ángulo</th><th>Multiplicador</th><th>Encogimiento por cada 1″ de profundidad</th></tr><tr><td>10°</td><td>×6</td><td>1/16″</td></tr><tr><td>22.5°</td><td>×2.6</td><td>3/16″</td></tr><tr><td>30°</td><td>×2</td><td>1/4″</td></tr><tr><td>45°</td><td>×1.4</td><td>3/8″</td></tr></table>
+   <p class="mut v6n">Distancia entre marcas = profundidad × multiplicador. Encogimiento = profundidad × el valor de la tabla; se suma a la marca. Saddle de 3 puntos: 2.5 por pulgada de alto a cada lado y 3/16″ por pulgada de encogimiento.</p>`;
+  vids.before(idx);idx.after(prog);prog.after(pk);
+  const intro=document.querySelector('#v-videos .wrap > p');if(intro)intro.innerHTML='Primero entiende qué es cada doblez; luego mira cómo lo hace un electricista y practícalo en el simulador. Al tocar un video se abre aquí mismo, dentro de la app. Los videos son del canal <b>Tu Maestro Electricista</b>.';
+  const mp=vids.querySelector(':scope > p.mut');if(mp)mp.textContent=mp.textContent.replace('Se abren en YouTube.','Se ven aquí mismo, dentro de la app.');
+  window.m6Paint=function(){const seen=new Set(P.vw||[]);const L=links();const ids=new Set(L.map(vidOf));let n=0;ids.forEach(id=>{if(seen.has(id))n++});
+    L.forEach(a=>{const li=a.closest('li');if(!li)return;const ok=seen.has(vidOf(a));li.classList.toggle('v6seen',ok);let b=li.querySelector('.v6ok');if(ok&&!b){b=document.createElement('span');b.className='v6ok';b.textContent='✓ Visto';li.appendChild(b)}if(!ok&&b)b.remove()});
+    const Y=ids.size;prog.innerHTML=`<div class="v6ph"><b>🎬 Has visto ${n} de ${Y} videos</b><span>${n>=3?'✅ Ya cumpliste los 3 videos del módulo':'Mira al menos 3 para completar el módulo'}</span></div><div class="lvl"><i style="width:${Y?Math.round(n/Y*100):0}%"></i></div>`};
+  m6Paint();
+  const m6PageOf=card=>{const g=PG.videos;if(!g)return -1;for(let p=0;p<g.pages.length;p++){const pg=g.pages[p];if(!pg.includes(vids))continue;const subs=(pg.subs||[]).filter(x=>x.parent===vids);if(!subs.length||subs.some(x=>x.keep(card,[...vids.children].indexOf(card))))return p}return -1};
+  const m6Go=id=>{const t=document.getElementById(id);if(!t)return;const p=m6PageOf(t);const go=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+    if(p>=0&&location.hash!=='#videos/'+p){location.hash='videos/'+p;setTimeout(go,350)}else go()};
+  idx.addEventListener('click',e=>{const b=e.target.closest('[data-m6go]');if(!b)return;m6Go(b.dataset.m6go)});
+  // si una lección de la videoteca no muestra videos, el índice, el contador y la tabla tampoco estorban ahí
+  const m6Vis=()=>{const on=location.hash.indexOf('#videos')===0;const show=on&&!!vids.offsetParent;[idx,prog,pk].forEach(e=>e.hidden=!show)};
+  m6Vis();addEventListener('hashchange',()=>setTimeout(m6Vis,60));
+  vids.addEventListener('click',e=>{const cl=e.target.closest('[data-v6close]');if(cl){const w=cl.closest('.v6emb');if(w)w.remove();return}
+    const a=e.target.closest('a[href*="watch?v="]');if(!a||a.classList.contains('v6yt')||e.ctrlKey||e.metaKey)return;e.preventDefault();
+    const li=a.closest('li')||a.parentElement,id=vidOf(a);let w=li.querySelector('.v6emb');
+    if(w){w.remove();m6Paint();return}
+    vids.querySelectorAll('.v6emb').forEach(x=>x.remove());
+    w=document.createElement('div');w.className='v6emb';
+    w.innerHTML=`<div class="v6fr"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1&autoplay=1" title="${esc(a.querySelector('b')?a.querySelector('b').textContent:'Video')}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="v6foot"><a class="v6yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">Abrir en YouTube ↗</a><button type="button" class="v6cl" data-v6close>✕ Cerrar video</button></div>`;
+    li.appendChild(w);P.vw=P.vw||[];if(!P.vw.includes(id)){P.vw.push(id);try{addXP(3)}catch(er){}try{save()}catch(er){}}m6Paint();try{checkVids()}catch(er){}},true);
+  addEventListener('hashchange',()=>{if(location.hash!=='#videos')vids.querySelectorAll('.v6emb').forEach(x=>x.remove());else m6Paint()});
+})();
+
+
+
+/* ---------- GB-192: Módulo 7 (Simulador de doblado) — mini-taller de errores reales y contador de la regla de los 360° ---------- */
+(function m7Init(){const nec=[...document.querySelectorAll('#v-doblado h3')].find(h=>/Lo que pide el NEC/.test(h.textContent));if(!nec)return;const necCard=nec.closest('.card');
+  const tube=(d,col)=>`<path d="${d}" fill="none" stroke="#64748b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const panel=(title,bad,good,extra)=>`<svg viewBox="0 0 320 150" role="img" aria-label="${esc(title)}" class="m7svg"><rect x="2" y="2" width="152" height="146" rx="12" fill="#fef2f2" stroke="#fca5a5"/><rect x="166" y="2" width="152" height="146" rx="12" fill="#f0fdf4" stroke="#86efac"/><text x="78" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">✖ Mal doblado</text><text x="242" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">✔ Bien doblado</text><g transform="translate(8 28)">${bad}</g><g transform="translate(172 28)">${good}</g>${extra||''}</svg>`;
+  const floor=`<path d="M6 104H134" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/><text x="70" y="116" text-anchor="middle" font-size="9" fill="#64748b">piso plano</text>`;
+  const ERR={
+   dog:{t:'Dog-leg (pata de perro)',svg:panel('Dog-leg',`${floor}${tube('M14 96V70Q14 40 44 40H70','#cbd5e1')}${tube('M84 62Q100 70 118 50','#f87171')}<path d="M96 30l8 8m0-8-8 8" stroke="#dc2626" stroke-width="3"/>`,`${floor}${tube('M14 96V70Q14 40 44 40H126','#86efac')}`),
+    q:'El stub quedó torcido hacia un lado (dog-leg). ¿Qué pasó y cómo lo salvas?',o:[['No alineaste el mango con el tubo al doblar. Apoya el tubo en el piso plano: si la punta se levanta o se ladea, corrígelo con cuidado.',1],['Le faltó lubricante al tubo.',0],['El tubo venía mal de fábrica; no tiene arreglo.',0]],
+    tip:'Truco de obra: pon el tubo acostado en el piso plano. Si queda bailando o la punta no toca parejo, tiene dog-leg. Corrígelo despacio apoyando la parte torcida.'},
+   kink:{t:'Tubo aplastado (kink)',svg:panel('Kink',`${tube('M14 96V72Q14 44 40 40','#cbd5e1')}<path d="M40 33l10 8-8 7 12 6" fill="none" stroke="#dc2626" stroke-width="4"/>${tube('M54 54L118 50','#f87171')}<text x="70" y="100" text-anchor="middle" font-size="10" fill="#b91c1c">arrugado / aplastado</text>`,`${tube('M14 96V70Q14 40 44 40H126','#86efac')}<text x="70" y="100" text-anchor="middle" font-size="10" fill="#15803d">curva pareja y redonda</text>`),
+    q:'La curva quedó aplastada o arrugada (kink). ¿Qué pasó y cómo lo evitas?',o:[['No pisaste fuerte el pedal del pie: el tubo se salió de la ranura. Pisa fuerte y constante todo el doblez.',1],['Doblaste demasiado despacio.',0],['Usaste la marca de la flecha.',0]],
+    tip:'Truco de obra: mantén el pie firme sobre el pedal de la dobladora durante todo el doblez, y usa la dobladora del tamaño correcto del tubo (NEC 358.24).'},
+   over:{t:'Pasado de ángulo (over-bend)',svg:panel('Over-bend',`${tube('M14 100V70Q14 40 44 40','#cbd5e1')}${tube('M44 40Q80 40 92 66','#f87171')}<path d="M112 40V96" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="78" y="112" text-anchor="middle" font-size="10" fill="#b91c1c">pasó de 90°</text>`,`${tube('M14 100V70Q14 40 44 40H92','#86efac')}<path d="M112 40V100" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/><text x="78" y="112" text-anchor="middle" font-size="10" fill="#15803d">justo a 90°</text>`),
+    q:'El stub quedó pasado de 90° (over-bend). ¿Qué pasó y cómo lo salvas?',o:[['Te pasaste del ángulo. Regrésalo despacio: apoya el tubo y presiónalo poco a poco hasta llegar a 90°.',1],['Hay que cortar el tubo y empezar de nuevo siempre.',0],['Se arregla doblándolo más todavía.',0]],
+    tip:'Truco de obra: revisa el ángulo con el nivel o la escuadra antes de sacar el tubo. Si te pasaste, regresa el sobre-doblez despacio, sin golpes.'}};
+  const tall=document.createElement('div');tall.className='card m7card';tall.id='m7err';
+  tall.innerHTML=`<h3>🛠️ Mini-taller: errores reales en obra</h3><p class="mut">Dog-leg, aplastamiento y sobre-doblez. Toca cada uno, compara el tubo y contesta.</p><div class="m7tabs" role="tablist">${Object.entries(ERR).map(([k,v],i)=>`<button type="button" role="tab" class="m7tab" data-m7t="${k}" aria-selected="${i===0}">${v.t}</button>`).join('')}</div><div id="m7body"></div>`;
+  const c360=document.createElement('div');c360.className='card m7card';c360.id='m7c360';
+  c360.innerHTML=`<h3>🔄 Regla de los 360° del NEC</h3><p class="mut">Arma una corrida de tubo entre dos cajas y mira cuándo ya no pasa inspección (NEC 358.26).</p><div class="m7adds">${[90,45,30,22.5,10].map(a=>`<button type="button" data-m7add="${a}">+${a}°</button>`).join('')}<button type="button" data-m7undo>↶ Deshacer</button><button type="button" data-m7reset>⟲ Reiniciar</button></div><div class="m7chips" id="m7chips" aria-live="polite"></div><div class="m7tot" id="m7tot"></div><div class="m7bar" id="m7bar"><i></i><span class="m7lim" style="left:75%"><b>270°</b></span><span class="m7lim" style="left:100%"><b>360°</b></span></div><div class="m7scale"><span>0°</span><span>360°</span></div><p class="m7msg" id="m7msg" aria-live="polite"></p>`;
+  necCard.after(tall);tall.after(c360);
+  const m7Vis=()=>{const show=location.hash.indexOf('#doblado')===0&&!!necCard.offsetParent;tall.hidden=!show;c360.hidden=!show};
+  m7Vis();addEventListener('hashchange',()=>setTimeout(m7Vis,60));
+  let cur='dog';const ans={};
+  function drawErr(){const v=ERR[cur];const a=ans[cur];
+    $('#m7body').innerHTML=v.svg+`<p class="m7q"><b>¿Qué pasó y cómo lo salvas?</b><br>${esc(v.q)}</p><div class="m7opts">${v.o.map((o,i)=>`<button type="button" data-m7o="${i}" class="${a!=null?(o[1]?'ok':a===i?'no':''):''}" ${a!=null?'disabled':''}>${esc(o[0])}</button>`).join('')}</div>${a!=null?`<div class="chl L m7tip"><img class="chav" src="fotos/lina_cara.webp" alt="" loading="lazy" decoding="async"><div class="chb"><b>Lina</b>${v.o[a][1]?'¡Correcto! ':'Casi. '}${esc(v.tip)}</div></div><button type="button" class="m7again" data-m7again>↻ Intentar otra vez</button>`:''}`;
+    tall.querySelectorAll('.m7tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.m7t===cur))}
+  tall.addEventListener('click',e=>{const t=e.target.closest('[data-m7t]');if(t){cur=t.dataset.m7t;drawErr();return}
+    const o=e.target.closest('[data-m7o]');if(o&&ans[cur]==null){ans[cur]=+o.dataset.m7o;if(ERR[cur].o[ans[cur]][1])try{addXP(2)}catch(er){}drawErr();return}
+    if(e.target.closest('[data-m7again]')){delete ans[cur];drawErr()}});
+  drawErr();
+  let run=[];
+  function draw360(){const tot=run.reduce((a,b)=>a+b,0);const col=tot>360?'r':tot>270?'y':'g';
+    $('#m7chips').innerHTML=run.length?run.map(a=>`<span>${a}°</span>`).join('<i>+</i>'):'<span class="mut">Toca un ángulo para agregar un doblez.</span>';
+    $('#m7tot').innerHTML=`<small>Suma total</small><b class="${col}">${tot}°</b><small>de 360°</small>`;
+    const bar=$('#m7bar');bar.className='m7bar '+col;bar.querySelector('i').style.width=Math.min(100,tot/360*100)+'%';
+    const m=$('#m7msg');m.className='m7msg '+col;m.textContent=!run.length?'Empieza a agregar dobleces.':tot>360?'⛔ ¡No pasa inspección! NEC 358.26 exige instalar una pull box / caja de jalado.':tot>270?`⚠️ Vas al límite: llevas ${tot}°. Todavía pasa, pero jalar el cable ya cuesta más.`:`✅ Bien: llevas ${tot}°. Cómodo para jalar cable (hasta 270°).`}
+  c360.addEventListener('click',e=>{const a=e.target.closest('[data-m7add]');if(a){run.push(+a.dataset.m7add);draw360();return}
+    if(e.target.closest('[data-m7undo]')){run.pop();draw360();return}if(e.target.closest('[data-m7reset]')){run=[];draw360()}});
+  draw360();
+})();
+
 }
 
 /* ---------- Índice rápido del Módulo 1 (chips 1 al 9) ---------- */
@@ -6128,6 +6405,7 @@ try{m3Index()}catch(e){console.warn('m3Index',e)}
   addEventListener('hashchange',()=>setTimeout(apply,80));
   if(window.MutationObserver)new MutationObserver(()=>{if([...tools.children].some(b=>b.dataset.i!=null&&!b.dataset.cat))apply()}).observe(tools,{childList:true});
 })();
+
 
 </script>
 </body>
