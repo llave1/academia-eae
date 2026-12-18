@@ -1467,6 +1467,19 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .lngo{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start}
 .lngo a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 13px;border-radius:12px;background:#0f172a;color:#facc15;border:2px solid #facc15;font:800 13px Montserrat,sans-serif;text-decoration:none}
 .lngo a:active{transform:scale(.97)}
+/* Avisos al teléfono (Web Push) */
+.eaePush{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffffff;border:1px solid var(--line);border-left:6px solid var(--y);border-radius:14px;padding:12px 14px;margin:12px 0}
+.eaePush .eaePushTx{flex:1 1 220px;min-width:0}
+.eaePush .eaePushTx b{display:block;font:800 16px Montserrat,sans-serif;color:#0f172a!important}
+#v-panel .eaePush .eaePushTx b{color:#0f172a!important}
+.eaePush .eaePushTx small{color:#475569}
+.eaePush{color:#0f172a}
+.eaePush .eaePushTx small{display:block;color:#475569;font-size:14px;line-height:1.35;margin-top:2px}
+.eaePush .eaePushBt{display:flex;flex-wrap:wrap;gap:8px}
+.eaePush button{min-height:44px}
+.eaePush .eaePushNote{flex-basis:100%;margin:0;padding:8px 10px;border-radius:10px;background:#0f172a;color:#facc15;font-size:14px;line-height:1.4}
+.eaePush .eaePushSt{flex-basis:100%;margin:0;font-size:14px;color:#475569}
+.eaePush .eaePushSt:empty{display:none}
 </style>
 </head>
 <body>
@@ -2018,7 +2031,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 <section class="view" id="v-panel"><div class="band"><div class="wrap">
   <div class="ofhero"><div><p class="ofk">Centro de control</p><h2>Mi oficina</h2><p class="ofsub">Academia EAE · solo tú ves esta página</p></div><div class="ofclock" id="ofclock"></div></div>
   <div id="panelin">
-  <div class="vivocard" id="vivocard"></div><div class="ofkpis" id="ofkpis"></div><div class="ofalert" id="ofalert"><h3>⚡ Para resolver</h3><div id="ofalin"><p class="mut">Cargando…</p></div></div>
+  <div class="eaePush" data-push="oficina" hidden></div><div class="vivocard" id="vivocard"></div><div class="ofkpis" id="ofkpis"></div><div class="ofalert" id="ofalert"><h3>⚡ Para resolver</h3><div id="ofalin"><p class="mut">Cargando…</p></div></div>
   <div class="oftabs" role="tablist" aria-label="Secciones de tu oficina"><button type="button" role="tab" class="oftb" data-t="sol" aria-selected="false"><span class="ofi">🆕</span><span>Registros</span><b class="ofn" id="ofn" hidden></b></button><button type="button" role="tab" class="oftb" data-t="per" aria-selected="false"><span class="ofi">👥</span><span>Alumnos</span></button><button type="button" role="tab" class="oftb" data-t="pra" aria-selected="false"><span class="ofi">🛠️</span><span>Prácticas</span></button><button type="button" role="tab" class="oftb" data-t="cer" aria-selected="false"><span class="ofi">🎓</span><span>Certificados</span></button><button type="button" role="tab" class="oftb" data-t="adm" aria-selected="false"><span class="ofi">⚙️</span><span>Administración</span></button></div>
   <div class="ofpane" data-p="sol" role="tabpanel"><div class="card regcard"><h3>🆕 Registros de alumnos</h3><p class="mut">Cada persona que se registra entra sola con su código de 6 dígitos y queda guardada aquí. También te llega el aviso por Telegram.</p><div id="regsum"></div><input id="regq" type="search" placeholder="🔎 Buscar por nombre, correo o teléfono" autocomplete="off"><div id="reglist"><p class="mut">Cargando…</p></div></div><div class="card" style="margin:8px 0;border-top:6px solid #2563eb;display:none" id="rqcard"><h3 style="margin-top:0">Solicitudes de acceso <span id="rqn" class="tst stop" hidden></span></h3><p class="mut">Envía el enlace de la academia a quien quieras. Si su correo no está en tu lista, llena una solicitud con su correo, su nombre y cómo nos conoció. Aquí la apruebas: su correo entra solo a la lista y puedes avisarle por WhatsApp que ya puede entrar.</p><p id="rqst" aria-live="polite" style="font-weight:700"></p><div id="rqlist"><p class="mut">Cargando…</p></div></div></div>
   <div class="ofpane" data-p="per" role="tabpanel"><div class="pzone"><details class="tdb"><summary><span class="tdbi">🗂️</span><span><b>Base de datos de alumnos</b><small>Ábrela y busca por nombre o correo</small></span><span class="tdbn" id="tdbn"></span></summary><div class="row" style="margin:10px 0 4px"><input id="tsearch" class="cin" type="search" placeholder="🔎 Buscar por nombre o correo…" aria-label="Buscar alumno" style="flex:1;min-width:200px;font-size:17px"></div><p class="mut" id="tsres" aria-live="polite"></p><div class="chips" id="teamsum"></div><div class="tgrid" id="tgrid"></div></details></div>
@@ -2210,7 +2223,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div class="card" style="border-top:6px solid #16a34a"><h3 style="margin-top:0">Verificación con código QR</h3><p>El código QR de tu certificado abre una página donde cualquier persona (por ejemplo, un patrón) puede comprobar que es auténtico. Ahí verá <b>tu nombre, el nombre del curso, las horas y la fecha</b>; nada más. Se activa cuando apruebes la prueba práctica.</p><div class="row"><button id="certvcopy">Copiar enlace de verificación</button></div><p class="mut" id="certvmsg" aria-live="polite"></p></div>
   <p class="mut">El certificado lleva la firma electrónica de Jesús Moreno, instructor de El Aprendiz Eléctrico, y un código de verificación único con QR: cualquiera puede escanearlo para comprobar que es auténtico. Este certificado demuestra que terminaste este curso introductorio; no reemplaza la capacitación OSHA, la de tu empresa ni una licencia.</p>
 </div></div></section>
-<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button></div><div id="clvivo"></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div></div></div></section>
+<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div></div></div></section>
 <section class="view" id="v-avance"><div class="band"><div class="wrap" id="avwrap">
   <h2>Mi avance</h2>
 </div></div></section>
@@ -6749,6 +6762,81 @@ try{m3Index()}catch(e){console.warn('m3Index',e)}
 })();
 
 
+</script>
+
+<script>
+/* Avisos al teléfono (Web Push, gratis). Visible para el instructor (Oficina y Sala) y para el alumno (Sala). */
+(function(){
+  var API='https://academia-eae-api.eae-aprendiz.workers.dev';
+  var boxes=[];
+  /* La app puede reconstruir estas secciones; si la tarjeta desaparece o queda desconectada, se vuelve a colocar. */
+  function ensureBoxes(){
+    var spots={sala:document.querySelector('#v-clases .clmsg'),oficina:document.querySelector('#v-panel #vivocard')};
+    boxes=boxes.filter(function(b){return b.isConnected});
+    ['sala','oficina'].forEach(function(w){
+      var spot=spots[w]; if(!spot||!spot.parentNode)return;
+      var ex=spot.parentNode.querySelector('.eaePush[data-push="'+w+'"]');
+      if(ex){ if(boxes.indexOf(ex)<0)boxes.push(ex); return; }
+      var d=document.createElement('div'); d.className='eaePush'; d.setAttribute('data-push',w); d.hidden=true;
+      spot.parentNode.insertBefore(d,spot); boxes.push(d);
+    });
+  }
+  ensureBoxes();
+  function sess(){try{var s=JSON.parse(localStorage.getItem('eaeBridge2_session')||'null');return s&&s.token?s:null}catch(e){return null}}
+  function call(path,method,body){var s=sess();var h={'Content-Type':'application/json'};if(s)h.Authorization='Bearer '+s.token;return fetch(API+path,{method:method||'GET',headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.__status=r.status;return j})})}
+  function b64ToU8(b){var pad='='.repeat((4-b.length%4)%4);var s=(b+pad).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(s);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var standalone=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  var supported=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+  var vapid=null, vapidChecked=false, busy=false;
+  function reg(){return navigator.serviceWorker.getRegistration().then(function(r){return r||navigator.serviceWorker.register('sw.js')}).then(function(){return navigator.serviceWorker.ready})}
+  function currentSub(){if(!supported)return Promise.resolve(null);return navigator.serviceWorker.getRegistration().then(function(r){return r?r.pushManager.getSubscription():null}).catch(function(){return null})}
+  function draw(state,msg){
+    boxes.forEach(function(box){
+      var s=sess();var where=box.getAttribute('data-push');
+      var who=s?(s.role==='instructor'?'instructor':'student'):null;
+      var show=!!who&&(where==='sala'||(where==='oficina'&&who==='instructor'))&&!!vapid;
+      box.hidden=!show;if(!show)return;
+      var iosHint=isIOS&&!standalone;
+      var title=who==='instructor'?'Avisos en este teléfono':'Avisos de tu instructor';
+      var desc=who==='instructor'?'Te avisamos cuando un alumno te escriba en la Sala o se registre un alumno nuevo en la Oficina, aunque la app esté cerrada.':'Te avisamos cuando tu instructor te responda en la Sala, aunque la app esté cerrada.';
+      var btns='',note='';
+      if(iosHint){note='En iPhone: primero toca Compartir → «Agregar a pantalla de inicio», y abre la Academia desde ese ícono para poder activar los avisos.';}
+      else if(!supported){note='Este navegador no permite avisos. Prueba con Chrome, Edge o Safari actualizado.';}
+      else if(Notification.permission==='denied'){note='Los avisos están bloqueados. Actívalos en los ajustes del navegador o del teléfono para este sitio.';}
+      if(state==='on'){desc='✅ Avisos activados en este teléfono.';btns='<button type="button" class="pri" data-pa="test">Enviar aviso de prueba</button><button type="button" data-pa="off">Desactivar</button>';}
+      else{btns='<button type="button" class="pri" data-pa="on"'+((iosHint||!supported||Notification.permission==='denied')?' disabled':'')+'>🔔 Activar avisos en este teléfono</button>';}
+      box.innerHTML='<div class="eaePushTx"><b>'+title+'</b><small>'+desc+'</small></div><div class="eaePushBt">'+btns+'</div>'+(note?'<p class="eaePushNote">'+note+'</p>':'')+'<p class="eaePushSt" aria-live="polite">'+(msg||'')+'</p>';
+    });
+  }
+  function refresh(msg){return currentSub().then(function(sub){
+    if(!sub){draw('off',msg);return}
+    return call('/push/sub','POST',{subscription:sub.toJSON()}).then(function(){draw('on',msg)},function(){draw('on',msg)});
+  })}
+  function say(t){boxes.forEach(function(b){var p=b.querySelector('.eaePushSt');if(p)p.textContent=t})}
+  function activate(){
+    if(busy)return;busy=true;say('Activando…');
+    Notification.requestPermission().then(function(p){
+      if(p!=='granted'){busy=false;refresh(p==='denied'?'No diste permiso para los avisos.':'');return}
+      return reg().then(function(r){return r.pushManager.getSubscription().then(function(s){return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToU8(vapid)})})})
+        .then(function(sub){return call('/push/sub','POST',{subscription:sub.toJSON()})})
+        .then(function(j){busy=false;if(!j.ok){refresh('No se pudo guardar. Intenta otra vez.');return}return refresh('Listo. Toca «Enviar aviso de prueba» para comprobarlo.')})
+        .catch(function(){busy=false;refresh('No se pudieron activar los avisos en este teléfono.')});
+    }).catch(function(){busy=false;refresh('')});
+  }
+  function test(){currentSub().then(function(sub){if(!sub){refresh('');return}say('Enviando aviso de prueba…');return call('/push/test','POST',{endpoint:sub.endpoint}).then(function(j){say(j.ok&&j.status!==0?'Aviso enviado. Debe aparecer en unos segundos.':'No se pudo enviar el aviso de prueba. Vuelve a activar los avisos.')},function(){say('Sin conexión. Intenta otra vez.')})})}
+  function off(){currentSub().then(function(sub){if(!sub){refresh('');return}var ep=sub.endpoint;return sub.unsubscribe().then(function(){return call('/push/unsub','POST',{endpoint:ep})}).then(function(){refresh('Avisos desactivados en este teléfono.')})}).catch(function(){refresh('')})}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pa]');if(!b)return;var a=b.getAttribute('data-pa');if(a==='on')activate();else if(a==='test')test();else if(a==='off')off()});
+  function check(){
+    if(!sess()){vapid=null;draw('off');return}
+    if(vapidChecked){refresh();return}
+    vapidChecked=true;
+    call('/push/vapid').then(function(j){vapid=(j&&j.ok&&j.publicKey)?j.publicKey:null;refresh()},function(){vapid=null;vapidChecked=false;draw('off')});
+  }
+  addEventListener('hashchange',function(){setTimeout(check,300)});
+  addEventListener('load',function(){setTimeout(check,1500)});
+  setInterval(function(){var n0=boxes.length;ensureBoxes();if(boxes.length!==n0||boxes.some(function(b){return b.isConnected&&!b.hidden&&!b.innerHTML})){check();return}var any=boxes.some(function(b){return !b.hidden});if(sess()&&!vapid&&!vapidChecked)check();else if(!sess()&&any)check();},4000);
+})();
 </script>
 </body>
 </html>

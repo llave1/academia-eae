@@ -1,7 +1,7 @@
 /* Academia EAE: app instalable y modo sin señal.
    Páginas y código: primero internet (siempre la versión nueva), si no hay señal usa la copia guardada.
    Fotos, audios y fuentes: se guardan la primera vez que se usan y luego cargan al instante. */
-const V = 'eae-v1';
+const V = 'eae-v2';
 const BASE = ['./', 'index.html', 'claude-bridge.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', e => {
@@ -30,4 +30,28 @@ self.addEventListener('fetch', e => {
     if (res.status === 200) { const c = res.clone(); caches.open(V).then(k => k.put(r, c)); }
     return res;
   })));
+});
+
+/* Avisos al teléfono (Web Push): llegan aunque la app esté cerrada o la pantalla apagada. */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
+  const title = d.title || 'Academia EAE';
+  e.waitUntil(self.registration.showNotification(title, {
+    body: d.body || '', icon: 'icono-192.png', badge: 'icono-192.png', tag: d.tag || 'eae',
+    data: { url: d.url || './#clases' }, renotify: true
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || './#clases', self.registration.scope).href;
+  const hash = new URL(target).hash;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) {
+      if (new URL(c.url).origin === self.location.origin && 'focus' in c) {
+        return c.focus().then(w => { const cl = w || c; if (hash && 'navigate' in cl) return cl.navigate(target).catch(() => cl); return cl; });
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
 });
