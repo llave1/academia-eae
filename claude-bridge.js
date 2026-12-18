@@ -430,7 +430,7 @@
     return { text: '' };
   }
 
-  async function localSample(msgs, opts) {
+  async function localSample(msgs, opts, busy) {
     var q = textOf(msgs[msgs.length - 1].content).replace(/^[\s\S]*Pregunta del alumno:\s*/, '').trim();
     var tool = ((opts && opts.tools) || []).find(function (t) { return t.name === 'buscar_en_curso'; });
     var r = []; try { r = tool ? await tool.execute({ consulta: q }) : []; } catch (e) { r = []; }
@@ -439,9 +439,9 @@
     if (r.length) {
       var top = r[0], body = String(top.texto).replace(/\s+/g, ' ').trim();
       if (body.length > 420) body = body.slice(0, 420).replace(/\s+\S*$/, '') + '…';
-      ans = (top.titulo ? 'En el curso, «' + top.titulo + '»: ' : 'Esto encontré en el curso: ') + body + '\n\n(No pude conectarme con la inteligencia de Lina ahora; te muestro lo que dice el curso.)';
+      ans = (top.titulo ? 'En el curso, «' + top.titulo + '»: ' : 'Esto encontré en el curso: ') + body + (busy ? '' : '\n\n(No pude conectarme con la inteligencia de Lina ahora; te muestro lo que dice el curso.)');
     } else {
-      ans = 'No pude conectarme con la inteligencia de Lina ahora, y no encontré eso en el curso. Revisa tu internet e intenta otra vez.';
+      ans = busy ? 'Ahora mismo tengo muchas preguntas a la vez y no encontré eso en el curso. Pregúntamelo con otras palabras, por ejemplo: offset, stub, EPP o descuento del tubo.' : 'No pude conectarme con la inteligencia de Lina ahora, y no encontré eso en el curso. Revisa tu internet e intenta otra vez.';
     }
     emit(opts, ans); return { text: ans, local: true };
   }
@@ -451,7 +451,7 @@
       try { return await remoteSample(msgs, opts); }
       catch (e) {
         if (e && e.code === 'rate_limited' && !/diario/i.test(e.message || '') && k < 2) { await new Promise(function (r) { setTimeout(r, 2500 * (k + 1)); }); continue; }
-        if (e && e.code === 'rate_limited') throw e; console.warn('Lina en la nube falló, uso el curso', e); break;
+        console.warn('Lina en la nube falló, uso el curso', e); return localSample(msgs, opts, e && e.code === 'rate_limited'); 
       }
     }
     return localSample(msgs, opts);
