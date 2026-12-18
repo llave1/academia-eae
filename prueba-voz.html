@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prueba de voz</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;padding:18px;margin:0}button{width:100%;font-size:20px;font-weight:800;padding:18px;border:0;border-radius:14px;background:#facc15;color:#0f172a;margin:8px 0}#r{background:#1e293b;border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px}</style></head>
+<body><h2>🔊 Prueba de voz de Lina</h2><p>Sube el volumen y toca cada botón. Luego dile a Claude cuál sonó.</p>
+<button id="b1">1. Hablar ahora</button><button id="b2">2. Hablar en 3 segundos</button><button id="b3">3. Audio grabado de Lina</button>
+<div id="r">Cargando…</div>
+<script>
+const R=document.getElementById('r');const log=t=>{R.textContent+='\n'+t};
+function vs(){const v=speechSynthesis.getVoices();const es=v.filter(x=>/^es/i.test(x.lang));R.textContent='Voces totales: '+v.length+' · en español: '+es.length+'\n'+es.slice(0,8).map(x=>'- '+x.name+' ('+x.lang+')').join('\n')}
+vs();speechSynthesis.onvoiceschanged=vs;
+function hablar(n){const u=new SpeechSynthesisUtterance('Hola, soy Lina. Prueba número '+n+'.');u.lang='es-MX';u.onstart=()=>log('✅ Prueba '+n+': empezó a hablar');u.onerror=e=>log('❌ Prueba '+n+': error '+(e.error||''));u.onend=()=>log('Prueba '+n+': terminó');window._u=u;speechSynthesis.speak(u);setTimeout(()=>log('Prueba '+n+' · hablando='+speechSynthesis.speaking),1500)}
+b1.onclick=()=>hablar(1);
+b2.onclick=()=>{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);log('Espera 3 segundos…');setTimeout(()=>hablar(2),3000)};
+b3.onclick=()=>{const a=new Audio('audio/lina/repite.mp3');a.play().then(()=>log('✅ Prueba 3: audio sonando')).catch(e=>log('❌ Prueba 3: '+e.name))};
+</script></body></html>
