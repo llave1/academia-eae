@@ -156,7 +156,7 @@
     '#eaeGate .egtabs button{flex:1;min-height:46px;border:0;border-radius:9px;background:transparent;color:#cbd5e1;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
     '#eaeGate .egtabs button.on{background:#facc15;color:#0f172a}' +
     '#eaeGate label{display:block;font-weight:700;margin:10px 0 4px;color:#eef2f7}' +
-    '#eaeGate input{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff}' +
+    '#eaeGate select{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#facc15 50%),linear-gradient(135deg,#facc15 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat}#eaeGate select:invalid,#eaeGate select option[value=""]{color:#94a3b8}#eaeGate input{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff}' +
     '#eaeGate input.code{letter-spacing:.35em;text-align:center;font-weight:800;font-size:22px}' +
     '#eaeGate button.pri{width:100%;margin-top:16px;min-height:54px;border:0;border-radius:12px;background:#facc15;color:#0f172a;font-weight:800;font-size:17px;cursor:pointer}' +
     '#eaeGate button.pri[disabled]{opacity:.6}' +
@@ -201,20 +201,25 @@
       '<label for="egName">Nombre completo</label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez">' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<label for="egTel">Teléfono (con WhatsApp)</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
-      '<label for="egRef">¿Quién te recomendó o cómo nos conociste?</label><input id="egRef" maxlength="80" placeholder="Ej.: Carlos, YouTube, un amigo…">' +
+      '<label for="egRef">¿Cómo nos conociste?</label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
+      '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Registrarme y obtener mi código</button>' +
       '<p class="egmut" style="margin-top:10px">Tu nombre, correo y teléfono solo los ve tu instructor.</p>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     wireTabs(g);
     var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
+    var rs = g.querySelector('#egRef'), rm = g.querySelector('#egRefMore'), rl = g.querySelector('#egRefLbl'), ri = g.querySelector('#egRefName');
+    rs.required = true; rs.onchange = function () { var v = rs.value, need = /amigo|compañero|Otro/.test(v); rm.hidden = !need; ri.value = ''; g.querySelector('#egErr').textContent = '';
+      rl.textContent = v === 'Otro' ? '¿Cómo nos conociste?' : '¿Cómo se llama? (si quieres)'; ri.placeholder = v === 'Otro' ? 'Cuéntanos en pocas palabras' : 'Ej.: Carlos Gómez'; if (!need) ri.value = ''; else setTimeout(function () { ri.focus(); }, 50); };
     var go = async function () {
-      var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), referrer = g.querySelector('#egRef').value.replace(/\s+/g, ' ').trim();
+      var refSel, refMore; var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), refSel = g.querySelector('#egRef').value, refMore = g.querySelector('#egRefName').value.replace(/\s+/g, ' ').trim(), referrer = (refSel && refMore ? refSel + ': ' + refMore : refSel).slice(0, 80);
       errEl.textContent = '';
       if (name.length < 3 || name.indexOf(' ') < 0) { errEl.textContent = 'Escribe tu nombre completo (nombre y apellido).'; return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
       if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu teléfono con WhatsApp (ej.: 704 555 1234).'; return; }
-      if (referrer.length < 2) { errEl.textContent = 'Escribe quién te recomendó o cómo nos conociste.'; return; }
+      if (!refSel) { errEl.textContent = 'Escoge cómo nos conociste.'; return; }
+      if (refSel === 'Otro' && refMore.length < 2) { errEl.textContent = 'Cuéntanos cómo nos conociste.'; return; }
       btn.disabled = true; btn.textContent = 'Creando tu acceso…';
       var j;
       try { j = await api('/api/register', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer } }); }
