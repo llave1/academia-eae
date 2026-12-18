@@ -6769,41 +6769,53 @@ function lnHomeCard(){try{let c=$('#lnhome');const anc=$('#plazo');if(!anc)retur
 /* Avatares EAE: generador SVG */
 var AVK=['#f8d9c0','#eec29b','#d9a276','#b87c4f','#8a5634','#5b3720'];
 var AVF={rb:['#e40303','#ff8c00','#ffed00','#008026','#004dff','#750787'],tr:['#5bcefa','#f5a9b8','#ffffff','#f5a9b8','#5bcefa'],le:['#d52d00','#ff9a56','#ffffff','#d362a4','#a30262'],bi:['#d60270','#d60270','#9b4f96','#0038a8','#0038a8'],nb:['#fcf434','#ffffff','#9c59d1','#2c2c2c'],gy:['#078d70','#26ceaa','#98e8c1','#ffffff','#7bade2','#5049cc','#3d1a78']};
-function avMake(o){const k=AVK[o.s||0],hc=o.hc||'#2b1d14',sh=o.sh||'#1e3a8a',bg=o.bg||'#dbeafe';let b='';
- b+=`<rect width="100" height="100" fill="${bg}"/>`;
- if(o.h==='afro')b+=`<circle cx="50" cy="38" r="29" fill="${hc}"/>`;
- if(o.h==='long'||o.h==='wavy')b+=`<path d="M27 42C24 18 76 18 73 42L76 78C66 84 34 84 24 78Z" fill="${hc}"/>`;
- if(o.h==='pony')b+=`<path d="M66 30C84 36 82 62 72 72C76 58 74 44 64 38Z" fill="${hc}"/>`;
- b+=`<path d="M12 100C14 79 31 70 50 70S86 79 88 100Z" fill="${sh}"/>`;
- if(o.v)b+=`<path d="M30 74 40 100H31L22 80ZM70 74 60 100H69L78 80Z" fill="#facc15"/><path d="M26 84 36 84M64 84 74 84" stroke="#e5e7eb" stroke-width="3"/>`;
- b+=`<path d="M43 58h14v14c-4 3-10 3-14 0z" fill="${k}" opacity=".93"/><path d="M43 64c4 3 10 3 14 0" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none"/>`;
- b+=`<circle cx="31" cy="46" r="4.2" fill="${k}"/><circle cx="69" cy="46" r="4.2" fill="${k}"/><ellipse cx="50" cy="44" rx="19" ry="22" fill="${k}"/>`;
- if(o.e)b+=`<circle cx="31" cy="51.5" r="1.8" fill="#facc15"/><circle cx="69" cy="51.5" r="1.8" fill="#facc15"/>`;
- if(o.bd)b+=`<path d="M31.5 46C32 66 42 70 50 70S68 66 68.5 46C66 58 60 60 50 60S34 58 31.5 46Z" fill="${hc}"/>`;
- if(o.mu)b+=`<path d="M42 53.5Q50 50 58 53.5Q50 55.5 42 53.5Z" fill="${hc}"/>`;
- b+=`<path d="M40.5 39.5Q43.5 37.5 46.5 39.5M53.5 39.5Q56.5 37.5 59.5 39.5" stroke="${o.h==='buzz'||o.hat?'#3b2a1a':hc}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- b+=`<circle cx="43.5" cy="45" r="2.3" fill="#1f2937"/><circle cx="56.5" cy="45" r="2.3" fill="#1f2937"/><circle cx="44.2" cy="44.2" r=".7" fill="#fff"/><circle cx="57.2" cy="44.2" r=".7" fill="#fff"/>`;
- if(o.lip)b+=`<path d="M44 55Q50 60 56 55Q50 57.5 44 55Z" fill="#c0506a"/>`;
- b+=`<path d="M44 55.5Q50 60.5 56 55.5" stroke="#7a3b2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
- b+=`<circle cx="38" cy="52" r="2.6" fill="#f472b6" opacity=".18"/><circle cx="62" cy="52" r="2.6" fill="#f472b6" opacity=".18"/>`;
- if(o.gl)b+=`<g fill="none" stroke="#111827" stroke-width="1.5"><circle cx="43.5" cy="45" r="5"/><circle cx="56.5" cy="45" r="5"/><path d="M48.5 45h3"/></g>`;
+function avMix(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
+function avMake(o){const k=AVK[o.s||0],kd=avMix(k,-.18),kl=avMix(k,.25),hc=o.hc||'#2b1d14',hl=avMix(hc==='#111'?'#3a3a3a':hc,.35),sh=o.sh||'#1e3a8a',shd=avMix(sh,-.3),bg=o.bg||'#dbeafe',eye=o.ey||(o.s>=3?'#3b2314':['#4b6b8a','#5b4632','#3d6b4f'][(o.s||0)%3]);let b='';
+ const defs=`<defs><radialGradient id="bg" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${avMix(bg,.45)}"/><stop offset="1" stop-color="${avMix(bg,-.12)}"/></radialGradient><radialGradient id="sk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${kl}"/><stop offset=".6" stop-color="${k}"/><stop offset="1" stop-color="${kd}"/></radialGradient><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".55" stop-color="${hc}"/><stop offset="1" stop-color="${avMix(hc==='#111'?'#222':hc,-.25)}"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${avMix(sh,.12)}"/><stop offset="1" stop-color="${shd}"/></linearGradient>${o.hat?`<linearGradient id="ht" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${avMix(o.hat,.45)}"/><stop offset=".5" stop-color="${o.hat}"/><stop offset="1" stop-color="${avMix(o.hat,-.22)}"/></linearGradient>`:''}${o.rb?`<linearGradient id="avrb" x1="0" y1="0" x2="0" y2="1">${AVF.rb.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')}</linearGradient>`:''}</defs>`;
+ const HC='url(#hr)';
+ b+=`<rect width="100" height="100" fill="url(#bg)"/><circle cx="50" cy="104" r="44" fill="#000" opacity=".06"/>`;
+ // pelo de atrás
+ if(o.h==='afro')b+=`<circle cx="50" cy="37" r="29" fill="${HC}"/><circle cx="40" cy="25" r="7" fill="#fff" opacity=".08"/>`;
+ if(o.h==='long'||o.h==='wavy')b+=`<path d="M28 40C24 16 76 16 72 40L77 76C70 84 30 84 23 76Z" fill="${HC}"/>`;
+ if(o.h==='pony')b+=`<path d="M66 30C86 36 84 64 72 74C77 58 74 44 63 38Z" fill="${HC}"/>`;
+ // cuerpo
+ b+=`<path d="M11 100C13 80 30 71 50 71S87 80 89 100Z" fill="url(#sh)"/>`;
+ b+=`<path d="M41 71L50 82L59 71" fill="${avMix(sh,-.42)}" opacity=".55"/><path d="M40 70.5L50 80L60 70.5" fill="none" stroke="${avMix(sh,.3)}" stroke-width="1.4" opacity=".7"/>`;
+ if(o.v)b+=`<path d="M29 74 40 100H30L20 81ZM71 74 60 100H70L80 81Z" fill="#facc15"/><path d="M24 85H36M64 85H76" stroke="#f1f5f9" stroke-width="3.2"/><path d="M24 85H36M64 85H76" stroke="#94a3b8" stroke-width=".6" stroke-dasharray="1 2"/>`;
+ // cuello
+ b+=`<path d="M43 57h14v15c-4 3.5-10 3.5-14 0z" fill="${kd}"/><path d="M43 62c4 4 10 4 14 0v-4H43z" fill="#000" opacity=".12"/>`;
+ // orejas y cara
+ b+=`<ellipse cx="31" cy="46" rx="4.3" ry="5.2" fill="${k}"/><ellipse cx="69" cy="46" rx="4.3" ry="5.2" fill="${k}"/><path d="M30 44q1.8 1 1.4 4M70 44q-1.8 1-1.4 4" stroke="${kd}" stroke-width="1.1" fill="none"/>`;
+ b+=`<path d="M31 41C31 27 40 22 50 22S69 27 69 41C69 56 61 66 50 66S31 56 31 41Z" fill="url(#sk)"/>`;
+ if(o.e)b+=`<circle cx="31" cy="52.5" r="1.9" fill="#fbbf24" stroke="#b45309" stroke-width=".4"/><circle cx="69" cy="52.5" r="1.9" fill="#fbbf24" stroke="#b45309" stroke-width=".4"/>`;
+ if(o.bd)b+=`<path d="M31.5 45C32 62 41 67.5 50 67.5S68 62 68.5 45C66 56 60 58.5 55 58C52 57.4 48 57.4 45 58C40 58.5 34 56 31.5 45Z" fill="${HC}"/>`;
+ if(o.mu)b+=`<path d="M42.5 54Q46 51 50 52.6Q54 51 57.5 54Q53 55 50 54.2Q47 55 42.5 54Z" fill="${HC}"/>`;
+ // cejas
+ const bc=o.h==='buzz'||o.hat?avMix('#3b2a1a',0):hc;
+ b+=`<path d="M39.5 39Q43.5 36.6 47 38.6M53 38.6Q56.5 36.6 60.5 39" stroke="${bc}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+ // ojos
+ b+=`<g><ellipse cx="43.5" cy="44.6" rx="3.4" ry="2.7" fill="#fff"/><ellipse cx="56.5" cy="44.6" rx="3.4" ry="2.7" fill="#fff"/><circle cx="43.8" cy="44.8" r="2.1" fill="${eye}"/><circle cx="56.8" cy="44.8" r="2.1" fill="${eye}"/><circle cx="43.8" cy="44.8" r="1" fill="#111"/><circle cx="56.8" cy="44.8" r="1" fill="#111"/><circle cx="44.5" cy="44" r=".6" fill="#fff"/><circle cx="57.5" cy="44" r=".6" fill="#fff"/><path d="M40 43.4Q43.5 41 47 43.4M53 43.4Q56.5 41 60 43.4" stroke="#1f2937" stroke-width="${o.lip?1.3:.9}" fill="none" stroke-linecap="round"/></g>`;
+ // nariz, mejillas y boca
+ b+=`<path d="M50 46.5Q48.2 51 49 52.2Q50.2 53 51.6 52.2" stroke="${kd}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+ b+=`<ellipse cx="38" cy="52" rx="3.2" ry="2" fill="#f43f5e" opacity=".13"/><ellipse cx="62" cy="52" rx="3.2" ry="2" fill="#f43f5e" opacity=".13"/>`;
+ b+=`<path d="M43.8 55.6Q50 62.5 56.2 55.6Q50 57.8 43.8 55.6Z" fill="${o.lip?'#c2456a':'#8a3b2e'}"/><path d="M45.8 56.6Q50 59.6 54.2 56.6" stroke="#fff" stroke-width=".9" opacity=".75" fill="none"/>`;
+ if(o.gl)b+=`<g fill="#fff" fill-opacity=".12" stroke="#111827" stroke-width="1.5"><rect x="38" y="40.5" width="11" height="8.5" rx="3.5"/><rect x="51" y="40.5" width="11" height="8.5" rx="3.5"/></g><path d="M49 44h2M38 43.5l-6.5-1.5M62 43.5l6.5-1.5" stroke="#111827" stroke-width="1.3"/>`;
+ // pelo de adelante
  if(!o.hat){const H={
-  short:`<path d="M31 42C29 20 71 20 69 42C66 32 58 29 50 29S35 32 31 42Z" fill="${hc}"/>`,
-  buzz:`<path d="M31.5 40C31 23 69 23 68.5 40C64 31 36 31 31.5 40Z" fill="${hc}" opacity=".75"/>`,
-  side:`<path d="M31 43C27 18 73 18 69 40C62 28 46 34 38 30C36 36 33 39 31 43Z" fill="${hc}"/>`,
-  curly:`<g fill="${hc}"><circle cx="36" cy="30" r="7"/><circle cx="45" cy="25" r="7.5"/><circle cx="55" cy="25" r="7.5"/><circle cx="64" cy="30" r="7"/><circle cx="32" cy="38" r="5"/><circle cx="68" cy="38" r="5"/></g>`,
-  afro:'',
-  long:`<path d="M30 46C28 22 72 22 70 46C67 34 60 29 50 29S33 34 30 46Z" fill="${hc}"/>`,
-  wavy:`<path d="M30 46C28 22 72 22 70 46C64 36 58 32 48 33C42 34 36 38 30 46Z" fill="${hc}"/>`,
-  bob:`<path d="M28 56C24 22 76 22 72 56L66 56C68 40 62 31 50 31S32 40 34 56Z" fill="${hc}"/>`,
-  bun:`<circle cx="50" cy="19" r="8" fill="${hc}"/><path d="M31 42C29 21 71 21 69 42C66 32 58 29 50 29S34 32 31 42Z" fill="${hc}"/>`,
-  pony:`<path d="M31 42C29 21 71 21 69 42C66 32 58 29 50 29S34 32 31 42Z" fill="${hc}"/>`,
-  mohawk:`<path d="M44 34C42 20 46 12 50 10C54 12 58 20 56 34Z" fill="${hc}"/><path d="M32 40C32 30 68 30 68 40" stroke="${hc}" stroke-opacity=".35" stroke-width="3" fill="none"/>`,
-  undercut:`<path d="M31 40C30 26 40 20 52 20C66 20 74 28 70 36C62 30 48 28 31 40Z" fill="${hc}"/><path d="M31.5 41C31 34 34 31 36 30" stroke="${hc}" stroke-opacity=".4" stroke-width="3" fill="none"/>`}[o.h||'short'];b+=H||''}
- else{const c=o.hat;b+=`<path d="M29 37C29 15 71 15 71 37Z" fill="${c}"/><path d="M50 16V37" stroke="#000" stroke-opacity=".12" stroke-width="5"/><rect x="24" y="34" width="52" height="6" rx="3" fill="${c}"/><rect x="24" y="34" width="52" height="6" rx="3" fill="#000" opacity=".1"/><path d="M33 26C37 20 44 18 48 18" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/>`}
- if(o.p){const f=AVF[o.p],n=f.length,h=10/n;b+=`<g transform="translate(58 80) rotate(-8)"><rect x="-.8" y="-.8" width="15.6" height="11.6" rx="2.4" fill="#fff"/>${f.map((c,i)=>`<rect y="${(i*h).toFixed(2)}" width="14" height="${(h+.05).toFixed(2)}" fill="${c}"/>`).join('')}</g>`}
- if(o.rb)b+=`<path d="M44 34C42 20 46 12 50 10C54 12 58 20 56 34Z" fill="url(#avrb)"/>`;
- const defs=o.rb?`<defs><linearGradient id="avrb" x1="0" y1="0" x2="0" y2="1">${AVF.rb.map((c,i)=>`<stop offset="${i/5}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`:'';
+  short:`<path d="M30.5 43C28 11.5 72 11.5 69.5 43C67 33 60 28.5 50 29S36 32 30.5 43Z" fill="${HC}"/><path d="M38 26Q48 21 60 25" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  buzz:`<path d="M31.2 40C31 15 69 15 68.8 40C64 30.5 36 30.5 31.2 40Z" fill="${HC}" opacity=".78"/>`,
+  side:`<path d="M30.5 44C26 11 74 11 69.5 41C62 28 47 34 38.5 30C36.5 36 33 39 30.5 44Z" fill="${HC}"/><path d="M42 25Q52 21 63 27" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/>`,
+  curly:`<g fill="${HC}"><circle cx="35" cy="31" r="7"/><circle cx="43" cy="25" r="7.5"/><circle cx="52" cy="23.5" r="7.5"/><circle cx="61" cy="26.5" r="7.2"/><circle cx="66.5" cy="33" r="5.8"/><circle cx="31.5" cy="38.5" r="5"/><circle cx="68.5" cy="39.5" r="4.6"/></g><g fill="#fff" opacity=".12"><circle cx="43" cy="22.5" r="2.4"/><circle cx="53" cy="21" r="2.4"/></g>`,
+  afro:`<path d="M30.5 44C27 12 73 12 69.5 44C66 33 58 30 50 30S34 33 30.5 44Z" fill="${HC}"/>`,
+  long:`<path d="M29.5 47C27 10 73 10 70.5 47C67 34 60 29 50 29.5S33 34 29.5 47Z" fill="${HC}"/><path d="M40 25Q50 21 62 26" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>`,
+  wavy:`<path d="M29.5 48C27 10 73 10 70.5 46C64 35 57 31.5 48 33C42 34 35.5 39 29.5 48Z" fill="${HC}"/><path d="M38 27Q50 21 63 27" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>`,
+  bob:`<path d="M27.5 57C23 7 77 7 72.5 57L66 57C68 41 62 31.5 50 31.5S32 41 34 57Z" fill="${HC}"/><path d="M38 26Q50 21 62 26" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>`,
+  bun:`<circle cx="50" cy="18" r="8.5" fill="${HC}"/><path d="M30.5 43C28.5 11.5 71.5 11.5 69.5 43C66.5 32 58.5 28.5 50 29S34 32 30.5 43Z" fill="${HC}"/><path d="M40 26Q50 22 61 26" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/>`,
+  pony:`<path d="M30.5 43C28.5 11.5 71.5 11.5 69.5 43C66.5 32 58.5 28.5 50 29S34 32 30.5 43Z" fill="${HC}"/><path d="M40 26Q50 22 61 26" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/>`,
+  mohawk:`<path d="M44 35C41.5 20 46 11 50 9C54 11 58.5 20 56 35Z" fill="${o.rb?'url(#avrb)':HC}"/><path d="M32 41C32 31 68 31 68 41" stroke="${hc}" stroke-opacity=".35" stroke-width="3" fill="none"/>`,
+  undercut:`<path d="M30.5 41C29.5 25 40 19 52 19C67 19 75 28 70.5 37C62 30 48 28 30.5 41Z" fill="${HC}"/><path d="M45 23Q57 19 67 26" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/><path d="M31.5 42C31 35 34 31.5 36 30.5" stroke="${hc}" stroke-opacity=".4" stroke-width="3" fill="none"/>`}[o.h||'short'];b+=H||''}
+ else{b+=`<path d="M28.5 38C28.5 14 71.5 14 71.5 38Z" fill="url(#ht)"/><path d="M50 15.5V38" stroke="#000" stroke-opacity=".13" stroke-width="5.5"/><path d="M40 18Q50 13.5 60 18" stroke="#000" stroke-opacity=".08" stroke-width="2" fill="none"/><rect x="23" y="35" width="54" height="6.5" rx="3.2" fill="url(#ht)"/><rect x="23" y="38.5" width="54" height="3" rx="1.5" fill="#000" opacity=".14"/><path d="M33 27C36 20.5 42 18 47 17.5" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M58 22 54.5 27.5h3l-1.6 4.5 4.2-6h-3z" fill="${o.hat==='#facc15'?'#0f1b33':'#facc15'}" opacity=".9"/>`}
+ if(o.p){const f=AVF[o.p],n=f.length,h=10/n;b+=`<g transform="translate(58 80) rotate(-8)"><rect x="-1" y="-1" width="16" height="12" rx="2.6" fill="#fff"/><rect x="-1" y="-1" width="16" height="12" rx="2.6" fill="none" stroke="#000" stroke-opacity=".15"/>${f.map((c,i)=>`<rect y="${(i*h).toFixed(2)}" width="14" height="${(h+.05).toFixed(2)}" fill="${c}"/>`).join('')}</g>`}
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${defs}${b}</svg>`)}
 var AVG=[['Hombres',[
  {s:0,h:'short',hc:'#3b2416',sh:'#1e3a8a',bg:'#dbeafe'},{s:1,h:'short',hc:'#111',bd:1,sh:'#334155',v:1,bg:'#fef3c7'},{s:2,hat:'#facc15',bd:1,hc:'#2b1d14',sh:'#1e40af',v:1,bg:'#e0f2fe'},{s:3,h:'buzz',hc:'#111',mu:1,sh:'#0f766e',bg:'#ccfbf1'},
