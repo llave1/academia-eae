@@ -447,8 +447,13 @@
   }
 
   async function SAMPLE(msgs, opts) {
-    try { return await remoteSample(msgs, opts); }
-    catch (e) { if (e && e.code === 'rate_limited') throw e; console.warn('Lina en la nube falló, uso el curso', e); }
+    for (var k = 0; k < 3; k++) {
+      try { return await remoteSample(msgs, opts); }
+      catch (e) {
+        if (e && e.code === 'rate_limited' && !/diario/i.test(e.message || '') && k < 2) { await new Promise(function (r) { setTimeout(r, 2500 * (k + 1)); }); continue; }
+        if (e && e.code === 'rate_limited') throw e; console.warn('Lina en la nube falló, uso el curso', e); break;
+      }
+    }
     return localSample(msgs, opts);
   }
 

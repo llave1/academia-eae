@@ -6383,7 +6383,7 @@ function lnConvUI(){const b=$('#linabox');if(LINA.listening&&!LINA.wasListening)
   if(st)st.textContent=LINA.greet?'¡Hola! Ya te escucho…':LINA.talking?'Respondiendo en voz alta…':LINA.listening?(LINA.vad?(LINA.vad.tickTxt||'🔴 Grabando audio… toca ⏹️ para enviar'):'🎙️ Te escucho… habla ahora'):LINA.busy?'⚡ Pensando tu respuesta…':LINA.conv?'En línea · Toca 🎤 para hablar':'Tu tutora de electricidad y obra';
   lnAvatarState()}
 
-function lnOpen(){try{lnVidUnlock()}catch(e){}try{if(LN_IOS&&!LINA.kb)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4200;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
+function lnOpen(){try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}try{if(LN_IOS&&!LINA.kb)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4200;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
   if(!LINA.greeted){LINA.greeted=true;const nm=String(P.alias||'').split(' ')[0];lnAdd('ai','¡Hola'+(nm?', '+nm:'')+'! Soy Lina, tu tutora eléctrica. Pregúntame sobre medidas, doblado EMT, NEC, herramientas o seguridad en obra. '+(LINA.canListen?'Cuando diga «Escuchando», háblame en línea. Para terminar, toca «Terminar voz» o di «gracias, Lina».':'Escribe tu pregunta aquí abajo.'));lnSug()}
   if(LINA.canListen){LINA.conv=true;LINA.miss=0;lnConvUI();(LINA.greeted2?Promise.resolve():lnClip('hola')).then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()});LINA.greeted2=true}else if(!LINA.greeted2){LINA.greeted2=true;lnClip('hola')}
   lnConvUI();if(!LINA.conv)setTimeout(()=>{try{$('#lnq').focus({preventScroll:true})}catch(e){}},50)}
@@ -6413,7 +6413,7 @@ async function lnAsk(q,att){q=String(q||'').replace(/^\s*(hola|oye|hey|ey|ok|oka
   const msgs=[];LINA.hist.slice(-6).forEach((m,i)=>msgs.push(m));msgs.push({role:'user',content:q});msgs[0]={role:'user',content:sys+'\n\nPregunta del alumno: '+msgs[0].content};
   const tools=[{name:'buscar_en_curso',description:'Busca en las lecciones de la academia. Devuelve hasta 4 fragmentos con módulo, título y texto. Úsala con palabras clave concretas (por ejemplo: "stub descuento 3/4", "saddle de 3 puntos", "EPP casco").',inputSchema:{type:'object',properties:{consulta:{type:'string',description:'palabras clave'}},required:['consulta']},execute:({consulta})=>{const r=lnFind(consulta);r.forEach(x=>{if(!LINA.refs.find(y=>y.leccion===x.leccion))LINA.refs.push(x)});return r.length?r:[{aviso:'No encontré eso en el curso.'}]}}];
   let ans='',sp=null;lnConvUI();try{const r=await LINA.S(msgs,{tools,cache:false,onText:({text})=>{if(text){clearTimeout(tk);out.classList.remove('think');out.textContent=text;$('#lnmsgs').scrollTop=1e9}}});ans=String(r&&r.text||'').trim()}
-  catch(e){clearTimeout(tk);out.classList.remove('think');ans='';out.textContent=e&&e.code==='rate_limited'?(e.message&&/límite diario/i.test(e.message)?e.message:'Estoy atendiendo muchas preguntas. Espera un minutito y pregúntame otra vez.'):e&&e.code==='not_granted'?'Para poder contestarte, necesito que aceptes el permiso cuando aparezca. Vuelve a preguntarme.':'No pude responder ahora. Revisa tu conexión y vuelve a intentarlo.'}
+  catch(e){clearTimeout(tk);out.classList.remove('think');ans='';out.textContent=e&&e.code==='rate_limited'?(e.message&&/límite diario/i.test(e.message)?e.message:'Estoy atendiendo a muchos alumnos al mismo tiempo. Espérame un minutito y pregúntame otra vez.'):e&&e.code==='not_granted'?'Para poder contestarte, necesito que aceptes el permiso cuando aparezca. Vuelve a preguntarme.':'No pude responder ahora. Revisa tu conexión y vuelve a intentarlo.';try{lnSay(out.textContent)}catch(x){}}
   clearTimeout(tk);if(ans){ans=ans.replace(/\*\*?/g,'').replace(/^#+\s*/gm,'');out.classList.remove('think');out.textContent=ans;LINA.lastAns=ans;LINA.hist.push({role:'user',content:q},{role:'assistant',content:ans});if(LINA.hist.length>12)LINA.hist=LINA.hist.slice(-12);
     try{if(LINA.clip)LINA.clip.pause()}catch(e){}sp=lnSay(ans);
     const refs=LINA.refs.filter(x=>/\//.test(x.leccion)&&(typeof unlocked!=='function'||unlocked(x.leccion.split('/')[0]))).slice(0,2);
@@ -6471,6 +6471,20 @@ function lnEncodeWav(chunks,inRate,outRate){
 function lnWavRms(chunks){let s=0,n=0;chunks.forEach(c=>{for(let i=0;i<c.length;i+=4){s+=c[i]*c[i];n++}});return n?Math.sqrt(s/n):0}
 
 function lnRecUI(on){const m=$('#lnmic');if(!m)return;m.classList.toggle('rec',!!on);m.textContent=on?'⏹️':'🎤';m.setAttribute('aria-label',on?'Detener y enviar tu audio':'Hablar con Lina')}
+
+/* Detección de silencio: al dejar de hablar ~1,3 s, envía solo. Si el AudioContext no corre, queda el ⏹️ manual. */
+function lnAutoStop(state,stream){const ctx=lnUnlockAC();if(!ctx||!stream)return;
+  let src,an;try{src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an)}catch(e){return}
+  const buf=new Uint8Array(an.fftSize);const t0=Date.now();let noise=0,n=0,spoke=false,lastV=t0,anyNZ=false;
+  const end=()=>{clearInterval(state.vadIv);try{src.disconnect()}catch(e){}};
+  state.vadIv=setInterval(()=>{if(LINA.vad!==state){end();return}
+    if(ctx.state!=='running')return;
+    an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;q+=v*v}const r=Math.sqrt(q/buf.length);if(r>0)anyNZ=true;
+    const el=Date.now()-t0;if(el<350){noise+=r;n++;return}
+    const thr=Math.max(0.02,(n?noise/n:0.01)*2.2);
+    if(r>thr){spoke=true;lastV=Date.now()}
+    if(spoke&&Date.now()-lastV>1300&&el>1000){end();lnStopVAD(false)}
+    else if(!spoke&&anyNZ&&el>10000){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
 function lnRecTick(state){const s=Math.floor((Date.now()-state.started)/1000);const txt='🔴 Grabando audio… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · toca ⏹️ para enviar';
   const st=$('#lnst');if(st)st.textContent=txt;state.tickTxt=txt}
 
@@ -6488,7 +6502,7 @@ function lnFinishWav(v){if(v.done)return;v.done=true;if(LINA.vad===v)LINA.vad=nu
   lnAfterStop(v,blob)}
 
 async function lnAfterStop(state,blob){
-  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);lnReleaseStream();lnConvUI();
+  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}lnConvUI();
   if(state.cancel)return;
   if(!blob||blob.size<400){lnAdd('ai','No se capturó audio ('+(blob?blob.size:0)+' bytes). Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');return}
   LINA.busy=true;const st=$('#lnst');if(st)st.textContent='⏳ Transcribiendo tu audio…';lnConvUI();if(st)st.textContent='⏳ Transcribiendo tu audio…';
@@ -6552,7 +6566,7 @@ async function lnListenVAD(){
   else{tryWav()}
   if(!state){lnReleaseStream();LINA.listening=false;lnConvUI();
     lnAdd('ai','No pude empezar a grabar ('+lnErrName(err1||err2)+(err1&&err2?'; '+lnErrName(err2):'')+'). Toca 🎤 otra vez, o escribe tu pregunta.');return}
-  LINA.vad=state;LINA.listening=true;$('#lnmic').classList.add('on');lnRecUI(true);lnKbHint(false);lnConvUI();lnRecTick(state);
+  LINA.vad=state;try{lnAutoStop(state,LINA.stream)}catch(e){}LINA.listening=true;$('#lnmic').classList.add('on');lnRecUI(true);lnKbHint(false);lnConvUI();lnRecTick(state);
   state.iv=setInterval(()=>lnRecTick(state),500);
   state.maxT=setTimeout(()=>lnStopVAD(false),60000);
 }
@@ -6587,7 +6601,7 @@ function lnMic(){
   if(LINA.vad){lnStopVAD(false);return}
   if(LINA.talking)lnStopVoice();
   try{lnUnlockAC()}catch(e){}
-  LINA.micTap=true;
+  try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}LINA.micTap=true;
   if(!LINA.kb&&lnMicSupported()&&!lnStreamLive(LINA.stream))lnPrimeMic();
   if(LINA.kb&&lnMicSupported()&&LINA.kbAuto){LINA.kb=false;LINA.kbAuto=false;lnKbHint(false);$('#lnq').classList.remove('kbon')}
   if(LINA.kb){LINA.conv=true;LINA.miss=0;lnKbOn();lnKbMode();return}if(LINA.listening){lnMicStop();return}LINA.conv=true;LINA.miss=0;lnListen()}
