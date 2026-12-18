@@ -6608,10 +6608,16 @@ function lnMic(){
   if(LINA.vad){lnStopVAD(false);return}
   if(LINA.talking)lnStopVoice();
   try{lnUnlockAC()}catch(e){}
-  try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}LINA.micTap=true;
-  if(!LINA.kb&&lnMicSupported()&&!lnStreamLive(LINA.stream))lnPrimeMic();
+  const wake=(LN_IOS&&!LINA.listening&&!LINA.kb&&window.speechSynthesis)?lnWake():null;LINA.micTap=true;
+  if(!wake&&!LINA.kb&&lnMicSupported()&&!lnStreamLive(LINA.stream))lnPrimeMic();
   if(LINA.kb&&lnMicSupported()&&LINA.kbAuto){LINA.kb=false;LINA.kbAuto=false;lnKbHint(false);$('#lnq').classList.remove('kbon')}
-  if(LINA.kb){LINA.conv=true;LINA.miss=0;lnKbOn();lnKbMode();return}if(LINA.listening){lnMicStop();return}LINA.conv=true;LINA.miss=0;lnListen()}
+  if(LINA.kb){LINA.conv=true;LINA.miss=0;lnKbOn();lnKbMode();return}if(LINA.listening){lnMicStop();return}LINA.conv=true;LINA.miss=0;if(wake)wake.then(()=>{LINA.micTap=true;lnListen()});else lnListen()}
+/* iPhone: si la voz no se «despierta» con un toque ANTES de abrir el micrófono, después queda muda. Lina dice «Te escucho» y luego graba. */
+function lnWake(){return new Promise(res=>{const ss=speechSynthesis;let done=false;const ok=()=>{if(done)return;done=true;res()};
+  const say=()=>{try{const u=new SpeechSynthesisUtterance('Te escucho');u.lang='es-MX';u.rate=1.08;u.volume=1;LINA.wakeU=u;u.onend=ok;u.onerror=ok;ss.speak(u)}catch(e){ok()}};
+  try{const st=$('#lnst');if(st)st.textContent='🎧 Te escucho…'}catch(e){}
+  if(ss.speaking||ss.pending){try{ss.cancel()}catch(e){}setTimeout(say,250)}else say();
+  setTimeout(ok,1800)})}
 async function linaInit(){if(OWNER===undefined)return;try{LINA.S=await window.claude.use('sample')}catch(e){}if(!LINA.S)return;
   $('#linafab').hidden=false;try{if(!localStorage.getItem('eae_lina')){$('#linafab').classList.add('pulse');localStorage.setItem('eae_lina','1')}}catch(e){}
   try{LINA.T=await window.claude.use('tts')}catch(e){}try{LINA.D=await window.claude.use('dictation')}catch(e){}
