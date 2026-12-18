@@ -6621,7 +6621,14 @@ async function lnListenVAD(){
 }
 
 function lnMicStop(){if(LINA.R)LINA.cancelSR=true;if(LINA.vad)lnStopVAD(true);if(LINA.D&&LINA.listening){LINA.skipD=true;try{LINA.D.stop()}catch(e){}}try{LINA.R&&LINA.R.abort()}catch(e){}LINA.listening=false;$('#lnmic').classList.remove('on');try{lnRecUI(false)}catch(e){}lnConvUI()}
-function lnHeard(t){t=String(t||'').trim().replace(/\b(ENT|EMTE|EME TE|eme te|e m t|EMP)\b/gi,'EMT').replace(/\b(IPP|EPE|IPE|e p p)\b/gi,'EPP').replace(/\b(NEX|NEK|N E C)\b/gi,'NEC');if(t){LINA.miss=0;$('#lnq').value='';lnAsk(t);return}
+/* Dictado: palabras eléctricas que el micrófono suele escribir mal → término correcto */
+var LN_FIX=[[/\b(ENT|EMTE|EME ?TE|EMETE|e m t|EMP|M ?T)\b/gi,'EMT'],[/\b(IPP|EPE|IPE|e p p|E ?P ?P)\b/gi,'EPP'],[/\b(NEX|NEK|NECK|N E C|EN E CE)\b/gi,'NEC'],
+  [/\b(ocha|osha|oxa|o ?cha|o ?sha|hocha|ochá|oshá|hosha)\b/gi,'OSHA'],[/\b(gfi|g f c i|ge efe ce i|ge efe ci|yi ef si ai)\b/gi,'GFCI'],
+  [/\b(brei?ker|brequer|breque|breker|brecker)\b/gi,'breaker'],[/\b(romes|romeks|romeck|romek)\b/gi,'Romex'],[/\b(b[eé]ndel|b[eé]nder|bender|béndel)\b/gi,'bender'],
+  [/\b(of ?set|ofse|ofsets)\b/gi,'offset'],[/\b(s[aá]del|seidel|seidol|sadol)\b/gi,'saddle'],[/\b(e?stab|stob)\b/gi,'stub'],[/\b(kond[uú][ií]t|con ?duit|cond[uú][ií]t)\b/gi,'conduit'],
+  [/\b(lo ?to|lock ?aut|lacaut)\b/gi,'LOTO'],[/\b(guai?ya|wayer|guaier)\b/gi,'wire'],[/\b(yunción|yanchon|jonchon)\s*box\b/gi,'junction box']];
+function lnFixTerms(t){LN_FIX.forEach(([r,v])=>{t=t.replace(r,v)});return t}
+function lnHeard(t){t=lnFixTerms(String(t||'').trim());if(t){LINA.miss=0;$('#lnq').value='';lnAsk(t);return}
   if(!LINA.conv)return;LINA.miss=(LINA.miss||0)+1;if(LINA.miss>=2){LINA.conv=false;lnReleaseStream();lnConvUI();lnAdd('ai','Sigo aquí. Toca el micrófono 🎤 cuando quieras hablar, o escribe tu pregunta.');return}
   lnClip('repite').then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()})}
 function lnKbOn(){LINA.kb=true;LINA.kbAuto=true;LINA.srBad=true;$('#lnmic').hidden=false;if(!LINA.kbTip){LINA.kbTip=true;lnAdd('ai','📱 En este teléfono usa el micrófono 🎙️ de tu teclado para hablarme; cuando termines te respondo en voz alta.')}}
