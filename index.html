@@ -1489,6 +1489,10 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .lnstage{padding-left:max(14px,env(safe-area-inset-left,0px))!important}
 .lnin{padding-left:max(10px,env(safe-area-inset-left,0px))!important}
 
+
+/* Lina: respaldo si el iPhone pausa el video mientras habla */
+@keyframes lnBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-2px) rotate(-.6deg)}50%{transform:translateY(1px) rotate(.4deg)}75%{transform:translateY(-1px) rotate(.6deg)}}
+#linabox.ln-st-talk.lnvid-stuck .lnav-wrap .lnvid.on{animation:lnBob 1.1s ease-in-out infinite;transform-origin:50% 85%}
 </style>
 </head>
 <body>
@@ -6361,9 +6365,13 @@ function lnVidKey(st){
   if(st==='listen')return LINA.listenFlip?'nod':'idle';
   return 'idle';
 }
-function lnVidPlay(v){if(!v)return;try{v.muted=true;v.playsInline=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function lnVidPlay(v){if(!v)return;try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;if(v.readyState===0&&v.preload!=='auto'){v.preload='auto';v.load()}const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+/* iPhone: al arrancar la voz del sistema, Safari puede pausar el video mudo de Lina. Vigilante: si el video activo se detiene, lo reanuda; si no avanza, la animación CSS de respaldo la mueve. */
+function lnVidGuard(){clearInterval(LNV.guard);LNV.last=-1;LNV.stuck=0;LNV.guard=setInterval(()=>{const b=$('#linabox');if(!b||b.hidden){clearInterval(LNV.guard);return}
+  const v=document.querySelector('.lnav-wrap .lnvid.on');if(!v)return;if(v.paused||v.ended)lnVidPlay(v);
+  const t=v.currentTime;LNV.stuck=(t===LNV.last)?LNV.stuck+1:0;LNV.last=t;b.classList.toggle('lnvid-stuck',LNV.stuck>=2)},350)}
 function lnVidUnlock(){if(LNV.unlocked)return;LNV.unlocked=true;document.querySelectorAll('.lnav-wrap .lnvid').forEach(lnVidPlay)}
-function lnVidSet(st){const k=lnVidKey(st);const vs=document.querySelectorAll('.lnav-wrap .lnvid');if(!vs.length)return;
+function lnVidSet(st){try{if(!LNV.guard||st==='talk')lnVidGuard()}catch(e){}const k=lnVidKey(st);const vs=document.querySelectorAll('.lnav-wrap .lnvid');if(!vs.length)return;
   vs.forEach(v=>{const on=v.dataset.k===k;v.classList.toggle('on',on);if(on)lnVidPlay(v)});
   if(LNV.cur!==k)LNV.cur=k}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const b=$('#linabox');if(b&&!b.hidden){const v=document.querySelector('.lnav-wrap .lnvid.on');lnVidPlay(v)}});
