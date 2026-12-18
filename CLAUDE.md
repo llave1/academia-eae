@@ -1,0 +1,86 @@
+# CLAUDE.md — Academia EAE (versión de prueba fuera de Claude)
+
+Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para que cualquier asistente (Claude Code, etc.) entienda el proyecto antes de cambiar algo.
+
+## Dónde está publicada
+
+- **Sitio en vivo (prueba):** https://llave1.github.io/academia-prueba/
+- **Repositorio:** https://github.com/llave1/academia-prueba
+- **Rama:** `main`. GitHub Pages publica automáticamente lo que se sube a `main` (carpeta raíz).
+- **Producción anterior (NO TOCAR):** https://llave1.github.io/academia/ (repo `llave1/academia`, portada y redirección de WhatsApp).
+- **Verificador de certificados:** https://llave1.github.io/verify/ (repo aparte).
+
+## Mapa de archivos
+
+| Archivo / carpeta | Qué es |
+|---|---|
+| `index.html` | Toda la academia: HTML, CSS y JavaScript en un solo archivo (9 módulos, simuladores, examen, certificado, Lina, Oficina, práctica libre). JavaScript puro, sin frameworks ni compilación. |
+| `claude-bridge.js` | Adaptador que reemplaza las funciones que antes daba Claude (`window.claude.use(...)`). Se carga **antes** del script principal de `index.html`. |
+| `audio/` | Voces en mp3 (lecciones, repasos `rs/`, bienvenida, Lina) y `audio/alejandro.json` (audio en base64). |
+| `fotos/` | Imágenes de herramientas, materiales, portada, logo y Lina. |
+| `fuentes/` | Tipografías del certificado (.woff). |
+| `icono-180.png`, `icono-192.png`, `icono-512.png` | Íconos de la app para la pantalla de inicio. |
+| `README.txt` | Notas originales del paquete exportado desde Claude. |
+| `LEEME-PRUEBA.txt` | Resumen corto de la versión de prueba. |
+| `.nojekyll` | Evita que GitHub Pages procese los archivos con Jekyll. |
+
+El código del Worker de Cloudflare **no** está en este repositorio público.
+
+## Cómo funciona `claude-bridge.js`
+
+La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation' | 'mcp' | 'downloads')`. El adaptador define `window.claude` y responde así:
+
+- **`user` (acceso):**
+  - **Soy alumno nuevo:** formulario con nombre completo, correo, teléfono y "¿Quién te recomendó o cómo nos conociste?". Llama a `POST /api/register`, que aprueba al alumno automáticamente y devuelve un **código de 6 dígitos**. La pantalla de éxito muestra el código grande, con botón "📋 Copiar código" y "Entrar a la academia ahora".
+  - **Ya tengo código:** correo + código de 6 dígitos → `POST /api/login`.
+  - **Soy el instructor:** la primera vez crea su PIN privado (4 a 6 números) con `POST /api/instructor/setup`; después entra con `POST /api/instructor/login`. El PIN se guarda como hash en la base D1, así que sirve desde cualquier dispositivo.
+  - La sesión (token firmado) se guarda en `localStorage` (`eaeBridge2_session`). El alumno queda con `isOwner() = false`; el instructor con `isOwner() = true`, y solo él ve la Oficina.
+  - Al registrarse o entrar, el nombre y el correo se guardan en `localStorage` (`eaeAcademy1`) para que la app no los vuelva a pedir.
+- **`db` (base de datos en la nube):** implementa `DB.doc(ruta).get/set/onSnapshot` y `DB.collection(nombre).onSnapshot` contra `/api/db/*` del Worker, que lee y escribe en D1. Hay una copia local (`eaeBridge2_cache_<usuario>`) para que la pantalla cargue al instante, y se consulta al servidor cada ~12 segundos para ver cambios de otros dispositivos. Colecciones: `progress`, `solicitudes`, `practicas`, `certs`, `msjal`, `msjin`, `notas`, `agenda`, `envios`; documentos `acceso/lista` y `acceso/llaves`.
+- **Oficina:** el adaptador agrega en la ficha de cada alumno su teléfono, quién lo recomendó y un botón **Desactivar / Reactivar acceso** (`POST /api/instructor/student-active`).
+- **`sample` (Lina):** llama a `POST /api/lina`. Si Lina pide la herramienta `buscar_en_curso`, la búsqueda se hace en el navegador y se le devuelve el resultado. Si no hay conexión, Lina responde con un fragmento del curso.
+- **`tts` y `dictation`:** devuelven `null`, y la app usa la voz (`speechSynthesis`) y el micrófono (`SpeechRecognition` / `webkitSpeechRecognition`, `es-US`) del navegador.
+- **`downloads`:** descarga directa del navegador (Blob + `<a download>`) para el certificado JPG/PDF y el CSV de la Oficina.
+- **`mcp` (correos):** los correos automáticos están desactivados; se avisa por WhatsApp.
+
+## Servidor (Cloudflare, plan gratis)
+
+- **Worker:** `academia-eae-api` → https://academia-eae-api.eae-aprendiz.workers.dev
+- **Base de datos D1:** `academia-eae-db`
+- **CORS:** solo acepta peticiones desde `https://llave1.github.io`.
+- **Secretos del Worker** (guardados como *secrets* en Cloudflare, nunca en este repo): `OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SESSION_SECRET`.
+
+### Endpoints
+
+| Método y ruta | Para qué sirve |
+|---|---|
+| `GET /api/health` | Comprobar que el Worker responde. |
+| `POST /api/register` | Registro de alumno nuevo. Devuelve el código de 6 dígitos y la sesión. Avisa a Jesús por Telegram. |
+| `POST /api/login` | Entrada de alumno con correo + código. |
+| `GET /api/instructor/status` | Dice si el PIN de instructor ya fue creado. |
+| `POST /api/instructor/setup` | Crea el PIN de instructor (solo si no existe). |
+| `POST /api/instructor/login` | Entrada del instructor con su PIN (máximo 5 intentos). |
+| `GET /api/instructor/students` | Lista de alumnos con teléfono, recomendación y estado activo (solo instructor). |
+| `POST /api/instructor/student-active` | Desactiva o reactiva el acceso de un alumno (solo instructor). |
+| `GET / PUT / DELETE /api/db/doc?path=col/id` | Leer, guardar o borrar un documento. |
+| `GET /api/db/col?name=col` | Leer una colección completa. |
+| `GET /api/me` | Datos de la sesión actual. |
+| `POST /api/lina` | Pregunta a Lina (IA gratuita de OpenRouter, con modelos de respaldo). |
+
+Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-active`, `/api/me` y `/api/lina` necesitan `Authorization: Bearer <token>`. Un alumno solo puede leer y escribir sus propios documentos y leer `acceso/lista`.
+
+### Tablas de D1
+
+- `docs (col, id, data, updated_at)`: todos los documentos de la academia (avance, solicitudes, mensajes, prácticas, certificados, lista de acceso).
+- `students (email, uid, name, phone, referrer, pin_hash, active, created_at, last_login)`: alumnos registrados y el hash de su código.
+- `config (key, value)`: hash del PIN de instructor y contadores de intentos.
+
+## Reglas estrictas
+
+1. **NUNCA** pongas secretos, llaves de API, tokens ni llaves privadas en este repositorio público. Los secretos van solo como *secrets* del Worker en Cloudflare.
+2. **NUNCA** borres ni rompas `claude-bridge.js`, y mantenlo cargado antes del script principal de `index.html`. Sin él, la academia vuelve a depender de Claude y nadie puede entrar.
+3. **NUNCA** toques el repositorio `llave1/academia` ni el enlace https://llave1.github.io/academia/.
+4. Todo debe seguir costando **$0 al mes**: GitHub Pages, Cloudflare Workers Free, D1 Free, modelos gratuitos de OpenRouter y Telegram Bot API. No actives planes pagados.
+5. **Los certificados se mantienen SOLO en inglés.**
+6. No cambies el enlace del verificador de certificados (`https://llave1.github.io/verify/`). Si cambia la llave de firma del instructor, hay que agregar su parte pública a `keys.json` de ese verificador.
+7. Todo texto visible para los alumnos va en español; los nombres de materiales eléctricos se quedan en inglés.

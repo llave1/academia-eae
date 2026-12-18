@@ -1,220 +1,376 @@
-/* claude-bridge.js — Academia EAE, versión de prueba fuera de Claude.
-   Reemplaza window.claude.use(...) con: acceso por correo + PIN, base de datos local,
-   Lina (servidor propio si está configurado, si no modo local), descargas del navegador
-   y correos desactivados (se usa WhatsApp). No contiene llaves ni contraseñas. */
+/* claude-bridge.js — Academia EAE, versión de prueba fuera de Claude (Fase 2).
+   Reemplaza window.claude.use(...) con:
+   - acceso: alumno nuevo (registro con código de 6 dígitos), alumno con código, instructor con PIN (guardado en la nube)
+   - base de datos en la nube (Cloudflare D1) a través del Worker academia-eae-api, con copia local para carga instantánea
+   - Lina con IA a través de /api/lina (si no hay conexión, busca en el curso)
+   - voz y micrófono del navegador, descargas directas, correos desactivados (se usa WhatsApp)
+   Este archivo NO contiene llaves ni contraseñas. */
 (function () {
   'use strict';
-  if (window.claude && typeof window.claude.use === 'function') return; // dentro de Claude no se toca nada
+  if (window.claude && typeof window.claude.use === 'function' && !window.claude.__bridge) return; // dentro de Claude no se toca nada
 
   var CFG = window.EAE_BRIDGE_CONFIG || {};
-  var LINA_ENDPOINT = CFG.linaEndpoint || ''; // URL del servidor de Lina (vacío = modo local)
-  var K = { db: 'eaeBridge_db_v1', sess: 'eaeBridge_session', pins: 'eaeBridge_pins', inst: 'eaeBridge_instPinHash', fails: 'eaeBridge_instFails' };
+  var API = String(CFG.apiBase || 'https://academia-eae-api.eae-aprendiz.workers.dev').replace(/\/+$/, '');
+  var POLL_MS = CFG.pollMs || 12000;
+  var K = { sess: 'eaeBridge2_session', cacheP: 'eaeBridge2_cache_', prog: 'eaeAcademy1' };
 
   function lsGet(k, def) { try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function norm(e) { return String(e || '').replace(/\s+/g, '').toLowerCase(); }
-  function validEmail(e) { return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  async function sha256(t) {
-    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(t)));
-    return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
-  }
-  async function uidFor(email) { return 'a' + (await sha256('eae-uid:' + email)).slice(0, 20); }
-
-  /* ======================= Base de datos local ======================= */
-  var listeners = []; // {kind:'doc'|'col', path, cb}
-  function dbAll() { return lsGet(K.db, {}) || {}; }
-  function dbWrite(all) { lsSet(K.db, all); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+
+  /* ======================= Sesión ======================= */
+  var session = lsGet(K.sess, null); // {role, token, uid, email, name, phone, referrer}
+  if (session && !session.token) session = null;
+  var sessionWaiters = [];
+  function saveSession(s) { session = s; if (s) lsSet(K.sess, s); else { try { localStorage.removeItem(K.sess); } catch (e) {} } }
+  function releaseSession() { sessionWaiters.splice(0).forEach(function (f) { f(session); }); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var h = { 'Content-Type': 'application/json' };
+    if (opts.auth !== false && session && session.token) h.Authorization = 'Bearer ' + session.token;
+    return fetch(API + path, { method: opts.method || 'GET', headers: h, body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; }); });
+  }
+
+  /* ======================= Base de datos en la nube ======================= */
+  var listeners = []; // {kind:'doc'|'col', path, cb, last}
+  var watchedDocs = {}, watchedCols = {};
+  function cacheKey() { return K.cacheP + (session ? (session.role === 'instructor' ? 'inst' : session.uid) : 'anon'); }
+  var cache = null, cacheFor = '';
+  function getCache() { var k = cacheKey(); if (!cache || cacheFor !== k) { cache = lsGet(k, {}) || {}; cacheFor = k; } return cache; }
+  function saveCache() { lsSet(cacheFor || cacheKey(), cache || {}); }
   function splitPath(p) { var a = String(p).split('/').filter(Boolean); if (a.length !== 2) throw new Error('Ruta no válida: ' + p); return a; }
-  function docSnap(path) {
-    var a = splitPath(path), all = dbAll(), col = all[a[0]] || {}, has = Object.prototype.hasOwnProperty.call(col, a[1]);
-    var data = has ? clone(col[a[1]]) : undefined;
-    return { id: a[1], exists: has, data: function () { return clone(data); }, metadata: { fromCache: false } };
+  function cachedDoc(path) { var a = splitPath(path), c = getCache(), col = c[a[0]] || {}; var has = Object.prototype.hasOwnProperty.call(col, a[1]); return { has: has, data: has ? col[a[1]] : undefined }; }
+  function setCachedDoc(path, exists, data) { var a = splitPath(path), c = getCache(); c[a[0]] = c[a[0]] || {}; if (exists) c[a[0]][a[1]] = clone(data); else delete c[a[0]][a[1]]; saveCache(); }
+  function docSnap(path, fromCache) { var d = cachedDoc(path); var data = clone(d.data); return { id: splitPath(path)[1], exists: d.has, data: function () { return clone(data); }, metadata: { fromCache: !!fromCache } }; }
+  function colSnap(name, fromCache) {
+    var c = getCache(), col = c[name] || {};
+    var docs = Object.keys(col).map(function (id) { var d = clone(col[id]); return { id: id, exists: true, data: function () { return clone(d); }, metadata: { fromCache: !!fromCache } }; });
+    return { docs: docs, size: docs.length, empty: !docs.length, metadata: { fromCache: !!fromCache }, forEach: function (f) { docs.forEach(f); } };
   }
-  function colSnap(name) {
-    var all = dbAll(), col = all[name] || {};
-    var docs = Object.keys(col).map(function (id) { var d = clone(col[id]); return { id: id, exists: true, data: function () { return clone(d); }, metadata: { fromCache: false } }; });
-    return { docs: docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false }, forEach: function (f) { docs.forEach(f); } };
-  }
-  function notify(path) {
+  function emitDoc(path) {
+    var snapStr = JSON.stringify(cachedDoc(path));
+    listeners.slice().forEach(function (l) { if (l.kind === 'doc' && l.path === path && l.last !== snapStr) { l.last = snapStr; try { l.cb(docSnap(path)); } catch (e) { console.warn('bridge listener', e); } } });
     var col = splitPath(path)[0];
-    listeners.slice().forEach(function (l) {
-      try {
-        if (l.kind === 'doc' && l.path === path) l.cb(docSnap(path));
-        else if (l.kind === 'col' && l.path === col) l.cb(colSnap(col));
-      } catch (e) { console.warn('bridge listener', e); }
-    });
+    emitCol(col);
   }
-  function addListener(l) { listeners.push(l); return function () { listeners = listeners.filter(function (x) { return x !== l; }); }; }
+  function emitCol(name) {
+    var s = JSON.stringify(getCache()[name] || {});
+    listeners.slice().forEach(function (l) { if (l.kind === 'col' && l.path === name && l.last !== s) { l.last = s; try { l.cb(colSnap(name)); } catch (e) { console.warn('bridge listener', e); } } });
+  }
+  function fetchDoc(path) {
+    if (!session) return Promise.resolve(false);
+    return api('/api/db/doc?path=' + encodeURIComponent(path)).then(function (j) {
+      if (!j.ok) return false;
+      var before = JSON.stringify(cachedDoc(path));
+      setCachedDoc(path, !!j.exists, j.data);
+      if (JSON.stringify(cachedDoc(path)) !== before) emitDoc(path);
+      return true;
+    }).catch(function () { return false; });
+  }
+  function fetchCol(name) {
+    if (!session) return Promise.resolve(false);
+    return api('/api/db/col?name=' + encodeURIComponent(name)).then(function (j) {
+      if (!j.ok || !Array.isArray(j.docs)) return false;
+      var c = getCache(), before = JSON.stringify(c[name] || {}), next = {};
+      j.docs.forEach(function (d) { next[d.id] = d.data; });
+      c[name] = next; saveCache();
+      if (JSON.stringify(next) !== before) {
+        var ids = {}; Object.keys(JSON.parse(before)).concat(Object.keys(next)).forEach(function (i) { ids[i] = 1; });
+        Object.keys(ids).forEach(function (i) {
+          var p = name + '/' + i, s = JSON.stringify(cachedDoc(p));
+          listeners.slice().forEach(function (l) { if (l.kind === 'doc' && l.path === p && l.last !== s) { l.last = s; try { l.cb(docSnap(p)); } catch (e) {} } });
+        });
+        emitCol(name);
+      }
+      return true;
+    }).catch(function () { return false; });
+  }
+  function pollAll() {
+    if (!session || document.hidden) return;
+    Object.keys(watchedCols).forEach(function (n) { if (watchedCols[n] > 0) fetchCol(n); });
+    Object.keys(watchedDocs).forEach(function (p) { if (watchedDocs[p] > 0 && !(watchedCols[splitPath(p)[0]] > 0)) fetchDoc(p); });
+    if (session.role === 'instructor') refreshStudents();
+  }
+  setInterval(pollAll, POLL_MS);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) pollAll(); });
+
   var DB = {
     doc: function (path) {
       splitPath(path);
       return {
         path: path,
-        get: async function () { return docSnap(path); },
+        get: async function () { var ok = await fetchDoc(path); return docSnap(path, !ok); },
         set: async function (data, opts) {
-          var a = splitPath(path), all = dbAll(); all[a[0]] = all[a[0]] || {};
-          var prev = all[a[0]][a[1]];
-          all[a[0]][a[1]] = (opts && opts.merge && prev && typeof prev === 'object') ? Object.assign({}, prev, clone(data)) : clone(data);
-          dbWrite(all); setTimeout(function () { notify(path); }, 0);
+          var prev = cachedDoc(path);
+          var d = (opts && opts.merge && prev.has && prev.data && typeof prev.data === 'object') ? Object.assign({}, prev.data, clone(data)) : clone(data);
+          setCachedDoc(path, true, d); emitDoc(path);
+          if (!session) return;
+          try {
+            var j = await api('/api/db/doc?path=' + encodeURIComponent(path), { method: 'PUT', body: { data: d, merge: !!(opts && opts.merge) } });
+            if (!j.ok) console.warn('No se pudo guardar en la nube', path, j.error || j.__status);
+            if (session.role === 'instructor' && path === 'acceso/lista') setTimeout(refreshStudents, 300);
+          } catch (e) { console.warn('Sin conexión: guardado solo en este teléfono', path); }
         },
-        delete: async function () { var a = splitPath(path), all = dbAll(); if (all[a[0]]) delete all[a[0]][a[1]]; dbWrite(all); setTimeout(function () { notify(path); }, 0); },
+        delete: async function () {
+          setCachedDoc(path, false); emitDoc(path);
+          if (session && session.role === 'instructor') { try { await api('/api/db/doc?path=' + encodeURIComponent(path), { method: 'DELETE' }); } catch (e) {} }
+        },
         onSnapshot: function (cb, err) {
-          var l = { kind: 'doc', path: path, cb: cb }; var un = addListener(l);
-          setTimeout(function () { try { cb(docSnap(path)); } catch (e) { err && err(e); } }, 0);
-          return un;
+          var l = { kind: 'doc', path: path, cb: cb, last: null }; listeners.push(l);
+          watchedDocs[path] = (watchedDocs[path] || 0) + 1;
+          setTimeout(function () {
+            l.last = JSON.stringify(cachedDoc(path));
+            try { cb(docSnap(path, true)); } catch (e) { err && err(e); }
+            fetchDoc(path).then(function (ok) { if (!ok && !cachedDoc(path).has) { try { cb(docSnap(path, true)); } catch (e) {} } });
+          }, 0);
+          return function () { listeners = listeners.filter(function (x) { return x !== l; }); watchedDocs[path]--; };
         }
       };
     },
     collection: function (name) {
       return {
         onSnapshot: function (cb, err) {
-          var l = { kind: 'col', path: name, cb: cb }; var un = addListener(l);
-          setTimeout(function () { try { cb(colSnap(name)); } catch (e) { err && err(e); } }, 0);
-          return un;
+          var l = { kind: 'col', path: name, cb: cb, last: null }; listeners.push(l);
+          watchedCols[name] = (watchedCols[name] || 0) + 1;
+          setTimeout(function () {
+            l.last = JSON.stringify(getCache()[name] || {});
+            try { cb(colSnap(name, true)); } catch (e) { err && err(e); }
+            fetchCol(name);
+          }, 0);
+          return function () { listeners = listeners.filter(function (x) { return x !== l; }); watchedCols[name]--; };
         }
       };
     }
   };
-  // Cambios hechos en otra pestaña del mismo navegador
-  window.addEventListener('storage', function (e) {
-    if (e.key !== K.db) return;
-    var before = {}, after = {};
-    try { before = JSON.parse(e.oldValue || '{}') || {}; } catch (x) {}
-    try { after = JSON.parse(e.newValue || '{}') || {}; } catch (x) {}
-    var cols = {}; Object.keys(before).concat(Object.keys(after)).forEach(function (c) { cols[c] = 1; });
-    Object.keys(cols).forEach(function (c) {
-      var ids = {}; Object.keys(before[c] || {}).concat(Object.keys(after[c] || {})).forEach(function (i) { ids[i] = 1; });
-      var changed = false;
-      Object.keys(ids).forEach(function (i) { if (JSON.stringify((before[c] || {})[i]) !== JSON.stringify((after[c] || {})[i])) { changed = true; notify(c + '/' + i); } });
-      if (changed) listeners.slice().forEach(function (l) { if (l.kind === 'col' && l.path === c) { try { l.cb(colSnap(c)); } catch (x) {} } });
-    });
-  });
-  function allowList() {
-    var all = dbAll(), d = (all.acceso || {}).lista;
-    return d && Array.isArray(d.emails) ? d.emails.map(norm) : [];
-  }
 
   /* ======================= Pantalla de acceso ======================= */
-  var session = null, sessionWaiters = [];
-  function setSession(s) { session = s; if (s) lsSet(K.sess, s); else { try { localStorage.removeItem(K.sess); } catch (e) {} } sessionWaiters.splice(0).forEach(function (f) { f(s); }); }
-  function waitSession() { return session ? Promise.resolve(session) : new Promise(function (r) { sessionWaiters.push(r); }); }
-
-  var CSS = '#eaeGate{position:fixed;inset:0;z-index:2147483000;background:#0f172a;color:#eef2f7;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 16px 24px;font:16px/1.5 Montserrat,system-ui,sans-serif}' +
-    '#eaeGate .eg{width:100%;max-width:420px;background:#131b2e;border:1px solid #24314d;border-radius:18px;padding:22px 18px;margin-top:4vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}' +
-    '#eaeGate .eglogo{display:flex;align-items:center;gap:10px;margin-bottom:10px}#eaeGate .eglogo img{width:46px;height:46px;border-radius:12px}' +
-    '#eaeGate h2{font:400 30px/1.05 Anton,Impact,sans-serif;color:#facc15;margin:0}#eaeGate p{margin:.3em 0 .8em;color:#cbd5e1}' +
+  var CSS = '#eaeGate{position:fixed;inset:0;z-index:2147483000;background:#0f172a;color:#eef2f7;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 14px 24px;font:16px/1.5 Montserrat,system-ui,sans-serif;-webkit-overflow-scrolling:touch}' +
+    '#eaeGate .eg{width:100%;max-width:430px;background:#131b2e;border:1px solid #24314d;border-radius:18px;padding:18px 16px;margin-top:2vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}' +
+    '#eaeGate .eglogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}#eaeGate .eglogo img{width:46px;height:46px;border-radius:12px}' +
+    '#eaeGate h2{font:400 28px/1.05 Anton,Impact,sans-serif;color:#facc15;margin:0}#eaeGate p{margin:.3em 0 .8em;color:#cbd5e1}' +
+    '#eaeGate .egtabs{display:flex;gap:6px;background:#0b1222;border-radius:12px;padding:4px;margin-bottom:12px}' +
+    '#eaeGate .egtabs button{flex:1;min-height:46px;border:0;border-radius:9px;background:transparent;color:#cbd5e1;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
+    '#eaeGate .egtabs button.on{background:#facc15;color:#0f172a}' +
     '#eaeGate label{display:block;font-weight:700;margin:10px 0 4px;color:#eef2f7}' +
-    '#eaeGate input{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff}' +
-    '#eaeGate input.pin{letter-spacing:.35em;text-align:center;font-weight:800}' +
-    '#eaeGate button.pri{width:100%;margin-top:16px;min-height:52px;border:0;border-radius:12px;background:#facc15;color:#0f172a;font-weight:800;font-size:17px;cursor:pointer}' +
+    '#eaeGate input{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff}' +
+    '#eaeGate input.code{letter-spacing:.35em;text-align:center;font-weight:800;font-size:22px}' +
+    '#eaeGate button.pri{width:100%;margin-top:16px;min-height:54px;border:0;border-radius:12px;background:#facc15;color:#0f172a;font-weight:800;font-size:17px;cursor:pointer}' +
+    '#eaeGate button.pri[disabled]{opacity:.6}' +
+    '#eaeGate button.sec{width:100%;margin-top:10px;min-height:50px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}' +
     '#eaeGate button.lnk{background:none;border:0;color:#93c5fd;text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 0}' +
     '#eaeGate .egerr{color:#fca5a5;font-weight:700;min-height:1.2em;margin:8px 0 0}#eaeGate .egmut{font-size:13px;color:#94a3b8}' +
-    '#eaeGate .egfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;flex-wrap:wrap}' +
-    '#eaeSalir{position:fixed;left:8px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:2147482000;background:rgba(15,23,42,.85);color:#fff;border:1px solid #334155;border-radius:99px;padding:6px 10px;font:700 12px Montserrat,system-ui,sans-serif;cursor:pointer;opacity:.8}';
+    '#eaeGate .egfoot{display:flex;justify-content:center;align-items:center;margin-top:12px}' +
+    '#eaeGate .egcode{font:800 52px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-align:center;color:#facc15;background:#0b1222;border:2px dashed #facc15;border-radius:14px;padding:14px 6px;margin:10px 0}' +
+    '#eaeGate .egok{text-align:center;font:400 30px/1.05 Anton,Impact,sans-serif;color:#fff;margin:4px 0 6px}' +
+    '#eaeSalir{position:fixed;left:8px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:2147482000;background:rgba(15,23,42,.85);color:#fff;border:1px solid #334155;border-radius:99px;padding:6px 10px;font:700 12px Montserrat,system-ui,sans-serif;cursor:pointer;opacity:.8}' +
+    '.eaeStuBox{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(148,163,184,.12);font-size:14px}.eaeStuBox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.eaeStuBox button{font-weight:700}.eaeStuBox .off{color:#f87171;font-weight:800}.eaeStuBox .on{color:#4ade80;font-weight:800}';
 
   function injectCss() { if (document.getElementById('eaeBridgeCss')) return; var s = document.createElement('style'); s.id = 'eaeBridgeCss'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
   function gate() { return document.getElementById('eaeGate'); }
   function closeGate() { var g = gate(); if (g) g.remove(); document.documentElement.style.overflow = ''; addSalir(); }
-  function openGate(html) {
+  function openGate(inner) {
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
-    g.innerHTML = '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + html + '</div>';
+    g.innerHTML = '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>';
     return g;
   }
   function addSalir() {
-    if (document.getElementById('eaeSalir')) return;
-    var b = document.createElement('button'); b.id = 'eaeSalir'; b.type = 'button'; b.textContent = session && session.role === 'instructor' ? '⎋ Salir (instructor)' : '⎋ Salir';
+    if (document.getElementById('eaeSalir') || !session) return;
+    var b = document.createElement('button'); b.id = 'eaeSalir'; b.type = 'button'; b.textContent = session.role === 'instructor' ? '⎋ Salir (instructor)' : '⎋ Salir';
     b.title = 'Cerrar sesión en este teléfono';
-    b.onclick = function () { if (confirm('¿Cerrar sesión en este teléfono? Tu avance queda guardado.')) { try { localStorage.removeItem(K.sess); } catch (e) {} location.hash = ''; location.reload(); } };
+    b.onclick = function () { if (confirm('¿Cerrar sesión en este teléfono? Tu avance queda guardado en la nube.')) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.hash = ''; location.reload(); } };
     document.body.appendChild(b);
   }
+  function tabs(active) {
+    return '<div class="egtabs" role="tablist"><button type="button" role="tab" id="egTabNew" class="' + (active === 'new' ? 'on' : '') + '">Soy alumno nuevo</button><button type="button" role="tab" id="egTabCode" class="' + (active === 'code' ? 'on' : '') + '">Ya tengo código</button></div>';
+  }
+  function wireTabs(g) { g.querySelector('#egTabNew').onclick = newStudentForm; g.querySelector('#egTabCode').onclick = codeForm; }
+  function netErr(e) { return 'No pudimos conectar. Revisa tu internet e intenta otra vez.'; }
 
-  function studentForm() {
-    var g = openGate('<p>Entra con <b>tu correo</b> y un <b>PIN</b> de 4 a 6 números.</p>' +
-      '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egPin">Tu PIN (4 a 6 números)</label><input id="egPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="••••">' +
-      '<p class="egerr" id="egErr" aria-live="polite"></p>' +
-      '<button class="pri" id="egGo" type="button">Entrar</button>' +
-      '<p class="egmut" style="margin-top:10px">Si es tu primera vez, el PIN que escribas quedará como tu PIN. No lo olvides.</p>' +
-      '<div class="egfoot"><span></span><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
-    var err = function (t) { g.querySelector('#egErr').textContent = t || ''; };
-    var go = async function () {
-      var email = norm(g.querySelector('#egMail').value), pin = String(g.querySelector('#egPin').value || '').trim();
-      if (!validEmail(email)) return err('Escribe tu correo completo (ej.: juan@gmail.com).');
-      if (!/^\d{4,6}$/.test(pin)) return err('El PIN debe tener de 4 a 6 números.');
-      var list = allowList();
-      if (list.length && list.indexOf(email) < 0) return err('Este correo todavía no está aprobado. Pídele acceso a tu instructor, Jesús Moreno, por WhatsApp.');
-      var pins = lsGet(K.pins, {}) || {}, h = await sha256('eae-pin:' + email + ':' + pin);
-      if (pins[email] && pins[email] !== h) return err('El PIN no coincide con el de este correo.');
-      if (!pins[email]) { pins[email] = h; lsSet(K.pins, pins); }
-      var s = { role: 'student', email: email, uid: await uidFor(email) };
-      closeGate(); setSession(s);
-    };
-    g.querySelector('#egGo').onclick = go;
-    g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); });
-    g.querySelector('#egInst').onclick = instructorForm;
-    setTimeout(function () { try { g.querySelector('#egMail').focus({ preventScroll: true }); } catch (e) {} }, 50);
+  // Guarda nombre y correo en el avance local para que la app no vuelva a pedirlos.
+  function primeProgress(name, email) {
+    try { var p = JSON.parse(localStorage.getItem(K.prog) || 'null'); if (!p || typeof p.xp !== 'number') p = { xp: 0, done: {} }; if (name) p.alias = String(name).slice(0, 60); if (email) p.email = norm(email); localStorage.setItem(K.prog, JSON.stringify(p)); } catch (e) {}
   }
 
-  function instructorForm() {
-    var saved = null; try { saved = localStorage.getItem(K.inst); } catch (e) {}
-    var first = !saved;
-    var g = openGate('<p><b>Acceso de instructor (Oficina)</b></p>' +
-      (first ? '<p>Primera vez: <b>crea tu PIN privado de instructor</b> (4 a 6 números). Solo se guarda en este navegador.</p>' : '<p>Escribe tu PIN privado de instructor.</p>') +
-      '<label for="egIPin">' + (first ? 'Nuevo PIN de instructor' : 'PIN de instructor') + '</label><input id="egIPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="' + (first ? 'new-password' : 'current-password') + '" placeholder="••••">' +
-      (first ? '<label for="egIPin2">Repite el PIN</label><input id="egIPin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••">' : '') +
+  function newStudentForm() {
+    var g = openGate(tabs('new') + '<p>Llena estos datos y te damos tu <b>código de acceso</b> al momento.</p>' +
+      '<label for="egName">Nombre completo</label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez">' +
+      '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
+      '<label for="egTel">Teléfono (con WhatsApp)</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
+      '<label for="egRef">¿Quién te recomendó o cómo nos conociste?</label><input id="egRef" maxlength="80" placeholder="Ej.: Carlos, YouTube, un amigo…">' +
+      '<p class="egerr" id="egErr" aria-live="polite"></p>' +
+      '<button class="pri" id="egGo" type="button">Registrarme y obtener mi código</button>' +
+      '<p class="egmut" style="margin-top:10px">Tu nombre, correo y teléfono solo los ve tu instructor.</p>' +
+      '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
+    wireTabs(g);
+    var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
+    var go = async function () {
+      var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), referrer = g.querySelector('#egRef').value.replace(/\s+/g, ' ').trim();
+      errEl.textContent = '';
+      if (name.length < 3 || name.indexOf(' ') < 0) { errEl.textContent = 'Escribe tu nombre completo (nombre y apellido).'; return; }
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
+      if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu teléfono con WhatsApp (ej.: 704 555 1234).'; return; }
+      if (referrer.length < 2) { errEl.textContent = 'Escribe quién te recomendó o cómo nos conociste.'; return; }
+      btn.disabled = true; btn.textContent = 'Creando tu acceso…';
+      var j;
+      try { j = await api('/api/register', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer } }); }
+      catch (e) { btn.disabled = false; btn.textContent = 'Registrarme y obtener mi código'; errEl.textContent = netErr(e); return; }
+      btn.disabled = false; btn.textContent = 'Registrarme y obtener mi código';
+      if (!j.ok) {
+        errEl.textContent = j.error || 'No se pudo registrar. Intenta otra vez.';
+        if (j.code === 'exists') { var l = document.createElement('button'); l.type = 'button'; l.className = 'lnk'; l.textContent = 'Ir a «Ya tengo código»'; l.onclick = codeForm; errEl.appendChild(document.createElement('br')); errEl.appendChild(l); }
+        return;
+      }
+      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer });
+      primeProgress(j.student.name, j.student.email);
+      successScreen(j.code, j.student.name);
+    };
+    btn.onclick = go;
+    g.querySelector('#egInst').onclick = instructorForm;
+  }
+
+  function successScreen(code, name) {
+    var g = openGate('<div class="egok">🎉 ¡Listo, ' + esc(String(name || '').split(' ')[0]) + '!</div>' +
+      '<p style="text-align:center">Tu registro quedó completo. <b>Este es tu código de acceso:</b></p>' +
+      '<div class="egcode" id="egCode">' + esc(code) + '</div>' +
+      '<button class="sec" id="egCopy" type="button">📋 Copiar código</button>' +
+      '<p class="egmut" style="text-align:center;margin-top:10px">Guárdalo (captura de pantalla o nota). Lo vas a usar con tu correo la próxima vez que entres desde <b>Ya tengo código</b>.</p>' +
+      '<button class="pri" id="egEnter" type="button">Entrar a la academia ahora</button>');
+    g.querySelector('#egCopy').onclick = async function () { try { await navigator.clipboard.writeText(String(code)); g.querySelector('#egCopy').textContent = '✅ Código copiado'; } catch (e) { g.querySelector('#egCopy').textContent = 'Copia el código de arriba'; } };
+    g.querySelector('#egEnter').onclick = function () { location.hash = ''; location.reload(); };
+  }
+
+  function codeForm() {
+    var g = openGate(tabs('code') + '<p>Escribe <b>tu correo</b> y el <b>código de 6 números</b> que recibiste al registrarte.</p>' +
+      '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
+      '<label for="egCodeIn">Tu código (6 números)</label><input id="egCodeIn" class="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••">' +
+      '<p class="egerr" id="egErr" aria-live="polite"></p>' +
+      '<button class="pri" id="egGo" type="button">Entrar</button>' +
+      '<p class="egmut" style="margin-top:10px">¿Olvidaste tu código? Escríbele a Jesús Moreno por WhatsApp.</p>' +
+      '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
+    wireTabs(g);
+    var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
+    var go = async function () {
+      var email = norm(g.querySelector('#egMail').value), code = g.querySelector('#egCodeIn').value.replace(/\D/g, '');
+      errEl.textContent = '';
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
+      if (!/^\d{6}$/.test(code)) { errEl.textContent = 'El código tiene 6 números.'; return; }
+      btn.disabled = true; btn.textContent = 'Entrando…';
+      var j;
+      try { j = await api('/api/login', { method: 'POST', auth: false, body: { email: email, code: code } }); }
+      catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
+      btn.disabled = false; btn.textContent = 'Entrar';
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; return; }
+      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer });
+      primeProgress(j.student.name, j.student.email);
+      location.hash = ''; location.reload();
+    };
+    btn.onclick = go;
+    g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); });
+    g.querySelector('#egInst').onclick = instructorForm;
+  }
+
+  async function instructorForm() {
+    var g = openGate('<p><b>Acceso de instructor (Oficina)</b></p><p class="egmut" id="egLoad">Revisando…</p><div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver</button></div>');
+    g.querySelector('#egBack').onclick = newStudentForm;
+    var st = null;
+    try { st = await api('/api/instructor/status', { auth: false }); } catch (e) { g.querySelector('#egLoad').textContent = netErr(e); return; }
+    var first = !(st && st.configured);
+    g = openGate('<p><b>Acceso de instructor (Oficina)</b></p>' +
+      (first ? '<p>Primera vez: <b>crea tu PIN privado de instructor</b> (4 a 6 números). Queda guardado de forma segura en la nube, así puedes entrar desde tu iPhone o tu computadora.</p>' : '<p>Escribe tu PIN privado de instructor.</p>') +
+      '<label for="egIPin">' + (first ? 'Nuevo PIN de instructor' : 'PIN de instructor') + '</label><input id="egIPin" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="' + (first ? 'new-password' : 'current-password') + '" placeholder="••••">' +
+      (first ? '<label for="egIPin2">Repite el PIN</label><input id="egIPin2" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••">' : '') +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">' + (first ? 'Crear PIN y entrar a la Oficina' : 'Entrar a la Oficina') + '</button>' +
-      '<div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver a alumno</button>' + (first ? '' : '<button class="lnk" id="egForgot" type="button">Olvidé mi PIN</button>') + '</div>');
-    var err = function (t) { g.querySelector('#egErr').textContent = t || ''; };
+      '<div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver</button></div>');
+    var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     var go = async function () {
       var pin = String(g.querySelector('#egIPin').value || '').trim();
-      if (!/^\d{4,6}$/.test(pin)) return err('El PIN debe tener de 4 a 6 números.');
-      var h = await sha256('eae-instructor:' + pin);
-      if (first) {
-        var p2 = String(g.querySelector('#egIPin2').value || '').trim();
-        if (p2 !== pin) return err('Los dos PIN no son iguales.');
-        try { localStorage.setItem(K.inst, h); } catch (e) { return err('Este navegador no deja guardar el PIN.'); }
-      } else {
-        var fails = lsGet(K.fails, { n: 0, until: 0 }) || { n: 0, until: 0 };
-        if (fails.until && Date.now() < fails.until) return err('Demasiados intentos. Espera un minuto.');
-        if (h !== saved) { fails.n = (fails.n || 0) + 1; if (fails.n >= 5) { fails = { n: 0, until: Date.now() + 60000 }; } lsSet(K.fails, fails); return err('PIN incorrecto.'); }
-        lsSet(K.fails, { n: 0, until: 0 });
-      }
-      closeGate(); setSession({ role: 'instructor', email: '', uid: 'instructor' });
-      if (!location.hash || location.hash === '#inicio') location.hash = '#panel';
+      errEl.textContent = '';
+      if (!/^\d{4,6}$/.test(pin)) { errEl.textContent = 'El PIN debe tener de 4 a 6 números.'; return; }
+      if (first) { var p2 = String(g.querySelector('#egIPin2').value || '').trim(); if (p2 !== pin) { errEl.textContent = 'Los dos PIN no son iguales.'; return; } }
+      btn.disabled = true;
+      var j;
+      try { j = await api(first ? '/api/instructor/setup' : '/api/instructor/login', { method: 'POST', auth: false, body: { pin: pin } }); }
+      catch (e) { btn.disabled = false; errEl.textContent = netErr(e); return; }
+      btn.disabled = false;
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'not_configured') setTimeout(instructorForm, 1200); return; }
+      saveSession({ role: 'instructor', token: j.token, uid: 'instructor', email: '' });
+      location.hash = '#panel'; location.reload();
     };
-    g.querySelector('#egGo').onclick = go;
+    btn.onclick = go;
     g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); });
-    g.querySelector('#egBack').onclick = studentForm;
-    var f = g.querySelector('#egForgot'); if (f) f.onclick = function () {
-      if (confirm('Para crear un PIN nuevo se borra el PIN de instructor guardado en este navegador. ¿Continuar?')) { try { localStorage.removeItem(K.inst); } catch (e) {} instructorForm(); }
-    };
+    g.querySelector('#egBack').onclick = newStudentForm;
     setTimeout(function () { try { g.querySelector('#egIPin').focus({ preventScroll: true }); } catch (e) {} }, 50);
   }
 
-  function startGate() {
-    var s = lsGet(K.sess, null);
-    if (s && (s.role === 'instructor' || (s.role === 'student' && s.email && s.uid))) {
-      if (s.role === 'student') {
-        var list = allowList();
-        if (list.length && list.indexOf(norm(s.email)) < 0) { try { localStorage.removeItem(K.sess); } catch (e) {} studentForm(); return; }
-      }
-      session = s; addSalir(); return;
+  function boot() {
+    if (session) {
+      // Comprueba que la sesión siga siendo válida (alumno desactivado = cerrar sesión).
+      addSalir();
+      api('/api/me').then(function (j) {
+        if (j.__status === 401) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.reload(); }
+      }).catch(function () {});
+      releaseSession();
+      if (session.role === 'instructor') { refreshStudents(); startOfficeEnhancer(); }
+      return;
     }
-    studentForm();
+    releaseSession();
+    newStudentForm();
   }
-  if (document.body) startGate(); else document.addEventListener('DOMContentLoaded', startGate);
+  if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+
+  /* ======================= Oficina: teléfono, recomendación y activar/desactivar ======================= */
+  var STUDENTS = null;
+  function refreshStudents() {
+    if (!session || session.role !== 'instructor') return Promise.resolve();
+    return api('/api/instructor/students').then(function (j) { if (j.ok) { STUDENTS = j.students || []; decorateOffice(); } }).catch(function () {});
+  }
+  function decorateOffice() {
+    if (!STUDENTS) return;
+    var cards = document.querySelectorAll('#team details.tm');
+    cards.forEach(function (d) {
+      var uid = d.getAttribute('data-uid');
+      var st = STUDENTS.find(function (s) { return s.uid === uid; });
+      var box = d.querySelector('.eaeStuBox');
+      if (!st) { if (box) box.remove(); return; }
+      if (!box) { box = document.createElement('div'); box.className = 'eaeStuBox'; var f = d.querySelector('.ficha'); if (f) f.parentNode.insertBefore(box, f); else d.appendChild(box); }
+      var html = '<div>📞 Teléfono: <b>' + esc(st.phone || '—') + '</b> · 🤝 Recomendado por / cómo nos conoció: <b>' + esc(st.referrer || '—') + '</b></div>' +
+        '<div class="row"><span>Acceso: ' + (st.active ? '<span class="on">Activo</span>' : '<span class="off">Desactivado</span>') + '</span>' +
+        '<button type="button" data-eae-active="' + esc(st.email) + '" data-to="' + (st.active ? '0' : '1') + '">' + (st.active ? '🚫 Desactivar acceso' : '✅ Reactivar acceso') + '</button><span class="egmut" data-eae-st></span></div>';
+      if (box.innerHTML !== html && !box.contains(document.activeElement)) box.innerHTML = html;
+    });
+  }
+  function startOfficeEnhancer() {
+    injectCss();
+    document.addEventListener('click', async function (e) {
+      var b = e.target.closest && e.target.closest('[data-eae-active]'); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var email = b.getAttribute('data-eae-active'), to = b.getAttribute('data-to') === '1';
+      if (!to && !confirm('¿Desactivar el acceso de ' + email + '? No podrá entrar hasta que lo reactives.')) return;
+      b.disabled = true;
+      try { var j = await api('/api/instructor/student-active', { method: 'POST', body: { email: email, active: to ? 1 : 0 } }); if (!j.ok) alert(j.error || 'No se pudo cambiar el acceso.'); }
+      catch (x) { alert(netErr(x)); }
+      await refreshStudents(); await fetchDoc('acceso/lista');
+    }, true);
+    var team = document.getElementById('team');
+    if (team && window.MutationObserver) new MutationObserver(function () { decorateOffice(); }).observe(team, { childList: true, subtree: false });
+    document.addEventListener('toggle', function () { decorateOffice(); }, true);
+    setTimeout(refreshStudents, 2500);
+  }
 
   /* ======================= Usuario ======================= */
+  function waitSession() { return session ? Promise.resolve(session) : new Promise(function (r) { sessionWaiters.push(r); }); }
   var USER = {
     id: async function () { var s = await waitSession(); return s.uid; },
     isOwner: async function () { var s = await waitSession(); return s.role === 'instructor'; },
-    me: async function () { var s = await waitSession(); return { email: s.email || '', name: '' }; },
+    me: async function () { var s = await waitSession(); return { email: s.email || '', name: s.name || '' }; },
     profiles: async function (ids) {
-      var out = {}, all = dbAll(), prog = all.progress || {}, sol = all.solicitudes || {};
+      var out = {}, c = getCache(), prog = c.progress || {}, sol = c.solicitudes || {};
       (ids || []).forEach(function (id) { var p = prog[id] || {}, q = sol[id] || {}; out[id] = { name: p.alias || q.name || '', email: p.email || q.email || '' }; });
       return out;
     }
@@ -234,10 +390,7 @@
 
   /* ======================= Correos (desactivados) ======================= */
   var MCP = {
-    callTool: async function () {
-      var e = new Error('En esta versión de prueba no se envían correos automáticos. Usa WhatsApp o la descarga directa.');
-      e.code = 'tool_error'; throw e;
-    },
+    callTool: async function () { var e = new Error('En esta versión no se envían correos automáticos. Usa WhatsApp o la descarga directa.'); e.code = 'tool_error'; throw e; },
     listTools: async function () { return []; }
   };
 
@@ -247,13 +400,16 @@
 
   async function remoteSample(msgs, opts) {
     var tools = (opts && opts.tools) || [];
-    var history = msgs.map(function (m) { return { role: m.role === 'assistant' ? 'assistant' : 'user', content: textOf(m.content) }; });
+    var history = msgs.map(function (m) {
+      var o = { role: m.role === 'assistant' ? 'assistant' : m.role === 'tool' ? 'tool' : 'user', content: textOf(m.content) };
+      if (m.tool_calls) o.tool_calls = m.tool_calls;
+      if (m.tool_call_id) o.tool_call_id = m.tool_call_id;
+      return o;
+    });
     var defs = tools.map(function (t) { return { name: t.name, description: t.description, inputSchema: t.inputSchema }; });
     for (var step = 0; step < 4; step++) {
-      var res = await fetch(LINA_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history, tools: defs }) });
-      if (!res.ok) { var er = new Error('Lina no respondió (' + res.status + ')'); er.code = res.status === 429 ? 'rate_limited' : 'server_error'; throw er; }
-      var j = await res.json();
-      if (j.error) { var e2 = new Error(String(j.error)); e2.code = j.code || 'server_error'; throw e2; }
+      var j = await api('/api/lina', { method: 'POST', body: { messages: history, tools: defs } });
+      if (!j.ok) { var er = new Error(j.error || 'Lina no respondió'); er.code = j.code === 'rate_limited' || j.__status === 429 ? 'rate_limited' : 'server_error'; throw er; }
       if (Array.isArray(j.tool_calls) && j.tool_calls.length) {
         history.push({ role: 'assistant', content: j.text || '', tool_calls: j.tool_calls });
         for (var i = 0; i < j.tool_calls.length; i++) {
@@ -264,7 +420,7 @@
         }
         continue;
       }
-      var txt = String(j.text || '').trim(); emit(opts, txt); return { text: txt };
+      var txt = String(j.text || '').trim(); emit(opts, txt); return { text: txt, model: j.model };
     }
     return { text: '' };
   }
@@ -278,15 +434,16 @@
     if (r.length) {
       var top = r[0], body = String(top.texto).replace(/\s+/g, ' ').trim();
       if (body.length > 420) body = body.slice(0, 420).replace(/\s+\S*$/, '') + '…';
-      ans = (top.titulo ? 'En el curso, «' + top.titulo + '»: ' : 'Esto encontré en el curso: ') + body + '\n\n(Modo de prueba: Lina todavía no está conectada a la inteligencia artificial; te muestro lo que dice el curso.)';
+      ans = (top.titulo ? 'En el curso, «' + top.titulo + '»: ' : 'Esto encontré en el curso: ') + body + '\n\n(No pude conectarme con la inteligencia de Lina ahora; te muestro lo que dice el curso.)';
     } else {
-      ans = 'En esta versión de prueba Lina todavía no está conectada a la inteligencia artificial, y no encontré eso en el curso. Prueba con otras palabras, o pregúntale a Jesús por WhatsApp.';
+      ans = 'No pude conectarme con la inteligencia de Lina ahora, y no encontré eso en el curso. Revisa tu internet e intenta otra vez.';
     }
-    emit(opts, ans); return { text: ans };
+    emit(opts, ans); return { text: ans, local: true };
   }
 
   async function SAMPLE(msgs, opts) {
-    if (LINA_ENDPOINT) { try { return await remoteSample(msgs, opts); } catch (e) { if (e && e.code === 'rate_limited') throw e; console.warn('Lina remota falló, uso modo local', e); } }
+    try { return await remoteSample(msgs, opts); }
+    catch (e) { if (e && e.code === 'rate_limited') throw e; console.warn('Lina en la nube falló, uso el curso', e); }
     return localSample(msgs, opts);
   }
 
@@ -299,11 +456,11 @@
         case 'downloads': return DOWNLOADS;
         case 'mcp': return MCP;
         case 'sample': return SAMPLE;
-        case 'tts': return null;       // usa speechSynthesis del navegador
-        case 'dictation': return null; // usa SpeechRecognition del navegador
+        case 'tts': return null;
+        case 'dictation': return null;
         default: return null;
       }
     },
-    __bridge: { version: 1, linaMode: LINA_ENDPOINT ? 'remoto' : 'local', db: DB }
+    __bridge: { version: 2, api: API, db: DB, session: function () { return session ? { role: session.role, uid: session.uid, email: session.email } : null; } }
   };
 })();
