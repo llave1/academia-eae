@@ -1587,6 +1587,27 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .pfcard .pfin{flex:1;min-width:150px}.pfcard b{display:block;font-size:1.05rem}.pfcard small{color:#cbd5e1}
 .pfcard .pfmini{margin-top:4px;font-size:20px;letter-spacing:2px}
 .pfcard button{min-height:38px;border-radius:999px;padding:6px 14px}
+
+/* === Perfil moderno === */
+#avz .avc{background:linear-gradient(180deg,#141b34 0%,#0b1020 100%)!important;border:1px solid rgba(250,204,21,.25)!important;padding-top:0!important;overflow-x:hidden}
+#avz .pfban{height:110px;margin:0 -18px -62px;background:radial-gradient(circle at 20% 30%,rgba(236,72,153,.75),transparent 55%),radial-gradient(circle at 80% 20%,rgba(59,130,246,.8),transparent 55%),radial-gradient(circle at 60% 90%,rgba(250,204,21,.6),transparent 60%),#1e1b4b;border-radius:0 0 28px 28px}
+#avz h3{position:absolute;left:18px;top:14px;margin:0;color:#fff;font-size:1.3rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#avz .avc{position:relative}
+#avz .avx{position:absolute!important;right:14px;top:12px;float:none!important;margin:0!important}
+#avz .avpv{position:relative;width:118px!important;height:118px!important;border-width:4px!important;background:#0f172a}
+#avz .avnm{font-size:1.25rem;margin-top:6px!important}
+#avz .avlv{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07)}
+#avz .pfsec{background:rgba(255,255,255,.045)!important;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.09)!important;border-radius:20px!important}
+#avz .pfsec h4{display:flex;align-items:center;justify-content:space-between;font-size:1rem;letter-spacing:.2px}
+#avz .pfsec h4 em{font-style:normal;font-size:.8rem;background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;padding:2px 10px;border-radius:999px;font-weight:800}
+#avz .pfsec label{text-transform:uppercase;font-size:.72rem!important;letter-spacing:.8px;color:#94a3b8!important}
+#avz .pfsec input,#avz .pfsec select{text-transform:none;font-size:1rem;border-radius:14px!important;background:rgba(15,23,42,.7)!important;transition:border-color .2s,box-shadow .2s}
+#avz .pfsec input:focus,#avz .pfsec select:focus{outline:0;border-color:#facc15!important;box-shadow:0 0 0 3px rgba(250,204,21,.2)}
+#avz .pfbd div{border-radius:16px!important}
+#avz .pfbd div.on{background:linear-gradient(160deg,rgba(250,204,21,.22),rgba(236,72,153,.12))!important;box-shadow:0 0 14px rgba(250,204,21,.25)}
+#avz .avg button{border-radius:50%!important;transition:transform .15s}
+#avz .avg button:active{transform:scale(.92)}
+#avz #avok{background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#0f172a!important;font-weight:800;border-radius:999px!important}
 </style>
 </head>
 <body>
@@ -6898,12 +6919,12 @@ function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d
   const prev=()=>sel?(sel.t==='img'?'<img src="'+sel.d+'" alt="">':'<span>'+sel.e+'</span>'):'<span>👤</span>';
   const lv=pfLevel(),bd=pfBadges(),got=bd.filter(x=>x[3]).length;
   d.innerHTML='<div class="avc"><button type="button" class="avx" id="avx">✕ Cerrar</button><h3>Mi perfil</h3>'+
-    '<div class="avpv av-'+lv[0]+'" id="avpv">'+prev()+'</div><div class="avnm" id="avnm"></div><div class="avlv" style="color:'+lv[2]+'">'+lv[1]+'</div>'+
-    '<div class="pfsec"><label>¿Cómo quieres que Lina te llame?<input id="pfap" maxlength="24" placeholder="Ej.: Carlitos, Jefa, Profe…"></label>'+
-    '<label>Tu frase o lema<input id="pffr" maxlength="60" placeholder="Ej.: Voy por mi licencia ⚡"></label>'+
-    '<label>Tu meta en el oficio<select id="pfme"><option value="">Elige tu meta…</option>'+PF_META.map(m=>'<option>'+m+'</option>').join('')+'</select></label></div>'+
-    '<div class="pfsec"><h4>Mis insignias · '+got+' de '+bd.length+'</h4><div class="pfbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'" title="'+x[2]+'"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div></div>'+
-    '<div class="pfsec"><h4>Mi foto o avatar</h4><button type="button" class="pri" id="avph">📷 Subir mi foto</button><input type="file" id="avfile" accept="image/*" hidden>'+
+    '<div class="pfban"></div><div class="avpv av-'+lv[0]+'" id="avpv">'+prev()+'</div><div class="avnm" id="avnm"></div><div class="avlv" style="color:'+lv[2]+'">'+lv[1]+'</div>'+
+    '<div class="pfsec"><h4>✏️ Mis datos</h4><label>Apodo<input id="pfap" maxlength="24" placeholder="Ej.: Carlitos, Jefa, Profe…"></label>'+
+    '<label>Frase<input id="pffr" maxlength="60" placeholder="Ej.: Voy por mi licencia ⚡"></label>'+
+    '<label>Meta<select id="pfme"><option value="">Elige tu meta…</option>'+PF_META.map(m=>'<option>'+m+'</option>').join('')+'</select></label></div>'+
+    '<div class="pfsec"><h4>🏅 Insignias <em>'+got+'/'+bd.length+'</em></h4>'+'<div style="display:none">'+'</div><div class="pfbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'" title="'+x[2]+'"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div></div>'+
+    '<div class="pfsec"><h4>📸 Foto o avatar</h4><button type="button" class="pri" id="avph">📷 Subir mi foto</button><input type="file" id="avfile" accept="image/*" hidden>'+
     '<p class="avor">o elige tu avatar</p>'+AVG.map(([t,a],gi)=>'<div class="avg"><small>'+t+'</small><div>'+a.map((o,k)=>'<button type="button" data-a="'+gi+'-'+k+'" aria-label="Avatar"><img src="'+avMake(o)+'" alt="" loading="lazy"></button>').join('')+'</div></div>').join('')+'</div>'+
     '<div class="avrow"><button type="button" id="avskip">'+(P.av?'Quitar foto':'Ahora no')+'</button><button type="button" class="pri" id="avok">Guardar</button></div></div>';
   document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard()}catch(e){}d.remove();if(next)setTimeout(next,200)};
