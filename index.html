@@ -1309,6 +1309,12 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .exbr{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;margin:5px 0;font-weight:700;font-size:14px}
 .exbr .lvl{background:var(--line);margin:0}.exbr b{text-align:right}
 .rfex{border-color:#facc15!important}
+/* GB-195 portada mas grande en celular */
+@media (max-width:560px){
+  #v-inicio .band.dark{padding-top:12px;padding-bottom:14px}
+  .cover #heroart[src*="portada-eae"]{width:calc(100% + 18px);max-width:none;margin-left:-9px;margin-right:-9px;height:196px;aspect-ratio:auto;object-fit:cover;object-position:center 48%;border-radius:16px}
+}
+
 </style>
 </head>
 <body>
