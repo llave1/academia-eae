@@ -31,6 +31,20 @@ export default {
     } catch (e) { return out({ ok: false, code: 'auth_error', error: String(e && e.message || e) }, 502); }
 
     if (!env.AI) return out({ ok: false, code: 'no_ai', error: 'Falta el binding AI' }, 503);
+
+    // Voz de Lina: convierte el texto en audio MP3 (MeloTTS en español)
+    if (new URL(req.url).pathname === '/tts') {
+      let t = ''; try { t = String((await req.json()).text || ''); } catch (e) {}
+      t = t.replace(/https?:\S+/g, '').replace(/[*#_]/g, '').trim().slice(0, 1200);
+      if (!t) return out({ ok: false, code: 'bad_request' }, 400);
+      try {
+        const r = await env.AI.run('@cf/myshell-ai/melotts', { prompt: t, lang: 'es' });
+        const b64 = r && (r.audio || r.result && r.result.audio);
+        if (!b64) return out({ ok: false, code: 'tts_empty' }, 502);
+        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
+      } catch (e) { return out({ ok: false, code: 'rate_limited', error: String(e && e.message || e).slice(0, 200) }, 429); }
+    }
     let b; try { b = await req.json(); } catch (e) { return out({ ok: false, code: 'bad_request' }, 400); }
 
     // 2) Mensajes al formato de Workers AI

@@ -474,6 +474,28 @@
     return localSample(msgs, opts);
   }
 
+  /* Voz de Lina: audio MP3 generado en lina-ia (/tts). Si falla, la app usa la voz del navegador. */
+  var ttsEl = null, ttsStop = null;
+  var TTS = {
+    speak: function (text, o) {
+      return new Promise(function (res, rej) {
+        var h = { 'Content-Type': 'application/json' };
+        if (session && session.token) h.Authorization = 'Bearer ' + session.token;
+        var stopped = false; ttsStop = function () { stopped = true; try { if (ttsEl) ttsEl.pause(); } catch (e) {} var er = new Error('stop'); er.code = 'viewer_stopped'; rej(er); };
+        fetch(LINA_IA + 'tts', { method: 'POST', headers: h, body: JSON.stringify({ text: String(text || '') }) })
+          .then(function (r) { if (!r.ok) throw new Error('tts ' + r.status); return r.blob(); })
+          .then(function (b) {
+            if (stopped) return;
+            if (!b || b.size < 500) throw new Error('tts vacío');
+            var a = new Audio(URL.createObjectURL(b)); ttsEl = a;
+            a.onended = function () { res(); }; a.onerror = function () { rej(new Error('audio')); };
+            var p = a.play(); if (p && p.catch) p.catch(rej);
+          }).catch(function (e) { if (!stopped) rej(e); });
+      });
+    },
+    stop: function () { if (ttsStop) ttsStop(); }
+  };
+
   /* ======================= window.claude ======================= */
   window.claude = {
     use: async function (name) {
@@ -483,7 +505,7 @@
         case 'downloads': return DOWNLOADS;
         case 'mcp': return MCP;
         case 'sample': return SAMPLE;
-        case 'tts': return null;
+        case 'tts': return TTS;
         case 'dictation': return null;
         default: return null;
       }
