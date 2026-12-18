@@ -1608,6 +1608,16 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 #avz .avg button{border-radius:50%!important;transition:transform .15s}
 #avz .avg button:active{transform:scale(.92)}
 #avz #avok{background:linear-gradient(135deg,#fde047,#f59e0b)!important;color:#0f172a!important;font-weight:800;border-radius:999px!important}
+
+/* === 🎤 escuchando: brillo amarillo que sigue la voz === */
+#linabox #lnmic.rec{background:radial-gradient(circle at 35% 30%,#fff7c2,#fde047 45%,#facc15 70%,#eab308)!important;color:#0f172a!important;border:0!important;
+  animation:lnHearIdle 1.4s ease-in-out infinite!important;transform:scale(calc(1 + var(--lv,0)*.14));transition:transform .09s linear,box-shadow .09s linear;
+  box-shadow:0 0 0 calc(6px + var(--lv,0)*16px) rgba(250,204,21,calc(.28 + var(--lv,0)*.3)),0 0 calc(26px + var(--lv,0)*50px) rgba(250,204,21,calc(.6 + var(--lv,0)*.4)),0 0 calc(60px + var(--lv,0)*60px) rgba(253,224,71,.35)!important}
+#linabox #lnmic.rec.hear{animation:lnHearBlink .35s ease-in-out infinite alternate!important}
+@keyframes lnHearIdle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@keyframes lnHearBlink{from{filter:brightness(1)}to{filter:brightness(1.45) saturate(1.2)}}
+#linabox .lnav-wrap{transition:box-shadow .1s linear}
+#linabox:has(#lnmic.rec) .lnav-wrap{box-shadow:0 0 0 calc(3px + var(--lv,0)*10px) rgba(250,204,21,.45),0 0 calc(20px + var(--lv,0)*40px) rgba(250,204,21,.55)}
 </style>
 </head>
 <body>
@@ -6654,21 +6664,23 @@ function lnWavRms(chunks){let s=0,n=0;chunks.forEach(c=>{for(let i=0;i<c.length;
 
 function lnRecUI(on){const m=$('#lnmic');if(!m)return;m.classList.toggle('rec',!!on);m.textContent=on?'⏹️':'🎤';m.setAttribute('aria-label',on?'Detener y enviar tu audio':'Hablar con Lina')}
 
-/* Detección de silencio: al dejar de hablar ~1,3 s, envía solo. Si el AudioContext no corre, queda el ⏹️ manual. */
+/* Detección de silencio: al dejar de hablar 7 s, envía solo. El brillo amarillo del 🎤 sigue el volumen de la voz. Si el AudioContext no corre, queda el ⏹️ manual. */
 function lnAutoStop(state,stream){if(!stream)return;let ctx=null;try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC()}catch(e){ctx=lnUnlockAC()}if(!ctx)return;try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}
   let src,an;try{src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an)}catch(e){return}
   const buf=new Uint8Array(an.fftSize);const t0=Date.now();let noise=0,n=0,spoke=false,lastV=t0,anyNZ=false;
-  const end=()=>{clearInterval(state.vadIv);try{src.disconnect()}catch(e){}if(ctx!==LN_AC){try{ctx.close()}catch(e){}}};
+  const mic=$('#lnmic'),bx=$('#linabox');const end=()=>{clearInterval(state.vadIv);try{mic.style.removeProperty('--lv');bx.style.removeProperty('--lv');mic.classList.remove('hear')}catch(e){}try{src.disconnect()}catch(e){}if(ctx!==LN_AC){try{ctx.close()}catch(e){}}};
   state.vadIv=setInterval(()=>{if(LINA.vad!==state){end();return}
     if(ctx.state!=='running'){try{ctx.resume()}catch(e){}return}
     an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;q+=v*v}const r=Math.sqrt(q/buf.length);if(r>0)anyNZ=true;
     const el=Date.now()-t0;if(el<350){noise+=r;n++;return}
     const thr=Math.max(0.02,(n?noise/n:0.01)*2.2);
+    const lv=Math.min(1,Math.max(0,(r-thr*.6)/(thr*4)));try{mic.style.setProperty('--lv',lv.toFixed(2));bx.style.setProperty('--lv',lv.toFixed(2));mic.classList.toggle('hear',r>thr)}catch(e){}
     if(r>thr){spoke=true;lastV=Date.now()}
-    if(spoke&&Date.now()-lastV>1300&&el>1000){end();lnStopVAD(false)}
-    else if(!spoke&&anyNZ&&el>10000){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
-function lnRecTick(state){const s=Math.floor((Date.now()-state.started)/1000);const txt='🔴 Grabando audio… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · toca ⏹️ para enviar';
-  const st=$('#lnst');if(st)st.textContent=txt;state.tickTxt=txt}
+    const sil=Date.now()-lastV;if(spoke&&sil>2000&&sil<7000){const st=$('#lnst');if(st)st.textContent='🟡 Te escucho… envío en '+Math.ceil((7000-sil)/1000)+' s (o toca ⏹️)'}
+    if(spoke&&sil>7000&&el>1000){end();lnStopVAD(false)}
+    else if(!spoke&&anyNZ&&el>15000){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
+function lnRecTick(state){const s=Math.floor((Date.now()-state.started)/1000);const txt='🟡 Te escucho… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · habla tranquilo';
+  const st=$('#lnst');if(st&&!/envío en/.test(st.textContent))st.textContent=txt;state.tickTxt=txt}
 
 function lnStopVAD(cancel){const v=LINA.vad;if(!v)return;v.cancel=!!cancel;
   if(v.kind==='wav'){lnFinishWav(v);return}
