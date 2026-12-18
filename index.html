@@ -3959,30 +3959,38 @@ function certSVG(name,info,score){const ph=info&&info.ph!=null?+info.ph||0:((P.p
   // microtexto
   const mt='EL APRENDIZ ELÉCTRICO ACADEMY • CERTIFICATE OF COMPLETION • ';const micro=(y)=>`<text x="74" y="${y}" textLength="952" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" font-size="6" fill="#7a5c0e" opacity=".85">${mt.repeat(8)}</text>`;
   // sello
-  // sello oficial v7: sello dorado vectorial (nítido en pantalla, JPG y PDF)
-  const seal=(()=>{let pts='';for(let k=0;k<48;k++){const a=k*Math.PI/24-Math.PI/2,r=k%2?50.5:55;pts+=(r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)+' '}
-    return `<g transform="translate(550 683)">
+  // sello oficial v8: sello dorado con relieve (vectorial, nítido en pantalla, JPG y PDF)
+  const seal=(()=>{let pts='';for(let k=0;k<60;k++){const a=k*Math.PI/30-Math.PI/2,r=k%2?52:57;pts+=(r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2)+' '}
+    const eng=(t,extra)=>`<g transform="translate(0 .8)" opacity=".75">${t.replace(/FILL/g,'#fff4c8')}</g><g ${extra||''}>${t.replace(/FILL/g,'#4a3405')}</g>`;
+    return `<g transform="translate(550 680)">
     <defs>
-      <radialGradient id="sg7a" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".38" stop-color="#f1cf68"/><stop offset=".72" stop-color="#c79a2c"/><stop offset="1" stop-color="#8a6512"/></radialGradient>
-      <linearGradient id="sg7b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a1"/><stop offset=".5" stop-color="#c9982a"/><stop offset="1" stop-color="#f3d27a"/></linearGradient>
-      <radialGradient id="sg7n" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#1d3a6e"/><stop offset="1" stop-color="#0a1730"/></radialGradient>
-      <path id="sg7t" d="M-38.5 0a38.5 38.5 0 1 1 77 0"/><path id="sg7u" d="M-38.5 0a38.5 38.5 0 0 0 77 0"/>
-      <filter id="sg7s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.2" stdDeviation="2" flood-color="#3b2a05" flood-opacity=".35"/></filter>
+      <radialGradient id="sg8a" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#fff8d8"/><stop offset=".25" stop-color="#f6da7e"/><stop offset=".6" stop-color="#d1a23a"/><stop offset=".85" stop-color="#a87a1c"/><stop offset="1" stop-color="#7c5810"/></radialGradient>
+      <linearGradient id="sg8b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0bd"/><stop offset=".45" stop-color="#d9ad45"/><stop offset="1" stop-color="#8f6614"/></linearGradient>
+      <linearGradient id="sg8c" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fdf0bd"/><stop offset=".5" stop-color="#d9ad45"/><stop offset="1" stop-color="#8f6614"/></linearGradient>
+      <radialGradient id="sg8n" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#28508f"/><stop offset=".6" stop-color="#132b57"/><stop offset="1" stop-color="#081530"/></radialGradient>
+      <linearGradient id="sg8r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a1f47"/><stop offset=".45" stop-color="#1e3f7a"/><stop offset=".55" stop-color="#1a376b"/><stop offset="1" stop-color="#081a3d"/></linearGradient>
+      <path id="sg8t" d="M-40 0a40 40 0 1 1 80 0"/><path id="sg8u" d="M-40 0a40 40 0 0 0 80 0"/>
+      <filter id="sg8e" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant="1.1" specularExponent="22" lighting-color="#fff7da" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/><feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".6" k4="0"/></filter>
+      <filter id="sg8s" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="1.2" dy="3" stdDeviation="2.6" flood-color="#2b1d02" flood-opacity=".45"/></filter>
+      <filter id="sg8i" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feOffset dx="1.2" dy="2" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="in"/><feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="in" operator="in" result="sh"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge></filter>
     </defs>
-    <g filter="url(#sg7s)">
-      <path d="M-24 34 L-38 80 L-28 74 L-19 84 L-7 40 Z" fill="#0f2a5c" stroke="#c9982a" stroke-width="1.4"/>
-      <path d="M24 34 L38 80 L28 74 L19 84 L7 40 Z" fill="#0f2a5c" stroke="#c9982a" stroke-width="1.4"/>
-      <polygon points="${pts}" fill="url(#sg7a)" stroke="#8a6512" stroke-width=".7"/>
+    <g filter="url(#sg8s)">
+      <path d="M-25 36 L-39 82 L-29 76 L-20 86 L-8 42 Z" fill="url(#sg8r)" stroke="#b8892a" stroke-width="1.2"/>
+      <path d="M25 36 L39 82 L29 76 L20 86 L8 42 Z" fill="url(#sg8r)" stroke="#b8892a" stroke-width="1.2"/>
+      <path d="M-25 36 L-31 56" stroke="#3b5c9a" stroke-width="1" opacity=".7"/><path d="M25 36 L31 56" stroke="#3b5c9a" stroke-width="1" opacity=".7"/>
+      <polygon points="${pts}" fill="url(#sg8a)" filter="url(#sg8e)"/>
     </g>
-    <circle r="46" fill="url(#sg7b)" stroke="#8a6512" stroke-width=".8"/>
-    <circle r="44" fill="none" stroke="#fff3c4" stroke-width=".6" opacity=".9"/>
-    <circle r="31.5" fill="url(#sg7n)" stroke="#8a6512" stroke-width="1.2"/>
-    <circle r="29" fill="none" stroke="#e8c463" stroke-width=".7" stroke-dasharray="1.6 1.4"/>
-    <text font-family="CertCinzel,Georgia,serif" font-size="6.4" font-weight="700" letter-spacing="1.1" fill="#4a3608"><textPath href="#sg7t" startOffset="50%" text-anchor="middle">EL APRENDIZ ELÉCTRICO</textPath></text>
-    <text font-family="CertCinzel,Georgia,serif" font-size="6" font-weight="700" letter-spacing="1.3" fill="#4a3608" dy="6"><textPath href="#sg7u" startOffset="50%" text-anchor="middle">★ OFFICIAL CREDENTIAL ★</textPath></text>
-    <path d="M3 -24 -9 -6h8l-3 11 11-15h-8z" fill="#facc15" stroke="#8a6512" stroke-width=".6"/>
-    <text y="15" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-size="12.5" font-weight="700" letter-spacing="1.5" fill="#f3d27a">EAE</text>
-    <text y="23.5" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-size="4.6" letter-spacing="1.2" fill="#e8c463">EST. 2026</text>
+    <circle r="49" fill="url(#sg8b)"/><circle r="47" fill="url(#sg8c)"/>
+    <circle r="46.2" fill="url(#sg8a)" filter="url(#sg8e)"/>
+    <circle r="46.2" fill="none" stroke="#8a6512" stroke-width=".5"/>
+    ${eng(`<text font-family="CertCinzel,Georgia,serif" font-size="6.6" font-weight="700" letter-spacing="1.2" fill="FILL"><textPath href="#sg8t" startOffset="50%" text-anchor="middle">EL APRENDIZ ELÉCTRICO</textPath></text><text font-family="CertCinzel,Georgia,serif" font-size="6.2" font-weight="700" letter-spacing="1.4" fill="FILL" dy="6.4"><textPath href="#sg8u" startOffset="50%" text-anchor="middle">OFFICIAL CREDENTIAL</textPath></text><path d="M-43.5 2.2l1.6-3.4 1.6 3.4-1.6 1.4z M40.3 2.2l1.6-3.4 1.6 3.4-1.6 1.4z" fill="FILL"/>`)}
+    <circle r="33.5" fill="url(#sg8c)"/>
+    <circle r="31.5" fill="url(#sg8n)" filter="url(#sg8i)"/>
+    <circle r="28.6" fill="none" stroke="#e6c25e" stroke-width=".7" stroke-dasharray="1.5 1.3" opacity=".9"/>
+    <ellipse cx="-7" cy="-14" rx="18" ry="9" fill="#fff" opacity=".07"/>
+    <g filter="url(#sg8e)"><path d="M3.5 -25 -9.5 -5.5h8.2l-3.2 11.5 12-16h-8.4z" fill="url(#sg8b)" stroke="#7c5810" stroke-width=".5"/>
+    <text y="15.5" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-size="13" font-weight="700" letter-spacing="1.6" fill="url(#sg8b)">EAE</text></g>
+    <text y="24" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-size="4.6" letter-spacing="1.3" fill="#e6c25e">EST. 2026</text>
   </g>`})();
   const det=[['TOTAL HOURS',ph?`${ONLINE_HOURS+ph} hours`:`${ONLINE_HOURS} h + practical`],['MENTORED PRACTICAL',ph?`${ph} h · Passed`:info&&info.man?'Passed':'Pending'],['DATE COMPLETED',dt]];
   const detail=det.map((d,i)=>{const x=550+(i-(det.length-1)/2)*290;return`${i?`<path d="M${x-150} 560V604" stroke="#c9a227" stroke-width="1"/>`:''}<text x="${x}" y="574" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="2" fill="#8a6d1d">${d[0]}</text><text x="${x}" y="598" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#0f172a">${d[1]}</text>`}).join('');
@@ -4029,22 +4037,19 @@ function certSVG(name,info,score){const ph=info&&info.ph!=null?+info.ph||0:((P.p
   <text x="550" y="438" text-anchor="middle" font-family="CertScript,Georgia,serif" font-size="${nfs}" fill="#0f1b33"${nfit} filter="url(#raises)">${nm}</text>
   <g filter="url(#foil)">${orn(550,462,300)}</g>
   <text x="550" y="497" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-weight="500" font-size="20" fill="#3b4a63">has successfully completed the training program</text>
-  <text x="550" y="533" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-weight="600" font-size="23" letter-spacing="2.5" fill="#0f1b33" filter="url(#raises)">ELECTRICAL HELPER FUNDAMENTALS</text>
-  <text x="550" y="555" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-style="italic" font-weight="500" font-size="15" fill="#3d4a63">Safety · Tape Measure · Tools · Materials · Conduit Bending: 90°, Offsets, Saddles, Back-to-Back, Kick</text>
-  <text x="550" y="573" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-style="italic" font-weight="500" font-size="13.5" fill="#6b7891">${esc((info&&info.fmt)||'Online coursework + mentored hands-on practical')}</text>
+  <text x="550" y="540" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-weight="600" font-size="25" letter-spacing="2.5" fill="#0f1b33" filter="url(#raises)">ELECTRICAL HELPER FUNDAMENTALS</text>
   ${dcol}
   <g>${seal}</g>
   ${qrBlock(info.vu||'',96,634,122)}
   <text x="234" y="660" font-family="CertCinzel,Georgia,serif" font-weight="400" font-size="10" letter-spacing="3" fill="url(#gtext)">SCAN TO VERIFY</text>
   <text x="234" y="689" font-family="CertSerif,Georgia,serif" font-weight="700" font-size="23" letter-spacing="2" fill="#0f1b33">${info.code}</text>
   
-  <text x="234" y="713" font-family="CertSerif,Georgia,serif" font-weight="500" font-size="14.5" fill="#55637a">Issued ${dt}</text><text x="234" y="733" font-family="CertSerif,Georgia,serif" font-weight="600" font-size="12.5" fill="#55637a">Verify at verify.elaprendizelectrico.com</text>
+  <text x="234" y="716" font-family="CertSerif,Georgia,serif" font-weight="600" font-size="12.5" fill="#55637a">Verify at verify.elaprendizelectrico.com</text>
   <g transform="translate(782 647) scale(.5)"><path d="${SIGN}" fill="none" stroke="#1e3a8a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
   <path d="M772 698H1002" stroke="#0f1b33" stroke-width="1.1"/>
   <text x="887" y="724" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-weight="700" font-size="22" fill="#0f1b33">Jesús Moreno</text>
   <text x="887" y="743" text-anchor="middle" font-family="CertCinzel,Georgia,serif" font-weight="400" font-size="9.5" letter-spacing="2.2" fill="url(#gtext)">LEAD INSTRUCTOR &amp; FOUNDER</text>
-  <text x="887" y="760" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-style="italic" font-weight="500" font-size="13.5" fill="#55637a">Electronically signed</text>
-  <text x="550" y="781" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-style="italic" font-weight="500" font-size="12" fill="#6b7689">Recognizes completion of an introductory training course. Not a state electrical license, an OSHA Outreach (10/30-hour) card, CEU credit or a trade certification.</text>`}
+  <text x="550" y="781" text-anchor="middle" font-family="CertSerif,Georgia,serif" font-style="italic" font-weight="500" font-size="12" fill="#6b7689">Introductory training course · Not a state electrical license or trade certification</text>`}
 
 function drawCert(){const info=myInfo();const name=P.alias||'';$('#certname').value=name;$('#certname').disabled=!!P.prac;$('#certname').title=P.prac?'Tu nombre quedó fijo. Si hay un error, pídele a Jesús Moreno que lo corrija.':'';if($('#certmail')&&document.activeElement!==$('#certmail'))$('#certmail').value=P.email||'';$('#cert').innerHTML=certSVG(name||'Escribe tu nombre arriba',info);const ok=!!P.prac&&!!P.done.examen;
   $('#certwrap').classList.toggle('locked',!ok);$('#certlock').hidden=ok;$('#certdl').disabled=!ok;$('#certpdf').disabled=!ok;$('#certvcopy').disabled=!ok;try{const li=$('#certli');if(li){li.hidden=!ok;if(ok)li.href=linkedinCertUrl(myInfo())}}catch(e){}$('#certintro').innerHTML=ok?`¡Felicidades! Aprobaste la parte en línea y tu prueba práctica. Este es tu certificado de <b>${ONLINE_HOURS+((P.prac&&+P.prac.hours)||0)} horas</b>, en inglés para que lo puedas presentar en Estados Unidos.`:!P.done.examen?`Tu certificado se activa en dos pasos: primero apruebas el <b>examen final</b> en línea y después la <b>prueba práctica real con asesoramiento</b> con Jesús Moreno.`:`¡Aprobaste la parte en línea! Te falta el último paso: la <b>prueba práctica real con asesoramiento</b> con Jesús Moreno.`;
