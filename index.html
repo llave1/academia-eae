@@ -1499,6 +1499,41 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 @keyframes lnTalkRing{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.0),0 0 18px rgba(250,204,21,.35)}50%{box-shadow:0 0 0 7px rgba(250,204,21,.28),0 0 30px rgba(250,204,21,.6)}}
 #linabox.ln-ios-talk.ln-st-talk .lnav-wrap{animation:lnTalkRing .9s ease-in-out infinite}
 #linabox.ln-ios-talk.ln-st-talk .lnav-wrap .lnvid.on{animation:lnTalkBob 1.25s ease-in-out infinite;transform-origin:50% 90%}
+
+/* === Lina v3: diseño moderno (vidrio oscuro, foto redonda, chips deslizables, micrófono grande) === */
+#linabox{background:radial-gradient(130% 55% at 50% 0%,#1d3b7a 0%,#0f1b33 48%,#091124 100%)!important;color:#e5ecfb!important;border:1px solid rgba(250,204,21,.16);border-bottom:0}
+@media (max-width:640px){#linabox{top:0!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border:0}}
+#linabox .lnhead{background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 16px 6px}
+#linabox .lnhead h3{color:#fff;letter-spacing:.5px}
+#linabox .lnctrls button{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;color:#fff!important;border-radius:14px!important;backdrop-filter:blur(8px)}
+#linabox .lnstage{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center;gap:8px!important;padding:2px 0 8px}
+#linabox .lnav-wrap{width:118px!important;height:118px!important;border-radius:50%!important;overflow:hidden;border:3px solid rgba(250,204,21,.75)!important;flex:0 0 auto}
+#linabox .lnav-wrap video,#linabox .lnav-wrap img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 18%!important}
+#linabox .lnlive{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+#linabox .lnlive small{font-size:.95rem;font-weight:700;color:#fde68a}
+#linabox .lnwave{background:transparent!important;border:0!important;height:26px;gap:4px!important}
+#linabox .lnwave span{width:4px!important;border-radius:4px!important}
+#linabox .lnacts{justify-content:center}
+#linabox #lnmsgs{background:transparent!important;padding:10px 14px 6px!important;border-top:1px solid rgba(255,255,255,.07)}
+#linabox #lnmsgs .lnm{max-width:84%;font-size:1rem;line-height:1.45;box-shadow:none!important}
+#linabox #lnmsgs .lnm.ai{position:relative;margin-left:36px!important;background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.11)!important;color:#eef3ff!important;border-radius:18px 18px 18px 6px!important;backdrop-filter:blur(10px)}
+#linabox #lnmsgs .lnm.ai::before{content:"";position:absolute;left:-36px;bottom:0;width:28px;height:28px;border-radius:50%;background:url(assets/lina/lina-poster.jpg) 50% 18%/cover;border:1.5px solid #facc15}
+#linabox #lnmsgs .lnm.me{background:linear-gradient(135deg,#fde047,#facc15 60%,#eab308)!important;color:#0f172a!important;border:0!important;border-radius:18px 18px 6px 18px!important;font-weight:600}
+#linabox #lnmsgs .lnm.ai.think{color:#bae6fd!important;font-style:italic}
+#linabox .lnsug{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;padding:4px 2px 8px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:4px -14px 0!important;padding-left:14px!important;padding-right:14px!important}
+#linabox .lnsug::-webkit-scrollbar{display:none}
+#linabox .lnsug button{flex:0 0 auto!important;white-space:nowrap!important;width:auto!important;background:rgba(250,204,21,.09)!important;border:1px solid rgba(250,204,21,.42)!important;color:#fde68a!important;border-radius:999px!important;padding:9px 14px!important;font-weight:700;font-size:.9rem}
+#linabox .lnsug button.lnsug-rep{background:linear-gradient(135deg,#facc15,#eab308)!important;color:#0f172a!important;border:0!important}
+#linabox .lnin{background:rgba(6,12,28,.82)!important;border-top:1px solid rgba(255,255,255,.08)!important;backdrop-filter:blur(14px);flex-wrap:wrap!important;align-items:center;gap:8px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))!important}
+#linabox #lnq{background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;flex:1 1 0!important;min-width:0}
+#linabox #lnq::placeholder{color:#94a3b8}
+#linabox #lnatt{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:50%!important}
+#linabox #lnsend{border-radius:50%!important}
+#linabox #lnmic{order:10;flex:0 0 66px!important;width:66px!important;height:66px!important;margin:4px calc(50% - 33px) 0!important;border-radius:50%!important;font-size:1.7rem!important;background:radial-gradient(circle at 35% 30%,#fde68a,#facc15 55%,#ca8a04)!important;color:#0f172a!important;border:0!important;box-shadow:0 0 0 6px rgba(250,204,21,.14),0 10px 26px rgba(250,204,21,.35)!important}
+#linabox.lnlisten #lnmic{background:radial-gradient(circle at 35% 30%,#86efac,#22c55e 60%,#15803d)!important;box-shadow:0 0 0 8px rgba(34,197,94,.18),0 0 30px rgba(34,197,94,.55)!important;animation:lnMicPulse 1.2s ease-in-out infinite}
+@keyframes lnMicPulse{50%{box-shadow:0 0 0 14px rgba(34,197,94,.08),0 0 38px rgba(34,197,94,.7)}}
+#linabox .lnkbh{background:rgba(250,204,21,.12)!important;color:#fde68a!important}
+#linabox .lnprev{background:rgba(255,255,255,.07)!important;color:#e5ecfb!important}
 </style>
 </head>
 <body>
@@ -2345,7 +2380,7 @@ function modIdx(id){return MODS.findIndex(m=>m[0]===id)}
 function stuLocked(id){const k=modIdx(id);return k>0&&!MODS.slice(0,k).every(m=>P.done[m[0]])}
 function unlocked(id){const k=modIdx(id);return k<=0||OWNER||MODS.slice(0,k).every(m=>P.done[m[0]])}
 function markDone(mod){if(!mod)return;if(!P.done[mod]&&!OWNER&&PG&&PG[mod]&&PG[mod].pages&&!allSeen(mod)){P.pend=P.pend||{};P.pend[mod]=1;const g=PG[mod],n=g.pages.length,f=n-seenOf(mod).filter(x=>x<n).length;ownToast(`¡Aprobado! Para terminar el módulo te ${f===1?'falta 1 lección':'faltan '+f+' lecciones'}. Tu aprobación queda guardada.`);return}
-  if(!P.done[mod]){P.done[mod]=true;P.doneAt=P.doneAt||{};P.doneAt[mod]=Date.now();setTimeout(()=>{try{confetti()}catch(e){}try{fanfare()}catch(e){}},300);if(mod==='examen')setTimeout(()=>{try{cnNag()}catch(e){}},5000);const k=modIdx(mod);const nx=MODS[k+1];
+  if(!P.done[mod]){P.done[mod]=true;P.doneAt=P.doneAt||{};P.doneAt[mod]=Date.now();try{const mm=MODS.find(x=>x[0]===mod);if(mm&&!OWNER)localStorage.setItem('eae_lncongr',mm[1])}catch(e){}setTimeout(()=>{try{confetti()}catch(e){}try{fanfare()}catch(e){}},300);if(mod==='examen')setTimeout(()=>{try{cnNag()}catch(e){}},5000);const k=modIdx(mod);const nx=MODS[k+1];
   if(!OWNER)setTimeout(()=>celebDlg(k),400)}}
 
 const MDCOL=['#38bdf8','#f87171','#facc15','#fb923c','#a78bfa','#f472b6','#4ade80','#22d3ee','#fde047'];
@@ -6322,6 +6357,12 @@ function lnProgressExtra(){try{const nmOf=k=>{const m=MODS.find(x=>x[0]===k);ret
   if(slow&&slow[1]>36e5)out.push('módulo donde más tiempo tardó: '+slow[0]+' (unos '+Math.max(1,Math.round(slow[1]/864e5))+' días)');
   if(st)out.push('lleva '+Math.max(1,Math.round((Date.now()-st)/864e5))+' días en el curso');
   const last=tl.length?tl[tl.length-1][1]:0;if(last&&Date.now()-last>5*864e5)out.push('no completa un módulo desde hace '+Math.round((Date.now()-last)/864e5)+' días (anímalo a retomar)');
+  try{const pl=P.plan;const todayM=Math.floor(((P.st||{})[dkey()]||0)/60);const stk=streak();const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    if(pl){const fin=pl.goal||finishDate(pl.mpd,pl.dpw);const late=pl.goal&&finishDate(pl.mpd,pl.dpw)>pl.goal+864e5;
+      out.push('PLAN DE ESTUDIO: '+pl.mpd+' min al día los '+(pl.days||[]).map(d=>DN[d]).join(', ')+'; hoy '+(planToday()?'le toca estudiar y lleva '+todayM+' de '+pl.mpd+' min':'no le toca, pero lleva '+todayM+' min')+'; termina el curso aprox. el '+new Date(fin).toLocaleDateString('es-US',{day:'numeric',month:'long'})+(pl.goal?(late?' (va ATRASADO para su fecha meta: anímalo con cariño a subir un poquito el ritmo)':' (va a tiempo para su fecha meta)'):''))}
+    else out.push('todavía no ha creado su plan de estudio (puedes sugerirle con cariño crearlo en Inicio, «Crear mi plan»)');
+    if(stk>=2)out.push('racha: '+stk+' días seguidos estudiando (¡felicítalo!)')}catch(e){}
+  if(LINA.rep&&(P.err||[]).length){out.push('MODO REPASO ACTIVO: el alumno pidió repasar sus fallos contigo. Hazle UNA pregunta a la vez de esta lista (con sus opciones si las tiene), espera su respuesta, corrígelo con ternura o felicítalo con alegría, y pasa a la siguiente. Al terminar la lista, felicítalo y dile que vuelva a intentar el quiz. Lista: '+P.err.slice(0,6).map((x,i)=>(i+1)+') '+String(x.q).replace(/<[^>]+>/g,'').slice(0,160)+((x.o&&x.o.length)?' [opciones: '+x.o.map(o=>String(o).replace(/<[^>]+>/g,'')).join(' | ')+']':'')+(x.e?' [explicación: '+String(x.e).replace(/<[^>]+>/g,'').slice(0,160)+']':'')).join(' '))}
   return out.length?' '+out.join('; ')+'.':''}catch(e){return ''}}
 var LNATT=null;
 function lnAttClear(){LNATT=null;const pv=$('#lnprev');if(pv)pv.hidden=true;const b=$('#lnatt');if(b)b.classList.remove('has');const f=$('#lnfile');if(f)f.value=''}
@@ -6438,14 +6479,18 @@ function lnSS(t,f){try{const ss=speechSynthesis;let started=false,tries=0,fin=fa
   setTimeout(end,Math.max(6000,t.length*95)+2500)}catch(e){f()}}
 
 function lnAdd(cls,txt){const d=document.createElement('div');d.className='lnm '+cls;d.textContent=txt;$('#lnmsgs').appendChild(d);$('#lnmsgs').scrollTop=1e9;return d}
-function lnSug(){const box=document.createElement('div');box.className='lnsug';['¿Qué es un stub?','¿Cuánto descuento con tubo de 3/4?','¿Qué EPP debo usar?','¿Cada cuántos pies se soporta el EMT?','📝 Quiz rápido'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{box.remove();lnAsk(q==='📝 Quiz rápido'?'Hazme un quiz rápido':q)};box.appendChild(b)});$('#lnmsgs').appendChild(box)}
+function lnSug(){const box=document.createElement('div');box.className='lnsug';const ne=(P.err||[]).length;if(ne){const r=document.createElement('button');r.type='button';r.className='lnsug-rep';r.textContent='🔁 Repasa mis fallos conmigo ('+ne+')';r.onclick=()=>{box.remove();LINA.rep=true;lnAsk('Repasemos juntas mis preguntas falladas, una por una')};box.appendChild(r)}['¿Qué es un stub?','¿Cuánto descuento con tubo de 3/4?','¿Qué EPP debo usar?','¿Cada cuántos pies se soporta el EMT?','📝 Quiz rápido'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{box.remove();lnAsk(q==='📝 Quiz rápido'?'Hazme un quiz rápido':q)};box.appendChild(b)});$('#lnmsgs').appendChild(box)}
 function lnConvUI(){const b=$('#linabox');if(LINA.listening&&!LINA.wasListening)LINA.listenFlip=!LINA.listenFlip;LINA.wasListening=!!LINA.listening;b.classList.toggle('lnlisten',!!LINA.listening);const st=$('#lnst');
   if(st)st.textContent=LINA.greet?'¡Hola! Ya te escucho…':LINA.talking?'Respondiendo en voz alta…':LINA.listening?(LINA.vad?(LINA.vad.tickTxt||'🔴 Grabando audio… toca ⏹️ para enviar'):'🎙️ Te escucho… habla ahora'):LINA.busy?'⚡ Pensando tu respuesta…':LINA.conv?'En línea · Toca 🎤 para hablar':'Tu tutora de electricidad y obra';
   lnAvatarState()}
 
 function lnOpen(){try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}let tip1=false;try{tip1=LN_IOS&&!localStorage.getItem('eae_mictip')}catch(e){}try{if(LN_IOS&&!LINA.kb&&!tip1)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4200;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
-  if(!LINA.greeted){LINA.greeted=true;const nm=String(P.alias||'').split(' ')[0];lnAdd('ai','¡Hola'+(nm?', '+nm:'')+'! Soy Lina, tu tutora eléctrica. Pregúntame sobre medidas, doblado EMT, NEC, herramientas o seguridad en obra. '+(LINA.canListen?'Cuando diga «Escuchando», háblame en línea. Para terminar, toca «Terminar voz» o di «gracias, Lina».':'Escribe tu pregunta aquí abajo.'));lnSug()}
-  if(LINA.canListen){LINA.conv=true;LINA.miss=0;lnConvUI();(LINA.greeted2?Promise.resolve():lnClip('hola')).then(()=>tip1?lnMicTip():null).then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()});LINA.greeted2=true}else if(!LINA.greeted2){LINA.greeted2=true;lnClip('hola').then(()=>tip1?lnMicTip():null)}
+  let xsay='';if(!LINA.greeted){LINA.greeted=true;const nm=String(P.alias||'').split(' ')[0];const hh=new Date().getHours();const sal=hh<12?'¡Buenos días':hh<19?'¡Buenas tardes':'¡Buenas noches';
+    let last=0;try{last=+localStorage.getItem('eae_lnlast')||0;localStorage.setItem('eae_lnlast',Date.now())}catch(e){}const away=last&&Date.now()-last>3*864e5;
+    const xs=[];try{const cg=localStorage.getItem('eae_lncongr');if(cg){localStorage.removeItem('eae_lncongr');xs.push('¡Felicidades por terminar '+cg+'! Estoy muy orgullosa de ti 🎉')}}catch(e){}try{const sk=streak();if(sk>=3)xs.push('Llevas '+sk+' días seguidos estudiando 🔥 ¡Sigue así!')}catch(e){}if(away)xs.push('¡Qué bueno verte otra vez! Te extrañaba 💛');
+    if(xs.length){xsay=(nm?nm+', ':'')+xs.join(' ').replace(/[🎉🔥💛]/gu,'')}
+    lnAdd('ai',sal+(nm?', '+nm:'')+'! Soy Lina, tu tutora eléctrica. '+(xs.length?xs.join(' ')+' ':'')+' Pregúntame sobre medidas, doblado EMT, NEC, herramientas o seguridad en obra. '+(LINA.canListen?'Cuando diga «Escuchando», háblame en línea. Para terminar, toca «Terminar voz» o di «gracias, Lina».':'Escribe tu pregunta aquí abajo.'));lnSug()}
+  if(LINA.canListen){LINA.conv=true;LINA.miss=0;lnConvUI();(LINA.greeted2?Promise.resolve():lnClip('hola')).then(()=>xsay?lnSay(xsay):null).then(()=>tip1?lnMicTip():null).then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()});LINA.greeted2=true}else if(!LINA.greeted2){LINA.greeted2=true;lnClip('hola').then(()=>xsay?lnSay(xsay):null).then(()=>tip1?lnMicTip():null)}
   lnConvUI();if(!LINA.conv)setTimeout(()=>{try{$('#lnq').focus({preventScroll:true})}catch(e){}},50)}
 function lnClose(){document.body.classList.remove('lina-open');LINA.conv=false;clearTimeout(LINA.blinkT);$('#linabox').hidden=true;$('#linafab').hidden=false;lnStopVoice();lnMicStop();lnReleaseStream()}
 function lnEndVoice(){LINA.conv=false;LINA.byeUntil=Date.now()+5000;lnStopVoice();lnMicStop();lnReleaseStream();lnConvUI()}
