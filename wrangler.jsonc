@@ -1,0 +1,10 @@
+{
+  // Configuración del servidor pequeño de Lina (Cloudflare Workers, plan gratis). Sin llaves ni secretos.
+  "name": "lina-ia",
+  "main": "lina-ia/worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "services": [{ "binding": "Api", "service": "academia-eae-api" }],
+  "observability": { "enabled": true }
+}
