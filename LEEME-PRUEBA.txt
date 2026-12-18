@@ -1,0 +1,13 @@
+Academia EAE — versión de prueba fuera de Claude
+URL: https://llave1.github.io/academia-prueba/
+
+claude-bridge.js reemplaza las funciones de Claude (window.claude.use):
+- user: acceso con correo + PIN (4 a 6 números). Instructor: crea su PIN la primera vez (hash SHA-256 en el navegador).
+- db: base de datos local en el navegador (localStorage), lista para conectar una base en la nube en la Fase 2.
+- sample: Lina. Sin servidor de IA configurado, responde en modo local con lo que dice el curso.
+- tts / dictation: se usa la voz y el micrófono del navegador.
+- downloads: descarga normal del navegador (JPG, PDF, CSV).
+- mcp: correos automáticos desactivados; se usa WhatsApp.
+
+Límite de esta versión: los datos se guardan en cada navegador. La Oficina solo ve a los alumnos que entraron en ese mismo navegador.
+Este repositorio no contiene llaves, tokens ni contraseñas.
