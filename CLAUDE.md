@@ -23,6 +23,12 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 | `README.txt` | Notas originales del paquete exportado desde Claude. |
 | `LEEME-PRUEBA.txt` | Resumen corto de la versión de prueba. |
 | `.nojekyll` | Evita que GitHub Pages procese los archivos con Jekyll. |
+| `manifest.json` | Hace la app instalable (nombre "Academia EAE", ícono ⚡, pantalla completa). |
+| `sw.js` | Service Worker: modo sin señal. HTML/JS primero desde internet (siempre la versión nueva); fotos y audios se guardan al usarlos. Si cambias su lógica, sube la versión `V`. |
+| `portada.jpg` | Imagen 1200×630 de la vista previa al compartir el enlace (etiquetas `og:` del `<head>`). |
+
+**Esta es ahora la única versión que se edita** (desde el 18-12-2026); la app dentro de Claude ya no se actualiza.
+Orden al entrar un alumno nuevo: registro → "Instala la academia" (una vez, `instSheet`) → video de bienvenida → plan → módulos (afirmación una vez por módulo).
 
 El código del Worker de Cloudflare **no** está en este repositorio público.
 
