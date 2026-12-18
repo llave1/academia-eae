@@ -6432,9 +6432,9 @@ function lnConvUI(){const b=$('#linabox');if(LINA.listening&&!LINA.wasListening)
   if(st)st.textContent=LINA.greet?'¡Hola! Ya te escucho…':LINA.talking?'Respondiendo en voz alta…':LINA.listening?(LINA.vad?(LINA.vad.tickTxt||'🔴 Grabando audio… toca ⏹️ para enviar'):'🎙️ Te escucho… habla ahora'):LINA.busy?'⚡ Pensando tu respuesta…':LINA.conv?'En línea · Toca 🎤 para hablar':'Tu tutora de electricidad y obra';
   lnAvatarState()}
 
-function lnOpen(){try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}try{if(LN_IOS&&!LINA.kb)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4200;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
+function lnOpen(){try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}let tip1=false;try{tip1=LN_IOS&&!localStorage.getItem('eae_mictip')}catch(e){}try{if(LN_IOS&&!LINA.kb&&!tip1)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4200;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
   if(!LINA.greeted){LINA.greeted=true;const nm=String(P.alias||'').split(' ')[0];lnAdd('ai','¡Hola'+(nm?', '+nm:'')+'! Soy Lina, tu tutora eléctrica. Pregúntame sobre medidas, doblado EMT, NEC, herramientas o seguridad en obra. '+(LINA.canListen?'Cuando diga «Escuchando», háblame en línea. Para terminar, toca «Terminar voz» o di «gracias, Lina».':'Escribe tu pregunta aquí abajo.'));lnSug()}
-  if(LINA.canListen){LINA.conv=true;LINA.miss=0;lnConvUI();(LINA.greeted2?Promise.resolve():lnClip('hola')).then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()});LINA.greeted2=true}else if(!LINA.greeted2){LINA.greeted2=true;lnClip('hola')}
+  if(LINA.canListen){LINA.conv=true;LINA.miss=0;lnConvUI();(LINA.greeted2?Promise.resolve():lnClip('hola')).then(()=>tip1?lnMicTip():null).then(()=>{if(LINA.conv&&!$('#linabox').hidden)lnListen()});LINA.greeted2=true}else if(!LINA.greeted2){LINA.greeted2=true;lnClip('hola').then(()=>tip1?lnMicTip():null)}
   lnConvUI();if(!LINA.conv)setTimeout(()=>{try{$('#lnq').focus({preventScroll:true})}catch(e){}},50)}
 function lnClose(){document.body.classList.remove('lina-open');LINA.conv=false;clearTimeout(LINA.blinkT);$('#linabox').hidden=true;$('#linafab').hidden=false;lnStopVoice();lnMicStop();lnReleaseStream()}
 function lnEndVoice(){LINA.conv=false;LINA.byeUntil=Date.now()+5000;lnStopVoice();lnMicStop();lnReleaseStream();lnConvUI()}
@@ -6658,10 +6658,13 @@ function lnMic(){
   if(LINA.talking)lnStopVoice();
   try{lnUnlockAC()}catch(e){}
   const wake=(LN_IOS&&!LINA.listening&&!LINA.kb&&window.speechSynthesis)?lnWake():null;LINA.micTap=true;
-  try{if(LN_IOS&&!localStorage.getItem('eae_mictip')){localStorage.setItem('eae_mictip','1');setTimeout(()=>lnAdd('ai','📱 Para que el iPhone no te pida permiso del micrófono cada vez (hazlo una sola vez):\n1. En Safari, toca el botón ☰ o «aA» de la barra de la dirección.\n2. Toca «Ajustes del sitio web».\n3. En «Micrófono» elige «Permitir».\nO también: Ajustes del iPhone → Apps → Safari → Micrófono → Permitir.'),9000)}}catch(e){}
   if(!wake&&!LINA.kb&&lnMicSupported()&&!lnStreamLive(LINA.stream))lnPrimeMic();
   if(LINA.kb&&lnMicSupported()&&LINA.kbAuto){LINA.kb=false;LINA.kbAuto=false;lnKbHint(false);$('#lnq').classList.remove('kbon')}
   if(LINA.kb){LINA.conv=true;LINA.miss=0;lnKbOn();lnKbMode();return}if(LINA.listening){lnMicStop();return}LINA.conv=true;LINA.miss=0;if(wake)wake.then(()=>{LINA.micTap=true;lnListen()});else lnListen()}
+/* Primera vez en iPhone: Lina explica con voz y por escrito cómo dejar el micrófono en «Permitir» */
+function lnMicTip(){try{localStorage.setItem('eae_mictip','1')}catch(e){}
+  lnAdd('ai','📱 Para que tu iPhone no te pida permiso del micrófono cada vez (hazlo una sola vez):\n1. En Safari, toca el botón ☰ o «aA» de la barra de la dirección.\n2. Toca «Ajustes del sitio web».\n3. En «Micrófono» elige «Permitir».\nTambién: Ajustes del iPhone → Apps → Safari → Micrófono → Permitir.');
+  return lnSay('Un consejo antes de empezar. Para que tu iPhone no te pida permiso del micrófono cada vez, toca el botón de menú de la barra de la dirección, luego Ajustes del sitio web, y en Micrófono elige Permitir. Te dejo los pasos escritos aquí abajo. Ahora sí, pregúntame lo que quieras.')}
 /* iPhone: si la voz no se «despierta» con un toque ANTES de abrir el micrófono, después queda muda. Lina dice «Te escucho» y luego graba. */
 function lnWake(){return new Promise(res=>{const ss=speechSynthesis;let done=false;const ok=()=>{if(done)return;done=true;res()};
   const say=()=>{try{const u=new SpeechSynthesisUtterance('Te escucho');u.lang='es-MX';u.rate=1.08;u.volume=1;LINA.wakeU=u;u.onend=ok;u.onerror=ok;ss.speak(u)}catch(e){ok()}};
