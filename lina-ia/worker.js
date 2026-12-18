@@ -17,14 +17,15 @@ export default {
     };
     const out = (d, s) => new Response(JSON.stringify(d), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json' } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!env.API });
+    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api) });
 
     // 1) Solo alumnos con sesión válida de la academia
     const auth = req.headers.get('Authorization') || '';
     if (!/^Bearer\s+\S+/.test(auth)) return out({ ok: false, code: 'unauthorized', error: 'Tu sesión venció. Vuelve a entrar.' }, 401);
     try {
       const init = { headers: { Authorization: auth, Origin: ORIGENES[0] } };
-      const r = env.API ? await env.API.fetch(ACADEMIA + '/api/me', init) : await fetch(ACADEMIA + '/api/me', init);
+      const svc = env.API || env.Api || env.api;
+      const r = svc ? await svc.fetch(ACADEMIA + "/api/me", init) : await fetch(ACADEMIA + "/api/me", init);
       if (r.status === 401 || r.status === 403) return out({ ok: false, code: 'unauthorized', error: 'Tu sesión venció. Vuelve a entrar.' }, 401);
       if (!r.ok) return out({ ok: false, code: 'auth_error', error: 'No pude comprobar la sesión (' + r.status + ')' }, 502);
     } catch (e) { return out({ ok: false, code: 'auth_error', error: String(e && e.message || e) }, 502); }
