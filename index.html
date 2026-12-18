@@ -6365,11 +6365,11 @@ function lnVidKey(st){
   if(st==='listen')return LINA.listenFlip?'nod':'idle';
   return 'idle';
 }
-function lnVidPlay(v){if(!v)return;try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;if(v.readyState===0&&v.preload!=='auto'){v.preload='auto';v.load()}const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function lnVidPlay(v){if(!v)return;try{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.loop=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 /* iPhone: al arrancar la voz del sistema, Safari puede pausar el video mudo de Lina. Vigilante: si el video activo se detiene, lo reanuda; si no avanza, la animación CSS de respaldo la mueve. */
 function lnVidGuard(){clearInterval(LNV.guard);LNV.last=-1;LNV.stuck=0;LNV.guard=setInterval(()=>{const b=$('#linabox');if(!b||b.hidden){clearInterval(LNV.guard);return}
-  const v=document.querySelector('.lnav-wrap .lnvid.on');if(!v)return;if(v.paused||v.ended)lnVidPlay(v);
-  const t=v.currentTime;LNV.stuck=(t===LNV.last)?LNV.stuck+1:0;LNV.last=t;b.classList.toggle('lnvid-stuck',LNV.stuck>=2)},350)}
+  const v=document.querySelector('.lnav-wrap .lnvid.on');if(!v)return;if((v.paused||v.ended)&&!(LN_IOS&&LINA.talking))lnVidPlay(v);
+  const t=v.currentTime;LNV.stuck=(t===LNV.last)?LNV.stuck+1:0;LNV.last=t;b.classList.toggle('lnvid-stuck',LNV.stuck>=2||!!(LN_IOS&&LINA.talking&&v.paused))},350)}
 function lnVidUnlock(){if(LNV.unlocked)return;LNV.unlocked=true;document.querySelectorAll('.lnav-wrap .lnvid').forEach(lnVidPlay)}
 function lnVidSet(st){try{if(!LNV.guard||st==='talk')lnVidGuard()}catch(e){}const k=lnVidKey(st);const vs=document.querySelectorAll('.lnav-wrap .lnvid');if(!vs.length)return;
   vs.forEach(v=>{const on=v.dataset.k===k;v.classList.toggle('on',on);if(on)lnVidPlay(v)});
