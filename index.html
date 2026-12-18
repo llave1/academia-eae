@@ -6373,9 +6373,16 @@ function lnClip(n){return new Promise(res=>{try{if(LINA.clip)LINA.clip.pause();i
 function lnStopVoice(){LINA.greet=false;try{if(LINA.clip)LINA.clip.pause()}catch(e){}try{LINA.T&&LINA.T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lnTalk(false)}
 function lnSay(t){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{t=String(t).replace(/https?:\S+/g,'').slice(0,1900);if(!LINA.voz||!t.trim())return res();let done=false;const f=()=>{if(done)return;done=true;lnTalk(false);res()};lnTalk(true,t);
   if(LINA.T){LINA.T.speak(t,{language:'es'}).then(f,e=>{if(e&&e.code==='viewer_stopped')f();else lnSS(t,f)})}else lnSS(t,f)})}
-function lnSS(t,f){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const g=lnPickVoice();u.lang=g?g.lang:'es-US';if(g)u.voice=g;u.rate=1.0;u.pitch=1.03;
-  u.onboundary=e=>{if(e&&typeof e.charIndex==='number'){const w=t.slice(e.charIndex).split(/\s+/)[0];if(w)lnSetVis(lnWordVis(w))}};
-  u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,Math.max(4000,t.length*95))}catch(e){f()}}
+function lnSS(t,f){try{const ss=speechSynthesis;let started=false,tries=0,fin=false;const end=()=>{if(fin)return;fin=true;f()};
+  /* iPhone: voz del sistema por idioma (las voces «premium» elegidas a mano suelen no estar descargadas y quedan mudas). */
+  const go=useVoice=>{if(fin)return;const u=new SpeechSynthesisUtterance(t);LINA.utt=u;const g=useVoice?lnPickVoice():null;u.lang=g?g.lang:(LN_IOS?'es-MX':'es-US');if(g)u.voice=g;u.rate=1.0;u.pitch=1.03;
+    u.onstart=()=>{started=true};
+    u.onboundary=e=>{started=true;if(e&&typeof e.charIndex==='number'){const w=t.slice(e.charIndex).split(/\s+/)[0];if(w)lnSetVis(lnWordVis(w))}};
+    u.onend=end;u.onerror=()=>{if(!started&&tries<1){tries++;setTimeout(()=>go(false),200)}else end()};
+    try{if(ss.paused)ss.resume()}catch(e){}ss.speak(u);
+    setTimeout(()=>{if(!started&&!fin&&tries<1){tries++;try{ss.cancel()}catch(e){}setTimeout(()=>go(false),300)}},1800)};
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>go(!LN_IOS),300)}else go(!LN_IOS);
+  setTimeout(end,Math.max(6000,t.length*95)+2500)}catch(e){f()}}
 
 function lnAdd(cls,txt){const d=document.createElement('div');d.className='lnm '+cls;d.textContent=txt;$('#lnmsgs').appendChild(d);$('#lnmsgs').scrollTop=1e9;return d}
 function lnSug(){const box=document.createElement('div');box.className='lnsug';['¿Qué es un stub?','¿Cuánto descuento con tubo de 3/4?','¿Qué EPP debo usar?','¿Cada cuántos pies se soporta el EMT?','📝 Quiz rápido'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{box.remove();lnAsk(q==='📝 Quiz rápido'?'Hazme un quiz rápido':q)};box.appendChild(b)});$('#lnmsgs').appendChild(box)}

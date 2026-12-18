@@ -505,7 +505,7 @@
         case 'downloads': return DOWNLOADS;
         case 'mcp': return MCP;
         case 'sample': return SAMPLE;
-        case 'tts': return TTS;
+        case 'tts': return null; // la voz de Lina usa la del teléfono (Aura de Cloudflare gasta demasiado cupo)
         case 'dictation': return null;
         default: return null;
       }
