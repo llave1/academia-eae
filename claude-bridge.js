@@ -333,7 +333,7 @@
   var STUDENTS = null;
   function refreshStudents() {
     if (!session || session.role !== 'instructor') return Promise.resolve();
-    return api('/api/instructor/students').then(function (j) { if (j.ok) { STUDENTS = j.students || []; decorateOffice(); } }).catch(function () {});
+    return api('/api/instructor/students').then(function (j) { if (j.ok) { STUDENTS = j.students || []; window.EAE_STUDENTS = STUDENTS; decorateOffice(); try { window.dispatchEvent(new Event('eae-students')); } catch (e) {} } }).catch(function () {});
   }
   function decorateOffice() {
     if (!STUDENTS) return;
