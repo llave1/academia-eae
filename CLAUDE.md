@@ -4,8 +4,8 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 
 ## Dónde está publicada
 
-- **Sitio en vivo (prueba):** https://llave1.github.io/academia-prueba/
-- **Repositorio:** https://github.com/llave1/academia-prueba
+- **Sitio en vivo (el enlace que se comparte):** https://llave1.github.io/academia-eae/
+- **Repositorio:** https://github.com/llave1/academia-eae
 - **Rama:** `main`. GitHub Pages publica automáticamente lo que se sube a `main` (carpeta raíz).
 - **Producción anterior (NO TOCAR):** https://llave1.github.io/academia/ (repo `llave1/academia`, portada y redirección de WhatsApp).
 - **Verificador de certificados:** https://llave1.github.io/verify/ (repo aparte).

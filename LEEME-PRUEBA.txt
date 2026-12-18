@@ -1,5 +1,5 @@
 Academia EAE — versión de prueba fuera de Claude
-URL: https://llave1.github.io/academia-prueba/
+URL: https://llave1.github.io/academia-eae/
 
 claude-bridge.js reemplaza las funciones de Claude (window.claude.use):
 - user: acceso con correo + PIN (4 a 6 números). Instructor: crea su PIN la primera vez (hash SHA-256 en el navegador).
