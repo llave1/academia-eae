@@ -17,6 +17,16 @@ export default {
     };
     const out = (d, s) => new Response(JSON.stringify(d), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json' } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    // Prueba temporal de la voz (frase fija, sin datos del alumno)
+    if (req.method === 'GET' && new URL(req.url).pathname === '/voz-prueba') {
+      try {
+        const r = await env.AI.run('@cf/myshell-ai/melotts', { prompt: 'Hola, soy Lina, tu tutora eléctrica.', lang: 'es' });
+        const b64 = r && (r.audio || r.result && r.result.audio);
+        if (!b64) return out({ ok: false, keys: Object.keys(r || {}), tipo: typeof r });
+        const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+        return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg' } });
+      } catch (e) { return out({ ok: false, error: String(e && e.message || e) }, 500); }
+    }
     if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api) });
 
     // 1) Solo alumnos con sesión válida de la academia
