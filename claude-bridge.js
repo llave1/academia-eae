@@ -403,6 +403,23 @@
   function textOf(c) { if (typeof c === 'string') return c; if (Array.isArray(c)) return c.map(function (p) { return typeof p === 'string' ? p : (p && p.text) || ''; }).join(''); return c == null ? '' : String(c); }
   function emit(opts, text) { try { if (opts && typeof opts.onText === 'function') opts.onText({ text: text }); } catch (e) {} }
 
+  /* Lina primero en Workers AI (servidor lina-ia, gratis); si no está o falla, el /api/lina de siempre. */
+  var LINA_IA = 'https://lina-ia.eae-aprendiz.workers.dev/';
+  var linaIaOff = 0;
+  async function linaCall(body) {
+    if (Date.now() > linaIaOff) {
+      try {
+        var h = { 'Content-Type': 'application/json' };
+        if (session && session.token) h.Authorization = 'Bearer ' + session.token;
+        var r = await fetch(LINA_IA, { method: 'POST', headers: h, body: JSON.stringify(body) });
+        var j = await r.json().catch(function () { return {}; }); j.__status = r.status;
+        if (j.ok) return j;
+        linaIaOff = Date.now() + (j.code === 'rate_limited' ? 10 * 60000 : 60000);
+      } catch (e) { linaIaOff = Date.now() + 5 * 60000; }
+    }
+    return api('/api/lina', { method: 'POST', body: body });
+  }
+
   async function remoteSample(msgs, opts) {
     var tools = (opts && opts.tools) || [];
     var history = msgs.map(function (m) {
@@ -413,7 +430,7 @@
     });
     var defs = tools.map(function (t) { return { name: t.name, description: t.description, inputSchema: t.inputSchema }; });
     for (var step = 0; step < 4; step++) {
-      var j = await api('/api/lina', { method: 'POST', body: { messages: history, tools: defs } });
+      var j = await linaCall({ messages: history, tools: defs });
       if (!j.ok) { var er = new Error(j.error || 'Lina no respondió'); er.code = j.code === 'rate_limited' || j.__status === 429 ? 'rate_limited' : 'server_error'; throw er; }
       if (Array.isArray(j.tool_calls) && j.tool_calls.length) {
         history.push({ role: 'assistant', content: j.text || '', tool_calls: j.tool_calls });

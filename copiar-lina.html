@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Código de Lina IA</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:18px}h1{font-size:22px;margin:0 0 6px}p{color:#cbd5e1;line-height:1.45}
+button{width:100%;font-size:20px;font-weight:800;padding:18px;border:0;border-radius:14px;background:#facc15;color:#0f172a;margin:10px 0}
+#ok{display:none;background:#16a34a;color:#fff;padding:14px;border-radius:12px;font-weight:700;text-align:center}
+textarea{width:100%;height:260px;font:12px monospace;border-radius:10px;padding:8px;box-sizing:border-box}</style></head>
+<body><h1>⚡ Código de Lina IA</h1><p>Toca el botón amarillo. El código queda copiado; luego lo pegas en el editor de Cloudflare.</p>
+<button id="b">📋 Copiar código</button><div id="ok">✅ Copiado. Ahora pégalo en Cloudflare.</div>
+<textarea id="c" readonly>Cargando…</textarea>
+<script>
+fetch('lina-ia/worker.js?'+Date.now()).then(r=>r.text()).then(t=>{document.getElementById('c').value=t});
+document.getElementById('b').onclick=async()=>{const c=document.getElementById('c');try{await navigator.clipboard.writeText(c.value)}catch(e){c.focus();c.select();c.setSelectionRange(0,1e7);document.execCommand('copy')}document.getElementById('ok').style.display='block'};
+</script></body></html>
