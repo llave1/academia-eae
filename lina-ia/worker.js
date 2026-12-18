@@ -41,6 +41,7 @@ export default {
       if (m.role === 'assistant' && m.tool_calls && m.tool_calls.length) return { role: 'assistant', content: m.content || ('Voy a buscar en el curso: ' + m.tool_calls.map(c => typeof c.arguments === 'string' ? c.arguments : JSON.stringify(c.arguments || {})).join(' ')) };
       return { role: m.role === 'assistant' ? 'assistant' : m.role === 'system' ? 'system' : 'user', content: String(m.content == null ? '' : m.content).slice(0, 12000) };
     });
+    messages.unshift({ role: 'system', content: 'Eres Lina, tutora de electricistas aprendices. La pregunta puede venir de un dictado por voz con errores: interpreta la palabra eléctrica más probable (ENT o EME TE = EMT, IPP = EPP, NEX = NEC) y responde directo, sin decir que no encontraste la palabra mal escrita. Responde siempre en español sencillo.' });
     const tools = conResultado ? [] : (Array.isArray(b.tools) ? b.tools : []).map(t => ({
       type: 'function',
       function: { name: t.name, description: t.description || '', parameters: t.inputSchema || { type: 'object', properties: {} } }
