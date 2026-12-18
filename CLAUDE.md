@@ -68,12 +68,13 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
 | `POST /api/instructor/login` | Entrada del instructor con su PIN (máximo 5 intentos). |
 | `GET /api/instructor/students` | Lista de alumnos con teléfono, recomendación y estado activo (solo instructor). |
 | `POST /api/instructor/student-active` | Desactiva o reactiva el acceso de un alumno (solo instructor). |
+| `POST /api/instructor/student-code` | Genera un código nuevo de 6 dígitos para un alumno (solo instructor). El código se guarda como hash; el nuevo se muestra una vez en la ficha del alumno para copiarlo o enviarlo por WhatsApp. |
 | `GET / PUT / DELETE /api/db/doc?path=col/id` | Leer, guardar o borrar un documento. |
 | `GET /api/db/col?name=col` | Leer una colección completa. |
 | `GET /api/me` | Datos de la sesión actual. |
 | `POST /api/lina` | Pregunta a Lina (IA gratuita de OpenRouter, con modelos de respaldo). |
 
-Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-active`, `/api/me` y `/api/lina` necesitan `Authorization: Bearer <token>`. Un alumno solo puede leer y escribir sus propios documentos y leer `acceso/lista`.
+Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-active`, `/api/instructor/student-code`, `/api/me` y `/api/lina` necesitan `Authorization: Bearer <token>`. Un alumno solo puede leer y escribir sus propios documentos y leer `acceso/lista`.
 
 ### Tablas de D1
 
@@ -90,3 +91,12 @@ Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-acti
 5. **Los certificados se mantienen SOLO en inglés.**
 6. No cambies el enlace del verificador de certificados (`https://llave1.github.io/verify/`). Si cambia la llave de firma del instructor, hay que agregar su parte pública a `keys.json` de ese verificador.
 7. Todo texto visible para los alumnos va en español; los nombres de materiales eléctricos se quedan en inglés.
+
+## Cambios del 18-12-2026 (GB-191)
+
+- Menú inferior: se quitó «Continuar». Alumno: Inicio · Práctica · Mi avance · Sala. Instructor: los mismos + Oficina. El botón grande de continuar sigue en Inicio (`#hgo`).
+- Práctica: botón «Repasar mis fallos» con el número de fallos pendientes (`#rfbtn`, vista `#v-repaso`, lista `P.err`).
+- Sala de reuniones: tercera pestaña «📌 Avisos» (`#clav`). Los avisos se guardan en `acceso/lista.avisos` (mismo patrón que la práctica en vivo `vivo`). El instructor publica y borra; los alumnos ven los más nuevos primero. Vistos en `localStorage` `eae_avisos_visto`.
+- Oficina: 4 pestañas (Registros · Alumnos · Prácticas · Administración), 4 indicadores, filtros rápidos de alumnos y «Generar nuevo código» en la ficha.
+- Módulos 1–3: índice rápido arriba; Módulo 1 y 2 con «Resumen de bolsillo»; Módulo 2 con Vivo–Muerto–Vivo y checklist de EPP; Módulo 3 con «Quemar una pulgada» y mitades rápidas. Módulo 4: filtros por uso arriba de `#tools` (el juego «Órdenes del foreman» ya existía).
+- Fotos: `fotos/tablero-eae.webp` y `fotos/portada-eae2.webp` (los JPG viejos se conservan por si un teléfono tiene guardada la versión anterior). El CSS nuevo va dentro del `<style>` del `<head>`; no usar el `</style>` que está dentro del SVG del certificado.
