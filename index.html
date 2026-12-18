@@ -6485,13 +6485,12 @@ function lnFinishWav(v){if(v.done)return;v.done=true;if(LINA.vad===v)LINA.vad=nu
   try{v.src.disconnect()}catch(e){}
   try{v.mute.disconnect()}catch(e){}
   let blob=null;try{blob=lnEncodeWav(v.pcm,v.rate,16000)}catch(e){blob=new Blob([],{type:'audio/wav'})}
-  v.silent=lnWavRms(v.pcm)<0.0015;
   lnAfterStop(v,blob)}
 
 async function lnAfterStop(state,blob){
   LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);lnReleaseStream();lnConvUI();
   if(state.cancel)return;
-  if(!blob||blob.size<1000||state.silent){lnAdd('ai','No escuché audio en la grabación. Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');return}
+  if(!blob||blob.size<400){lnAdd('ai','No se capturó audio ('+(blob?blob.size:0)+' bytes). Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');return}
   LINA.busy=true;const st=$('#lnst');if(st)st.textContent='⏳ Transcribiendo tu audio…';lnConvUI();if(st)st.textContent='⏳ Transcribiendo tu audio…';
   try{const res=await lnSendSTT(blob);LINA.busy=false;lnConvUI();
     if(res.fail){lnAdd('ai',res.fail==='session'?'Tu sesión venció. Vuelve a entrar para hablar conmigo, o escribe tu pregunta.':'No pude transcribir tu voz ahora'+(res.detail?' ('+res.detail+')':'')+'. Toca 🎤 para intentarlo otra vez, o escribe tu pregunta.');return}
@@ -6516,7 +6515,7 @@ function lnStartWav(stream){
   if(!ctx.createScriptProcessor)throw Object.assign(new Error('ScriptProcessor no disponible'),{name:'ScriptProcessorError'});
   const src=ctx.createMediaStreamSource(stream);
   const proc=ctx.createScriptProcessor(4096,1,1);
-  const mute=ctx.createGain();mute.gain.value=0;
+  const mute=ctx.createGain();mute.gain.value=0.0001;
   const state={kind:'wav',ctx,src,proc,mute,pcm:[],rate:ctx.sampleRate||48000,cancel:false,started:Date.now(),iv:null,maxT:null,done:false};
   proc.onaudioprocess=e=>{if(state.done||state.cancel)return;try{state.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))}catch(err){}};
   src.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
@@ -6532,13 +6531,12 @@ function lnStartMR(stream){
     lnAdd('ai','La grabación se cortó ('+lnErrName(e&&e.error||e)+'). Toca 🎤 otra vez para intentarlo, o escribe tu pregunta.')}};
   rec.onstop=()=>{clearInterval(state.iv);clearTimeout(state.maxT);if(LINA.vad===state)LINA.vad=null;
     lnAfterStop(state,new Blob(state.chunks,{type:mime||rec.mimeType||'audio/webm'}))};
-  try{rec.start(250)}catch(e){rec.start()}
+  if(LN_IOS){rec.start()}else{try{rec.start(250)}catch(e){rec.start()}}
   return state}
 
 async function lnListenVAD(){
   if(!lnMicSupported()){lnKbOn();if(LINA.conv)lnKbMode();return}
   lnQuietForMic();
-  if(LN_IOS||lnACSupported())lnUnlockAC();
   try{
     if(!lnStreamLive(LINA.stream)){const pp=lnPrimeMic();LINA.stream=await pp}
     if(!LINA.stream)throw Object.assign(new Error('sin micrófono'),{name:'NoStreamError'});
@@ -6550,8 +6548,8 @@ async function lnListenVAD(){
   let state=null,err1=null,err2=null;
   const tryWav=()=>{try{state=lnStartWav(LINA.stream)}catch(e){err2=e;state=null}};
   const tryMR=()=>{try{state=lnStartMR(LINA.stream)}catch(e){err1=e;state=null}};
-  if(LN_IOS||typeof MediaRecorder==='undefined'){tryWav();if(!state)tryMR()}
-  else{tryMR();if(!state)tryWav()}
+  if(typeof MediaRecorder!=='undefined'){tryMR();if(!state)tryWav()}
+  else{tryWav()}
   if(!state){lnReleaseStream();LINA.listening=false;lnConvUI();
     lnAdd('ai','No pude empezar a grabar ('+lnErrName(err1||err2)+(err1&&err2?'; '+lnErrName(err2):'')+'). Toca 🎤 otra vez, o escribe tu pregunta.');return}
   LINA.vad=state;LINA.listening=true;$('#lnmic').classList.add('on');lnRecUI(true);lnKbHint(false);lnConvUI();lnRecTick(state);
