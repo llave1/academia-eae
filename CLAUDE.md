@@ -4,11 +4,12 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 
 ## Dónde está publicada
 
-- **Sitio en vivo (el enlace que se comparte):** https://llave1.github.io/academia-eae/
+- **Sitio en vivo (el enlace que se comparte):** https://academia.elaprendizelectrico.com/
+- **Dirección anterior:** https://llave1.github.io/academia-eae/ (GitHub Pages la redirige con 301 al dominio propio).
 - **Repositorio:** https://github.com/llave1/academia-eae
 - **Rama:** `main`. GitHub Pages publica automáticamente lo que se sube a `main` (carpeta raíz).
 - **Producción anterior (NO TOCAR):** https://llave1.github.io/academia/ (repo `llave1/academia`, portada y redirección de WhatsApp).
-- **Verificador de certificados:** https://llave1.github.io/verify/ (repo aparte).
+- **Verificador de certificados:** https://verify.elaprendizelectrico.com/ (repo aparte llave1/verify). La dirección anterior https://llave1.github.io/verify/ redirige con 301 conservando el '#...' del QR, así que los certificados ya emitidos siguen verificándose.
 
 ## Mapa de archivos
 
@@ -53,7 +54,7 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
 
 - **Worker:** `academia-eae-api` → https://academia-eae-api.eae-aprendiz.workers.dev
 - **Base de datos D1:** `academia-eae-db`
-- **CORS:** solo acepta peticiones desde `https://llave1.github.io`.
+- **CORS:** acepta peticiones desde https://academia.elaprendizelectrico.com, https://verify.elaprendizelectrico.com y https://llave1.github.io (lista ALLOWED_ORIGINS en el código del Worker).
 - **Secretos del Worker** (guardados como *secrets* en Cloudflare, nunca en este repo): `OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SESSION_SECRET`.
 
 ### Endpoints
@@ -89,7 +90,7 @@ Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-acti
 3. **NUNCA** toques el repositorio `llave1/academia` ni el enlace https://llave1.github.io/academia/.
 4. Todo debe seguir costando **$0 al mes**: GitHub Pages, Cloudflare Workers Free, D1 Free, modelos gratuitos de OpenRouter y Telegram Bot API. No actives planes pagados.
 5. **Los certificados se mantienen SOLO en inglés.**
-6. No cambies el enlace del verificador de certificados (`https://llave1.github.io/verify/`). Si cambia la llave de firma del instructor, hay que agregar su parte pública a `keys.json` de ese verificador.
+6. El verificador de certificados ahora es https://verify.elaprendizelectrico.com/ (antes https://llave1.github.io/verify/, que redirige). No lo cambies a otra dirección. Si cambia la llave de firma del instructor, hay que agregar su parte pública a keys.json de ese verificador. Si cambia la llave de firma del instructor, hay que agregar su parte pública a `keys.json` de ese verificador.
 7. Todo texto visible para los alumnos va en español; los nombres de materiales eléctricos se quedan en inglés.
 
 ## Cambios del 18-12-2026 (GB-191)
@@ -110,3 +111,17 @@ Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-acti
 - **Examen final:** mensaje de aprobado nuevo (coordinar la práctica con el instructor), desglose por área, fallos guardados en `P.err` con botón «🔁 Repasar mis fallos», y 4 preguntas nuevas (Vivo–Muerto–Vivo, quemar una pulgada, NEC 358.26 360°, dog-leg).
 - **Práctica presencial:** en todos los textos se aclara que es **solamente en Charlotte, Carolina del Norte**; la virtual en vivo es desde cualquier lugar.
 - Nota técnica: el script principal está dentro de un bloque `{ ... }`; el código nuevo debe ir antes de esa llave de cierre para ver `$`, `OWNER`, etc.
+
+## Dominio propio (GB-193, 18-12-2026)
+
+- **Dominio:** elaprendizelectrico.com (registrado en Cloudflare, cuenta de Jesús).
+- **DNS en Cloudflare:**
+  - CNAME academia -> llave1.github.io, **solo DNS** (nube gris), para que GitHub Pages emita el certificado HTTPS.
+  - CNAME verify -> llave1.github.io, **solo DNS** (nube gris).
+  - A @ -> 192.0.2.1, CNAME www, academiaeae y academia-eae -> elaprendizelectrico.com, todos **proxied** (nube naranja).
+  - Regla de redirección (Single Redirect): elaprendizelectrico.com, www, academiaeae y academia-eae -> 301 -> https://academia.elaprendizelectrico.com/.
+- **GitHub Pages:** el archivo CNAME en la raíz de llave1/academia-eae dice academia.elaprendizelectrico.com; el de llave1/verify dice verify.elaprendizelectrico.com. HTTPS forzado activado en ambos.
+- **Correo (Cloudflare Email Routing, gratis):** hola@ y cursos@ de elaprendizelectrico.com reenvían al Gmail de Jesús.
+- **Rutas:** todos los recursos de la academia son relativos (fotos/..., audio/..., manifest.json con start_url "./"), así que funcionan igual en la raíz del dominio propio.
+- **Enlaces actualizados en index.html:** og:url, og:image, twitter:image, canonical, APPURL, enlaces de WhatsApp de aprobación y código, base del QR GHV y el texto impreso del certificado «Verify at verify.elaprendizelectrico.com» (sigue en inglés).
+- **Nota:** el almacenamiento local del navegador (localStorage, IndexedDB con la llave de firma del instructor) es por dominio. Al pasar al dominio nuevo, las sesiones guardadas en la dirección anterior no se ven allí.
