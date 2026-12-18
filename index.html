@@ -6658,6 +6658,7 @@ function lnMic(){
   if(LINA.talking)lnStopVoice();
   try{lnUnlockAC()}catch(e){}
   const wake=(LN_IOS&&!LINA.listening&&!LINA.kb&&window.speechSynthesis)?lnWake():null;LINA.micTap=true;
+  try{if(LN_IOS&&!localStorage.getItem('eae_mictip')){localStorage.setItem('eae_mictip','1');setTimeout(()=>lnAdd('ai','📱 Para que el iPhone no te pida permiso del micrófono cada vez (hazlo una sola vez):\n1. En Safari, toca el botón ☰ o «aA» de la barra de la dirección.\n2. Toca «Ajustes del sitio web».\n3. En «Micrófono» elige «Permitir».\nO también: Ajustes del iPhone → Apps → Safari → Micrófono → Permitir.'),9000)}}catch(e){}
   if(!wake&&!LINA.kb&&lnMicSupported()&&!lnStreamLive(LINA.stream))lnPrimeMic();
   if(LINA.kb&&lnMicSupported()&&LINA.kbAuto){LINA.kb=false;LINA.kbAuto=false;lnKbHint(false);$('#lnq').classList.remove('kbon')}
   if(LINA.kb){LINA.conv=true;LINA.miss=0;lnKbOn();lnKbMode();return}if(LINA.listening){lnMicStop();return}LINA.conv=true;LINA.miss=0;if(wake)wake.then(()=>{LINA.micTap=true;lnListen()});else lnListen()}
