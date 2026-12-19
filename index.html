@@ -7041,14 +7041,14 @@ function comTok(){try{return (JSON.parse(localStorage.getItem('eaeBridge2_sessio
 async function comApi(op,d){const r=await fetch('https://lina-ia.eae-aprendiz.workers.dev/com',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+comTok()},body:JSON.stringify(Object.assign({op},d||{}))});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.ok===false)throw new Error(j.error||('Error '+r.status));return j}
 function cEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function cAv(p,sz){sz=sz||48;const lv=(p&&p.lv)||'bronce';const src=p&&/^data:image\//.test(p.av||'')?p.av:'';
+function cAv(p,sz){sz=sz||48;const lv=(p&&p.lv)||'bronce';const src=p&&/^(data:image\/|fotos\/[\w-]+\.(jpg|png|webp)$)/.test(p.av||'')?p.av:'';
   return '<span class="cav av-'+cEsc(lv)+'" style="width:'+sz+'px;height:'+sz+'px">'+(src?'<img src="'+cEsc(src)+'" alt="">':'<b>'+cEsc(((p&&p.nombre)||'?').charAt(0).toUpperCase())+'</b>')+'</span>'}
 function cHace(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return'ahora';if(m<60)return'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return'hace '+h+' h';const d=Math.floor(h/24);return d<7?'hace '+d+' d':new Date(ts).toLocaleDateString('es')}
-function cName(p){return cEsc((p&&p.nombre)||'Compañero')+(p&&p.rol==='instructor'?' <em class="cins">Instructor</em>':'')}
+function cName(p){return cEsc((p&&p.nombre)||'Compañero')+(p&&p.rol==='instructor'?' <em class="cins">✔ Oficial</em>':'')}
 function cErr(id,e){const x=$(id);if(x)x.innerHTML='<p class="cmut">'+cEsc(e.message)+'</p>'}
 function comMyProfile(){const lv=pfLevel()[0];const a=P.av;let av='';if(a&&a.t==='img'&&a.d)av=a.d;
   return{apodo:P.apodo||String(P.alias||'').split(' ')[0]||'',frase:P.frase||'',meta:P.meta||'',ciudad:P.ciudad||'',av,ins:pfBadges().filter(x=>x[3]).map(x=>x[0]),lv}}
-function comSync(){if(COM.yo&&COM.yo.visible)comApi('perfil',comMyProfile()).catch(()=>{})}
+function comSync(){if(!COM.inst&&COM.yo&&COM.yo.visible)comApi('perfil',comMyProfile()).catch(()=>{})}
 async function comBadge(){if(!comTok())return;try{const j=await comApi('yo');COM.yo=j.yo;COM.inst=j.inst;COM.nl=j.noLeidos|0;COM.sol=j.solicitudes|0;COM.rp=j.reportes|0;
   const n=COM.nl+COM.sol+COM.rp;const b=$('#cltabc');if(b){b.hidden=!n;b.textContent=n}comSubBadges()}catch(e){}}
 function comSubBadges(){const set=(k,n)=>{const e=document.querySelector('#clcom .csub [data-s="'+k+'"] b');if(e){e.hidden=!n;e.textContent=n}};set('chats',COM.nl);set('amigos',COM.sol);set('rep',COM.rp)}
@@ -7057,7 +7057,7 @@ async function comOpen(){const box=$('#clcom');if(!box)return;comStop();
   if(!comTok()){box.innerHTML='<div class="ccard">Entra a la academia para usar la Comunidad.</div>';return}
   box.innerHTML='<div class="ccard cmut">Cargando la Comunidad…</div>';
   await comBadge();
-  if(!COM.yo||!COM.yo.visible){comJoin();return}
+  if(!COM.inst&&(!COM.yo||!COM.yo.visible)){comJoin();return}
   comShell();comGo(COM.sub)}
 function comJoin(){const box=$('#clcom');const me=comMyProfile();
   box.innerHTML='<div class="ccard cjoin"><div class="cjhero">👥</div><h3>Únete a la Comunidad EAE</h3><p>Conoce a otros alumnos y electricistas, hazles preguntas, escríbeles mensajes y haz amistades en el oficio.</p>'+

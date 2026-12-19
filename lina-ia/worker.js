@@ -121,6 +121,7 @@ export class Comunidad extends DurableObject {
   q(sql, ...a) { return this.sql.exec(sql, ...a).toArray(); }
   one(sql, ...a) { return this.q(sql, ...a)[0] || null; }
   pub(p) { if (!p) return null; let ins = []; try { ins = JSON.parse(p.ins || '[]'); } catch (e) {}
+    if (p.rol === 'instructor') return { uid: p.uid, nombre: 'Instructor', real: 'Instructor', frase: '', meta: 'Instructor de la Academia EAE', ciudad: '', av: 'fotos/instructor-avatar.jpg', ins: [], lv: 'oro', rol: 'instructor', visto: p.visto || 0 };
     return { uid: p.uid, nombre: p.apodo || p.nombre || 'Compañero', real: p.nombre || '', frase: p.frase || '', meta: p.meta || '', ciudad: p.ciudad || '', av: p.av || '', ins, lv: p.lv || 'bronce', rol: p.rol === 'instructor' ? 'instructor' : 'alumno', visto: p.visto || 0 }; }
   bloqueado(a, b) { return !!this.one('SELECT 1 FROM bloq WHERE (uid=? AND otro=?) OR (uid=? AND otro=?)', a, b, b, a); }
   txt(t, n) { return String(t == null ? '' : t).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n); }
@@ -129,6 +130,7 @@ export class Comunidad extends DurableObject {
     const { uid, role, name, body } = await req.json();
     const b = body || {}, op = String(b.op || ''), now = Date.now(), inst = role === 'instructor';
     let me = this.one('SELECT * FROM perfil WHERE uid=?', uid);
+    if (!me && inst) { this.sql.exec("INSERT INTO perfil(uid,nombre,visible,rol,visto,creado) VALUES(?,'Instructor',1,'instructor',?,?)", uid, now, now); me = this.one('SELECT * FROM perfil WHERE uid=?', uid); }
     if (me) this.sql.exec('UPDATE perfil SET visto=?, nombre=COALESCE(NULLIF(?,\'\'),nombre), rol=? WHERE uid=?', now, name, inst ? 'instructor' : 'alumno', uid);
     if (me && me.vetado && !inst) return J({ ok: false, code: 'vetado', error: 'Tu acceso a la Comunidad está pausado. Escríbele a Jesús.' }, 403);
     const escribir = ['enviar', 'pregunta', 'responder'].includes(op);
@@ -147,7 +149,7 @@ export class Comunidad extends DurableObject {
         const lv = ['bronce', 'plata', 'oro'].includes(b.lv) ? b.lv : 'bronce';
         this.sql.exec(`INSERT INTO perfil(uid,nombre,apodo,frase,meta,ciudad,av,ins,lv,visible,rol,visto,creado) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
           ON CONFLICT(uid) DO UPDATE SET nombre=excluded.nombre, apodo=excluded.apodo, frase=excluded.frase, meta=excluded.meta, ciudad=excluded.ciudad, av=excluded.av, ins=excluded.ins, lv=excluded.lv, visible=excluded.visible, rol=excluded.rol, visto=excluded.visto`,
-          uid, name, this.txt(b.apodo, 24), this.txt(b.frase, 60), this.txt(b.meta, 40), this.txt(b.ciudad, 40), ok, ins, lv, b.visible === false ? 0 : 1, inst ? 'instructor' : 'alumno', now, now);
+          uid, name, (!inst && /instruct|profe(sor)?\b|jes[uú]s/i.test(String(b.apodo || ''))) ? '' : this.txt(b.apodo, 24), this.txt(b.frase, 60), this.txt(b.meta, 40), this.txt(b.ciudad, 40), ok, ins, lv, b.visible === false ? 0 : 1, inst ? 'instructor' : 'alumno', now, now);
         return J({ ok: true });
       }
       case 'directorio': {
