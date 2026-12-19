@@ -1953,6 +1953,34 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 #hmpanel button{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:12px;background:none;border:0;color:#fff;font:700 17px Montserrat,sans-serif;padding:12px 10px;min-height:52px;border-radius:12px;text-align:left;cursor:pointer}
 #hmpanel button:active,#hmpanel button:hover{background:#1e293b}
 #hmpanel .bi{display:grid;place-items:center;width:34px;color:#facc15;font-size:20px}#hmpanel .bi svg{width:22px;height:22px}#hmpanel .du{fill:currentColor;fill-opacity:.16;stroke:none}
+/* tableros profesionales */
+.m1board{background:linear-gradient(180deg,#111a2e,#0b1220);border:1px solid #1e293b;border-radius:20px;padding:14px;margin:12px 0;color:#e2e8f0;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.m1board svg{display:block;width:100%;height:auto;border-radius:14px;margin:10px 0}
+.m1bh{display:flex;align-items:center;gap:10px;font:800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.m1led{width:12px;height:12px;border-radius:50%;background:#7f1d1d;box-shadow:inset 0 0 0 2px #450a0a;flex:none}.m1led.on{background:#22c55e;box-shadow:0 0 10px #22c55e}
+.m1tabs{display:flex;gap:6px;background:#0b1220;border:1px solid #1e293b;border-radius:14px;padding:5px;margin-top:10px}
+.m1tabs button{flex:1;min-height:46px;border-radius:10px;border:0;background:transparent;color:#cbd5e1;font:800 15px Montserrat,sans-serif;cursor:pointer;margin:0;box-shadow:none}
+.m1tabs button.on{background:#facc15;color:#0f172a;box-shadow:0 4px 12px rgba(250,204,21,.25)}
+.m1sw button.on{background:#334155;color:#fff}
+.m1meter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.m1meter>div{background:#020617;border:1px solid #1e293b;border-radius:12px;padding:8px 6px;text-align:center}
+.m1meter small{display:block;font:700 11px Montserrat,sans-serif;color:#64748b;text-transform:uppercase;letter-spacing:.05em}
+.m1meter b{font:800 16px ui-monospace,Menlo,Consolas,monospace;color:#4ade80}
+.m1board .m1st{margin:10px 2px 0;color:#e2e8f0}.m1board .m1ok{color:#4ade80}.m1board .m1no{color:#f87171}.m1bd{margin:10px 2px 0;color:#cbd5e1;font-size:15px}
+#colreal.wbox{margin:10px 0}#colreal .m1tabs{background:#f1f5f9;border-color:#e2e8f0}#colreal .m1tabs button{color:#334155}
+.wmn{margin:12px 0 8px;font-size:16px}.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wgrid figcaption{font-size:15px}
+[data-theme=dark] #colreal .m1tabs{background:#0b1220;border-color:#1e293b}[data-theme=dark] #colreal .m1tabs button{color:#cbd5e1}
+#vread.kpi{background:#020617;color:#4ade80;font:800 26px ui-monospace,Menlo,Consolas,monospace!important;border-radius:14px;padding:12px;text-align:center;letter-spacing:.03em}
+.vtab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.vtab th{text-align:left;font-size:12px;text-transform:uppercase;color:#64748b;padding:6px}.vtab td{padding:9px 6px;border-top:1px solid #e2e8f0;vertical-align:top}.vtab td b{white-space:nowrap}
+#m1why .svgbox2{background:none;padding:0;border:0}#m1why svg{border-radius:14px}
+.m1tabs button{background:transparent!important;color:#cbd5e1!important;border:0!important;box-shadow:none!important;white-space:nowrap;font-size:14px!important;padding:0 6px!important;min-width:0}
+.m1tabs button.on{background:#facc15!important;color:#0f172a!important;box-shadow:0 4px 12px rgba(250,204,21,.25)!important}
+.m1sw button.on{background:#334155!important;color:#fff!important}
+#colreal .m1tabs button{color:#334155!important}#colreal .m1tabs button.on{color:#0f172a!important}
+[data-theme=dark] #colreal .m1tabs button{color:#cbd5e1!important}
+.m1board .m1tabs button,.m1tabs button{background:none!important;opacity:1!important;filter:none!important;text-shadow:none!important}
+.m1tabs button.on{background:#facc15!important}.m1board .m1sw button.on{background:#334155!important}
+.m1tabs button{transition:background .15s,color .15s!important;animation:none!important}
 </style>
 </head>
 <body>
@@ -2062,16 +2090,21 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <div class="item"><b>🔘 El switch</b><span>Abre o cierra el camino.</span></div>
     </div>
     <p style="margin-top:12px"><b>Pruébalo:</b> abre y cierra el switch.</p>
-    <div class="svgbox2"><svg id="m1lamp" viewBox="0 0 320 200" role="img" aria-label="Circuito con battery, switch y light" style="cursor:pointer"></svg></div>
-    <p class="m1st" id="m1lampst"></p>
-    <div class="row m1big" id="m1lampb"><button data-c="0">Abrir el switch</button><button data-c="1">Cerrar el switch</button></div>
+    <div class="m1board"><div class="m1bh"><span class="m1led" id="m1lled"></span><b>Simulador · circuito simple</b></div>
+      <div class="m1tabs" id="m1lampb"><button type="button" data-c="0">Switch OFF</button><button type="button" data-c="1">Switch ON</button></div>
+      <svg id="m1lamp" viewBox="0 0 320 200" role="img" aria-label="Circuito con battery, switch y light" style="cursor:pointer"></svg>
+      <div class="m1meter"><div><small>Switch</small><b id="m1lv1"></b></div><div><small>Corriente</small><b id="m1lv2"></b></div><div><small>Light</small><b id="m1lv3"></b></div></div>
+      <p class="m1st" id="m1lampst"></p></div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Serie y paralelo</h3><div class="m1sb">
     <p>Hay dos formas de conectar dos lights. <b>Quita una light</b> y mira qué pasa con la otra.</p>
-    <div class="m1sp" id="m1sp">
-      <div><h4>En serie (series)</h4><p class="mut">Un solo camino: la corriente pasa por una light y luego por la otra.</p><div class="svgbox2"><svg id="m1sps" viewBox="0 0 320 200" role="img" aria-label="Dos lights en serie"></svg></div><p class="m1st" id="m1spst"></p><div class="row m1big" id="m1spsb"><button data-k="s" data-i="0"></button><button data-k="s" data-i="1"></button></div></div>
-      <div><h4>En paralelo (parallel)</h4><p class="mut">Cada light tiene su propio camino.</p><div class="svgbox2"><svg id="m1spp" viewBox="0 0 320 200" role="img" aria-label="Dos lights en paralelo"></svg></div><p class="m1st" id="m1sppt"></p><div class="row m1big" id="m1sppb"><button data-k="p" data-i="0"></button><button data-k="p" data-i="1"></button></div></div>
-    </div>
+    <div class="m1board" id="m1sp"><div class="m1bh"><span class="m1led on"></span><b>Simulador · dos lights</b></div>
+      <div class="m1tabs" id="m1spm"><button type="button" class="on" data-m="s">En serie</button><button type="button" data-m="p">En paralelo</button></div>
+      <p class="m1bd" id="m1spd"></p>
+      <svg id="m1spsv" viewBox="0 0 320 200" role="img" aria-label="Dos lights"></svg>
+      <div class="m1tabs m1sw" id="m1spb"><button type="button" data-i="0"></button><button type="button" data-i="1"></button></div>
+      <div class="m1meter"><div><small>Light 1</small><b id="m1sv1"></b></div><div><small>Light 2</small><b id="m1sv2"></b></div><div><small>Caminos</small><b id="m1sv3"></b></div></div>
+      <p class="m1st" id="m1spst"></p></div>
     <div class="warn">💡 En los edificios, los receptacles y las lights van <b>en paralelo</b>: si una falla, las demás siguen funcionando.</div>
   </div></div>
   <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk2"></div></div></div>
@@ -2089,17 +2122,13 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
     <div class="warn" style="margin-top:10px">⚠️ <b>Ningún color prueba que un wire no tenga corriente.</b> Si no está comprobado, no se toca.</div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Los colores de los wires</h3><div class="m1sb">
-    <p>Cada sistema tiene sus colores. Apréndete la palabra de tres letras y ya sabes las tres fases.</p>
-    <div id="colviz" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0"></div>
+    <p>Cada sistema tiene sus colores. Toca un botón para verlos.</p>
+    <div id="colviz" hidden></div><div id="colreal" class="wbox"><div class="m1tabs" id="wtabs" role="tablist"><button type="button" class="on" data-t="0">120/208 V</button><button type="button" data-t="1">277/480 V</button><button type="button" data-t="2">Ground</button></div><div class="wpan" data-t="0"><p class="wmn"><b>BRB</b> = <b>B</b>lack, <b>R</b>ed, <b>B</b>lue · el neutral es <b>white</b> (blanco)</p><div class="wgrid"><figure style="margin:0"><img src="fotos/cable-negro.jpg" alt="Cable Fase A · negro" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#111827;border:1px solid #94a3b8;flex:none"></span>Fase A · negro</figcaption></figure><figure style="margin:0"><img src="fotos/cable-rojo.jpg" alt="Cable Fase B · rojo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #94a3b8;flex:none"></span>Fase B · rojo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-azul.jpg" alt="Cable Fase C · azul" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:1px solid #94a3b8;flex:none"></span>Fase C · azul</figcaption></figure><figure style="margin:0"><img src="fotos/cable-blanco.jpg" alt="Cable Neutro · blanco" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#f8fafc;border:1px solid #94a3b8;flex:none"></span>Neutral · blanco</figcaption></figure></div></div><div class="wpan" data-t="1" hidden><p class="wmn"><b>BOY</b> = <b>B</b>rown, <b>O</b>range, <b>Y</b>ellow · el neutral es <b>gray</b> (gris)</p><div class="wgrid"><figure style="margin:0"><img src="fotos/cable-cafe.jpg" alt="Cable Fase A · café" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#7c4a1e;border:1px solid #94a3b8;flex:none"></span>Fase A · café</figcaption></figure><figure style="margin:0"><img src="fotos/cable-naranja.jpg" alt="Cable Fase B · naranja" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#ea580c;border:1px solid #94a3b8;flex:none"></span>Fase B · naranja</figcaption></figure><figure style="margin:0"><img src="fotos/cable-amarillo.jpg" alt="Cable Fase C · amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#eab308;border:1px solid #94a3b8;flex:none"></span>Fase C · amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-gris.jpg" alt="Cable Neutro · gris" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#9ca3af;border:1px solid #94a3b8;flex:none"></span>Neutral · gris</figcaption></figure></div></div><div class="wpan" data-t="2" hidden><p class="wmn">El ground es <b>green</b> (verde), <b>green/yellow</b> o <b>bare copper</b> (desnudo). Es igual en los dos sistemas.</p><div class="wgrid"><figure style="margin:0"><img src="fotos/cable-verde.jpg" alt="Cable Tierra · verde" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde</figcaption></figure><figure style="margin:0"><img src="fotos/cable-verde-amarillo.jpg" alt="Cable Tierra · verde con amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde con amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-desnudo.jpg" alt="Cable Tierra · desnudo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#c2410c;border:1px solid #94a3b8;flex:none"></span>Ground · desnudo</figcaption></figure></div></div></div>
     <ul class="pts"><li>El código (NEC) <b>obliga</b> solo dos colores: el neutral <b>blanco o gris</b> y el ground <b>verde, verde con amarillo o desnudo</b>.</li><li>Los colores de las fases son <b>costumbre</b> en EE. UU., pero casi todos los proyectos los exigen.</li></ul><div class="warnx">⚠️ Nunca uses blanco, gris o verde para una fase.</div>
-    <div class="fb no" style="display:block"><b>Ojo, confusión común:</b> el <i>grounded conductor</i> es el <b>neutral</b> (blanco o gris). El <i>equipment grounding conductor</i> es el <b>ground</b> (verde o desnudo). Suenan parecido, pero son distintos.</div>
+    <p class="mut" style="margin-top:10px">En los planos y en el código vas a leer: <b>grounded conductor</b> = el neutral. <b>Equipment grounding conductor</b> = el ground.</p>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Los colores en la obra: practica</h3><div class="m1sb">
-    <div id="colreal">
-    <p style="margin:6px 0 0"><b>120/208 V</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-negro.jpg" alt="Cable Fase A · negro" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#111827;border:1px solid #94a3b8;flex:none"></span>Fase A · negro</figcaption></figure><figure style="margin:0"><img src="fotos/cable-rojo.jpg" alt="Cable Fase B · rojo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #94a3b8;flex:none"></span>Fase B · rojo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-azul.jpg" alt="Cable Fase C · azul" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:1px solid #94a3b8;flex:none"></span>Fase C · azul</figcaption></figure><figure style="margin:0"><img src="fotos/cable-blanco.jpg" alt="Cable Neutro · blanco" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#f8fafc;border:1px solid #94a3b8;flex:none"></span>Neutral · blanco</figcaption></figure></div>
-    <p style="margin:6px 0 0"><b>277/480 V</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-cafe.jpg" alt="Cable Fase A · café" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#7c4a1e;border:1px solid #94a3b8;flex:none"></span>Fase A · café</figcaption></figure><figure style="margin:0"><img src="fotos/cable-naranja.jpg" alt="Cable Fase B · naranja" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#ea580c;border:1px solid #94a3b8;flex:none"></span>Fase B · naranja</figcaption></figure><figure style="margin:0"><img src="fotos/cable-amarillo.jpg" alt="Cable Fase C · amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#eab308;border:1px solid #94a3b8;flex:none"></span>Fase C · amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-gris.jpg" alt="Cable Neutro · gris" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#9ca3af;border:1px solid #94a3b8;flex:none"></span>Neutral · gris</figcaption></figure></div>
-    <p style="margin:6px 0 0"><b>Ground (tierra)</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-verde.jpg" alt="Cable Tierra · verde" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde</figcaption></figure><figure style="margin:0"><img src="fotos/cable-verde-amarillo.jpg" alt="Cable Tierra · verde con amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde con amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-desnudo.jpg" alt="Cable Tierra · desnudo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#c2410c;border:1px solid #94a3b8;flex:none"></span>Ground · desnudo</figcaption></figure></div></div>
-    <h3 style="margin-top:14px">Practica los colores</h3>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Practica los colores</h3><div class="m1sb">
+    <p>7 preguntas rápidas. Si fallas, te explico por qué.</p>
     <div id="colquiz"></div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Voltajes en la obra</h3><div class="m1sb">
@@ -2108,14 +2137,12 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
     <div class="svgbox"><svg id="vsys" style="touch-action:manipulation" viewBox="0 0 640 230" style="width:100%;height:auto;background:#fff;border-radius:10px"></svg></div>
     <p class="kpi" id="vread" style="margin:8px 0 2px">Toca dos wires</p>
     <p id="vexp" class="mut"></p>
-    <div class="items" style="margin-top:10px">
-      <div class="item"><b>120 V</b><span>Receptacles (outlets), equipo pequeño. Fase a neutral en el sistema 208.</span></div>
-      <div class="item"><b>208 V</b><span>Entre dos fases (hots) del sistema 120/208. Equipo de cocina, aire acondicionado, racks de servers.</span></div>
-      <div class="item"><b>277 V</b><span>Fase a neutral en el sistema 480. Casi siempre es para las lights de edificios comerciales.</span></div>
-      <div class="item"><b>480 V</b><span>Entre fases del sistema 277/480. Motores, chillers, UPS y equipo grande.</span></div>
-      <div class="item"><b>240 V</b><span>En casas (monofásico 120/240): secadora, estufa, aire. Dos hots de 120 V.</span></div>
-      <div class="item"><b>¿Por qué 208 y no 240?</b><span>Las fases están desfasadas: 120 × 1.732 = 208 y 277 × 1.732 = 480.</span></div>
-    </div>
+    <table class="vtab"><tr><th>Voltaje</th><th>Entre</th><th>Para qué</th></tr>
+      <tr><td><b>120 V</b></td><td>hot y neutral (120/208)</td><td>Receptacles, equipo pequeño</td></tr>
+      <tr><td><b>208 V</b></td><td>dos hots (120/208)</td><td>Cocina, aire, racks</td></tr>
+      <tr><td><b>277 V</b></td><td>hot y neutral (277/480)</td><td>Lights comerciales</td></tr>
+      <tr><td><b>480 V</b></td><td>dos hots (277/480)</td><td>Motores, chillers, UPS</td></tr></table>
+    <p class="mut" style="margin-top:8px">¿Por qué 208 y no 240? Las fases están desfasadas: 120 × 1.732 = 208. En las casas (120/240) sí hay 240 V.</p>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>El receptacle y el switch</h3><div class="m1sb">
     <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
@@ -3066,25 +3093,32 @@ const EBC=[['Voltage (volts, V)','Voltaje','La “presión” que empuja la elec
 $('#ebc').innerHTML=EBC.map(v=>`<button class="item" data-say="${esc(v[0].replace(/\(.*\)/,''))}"><b>${v[0]}</b><span>${v[1]}</span><span style="color:var(--ink)">${v[2]}</span><span class="row" style="color:var(--mut)">${SPK} escuchar</span></button>`).join('');
 $('#ebc').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 /* ---------- módulo 1: simuladores nuevos ---------- */
-function m1Circ(o){const on=!!o.on,W=on?'#b45309':'#334155';
-  const sw=o.closed?'<path d="M130 30H190" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>':'<path d="M130 30L182 4" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>';
-  const A='M40 70V30H130',Bp=o.brk==='right'?'M190 30H222M258 30H290V78':'M190 30H290V78',C=o.brk==='bottom'?'M290 122V170H186M150 170H40V130':'M290 122V170H40V130';
+function m1Bg(){return '<rect width="320" height="200" rx="14" fill="#0b1220"/>'+Array.from({length:7},(_,y)=>Array.from({length:11},(_,x)=>`<circle cx="${10+x*30}" cy="${10+y*30}" r="1.2" fill="#1e293b"/>`).join('')).join('')}
+function m1Wire(d,on){return (on?`<path d="${d}" fill="none" stroke="#f59e0b" stroke-opacity=".28" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>`:'')+`<path d="${d}" fill="none" stroke="${on?'#fbbf24':'#475569'}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`}
+function m1Bat(){return '<rect x="16" y="66" width="48" height="68" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><rect x="30" y="59" width="20" height="8" rx="2" fill="#94a3b8"/><rect x="16" y="66" width="48" height="22" rx="8" fill="#facc15"/><text x="40" y="83" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900" font-family="Arial">+</text><text x="40" y="124" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="900" font-family="Arial">−</text>'}
+function m1Bulb(x,y,on,lab,gone){if(gone)return `<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b" font-family="Arial">${lab||''}</text>`;
+  return (on?`<circle cx="${x}" cy="${y}" r="44" fill="#fde047" opacity=".12"/><circle cx="${x}" cy="${y}" r="31" fill="#fde047" opacity=".25"/>`:'')+`<circle cx="${x}" cy="${y}" r="20" fill="${on?'#fde047':'#1e293b'}" stroke="${on?'#fef9c3':'#94a3b8'}" stroke-width="3"/><path d="M${x-10} ${y+5}q5-14 10 0t10 0" fill="none" stroke="${on?'#b45309':'#64748b'}" stroke-width="2.5"/>`+(lab?`<text x="${x}" y="${y-26}" text-anchor="middle" font-size="12" font-weight="800" fill="#cbd5e1" font-family="Arial">${lab}</text>`:'')}
+function m1Circ(o){const on=!!o.on;
+  const Bp=o.brk==='right'?'M190 30H222M258 30H290V78':'M190 30H290V78',C=o.brk==='bottom'?'M290 122V170H186M150 170H40V134':'M290 122V170H40V134';
   const gap=o.brk==='bottom'?[168,170]:o.brk==='right'?[240,30]:null;
-  return `<path d="${A}${Bp}${C}" fill="none" stroke="${W}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`
-  +(on?'<path class="m1flow" d="M40 70V30H290V170H40Z" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="4 14"/>':'')
-  +(gap&&o.hl?`<circle cx="${gap[0]}" cy="${gap[1]}" r="24" fill="none" stroke="#dc2626" stroke-width="4"/>`:'')
-  +'<rect x="18" y="68" width="44" height="64" rx="6" fill="#0f172a"/><rect x="30" y="62" width="20" height="8" rx="2" fill="#64748b"/><text x="40" y="96" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900" font-family="Arial">+</text><text x="40" y="124" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Arial">−</text>'
-  +`<circle cx="130" cy="30" r="7" fill="#fff" stroke="#0f172a" stroke-width="3"/><circle cx="190" cy="30" r="7" fill="#fff" stroke="#0f172a" stroke-width="3"/>${sw}`
-  +(on?'<circle cx="290" cy="100" r="40" fill="#fde047" opacity=".35"/>':'')+`<circle cx="290" cy="100" r="22" fill="${on?'#fde047':'#e5e7eb'}" stroke="#0f172a" stroke-width="3"/><path d="M280 106q5-14 10 0t10 0" fill="none" stroke="${on?'#b45309':'#64748b'}" stroke-width="2.5"/>`
-  +'<g font-family="Arial" font-size="13" font-weight="800" fill="#334155"><text x="70" y="104">Battery</text><text x="160" y="60" text-anchor="middle">Switch</text><text x="262" y="105" text-anchor="end">Light</text><text x="105" y="192" text-anchor="middle">Wire</text></g>'}
+  const sw=o.closed?'<path d="M130 30H190" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>':'<path d="M130 30L182 4" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>';
+  return m1Bg()+m1Wire('M40 66V30H130'+Bp+C,on)
+  +(on?'<path class="m1flow" d="M40 66V30H290V170H40Z" fill="none" stroke="#fff7d6" stroke-width="2.5" stroke-dasharray="3 14"/>':'')
+  +(gap&&o.hl?`<circle cx="${gap[0]}" cy="${gap[1]}" r="22" fill="#dc2626" fill-opacity=".18" stroke="#f87171" stroke-width="3"/>`:'')
+  +m1Bat()+`<circle cx="130" cy="30" r="7" fill="#0b1220" stroke="#e2e8f0" stroke-width="3"/><circle cx="190" cy="30" r="7" fill="#0b1220" stroke="#e2e8f0" stroke-width="3"/>${sw}`
+  +m1Bulb(290,100,on)
+  +'<g font-family="Arial" font-size="12" font-weight="800" fill="#94a3b8"><text x="72" y="104">BATTERY</text><text x="160" y="58" text-anchor="middle">SWITCH</text><text x="262" y="104" text-anchor="end">LIGHT</text><text x="110" y="190" text-anchor="middle">WIRE</text></g>'}
 function m1SP(par,rm){const on=par?[!rm[0],!rm[1]]:[!rm[0]&&!rm[1],!rm[0]&&!rm[1]];
-  const lamp=(x,y,i)=>rm[i]?`<circle cx="${x}" cy="${y}" r="18" fill="#fff" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#94a3b8" font-family="Arial">${i+1}</text>`:`${on[i]?`<circle cx="${x}" cy="${y}" r="32" fill="#fde047" opacity=".35"/>`:''}<circle cx="${x}" cy="${y}" r="18" fill="${on[i]?'#fde047':'#e5e7eb'}" stroke="#0f172a" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a" font-family="Arial">${i+1}</text>`;
-  const bat='<rect x="18" y="68" width="44" height="64" rx="6" fill="#0f172a"/><text x="40" y="96" text-anchor="middle" fill="#facc15" font-size="18" font-weight="900" font-family="Arial">+</text><text x="40" y="124" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" font-family="Arial">−</text>';
-  const w=d=>`<path d="${d}" fill="none" stroke="#334155" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`;
-  if(!par)return w('M40 68V30H112M148 30H202M238 30H290V170H40V132')+lamp(130,30,0)+lamp(220,30,1)+bat;
-  return w('M40 68V30H250V77M150 30V77M150 113V170M250 113V170H40V132')+lamp(150,95,0)+lamp(250,95,1)+bat}
+  if(!par)return m1Bg()+m1Wire('M40 66V30H110M150 30H200M240 30H290V170H40V134',on[0])+m1Bulb(130,30,on[0],'',rm[0])+m1Bulb(220,30,on[1],'',rm[1])
+    +'<g font-family="Arial" font-size="12" font-weight="800" fill="#cbd5e1"><text x="130" y="72" text-anchor="middle">LIGHT 1</text><text x="220" y="72" text-anchor="middle">LIGHT 2</text></g>'+m1Bat();
+  const a=on[0],b=on[1];
+  return m1Bg()+m1Wire('M40 134V170H250V116',a||b)+m1Wire('M40 66V30H250V74',a||b)+m1Wire('M150 30V74M150 116V170',a)+m1Wire('M250 30V74M250 116V170',b)
+   +m1Bulb(150,95,a,'',rm[0])+m1Bulb(250,95,b,'',rm[1])
+   +'<g font-family="Arial" font-size="12" font-weight="800" fill="#cbd5e1"><text x="150" y="192" text-anchor="middle">LIGHT 1</text><text x="250" y="192" text-anchor="middle">LIGHT 2</text></g>'+m1Bat()}
 (function(){const s=$('#m1lamp');if(!s)return;let closed=false;
-  const draw=()=>{s.innerHTML=m1Circ({closed,on:closed});$('#m1lampst').innerHTML=closed?'<b class="m1ok">✔ Circuito cerrado · la light prende</b>':'<b class="m1no">✖ Circuito abierto · la light no prende</b>';$$('#m1lampb button').forEach(b=>b.classList.toggle('pri',(b.dataset.c==='1')!==closed))};
+  const draw=()=>{s.innerHTML=m1Circ({closed,on:closed});$('#m1lampst').innerHTML=closed?'<b class="m1ok">✔ Circuito cerrado · la light prende</b>':'<b class="m1no">✖ Circuito abierto · la light no prende</b>';
+    $$('#m1lampb button').forEach(b=>b.classList.toggle('on',(b.dataset.c==='1')===closed));$('#m1lled').classList.toggle('on',closed);
+    $('#m1lv1').textContent=closed?'ON':'OFF';$('#m1lv2').textContent=closed?'Pasa':'0 A';$('#m1lv3').textContent=closed?'Prendida':'Apagada'};
   $('#m1lampb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closed=b.dataset.c==='1';draw()});s.addEventListener('click',()=>{closed=!closed;draw()});draw()})();
 (function(){const box=$('#m1why');if(!box)return;let tm=null;
   const stg=n=>`<div class="m1stg">${['1 · Mira','2 · Prueba','3 · Sin pistas'].map((t,i)=>`<span class="${i<n?'ok':i===n?'on':''}">${i<n?'✔ ':''}${t}</span>`).join('')}</div><div class="svgbox2"><svg viewBox="0 0 320 200" id="m1ws" role="img" aria-label="Circuito"></svg></div>`;
@@ -3103,11 +3137,17 @@ function m1SP(par,rm){const on=par?[!rm[0],!rm[1]]:[!rm[0]&&!rm[1],!rm[0]&&!rm[1
       if(b.dataset.k==='1'){b.classList.add('ok');f.className='fb ok';f.innerHTML='¡Exacto! El wire está cortado (marcado en rojo). Aunque el switch esté cerrado, sin camino completo no hay corriente. <b>¡Dominaste el circuito!</b><br><button id="m1wr" style="margin-top:8px">Practicar otra vez</button>';P.m1why=1;try{save()}catch(_){}$('#m1wr').onclick=S0}
       else{b.classList.add('no');f.className='fb no';f.innerHTML='No. Mira el círculo rojo: el wire está cortado. Prueba con otro dibujo.<br><button class="pri" id="m1wn" style="margin-top:8px">Otro dibujo ›</button>';$('#m1wn').onclick=()=>S2(v+1)}}};
   S0()})();
-(function(){if(!$('#m1sp'))return;const R={s:[0,0],p:[0,0]};
-  const draw=()=>{['s','p'].forEach(k=>{const par=k==='p',rm=R[k];$('#m1sp'+k).innerHTML=m1SP(par,rm);
-    $('#m1sp'+k+'t').innerHTML=(rm[0]||rm[1])?(par?(rm[0]&&rm[1]?'No hay lights.':'<b class="m1ok">La otra light sigue prendida</b>: cada una tiene su propio camino.'):'<b class="m1no">Se apagaron las dos</b>: en serie hay un solo camino.'):'Las dos lights prenden.';
-    $$('#m1sp'+k+'b button').forEach((x,i)=>{x.textContent=(rm[i]?'Poner':'Quitar')+' la light '+(i+1)})})};
-  $('#m1sp').addEventListener('click',e=>{const x=e.target.closest('button[data-k]');if(!x)return;const k=x.dataset.k,i=+x.dataset.i;R[k][i]=R[k][i]?0:1;draw()});draw()})();
+(function(){if(!$('#m1sp'))return;const R={s:[0,0],p:[0,0]};let m='s';
+  const draw=()=>{const par=m==='p',rm=R[m],on=par?[!rm[0],!rm[1]]:[!rm[0]&&!rm[1],!rm[0]&&!rm[1]];$('#m1spsv').innerHTML=m1SP(par,rm);
+    $$('#m1spm button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+    $('#m1spd').textContent=par?'En paralelo (parallel): cada light tiene su propio camino.':'En serie (series): un solo camino; la corriente pasa por una light y luego por la otra.';
+    $$('#m1spb button').forEach((x,i)=>{x.textContent=(rm[i]?'Poner':'Quitar')+' light '+(i+1);x.classList.toggle('on',!!rm[i])});
+    ['m1sv1','m1sv2'].forEach((id,i)=>$('#'+id).textContent=rm[i]?'Quitada':on[i]?'Prendida':'Apagada');$('#m1sv3').textContent=par?'2':'1';
+    $('#m1spst').innerHTML=(rm[0]||rm[1])?(par?(rm[0]&&rm[1]?'No hay lights.':'<b class="m1ok">La otra light sigue prendida</b>: cada una tiene su propio camino.'):'<b class="m1no">Se apagaron las dos</b>: en serie hay un solo camino.'):'Las dos lights prenden. Quita una y mira qué pasa.'};
+  $('#m1spm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m=b.dataset.m;draw()});
+  $('#m1spb').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;const i=+x.dataset.i;R[m][i]=R[m][i]?0:1;draw()});draw()})();
+/* pestañas de colores */
+(function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 (function(){const el=$('#m1cond');if(!el)return;const IT=[['🟠','Copper wire (cobre)',1,'El copper es el mejor conductor de la obra: por eso los wires son de copper.'],['⚪','Aluminum (aluminio)',1,'El aluminum también conduce. Se usa en wires grandes.'],['⚫','Insulation (el forro plástico del wire)',0,'El plástico casi no deja pasar la corriente: por eso protege el copper.'],['🧤','Rubber gloves (guantes de goma)',0,'La goma aísla. Los guantes para electricidad son especiales y se revisan antes de usarlos.'],['🔩','Steel conduit (tubo EMT de acero)',1,'El metal conduce: un conduit puede quedar energizado si algo falla.'],['🪵','Madera seca',0,'Seca casi no conduce… pero mojada sí. No confíes.'],['💧','Agua',1,'El agua de la llave conduce. Nunca trabajes mojado.'],['🧍','Tu cuerpo',1,'Tu cuerpo conduce la electricidad. Por eso es tan peligrosa.']];
   let i=0,ok=0;const show=()=>{if(i>=IT.length){el.innerHTML=`<p class="kpi">${ok}/${IT.length}</p><p>${ok===IT.length?'¡Perfecto! Ya distingues conductores y aislantes.':'Bien. Recuerda: el metal, el agua y tu cuerpo conducen.'}</p><button class="pri" id="m1cr">Jugar otra vez</button>`;$('#m1cr').onclick=()=>{i=0;ok=0;show()};return}
     const t=IT[i];el.innerHTML=`<p class="mut">${i+1} de ${IT.length}</p><div class="m1ci"><span aria-hidden="true">${t[0]}</span><b>${t[1]}</b></div><div class="opts m1co"><button data-v="1">⚡ Conductor</button><button data-v="0">🛡️ Aislante</button></div><p class="fb"></p>`;
@@ -3249,7 +3289,7 @@ quiz($('#colquiz'),shuf([
  {q:'En 480 V, ¿de qué color es la fase A?',o:['Café','Negro','Amarillo','Gris']},
  {q:'En 480 V, ¿de qué color es la fase C?',o:['Amarillo','Azul','Naranja','Café']},
  {q:'¿De qué color es el neutral de un circuito de 277 V?',o:['Gris','Blanco','Verde','Naranja'],e:'Gris para 277/480; blanco para 120/208.'},
- {q:'¿Qué color es el “grounded conductor”?',o:['Blanco o gris (es el neutral)','Verde','Desnudo','Rojo'],e:'El grounded conductor es el neutral (blanco o gris). El verde o desnudo es el ground (equipment grounding conductor).'},
+ {q:'En 120/208 V, ¿de qué color es el neutral?',o:['Blanco','Gris','Verde','Negro'],e:'Blanco en 120/208 V; gris en 277/480 V.'},
  {q:'¿Para qué es el wire verde?',o:['Es el ground: protege el equipo','Es el neutral','Es la fase C','Es el switch leg']},
  {q:'En 208 V, ¿qué tres colores llevan las fases?',o:['Negro, rojo y azul','Café, naranja y amarillo','Negro, blanco y verde','Rojo, gris y azul']}]),null,5);
 
