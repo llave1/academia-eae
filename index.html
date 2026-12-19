@@ -2054,6 +2054,25 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 .necw{background:#0f172a;border-radius:12px;padding:10px 12px;color:#e2e8f0}.necw b{color:#facc15;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.necw p{margin:4px 0 0;color:#e2e8f0;font-size:15px}
 .necnote{margin-top:16px;font-size:13px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;line-height:1.5}
 .m1dgl{display:inline-block;background:#7f1d1d;color:#fecaca;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:900;margin-right:4px}.m1dgl.ok{background:#14532d;color:#bbf7d0}
+#v-instal .item{border-radius:16px!important;border:1px solid #e2e8f0!important;box-shadow:0 6px 16px rgba(15,23,42,.06);background:linear-gradient(180deg,#fff,#f8fafc)!important;position:relative}
+#v-instal .items:not(.necg):not(.cxg):not(#dcvoc):not([id^="dcv"])>.item:not(.cxc){border-left:6px solid var(--ic,#facc15)!important}
+#v-instal .items>.item:nth-child(6n+1){--ic:#2563eb}#v-instal .items>.item:nth-child(6n+2){--ic:#16a34a}#v-instal .items>.item:nth-child(6n+3){--ic:#f59e0b}#v-instal .items>.item:nth-child(6n+4){--ic:#7c3aed}#v-instal .items>.item:nth-child(6n+5){--ic:#db2777}#v-instal .items>.item:nth-child(6n+6){--ic:#0891b2}
+#v-instal .items>.item>b{color:var(--ic,#0f172a)}
+#v-instal .item .row svg,#v-instal button.item svg:not(.ph){width:18px!important;height:18px!important;flex:none}
+#v-instal button.item .row{display:inline-flex!important;align-items:center;gap:6px;align-self:flex-start;margin-top:6px;padding:5px 12px;border-radius:999px;background:#0f172a;color:#facc15!important;font-weight:800;font-size:13px}
+#v-instal ul.pts{list-style:none;padding-left:0}
+#v-instal ul.pts>li{position:relative;padding:9px 12px 9px 40px;margin:6px 0;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+#v-instal ul.pts>li::before{content:"⚡";position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:7px;background:#facc15;display:grid;place-items:center;font-size:12px}
+#v-instal ul.pts>li::marker{content:""}
+#v-instal table.tbl{border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(15,23,42,.08);width:100%}
+#v-instal table.tbl th{background:#0f172a;color:#facc15;font-size:13px;padding:10px}
+#v-instal table.tbl td{padding:10px;border-top:1px solid #e2e8f0}
+#v-instal table.tbl tr:nth-child(even) td{background:#f8fafc}
+#v-instal .chips button{border-radius:999px;font-weight:800}
+#v-instal .necn{display:inline-block;margin-bottom:4px;padding:3px 9px;border-radius:8px;background:#0f172a;color:#facc15;font:400 15px Anton,Impact,sans-serif;letter-spacing:.03em}
+#v-instal .card>h3:not(:first-child),#v-instal .card h3[style]{display:flex;align-items:center;gap:8px}
+#v-instal .card h3[style]::before{content:"";width:6px;height:22px;border-radius:3px;background:#facc15;flex:none}
+#v-instal .ebhero{display:none!important}#v-instal .m1hide{display:none!important}#v-instal .dollc{display:none!important}
 </style>
 </head>
 <body>
@@ -2183,7 +2202,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <p class="m1st" id="m1pwst"></p>
     </div>
   </div></div>
-  <div class="card m1blk"><h3>2 · El circuito</h3><p class="mut" style="margin:4px 0 0">Cómo prende una light: circuito abierto, cerrado, serie y paralelo. Prueba cada simulador.</p></div>
+  <div class="card m1blk"><h3>2 · El circuito</h3><p class="mut" style="margin:4px 0 0">Cómo prende una light, serie y paralelo, el panel, el breaker, las fallas y el tamaño del wire.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Qué hace que prenda una light?</h3><div class="m1sb">
     <p>Una light necesita un <b>circuito</b>: un camino completo de ida y de regreso.</p>
     <div class="items m1parts">
@@ -2246,25 +2265,27 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
     <div class="m1board" style="margin-top:12px"><div class="m1bh"><span class="m1led on"></span><b>Lo que debes saber</b></div>
       <div class="m1pills" id="m1bki"></div><div class="m1scard" id="m1bkt"></div></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Cómo se instala una light</h3><div class="m1sb">
-    <p>Así se instala una <b>light fixture</b> paso a paso. Toca cada número.</p>
-    <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de una light</b></div>
-      <div class="m1chips" id="m1fx"></div><div class="m1scard" id="m1fxt"></div></div>
-    <div class="warn" style="margin-top:10px">⚠️ Como ayudante, tú preparas material y ayudas. Apagar, bloquear (LOTO) y comprobar que no hay energía lo hace el electricista calificado.</div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Overload, short circuit y ground fault</h3><div class="m1sb">
+    <p>Hay <b>tres fallas</b> que hacen que un breaker se dispare. Se parecen, pero son distintas. Toca cada una y mira qué pasa en el circuit.</p>
+    <div class="m1board" id="m1fl"><div class="m1bh"><span class="m1led on" id="m1fll"></span><b>Simulador · las 3 fallas</b></div>
+      <div class="m1tabs" id="m1flk"><button type="button" data-k="0" class="on">Overload</button><button type="button" data-k="1">Short circuit</button><button type="button" data-k="2">Ground fault</button></div>
+      <svg id="m1flsv" viewBox="0 0 320 190" role="img" aria-label="Circuit con una falla"></svg>
+      <div class="m1meter"><div><small>Current</small><b id="m1fla">0 A</b></div><div><small>Breaker</small><b id="m1flb">ON</b></div><div><small>Lo protege</small><b id="m1flp">Breaker</b></div></div>
+      <div class="row m1big"><button type="button" id="m1flgo">▶ Ver la falla</button></div>
+      <div class="m1scard" id="m1flt"></div>
+    </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Cómo se instala un switch</h3><div class="m1sb">
-    <p>El <b>single pole switch</b> prende y apaga una light desde un lugar. Toca cada número.</p>
-    <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de un switch</b></div>
-      <div class="m1chips" id="m1swi"></div><div class="m1scard" id="m1swit"></div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>El tamaño del wire (AWG)</h3><div class="m1sb">
+    <p>Los wires se miden en <b>AWG</b> (<i>American Wire Gauge</i>). Ojo: <b>mientras más pequeño el número, más grueso el wire</b>, y más corriente aguanta. Toca cada tamaño.</p>
+    <div class="m1board" id="m1aw"><div class="m1bh"><span class="m1led on"></span><b>Simulador · tamaños de wire</b></div>
+      <div class="m1pills" id="m1awk"></div>
+      <svg id="m1awsv" viewBox="0 0 320 170" role="img" aria-label="Corte de un wire"></svg>
+      <div class="m1meter"><div><small>Breaker máximo</small><b id="m1aw1">20 A</b></div><div><small>Grosor del copper</small><b id="m1aw2">2.1 mm</b></div></div>
+      <div class="m1scard" id="m1awt"></div>
+    </div>
+    <div class="warn" style="margin-top:10px">⚠️ El breaker protege el wire: nunca se pone un breaker más grande que lo que aguanta el wire.</div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">8</span>Práctica: conecta la light</h3><div class="m1sb">
-    <p>Toca un wire de la <b>light</b> y luego el wire de la <b>box</b> donde va.</p>
-    <div class="m1board" id="m1cn"><div class="m1bh"><span class="m1led" id="m1cnled"></span><b>Simulador · conecta la light</b></div>
-      <svg id="m1cnsv" viewBox="0 0 320 180" role="img" aria-label="Wires de la light y de la box"></svg>
-      <div class="m1cncols"><div><small>Light fixture</small><div id="m1cnl"></div></div><div><small>Box</small><div id="m1cnr"></div></div></div>
-      <p class="m1st" id="m1cnt">Empieza por un wire de la light.</p></div>
-  </div></div>
-  <div class="card m1blk"><h3>3 · La electricidad en la obra</h3><p class="mut" style="margin:4px 0 0">Hot, neutral y ground, colores, voltajes, receptacles y switches, y los data centers.</p></div>
+  <div class="card m1blk"><h3>3 · La electricidad en la obra</h3><p class="mut" style="margin:4px 0 0">AC y DC, hot, neutral y ground, colores, voltajes y cómo se mide con el multímetro.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>AC y DC</h3><div class="m1sb">
     <p>Hay dos tipos de corriente. Mira el osciloscopio y cómo se mueven los electrones.</p>
     <div class="m1board" id="m1ac"><div class="m1bh"><span class="m1led on"></span><b>Simulador · osciloscopio</b></div>
@@ -2301,22 +2322,42 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <p id="vexp" class="m1st"></p></div>
     <p class="mut" style="margin-top:8px">¿Por qué 208 y no 240? Las fases están desfasadas: 120 × 1.732 = 208. En las casas (120/240) sí hay 240 V.</p>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>El receptacle y el switch</h3><div class="m1sb">
-    <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
-    <div class="m1board" id="cxb"><div class="m1bh"><span class="m1led on"></span><b>Simulador · conexiones</b></div>
-      <div class="m1tabs" id="cxsc"><button type="button" class="on" data-s="sw">Switch y light</button><button type="button" data-s="rc">Receptacle</button><button type="button" data-s="tw">Three-way</button></div>
-      <svg id="cxsv" viewBox="0 0 320 200" role="img" aria-label="Diagrama de conexiones"></svg>
-      <div class="m1tabs m1sw" id="cxw"></div>
-      <p class="m1st" id="cxt"></p></div>
-    <div class="items" id="conx" hidden></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>El multímetro: cómo se mide</h3><div class="m1sb">
+    <p>Con el <b>multímetro</b> (multimeter) se mide lo que no se ve: <b>volts</b>, <b>ohms</b> y, con la pinza (clamp meter), <b>amps</b>. Elige qué medir y dónde.</p>
+    <div class="m1board" id="m1mm"><div class="m1bh"><span class="m1led on"></span><b>Simulador · multímetro</b></div>
+      <div class="m1tabs" id="m1mmk"><button type="button" data-k="0" class="on">Volts AC</button><button type="button" data-k="1">Ohms</button><button type="button" data-k="2">Amps</button></div>
+      <div class="m1pills" id="m1mmp"></div>
+      <svg id="m1mmsv" viewBox="0 0 320 200" role="img" aria-label="Multímetro midiendo"></svg>
+      <div class="m1scard" id="m1mmt"></div>
+    </div>
+    <div class="warn" style="margin-top:10px">⚠️ Medir voltage en algo energizado lo hace el electricista calificado, con su EPP. Tú aprendes cómo funciona.</div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Los receptacles que vas a ver</h3><div class="m1sb">
-    <p>No todos los receptacles son iguales. Toca cada tipo.</p>
-    <div class="m1board" id="m1rk"><div class="m1bh"><span class="m1led on"></span><b>Tipos de receptacle</b></div>
-      <div class="m1pills" id="m1rkb"></div>
-      <svg id="m1rksv" viewBox="0 0 320 200" role="img" aria-label="Receptacle"></svg>
-      <div class="m1scard" id="m1rkt"></div></div>
+  <div class="card m1blk"><h3>4 · Práctica: encuentra la falla</h3><p class="mut" style="margin:4px 0 0">Piensa como electricista: mira el síntoma y encuentra la causa.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Por qué no prende?</h3><div class="m1sb">
+    <p>Tres pasos: mira, prueba y resuelve sin pistas.</p>
+    <div id="m1why"></div>
   </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Diagnóstico: problemas comunes</h3><div class="m1sb">
+    <p>Estos problemas los vas a ver en la obra. Toca cada uno y mira <b>qué lo causa</b> y <b>qué se hace</b>.</p>
+    <div class="m1board" id="m1diag"><div class="m1bh"><span class="m1led on"></span><b>Problemas comunes</b></div><div class="m1pills" id="m1dgk"></div><div class="m1scard" id="m1dgt"></div></div>
+    <div class="warn" style="margin-top:10px">⚠️ Nunca se pone un breaker más grande con el mismo wire. Si el breaker se dispara, el problema se busca con el circuit apagado.</div>
+  </div></div>
+  <div class="card m1blk"><h3>5 · Resumen</h3><p>Antes del quiz, comprueba si puedes explicar estas ideas sin mirar la respuesta.</p>
+    <div class="m1rs"><div><b>Lo básico</b><span>La electricidad es el movimiento de electrones. Voltage, current y resistance son cosas distintas: watts = volts × amps.</span></div>
+    <div><b>El circuito</b><span>Camino cerrado: la light prende. Camino abierto: no hay corriente. Serie: un solo camino. Paralelo: cada carga con su camino.</span></div>
+    <div><b>En la obra</b><span>El hot trae, el neutral regresa, el ground protege y el breaker corta si hay overload, short circuit o ground fault.</span></div></div>
+  </div>
+  <div class="m1sec bolsillo" id="bolsillo"><h3 class="m1h"><span class="m1n">🧰</span>Resumen de bolsillo completo</h3><div class="m1sb"><p class="mut">Lo más importante del módulo, en una sola pantalla.</p>
+    <h4>Seguridad</h4><ul class="boll"><li>Apagado <b>no</b> es seguro. Ni el color ni una light apagada prueban que no hay corriente: <b>detente y avisa</b>.</li></ul>
+    <h4>El circuito</h4><ul class="boll"><li>Camino completo = la light prende. Camino abierto = no hay corriente.</li><li>Serie: un solo camino. Paralelo: cada carga con su camino (así van los edificios).</li></ul>
+    <h4>Las palabras clave</h4><div class="bolg"><span><b>Voltage</b> = volts (V), empuja</span><span><b>Current</b> = amps (A), corre</span><span><b>Resistance</b> = ohms (Ω), frena</span><span><b>Power</b> = watts (W) = V × A</span></div>
+    <h4>Los wires</h4><ul class="boll"><li><b>Hot</b> trae la energía · <b>neutral</b> regresa · <b>ground</b> protege · el <b>breaker</b> corta si pasa demasiada corriente.</li><li><i class="cb n"></i><i class="cb r"></i><i class="cb a"></i> 120/208 V: negro, rojo y azul · 277/480 V: café, naranja y amarillo.</li><li><i class="cb w"></i> Neutral blanco o gris · ground verde o desnudo.</li></ul>
+    <h4>Voltajes y conexiones</h4><ul class="boll"><li>120 V receptacles · 208 V equipo · 277 V lights comerciales · 480 V motores y equipo grande.</li><li>Wire: 14 AWG → 15 A · 12 AWG → 20 A · 10 AWG → 30 A. Número más pequeño = wire más grueso.</li><li>Multímetro: volts, ohms y, con la pinza, amps.</li></ul>
+  </div></div>
+  <p class="m1rsb" style="text-align:center;margin:14px 0"><a href="#centros/3">Volver a practicar la simulación</a></p>
+  <div class="card m1blk" id="m1finalc"><h3>6 · Quiz</h3><p class="mut">10 preguntas. Con <b>7 correctas</b> se abre el siguiente módulo. Si no pasas, repasa y vuelve a intentarlo: no pierdes nada.</p><div id="m1final"></div></div>
+</div></div>
+<div hidden id="m1old" aria-hidden="true"><div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Tu lugar de trabajo: data centers</h3><div class="m1sb">
 <p>Un <b>data center</b> (centro de datos) es un edificio lleno de servers: las computadoras que guardan fotos, correos, páginas web y hacen funcionar la inteligencia artificial.</p><ul class="pts"><li>Trabajan <b>las 24 horas</b>.</li><li>Necesitan <b>energía que nunca se corte</b> y mucho <b>enfriamiento</b>.</li><li>Por eso hay tanto trabajo eléctrico en ellos.</li></ul>
 
@@ -2358,32 +2399,6 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
   <div class="m1sec"><h3 class="m1h"><span class="m1n">10</span>Vocabulario del data center</h3><div class="m1sb">
     <div class="items" id="dcvoc" hidden></div><p>Las palabras que vas a oír en un data center. Toca cada una.</p><div class="m1board" id="dcvbd"><div class="m1bh"><span class="m1led on"></span><b>Vocabulario</b></div><div class="m1pills" id="dcvb"></div><div class="m1scard" id="dcvt"></div></div>
   </div></div>
-  <div class="card m1blk"><h3>4 · Práctica: encuentra la falla</h3><p class="mut" style="margin:4px 0 0">Piensa como electricista: mira el síntoma y encuentra la causa.</p></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Por qué no prende?</h3><div class="m1sb">
-    <p>Tres pasos: mira, prueba y resuelve sin pistas.</p>
-    <div id="m1why"></div>
-  </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Diagnóstico: problemas comunes</h3><div class="m1sb">
-    <p>Estos problemas los vas a ver en la obra. Toca cada uno y mira <b>qué lo causa</b> y <b>qué se hace</b>.</p>
-    <div class="m1board" id="m1diag"><div class="m1bh"><span class="m1led on"></span><b>Problemas comunes</b></div><div class="m1pills" id="m1dgk"></div><div class="m1scard" id="m1dgt"></div></div>
-    <div class="warn" style="margin-top:10px">⚠️ Nunca se pone un breaker más grande con el mismo wire. Si el breaker se dispara, el problema se busca con el circuit apagado.</div>
-  </div></div>
-  <div class="card m1blk"><h3>5 · Resumen</h3><p>Antes del quiz, comprueba si puedes explicar estas ideas sin mirar la respuesta.</p>
-    <div class="m1rs"><div><b>Lo básico</b><span>La electricidad es el movimiento de electrones. Voltage, current y resistance son cosas distintas: watts = volts × amps.</span></div>
-    <div><b>El circuito</b><span>Camino cerrado: la light prende. Camino abierto: no hay corriente. Serie: un solo camino. Paralelo: cada carga con su camino.</span></div>
-    <div><b>En la obra</b><span>El hot trae, el neutral regresa, el ground protege y el breaker corta. Un receptacle alimenta un equipo; un switch abre o cierra el circuito.</span></div></div>
-  </div>
-  <div class="m1sec bolsillo" id="bolsillo"><h3 class="m1h"><span class="m1n">🧰</span>Resumen de bolsillo completo</h3><div class="m1sb"><p class="mut">Lo más importante del módulo, en una sola pantalla.</p>
-    <h4>Seguridad</h4><ul class="boll"><li>Apagado <b>no</b> es seguro. Ni el color ni una light apagada prueban que no hay corriente: <b>detente y avisa</b>.</li></ul>
-    <h4>El circuito</h4><ul class="boll"><li>Camino completo = la light prende. Camino abierto = no hay corriente.</li><li>Serie: un solo camino. Paralelo: cada carga con su camino (así van los edificios).</li></ul>
-    <h4>Las palabras clave</h4><div class="bolg"><span><b>Voltage</b> = volts (V), empuja</span><span><b>Current</b> = amps (A), corre</span><span><b>Resistance</b> = ohms (Ω), frena</span><span><b>Power</b> = watts (W) = V × A</span></div>
-    <h4>Los wires</h4><ul class="boll"><li><b>Hot</b> trae la energía · <b>neutral</b> regresa · <b>ground</b> protege · el <b>breaker</b> corta si pasa demasiada corriente.</li><li><i class="cb n"></i><i class="cb r"></i><i class="cb a"></i> 120/208 V: negro, rojo y azul · 277/480 V: café, naranja y amarillo.</li><li><i class="cb w"></i> Neutral blanco o gris · ground verde o desnudo.</li></ul>
-    <h4>Voltajes y conexiones</h4><ul class="boll"><li>120 V receptacles · 208 V equipo · 277 V lights comerciales · 480 V motores y equipo grande.</li><li>Receptacle: negro al tornillo dorado, blanco al plateado, verde al verde.</li></ul>
-  </div></div>
-  <p class="m1rsb" style="text-align:center;margin:14px 0"><a href="#centros/3">Volver a practicar la simulación</a></p>
-  <div class="card m1blk" id="m1finalc"><h3>6 · Quiz</h3><p class="mut">10 preguntas. Con <b>7 correctas</b> se abre el siguiente módulo. Si no pasas, repasa y vuelve a intentarlo: no pierdes nada.</p><div id="m1final"></div></div>
-</div></div>
-<div hidden id="m1old" aria-hidden="true"><div>
   <div class="card">
     <h3>Lo que aplica al doblado de tubo (EMT, artículo 358)</h3>
     <div class="items">
@@ -2437,6 +2452,48 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 </div></div></section>
 
 <!-- SEGURIDAD -->
+<section class="view" id="v-instal"><div class="band"><div class="wrap">
+  <a class="back" href="#inicio">‹ Inicio</a>
+  <h2>Instalaciones</h2>
+  <p>Ya sabes cómo funciona la electricidad. Ahora mira cómo se instalan las lights, los switches y los receptacles, paso a paso.</p>
+  <div class="card m1blk"><h3>1 · Lights y switches</h3><p class="mut" style="margin:4px 0 0">Cómo se instala una light y un switch, y cómo se conectan los wires.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>Cómo se instala una light</h3><div class="m1sb">
+    <p>Así se instala una <b>light fixture</b> paso a paso. Toca cada número.</p>
+    <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de una light</b></div>
+      <div class="m1chips" id="m1fx"></div><div class="m1scard" id="m1fxt"></div></div>
+    <div class="warn" style="margin-top:10px">⚠️ Como ayudante, tú preparas material y ayudas. Apagar, bloquear (LOTO) y comprobar que no hay energía lo hace el electricista calificado.</div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Cómo se instala un switch</h3><div class="m1sb">
+    <p>El <b>single pole switch</b> prende y apaga una light desde un lugar. Toca cada número.</p>
+    <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de un switch</b></div>
+      <div class="m1chips" id="m1swi"></div><div class="m1scard" id="m1swit"></div></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Práctica: conecta la light</h3><div class="m1sb">
+    <p>Toca un wire de la <b>light</b> y luego el wire de la <b>box</b> donde va.</p>
+    <div class="m1board" id="m1cn"><div class="m1bh"><span class="m1led" id="m1cnled"></span><b>Simulador · conecta la light</b></div>
+      <svg id="m1cnsv" viewBox="0 0 320 180" role="img" aria-label="Wires de la light y de la box"></svg>
+      <div class="m1cncols"><div><small>Light fixture</small><div id="m1cnl"></div></div><div><small>Box</small><div id="m1cnr"></div></div></div>
+      <p class="m1st" id="m1cnt">Empieza por un wire de la light.</p></div>
+  </div></div>
+  <div class="card m1blk"><h3>2 · Receptacles y three-way</h3><p class="mut" style="margin:4px 0 0">Cómo se conecta un receptacle, los tipos que vas a ver y los three-way switches.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>El receptacle y el switch</h3><div class="m1sb">
+    <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
+    <div class="m1board" id="cxb"><div class="m1bh"><span class="m1led on"></span><b>Simulador · conexiones</b></div>
+      <div class="m1tabs" id="cxsc"><button type="button" class="on" data-s="sw">Switch y light</button><button type="button" data-s="rc">Receptacle</button><button type="button" data-s="tw">Three-way</button></div>
+      <svg id="cxsv" viewBox="0 0 320 200" role="img" aria-label="Diagrama de conexiones"></svg>
+      <div class="m1tabs m1sw" id="cxw"></div>
+      <p class="m1st" id="cxt"></p></div>
+    <div class="items" id="conx" hidden></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Los receptacles que vas a ver</h3><div class="m1sb">
+    <p>No todos los receptacles son iguales. Toca cada tipo.</p>
+    <div class="m1board" id="m1rk"><div class="m1bh"><span class="m1led on"></span><b>Tipos de receptacle</b></div>
+      <div class="m1pills" id="m1rkb"></div>
+      <svg id="m1rksv" viewBox="0 0 320 200" role="img" aria-label="Receptacle"></svg>
+      <div class="m1scard" id="m1rkt"></div></div>
+  </div></div>
+  <div class="card m1blk" id="insfinalc"><h3>3 · Quiz</h3><p class="mut">10 preguntas. Con <b>7 correctas</b> se abre el siguiente módulo. Si no pasas, repasa y vuelve a intentarlo: no pierdes nada.</p><div id="insfinal"></div></div>
+</div></div></section>
 <section class="view" id="v-seguridad"><div class="band"><div class="wrap">
   <a class="back" href="#inicio">‹ Inicio</a>
   <h2>Seguridad y OSHA</h2>
@@ -3076,6 +3133,7 @@ const credit=t=>t.ph&&WC[t.ph]?`<p class="cred">Foto: ${WC[t.ph][0]} · ${WC[t.p
 /* ---------- módulos ---------- */
 const MODS=[
  ['centros','Electricidad básica','Qué es la electricidad, circuitos, hot, neutral y ground','<rect x="1" y="1" width="50" height="50" rx="13" fill="#0b1222"/><path d="M14 1h24a13 13 0 0 1 13 13v6C38 14 20 12 1 18v-4A13 13 0 0 1 14 1z" fill="#fff" fill-opacity=".06"/><rect x="1.5" y="1.5" width="49" height="49" rx="12.5" fill="none" stroke="#38bdf8" stroke-opacity=".55"/><g stroke="#38bdf8" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M5 14h5l3 3"/><path d="M47 38h-5l-3-3"/></g><g fill="#38bdf8" fill-opacity=".45"><circle cx="13.5" cy="17.5" r="1.3"/><circle cx="38.5" cy="34.5" r="1.3"/></g><g fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="26" r="15" stroke-opacity=".45"/><path d="M28.5 12 18 28h8l-2.5 12L34 24h-8z" fill="#38bdf8" fill-opacity=".25"/></g>'],
+ ['instal','Instalaciones','Lights, switches y receptacles paso a paso','<rect x="1" y="1" width="50" height="50" rx="13" fill="#0b1222"/><path d="M26 9a10 10 0 0 0-6 18c1.4 1.2 2 2.4 2 4h8c0-1.6.6-2.8 2-4a10 10 0 0 0-6-18z" fill="#facc15"/><rect x="21" y="34" width="10" height="3" rx="1.2" fill="#e2e8f0"/><rect x="22" y="39" width="8" height="3" rx="1.2" fill="#94a3b8"/>'],
  ['seguridad','Seguridad y OSHA','Peligros, EPP y tu OSHA 10','<rect x="1" y="1" width="50" height="50" rx="13" fill="#0b1222"/><path d="M14 1h24a13 13 0 0 1 13 13v6C38 14 20 12 1 18v-4A13 13 0 0 1 14 1z" fill="#fff" fill-opacity=".06"/><rect x="1.5" y="1.5" width="49" height="49" rx="12.5" fill="none" stroke="#f87171" stroke-opacity=".55"/><g stroke="#f87171" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M5 14h5l3 3"/><path d="M47 38h-5l-3-3"/></g><g fill="#f87171" fill-opacity=".45"><circle cx="13.5" cy="17.5" r="1.3"/><circle cx="38.5" cy="34.5" r="1.3"/></g><g fill="none" stroke="#f87171" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 9 39 14v10c0 9-6 15-13 19-7-4-13-10-13-19V14z"/><path d="m20 26 4.5 4.5L33 22"/></g>'],
  ['cinta','Cinta métrica','Lee pulgadas y fracciones','<rect x="1" y="1" width="50" height="50" rx="13" fill="#0b1222"/><path d="M14 1h24a13 13 0 0 1 13 13v6C38 14 20 12 1 18v-4A13 13 0 0 1 14 1z" fill="#fff" fill-opacity=".06"/><rect x="1.5" y="1.5" width="49" height="49" rx="12.5" fill="none" stroke="#fb923c" stroke-opacity=".55"/><g stroke="#fb923c" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M5 14h5l3 3"/><path d="M47 38h-5l-3-3"/></g><g fill="#fb923c" fill-opacity=".45"><circle cx="13.5" cy="17.5" r="1.3"/><circle cx="38.5" cy="34.5" r="1.3"/></g><g fill="none" stroke="#fb923c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="22" height="22" rx="6"/><circle cx="20" cy="25" r="4.5"/><path d="M31 31h13"/><path d="M35 31v-4M39 31v-3M43 31v-4" stroke-width="2"/><path d="M44 31v4"/></g>'],
  ['herramientas','Herramientas','Nombre, uso y pronunciación','<rect x="1" y="1" width="50" height="50" rx="13" fill="#0b1222"/><path d="M14 1h24a13 13 0 0 1 13 13v6C38 14 20 12 1 18v-4A13 13 0 0 1 14 1z" fill="#fff" fill-opacity=".06"/><rect x="1.5" y="1.5" width="49" height="49" rx="12.5" fill="none" stroke="#2dd4bf" stroke-opacity=".55"/><g stroke="#2dd4bf" stroke-opacity=".28" stroke-width="1" fill="none"><path d="M5 14h5l3 3"/><path d="M47 38h-5l-3-3"/></g><g fill="#2dd4bf" fill-opacity=".45"><circle cx="13.5" cy="17.5" r="1.3"/><circle cx="38.5" cy="34.5" r="1.3"/></g><g fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(8 8) scale(1.5)" stroke-width="1.75"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><path d="M36 34l4 4M40 30l2 0M34 40l0 2" stroke-width="2" stroke-opacity=".7"/></g>'],
@@ -3089,7 +3147,7 @@ function modPct(id){if(P.done[id])return 100;const g=PG[id];if(!g||!g.pages||!g.
 function allSeen(id){const g=PG[id];if(!g||!g.pages||!g.pages.length)return false;const n=g.pages.length;return seenOf(id).filter(x=>x<n).length>=n}
 function ringSvg(p,u){const L=106.8;if(!u)return`<svg class="ring" viewBox="0 0 44 44" role="img" aria-label="Bloqueado"><circle cx="22" cy="22" r="17" fill="none" style="stroke:var(--line)" stroke-width="4"/><g transform="translate(13 12)" fill="none" style="stroke:var(--mut)" stroke-width="2.4" stroke-linecap="round"><rect x="1.5" y="8" width="15" height="11" rx="2.5"/><path d="M4.5 8V5.5a4.5 4.5 0 0 1 9 0V8"/></g></svg>`;
   const done=p>=100;return`<svg class="ring" viewBox="0 0 44 44" role="img" aria-label="${done?'Terminado':p+'% completado'}"><circle cx="22" cy="22" r="17" fill="none" style="stroke:var(--line)" stroke-width="5"/>${p?`<circle cx="22" cy="22" r="17" fill="none" style="stroke:${done?'var(--ok)':'#facc15'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(L*p/100).toFixed(1)} ${L}" transform="rotate(-90 22 22)"/>`:''}${done?'<path d="m15 22.5 5 5 9-10" fill="none" style="stroke:var(--ok)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>':`<text x="22" y="26" text-anchor="middle" style="fill:var(--ink)">${p}%</text>`}</svg>`}
-const MODCOL={centros:'#2563eb',seguridad:'#dc2626',cinta:'#ea580c',videos:'#ea580c',doblado:'#ea580c',herramientas:'#0d9488',materiales:'#0d9488',examen:'#a16207',certificado:'#a16207'};
+const MODCOL={centros:'#2563eb',instal:'#2563eb',seguridad:'#dc2626',cinta:'#ea580c',videos:'#ea580c',doblado:'#ea580c',herramientas:'#0d9488',materiales:'#0d9488',examen:'#a16207',certificado:'#a16207'};
 function renderMods(){const cu=curMod();$('#mods').innerHTML=MODS.map((m,k)=>{const u=unlocked(m[0]);return`<a style="--mc:${MODCOL[m[0]]||'#94a3b8'}" class="mod ${u?'':'locked'}${cu&&cu[0]===m[0]?' cur':''}${P.done[m[0]]?' fin':''}" href="#${m[0]}" ${u?'':'aria-disabled="true"'}><svg viewBox="0 0 52 52" aria-hidden="true">${m[3]}</svg><div><b>${k+1}. ${m[1]}</b><span>${u?m[2]:'Termina primero: '+MODS[k-1][1]}</span><span class="mtime">${ic('clock')} ${fmtMin(MMIN[m[0]])}</span>${u&&!P.done[m[0]]&&allSeen(m[0])?`<span class="go">${ic('play')} Falta aprobar el repaso</span>`:cu&&cu[0]===m[0]?`<span class="go">${ic('play')} Sigue aquí</span>`:''}</div>${u?ringSvg(modPct(m[0]),u):'<span class="mlock" aria-label="Bloqueado">🔒<small>Bloqueado</small></span>'}</a>`}).join('')}
 /* ---------- orden de los módulos ---------- */
 let OWNER=false,ACCMAIL='';var ALLOW=null,MAS={},NEEDPLAZO=false;function allowed(m){return OWNER||(Array.isArray(ALLOW)&&(ALLOW.length===0||ALLOW.includes(String(m||'').trim().toLowerCase())))}function regOK(){return !!(P.alias&&P.email)&&(ALLOW===null||allowed(P.email))}
@@ -3103,8 +3161,9 @@ function cnNag(){if(!cnMust()||CNT)return;if($('#dlg').open){CNT=setTimeout(()=>
     P.alias=v.slice(0,60);P.cnOk=Date.now();save();WELLOCK=false;$('#dlg').close();try{drawCert()}catch(e){}}}
 function accGate(){if(OWNER||/^#(panel|verificar)/.test(location.hash))return;if(regOK()){if(REQWAITING){REQWAITING=false;try{$('#dlg').close()}catch(e){}setTimeout(reqApproved,350);return}try{welNag()}catch(e){}setTimeout(()=>{try{cnNag()}catch(e){}},2500);return}if($('#dlg').open){if($('#onbmail')&&reqMine()){NEEDNAME=false;$('#dlg').close();setTimeout(askName,0);return}if($('#onbmail')||REQWAITING||REQFORM)return;setTimeout(accGate,1200);return}if(reqMine()){askName();return}askNameSafe()}
 function modIdx(id){return MODS.findIndex(m=>m[0]===id)}
-function stuLocked(id){const k=modIdx(id);return k>0&&!MODS.slice(0,k).every(m=>P.done[m[0]])}
-function unlocked(id){const k=modIdx(id);return k<=0||OWNER||MODS.slice(0,k).every(m=>P.done[m[0]])}
+function stuLocked(id){const k=modIdx(id);return k>0&&!MODS.slice(0,k).every(modOk)}
+function modOk(m){return P.done[m[0]]||(m[0]==='instal'&&!!P.done.seguridad)}
+function unlocked(id){const k=modIdx(id);return k<=0||OWNER||MODS.slice(0,k).every(modOk)}
 function markDone(mod){if(!mod)return;if(!P.done[mod]&&!OWNER&&PG&&PG[mod]&&PG[mod].pages&&!allSeen(mod)){P.pend=P.pend||{};P.pend[mod]=1;const g=PG[mod],n=g.pages.length,f=n-seenOf(mod).filter(x=>x<n).length;ownToast(`¡Aprobado! Para terminar el módulo te ${f===1?'falta 1 lección':'faltan '+f+' lecciones'}. Tu aprobación queda guardada.`);return}
   if(!P.done[mod]){P.done[mod]=true;P.doneAt=P.doneAt||{};P.doneAt[mod]=Date.now();try{const mm=MODS.find(x=>x[0]===mod);if(mm&&!OWNER)localStorage.setItem('eae_lncongr',mm[1])}catch(e){}setTimeout(()=>{try{confetti()}catch(e){}try{fanfare()}catch(e){}},300);if(mod==='examen')setTimeout(()=>{try{cnNag()}catch(e){}},5000);const k=modIdx(mod);const nx=MODS[k+1];
   if(!OWNER)setTimeout(()=>celebDlg(k),400)}}
@@ -3369,7 +3428,7 @@ m1Chips('m1src','m1srct',[
  [M1I.panel,'Panel y breakers','Del panel salen los circuits. Cada breaker protege los wires de su circuit.'],
  [M1I.bulb,'Tu receptacle y tu light','Por fin llega al receptacle, al switch y a la light donde tú trabajas.']]);
 m1Chips('m1fx','m1fxt',[
- [M1I.lock,'1 · Sin energía','Breaker OFF, lock y tag (LOTO) y vivo–muerto–vivo, como en la Lección 1. Sin eso, nadie toca los wires.'],
+ [M1I.lock,'1 · Sin energía','Breaker OFF, lock y tag (LOTO) y vivo–muerto–vivo, como aprendiste en Electricidad básica. Sin eso, nadie toca los wires.'],
  [M1I.box,'2 · La box','La light se monta en una box bien sujeta al techo o a la estructura. Si la light pesa más de 50 lb o es un ceiling fan, la box tiene que estar marcada para ese peso.'],
  [M1I.strip,'3 · Preparar los wires','Con el <b>wire stripper</b> se pela (strip) el forro más o menos 3/4 de pulgada, o lo que indique el wire nut. El copper debe quedar limpio y sin cortes.'],
  [M1I.gnd,`4 · Primero el ground${m1Nut('#16a34a','#b45309','#16a34a')}`,'El wire verde de la light se une al ground de la box (verde o desnudo) y al tornillo verde. El ground siempre va primero.'],
@@ -3663,6 +3722,90 @@ m1Chips('m1swi','m1swit',[
  $('#necq').addEventListener('input',()=>{open=-1;draw()});
  $('#necc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;open=-1;draw()}});
  L.addEventListener('click',e=>{const b=e.target.closest('.nech');if(!b)return;const i=+b.dataset.i;open=open===i?-1:i;draw()});draw()})();
+
+/* módulo Instalaciones: portada e índice */
+(function(){const sec=$('#v-instal');if(!sec)return;const cards=[...sec.querySelectorAll('.wrap > .card.m1blk')];const idx=[];
+ cards.forEach((c,k)=>{const h=c.querySelector('h3');if(!h)return;const m=h.textContent.match(/^(\d+)\s·\s(.*)$/);const col=['#7c3aed','#ea580c','#0d9488','#2563eb'][k%4];c.classList.add('lesson');c.style.setProperty('--c',col);c.id='ilec'+k;
+  if(m){h.innerHTML=`<span class="lnum">${m[1]}</span><span>${esc(m[2])}</span>`;idx.push([k,m[1],m[2],col])}});
+ const hero=document.createElement('div');hero.className='ebhero';
+ hero.innerHTML=`<p class="ebk">MÓDULO 2</p><h3>Instalaciones</h3><p>Lights, switches y receptacles paso a paso.</p><div class="ebidx">${idx.map(x=>`<button data-k="${x[0]}" style="--c:${x[3]}"><span class="lnum">${x[1]}</span>${esc(x[2])}</button>`).join('')}</div>`;
+ cards[0].before(hero)})();
+/* quiz final de Instalaciones: 10 preguntas, 7 para pasar */
+(function(){const el=$('#insfinal');if(!el)return;
+ const BANK=[{q:'¿Qué se hace antes de tocar los wires de una light?',o:['Breaker OFF, lock, tag y comprobar con el tester','Nada, si el switch está apagado','Solo apagar el switch'],e:'Apagado no es seguro: se comprueba con vivo–muerto–vivo.'},
+  {q:'¿Con qué se une el wire blanco de la light?',o:['Con el neutral blanco de la box','Con el switch leg','Con el ground'],e:'White con white: el neutral.'},
+  {q:'¿Qué wire corta el single pole switch?',o:['El hot','El neutral','El ground'],e:'El switch corta el hot; el neutral sigue directo a la light.'},
+  {q:'En un receptacle, ¿a qué tornillo va el wire negro (hot)?',o:['Al dorado (brass)','Al plateado (silver)','Al verde'],e:'Negro al dorado, blanco al plateado, ground al verde.'},
+  {q:'En un receptacle, ¿a qué tornillo va el wire blanco (neutral)?',o:['Al plateado (silver)','Al dorado (brass)','Al verde'],e:'Blanco con plata.'},
+  {q:'¿Cuál ranura del receptacle es el neutral?',o:['La larga','La corta','El agujero redondo'],e:'La corta es el hot y el agujero redondo es el ground.'},
+  {q:'¿Dónde se pone un receptacle GFCI?',o:['Baños, cocinas, exteriores y lugares con agua','Solo en las recámaras','En ningún lugar de la casa'],e:'El GFCI protege a las personas donde hay agua.'},
+  {q:'¿Con qué botón se prueba un GFCI?',o:['TEST','RESET','No tiene botones'],e:'TEST lo dispara; RESET lo vuelve a activar.'},
+  {q:'¿Para qué sirven dos three-way switches?',o:['Prender una light desde dos lugares','Dar más voltage','Prender dos lights a la vez'],e:'Por ejemplo, arriba y abajo de una escalera.'},
+  {q:'¿Cómo se llaman los wires que van entre dos three-way switches?',o:['Travelers','Home run','Switch leg'],e:'Son 2 travelers entre los dos switches.'},
+  {q:'¿Cómo se reconoce un receptacle de 20 A?',o:['Una ranura tiene forma de T','Es de color rojo','Tiene 3 agujeros redondos'],e:'La ranura en T acepta clavijas de 15 y de 20 A.'},
+  {q:'¿Qué trae un cable 12/2 con ground?',o:['Black, white y ground desnudo','Black, red y white','Solo dos wires negros'],e:'12/3 trae además un wire red.'}];
+ let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
+ const show=()=>{if(i>=qs.length){const pass=ok>=7,nx=MODS[modIdx('instal')+1];
+   el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste Instalaciones!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="insfr">${pass?'Ir al siguiente módulo ›':'Intentar otra vez'}</button>${pass?'<button id="insfa">Repetir el quiz</button>':''}</div>`;
+   if(pass){try{const g=PG.instal;if(g)g.pages.forEach((_,x)=>lsnSeen('instal',x))}catch(_){}try{addXP(0,'instal')}catch(_){}}
+   $('#insfr').onclick=()=>{if(pass&&nx&&unlocked(nx[0]))location.hash=nx[0];else start()};const a=$('#insfa');if(a)a.onclick=start;return}
+  const q=qs[i],o=shuf(q.o.map((t,k)=>({t,k})));
+  el.innerHTML=`<p class="mut">Pregunta ${i+1} de 10 · ${ok} correctas</p><p><b>${q.q}</b></p><div class="opts">${o.map(x=>`<button data-k="${x.k}">${x.t}</button>`).join('')}</div><div class="fb"></div>`;
+  let lock=0;el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=1;const r=+b.dataset.k===0;if(r)ok++;else{try{logErr('Instalaciones',q.q,q.o,q.e,1)}catch(_){}}try{axBeep(r?1:0)}catch(_){}
+   el.querySelectorAll('.opts button').forEach(x=>{if(+x.dataset.k===0)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+   const f=el.querySelector('.fb');f.className='fb '+(r?'ok':'no');f.innerHTML=(r?'Correcto. ':`No. La respuesta correcta es <b>${q.o[0]}</b>. `)+q.e;
+   const n=document.createElement('button');n.className='pri';n.textContent=i<9?'Siguiente':'Ver resultado';n.style.marginTop='6px';n.onclick=()=>{i++;show()};el.appendChild(n)}};
+ start()})();
+/* simulador: las 3 fallas */
+(function(){const sv=$('#m1flsv');if(!sv)return;let k=0,st=0,tm=null;
+ const F=[['Overload','Sobrecarga: se conectan demasiados equipos y piden más amps de los que aguanta el wire. El wire se calienta poco a poco.','El breaker se dispara después de unos segundos, antes de que el wire se queme.','Breaker',28],
+  ['Short circuit','Cortocircuito: el hot toca el neutral directamente. La corriente casi no encuentra resistance y sube muchísimo en un instante.','El breaker se dispara al momento. Puede haber chispa y quemadura en el wire.','Breaker',1000],
+  ['Ground fault','Falla a tierra: el hot toca el metal de la box o del equipo. La corriente se va por el ground en vez de regresar por el neutral.','El ground lleva la falla al panel y el breaker se dispara. Un GFCI corta todavía más rápido para proteger a las personas.','Breaker / GFCI',600]];
+ const draw=()=>{const f=F[k],on=st<2,hot=st===1;let g='<rect width="320" height="190" rx="14" fill="#0b1220"/>';
+  g+=`<rect x="12" y="40" width="62" height="110" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text x="43" y="58" text-anchor="middle" font-size="9" font-weight="900" fill="#94a3b8" font-family="Arial">PANEL</text><rect x="30" y="70" width="26" height="40" rx="3" fill="#0f172a" stroke="#475569"/><rect x="35" y="${on?74:92}" width="16" height="14" rx="2" fill="${on?'#22c55e':'#ef4444'}"/><text x="43" y="132" text-anchor="middle" font-size="10" font-weight="900" fill="${on?'#4ade80':'#f87171'}" font-family="Arial">${on?'ON':'TRIP'}</text>`;
+  const wc=k===0&&hot?'#f97316':'#111827',live=on&&st>0;
+  g+=`<path d="M74 80H250" stroke="${k===0&&hot?'#fb923c':'#334155'}" stroke-width="${k===0&&hot?9:7}"/><path d="M74 80H250" stroke="${wc}" stroke-width="5"/><path d="M74 120H250" stroke="#334155" stroke-width="7"/><path d="M74 120H250" stroke="#f8fafc" stroke-width="5"/><path d="M74 150H262V140" stroke="#16a34a" stroke-width="4" fill="none"/>`;
+  g+=`<text x="90" y="73" font-size="9" font-weight="900" fill="#cbd5e1" font-family="Arial">HOT</text><text x="90" y="136" font-size="9" font-weight="900" fill="#cbd5e1" font-family="Arial">NEUTRAL</text><text x="90" y="166" font-size="9" font-weight="900" fill="#4ade80" font-family="Arial">GROUND</text>`;
+  g+=`<rect x="234" y="56" width="74" height="86" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="2"/><text x="271" y="70" text-anchor="middle" font-size="8" font-weight="900" fill="#e2e8f0" font-family="Arial">BOX DE METAL</text>`;
+  if(k===0){['HEATER','MICRO','CAFÉ'].forEach((t,i)=>{g+=`<rect x="${242}" y="${76+i*20}" width="58" height="16" rx="3" fill="${live?'#f59e0b':'#1e293b'}"/><text x="271" y="${88+i*20}" text-anchor="middle" font-size="8" font-weight="900" fill="${live?'#0f172a':'#94a3b8'}" font-family="Arial">${t}</text>`});if(hot)g+=`<text x="160" y="104" text-anchor="middle" font-size="11" font-weight="900" fill="#fb923c" font-family="Arial">¡EL WIRE SE CALIENTA!</text>`}
+  else{g+=m1Bulb(271,108,on&&st===0,'').replace(/^/,'');}
+  if(k===1&&st>0)g+=`<path d="M160 80L170 100L158 100L168 120" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="163" cy="100" r="${st===1?14:9}" fill="#facc15" opacity=".45"/>`;
+  if(k===2&&st>0)g+=`<path d="M250 80Q238 86 236 100" stroke="#facc15" stroke-width="3" fill="none"/><circle cx="236" cy="100" r="9" fill="#facc15" opacity=".5"/>${st===1?'<path d="M262 140V150" stroke="#facc15" stroke-width="5"/>':''}`;
+  sv.innerHTML=g;$('#m1fll').classList.toggle('on',on);
+  $('#m1fla').textContent=st===0?(k===0?'6 A':'1 A'):st===1?(k===1?'1000+ A':f[4]+' A'):'0 A';$('#m1flb').textContent=on?'ON':'TRIP';$('#m1flp').textContent=f[3];
+  $$('#m1flk button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));$('#m1flgo').textContent=st===2?'↻ Ver otra vez':'▶ Ver la falla';
+  $('#m1flt').innerHTML=`<b>${f[0]}</b><p><span class="m1dgl">Qué pasa</span> ${f[1]}</p><p><span class="m1dgl ok">Qué la protege</span> ${f[2]}</p>`};
+ const run=()=>{clearTimeout(tm);if(st===2){st=0;draw();return}st=1;draw();tm=setTimeout(()=>{st=2;draw()},k===0?2200:k===1?500:900)};
+ $('#m1flk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(tm);k=+b.dataset.k;st=0;draw()});$('#m1flgo').onclick=run;draw()})();
+/* simulador: tamaños de wire AWG */
+(function(){const sv=$('#m1awsv');if(!sv)return;let k=1;
+ const A=[['14 AWG',1.63,15,'Lights y receptacles en casas, con breaker de 15 A.'],['12 AWG',2.05,20,'El más usado: receptacles y lights en obra comercial, con breaker de 20 A.'],['10 AWG',2.59,30,'Secadora (dryer), water heater y equipos de 30 A.'],['8 AWG',3.26,40,'Estufa (range) y A/C. Según el tipo de wire aguanta 40 a 50 A: se revisa la tabla 310.16.'],['6 AWG',4.11,55,'Subpanels pequeños y equipos grandes. Aguanta 55 a 65 A según la tabla 310.16.']];
+ const draw=()=>{const x=A[k],r=x[1]*13,ri=r+9;let g='<rect width="320" height="170" rx="14" fill="#0b1220"/>';
+  g+=`<circle cx="90" cy="85" r="${ri}" fill="#111827" stroke="#334155" stroke-width="2"/><circle cx="90" cy="85" r="${r}" fill="#d97706"/><circle cx="${90-r*.3}" cy="${85-r*.3}" r="${r*.35}" fill="#fbbf24" opacity=".6"/>`;
+  g+=`<text x="90" y="${85+ri+16}" text-anchor="middle" font-size="12" font-weight="900" fill="#facc15" font-family="Arial">${x[0]}</text>`;
+  A.forEach((y,i)=>{const h=y[2]/55*100;g+=`<rect x="${178+i*26}" y="${140-h}" width="18" height="${h}" rx="3" fill="${i===k?'#facc15':'#334155'}"/><text x="${187+i*26}" y="154" text-anchor="middle" font-size="9" font-weight="900" fill="#94a3b8" font-family="Arial">${y[0].split(' ')[0]}</text><text x="${187+i*26}" y="${134-h}" text-anchor="middle" font-size="8" font-weight="800" fill="${i===k?'#facc15':'#64748b'}" font-family="Arial">${y[2]}A</text>`});
+  g+=`<text x="242" y="24" text-anchor="middle" font-size="9" font-weight="900" fill="#94a3b8" font-family="Arial">AMPS QUE AGUANTA</text>`;
+  sv.innerHTML=g;$('#m1awk').innerHTML=A.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
+  $('#m1aw1').textContent=x[2]+' A';$('#m1aw2').textContent=x[1].toFixed(1)+' mm';$('#m1awt').innerHTML=`<b>${x[0]}</b><p>${x[3]}</p>`};
+ $('#m1awk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw()}});draw()})();
+/* simulador: multímetro */
+(function(){const sv=$('#m1mmsv');if(!sv)return;let m=0,t=0;
+ const M=[['V~',[['Receptacle (hot a neutral)','120.4','V','Entre la ranura corta (hot) y la larga (neutral) hay unos 120 V.'],['Hot a ground','120.2','V','Entre el hot y el ground también hay 120 V.'],['Neutral a ground','0.3','V','Entre el neutral y el ground casi no hay voltage. Si marca mucho, hay un problema.'],['Breaker OFF','0.0','V','Sin voltage. Pero primero se prueba el tester en algo vivo: vivo–muerto–vivo.']]],
+  ['Ω',[['Wire bueno','0.2','Ω','Casi 0 ohms y suena el beep: hay continuidad, el wire no está roto.'],['Wire roto','OL','','OL (open line): no hay camino. El wire está cortado o suelto.'],['Fuse quemado','OL','','Un fuse quemado marca OL: ya no deja pasar la corriente.'],['Bulb (filamento)','240','Ω','Un bulb tiene resistance: por eso se calienta y da luz.']]],
+  ['A',[['Space heater (un wire)','12.5','A','La pinza abraza solo el hot: marca la corriente que usa el equipo.'],['Microondas (un wire)','10.1','A','Un microondas usa unos 10 A.'],['Todo el cable','0.0','A','Si la pinza abraza el hot y el neutral juntos, se cancelan y marca 0. Siempre un solo wire.']]]];
+ const draw=()=>{const md=M[m],x=md[1][t];let g='<rect width="320" height="200" rx="14" fill="#0b1220"/>';
+  g+=`<rect x="20" y="16" width="108" height="168" rx="16" fill="#facc15" stroke="#a16207" stroke-width="2"/><rect x="32" y="28" width="84" height="42" rx="6" fill="#052e16" stroke="#14532d"/><text x="110" y="58" text-anchor="end" font-size="22" font-weight="900" fill="#4ade80" font-family="monospace">${x[1]}</text><text x="110" y="67" text-anchor="end" font-size="8" font-weight="900" fill="#86efac" font-family="Arial">${x[2]}</text>`;
+  g+=`<circle cx="74" cy="118" r="30" fill="#1f2937" stroke="#111827" stroke-width="3"/>${['V~','Ω','A'].map((n,i)=>{const a=(-60+i*60)*Math.PI/180;return`<text x="${(74+Math.sin(a)*44).toFixed(1)}" y="${(122-Math.cos(a)*44).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="900" fill="${i===m?'#0f172a':'#78350f'}" font-family="Arial">${n}</text>`}).join('')}<path d="M74 118L${(74+Math.sin((-60+m*60)*Math.PI/180)*24).toFixed(1)} ${(118-Math.cos((-60+m*60)*Math.PI/180)*24).toFixed(1)}" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>`;
+  g+=`<circle cx="52" cy="168" r="6" fill="#111827"/><circle cx="96" cy="168" r="6" fill="#dc2626"/>`;
+  if(m<2){g+=`<path d="M96 168C150 190 190 150 222 120" stroke="#dc2626" stroke-width="3" fill="none"/><path d="M52 168C120 200 200 175 246 140" stroke="#111827" stroke-width="3" fill="none"/>`;
+   g+=t<1&&m===0?`<rect x="214" y="70" width="70" height="96" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="236" y="92" width="6" height="16" rx="2" fill="#0f172a"/><rect x="256" y="90" width="6" height="20" rx="2" fill="#0f172a"/><path d="M243 124a6 6 0 0 1 12 0v6h-12z" fill="#0f172a"/>`:`<path d="M200 130H300" stroke="#d97706" stroke-width="7"/>${x[1]==='OL'?'<path d="M246 120L254 140" stroke="#0b1220" stroke-width="6"/>':''}`}
+  else g+=`<path d="M170 120H310" stroke="#111827" stroke-width="8"/>${t===2?'<path d="M170 140H310" stroke="#f8fafc" stroke-width="8"/>':''}<path d="M74 16V4H236V96" stroke="#facc15" stroke-width="0"/><circle cx="236" cy="${t===2?130:120}" r="${t===2?28:20}" fill="none" stroke="#dc2626" stroke-width="7"/><rect x="226" y="60" width="20" height="${t===2?42:50}" rx="4" fill="#dc2626"/>`;
+  g+=`<text x="250" y="190" text-anchor="middle" font-size="10" font-weight="900" fill="#cbd5e1" font-family="Arial">${esc(x[0])}</text>`;
+  sv.innerHTML=g;$$('#m1mmk button').forEach(b=>b.classList.toggle('on',+b.dataset.k===m));
+  $('#m1mmp').innerHTML=md[1].map((y,i)=>`<button type="button" data-t="${i}" class="${i===t?'on':''}">${esc(y[0])}</button>`).join('');
+  $('#m1mmt').innerHTML=`<b>${x[1]} ${x[2]}</b><p>${x[3]}</p>`};
+ $('#m1mmk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){m=+b.dataset.k;t=0;draw()}});
+ $('#m1mmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t;draw()}});draw()})();
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
@@ -3713,11 +3856,11 @@ m1Chips('m1swi','m1swit',[
    {q:'¿De qué color es el ground?',o:['Verde o desnudo','Blanco o gris','Rojo'],e:'Blanco o gris es el neutral.'},
    {q:'En el sistema 277/480 V, ¿de qué colores son las fases?',o:['Café, naranja y amarillo','Negro, rojo y azul','Blanco, gris y verde'],e:'Negro, rojo y azul son las fases del 120/208 V.'},
    {q:'¿Para qué se usa casi siempre el 277 V?',o:['Las lights de edificios comerciales','Los receptacles de una casa','Las batteries'],e:'277 V es hot a neutral del sistema 480.'},
-   {q:'En un receptacle, ¿a qué tornillo va el wire blanco (neutral)?',o:['Al plateado (silver)','Al dorado (brass)','Al verde'],e:'Recuerda: “blanco con plata”.'},
-   {q:'¿Qué corta el single pole switch?',o:['Solo el hot','El neutral','El ground'],e:'El switch corta el hot; el neutral se deja en la box.'},
+   {q:'El breaker se dispara cuando usan el microondas y la cafetera juntos. ¿Qué falla es?',o:['Overload (sobrecarga)','Short circuit','Ground fault'],e:'Demasiados equipos piden más amps de los que aguanta el circuit.'},
+   {q:'El hot toca el metal de una box. ¿Cómo se llama esa falla?',o:['Ground fault','Overload','Voltage drop'],e:'La corriente se va por el ground y el breaker o el GFCI corta.'},
    {q:'¿Qué hace el breaker?',o:['Se apaga solo si pasa demasiada corriente','Sube el voltage','Lleva la corriente de regreso'],e:'El breaker protege el wire.'},
-   {q:'¿Para qué sirve la UPS en un data center?',o:['Mantener la energía sin cortes mientras arranca el generador','Enfriar los servers','Medir el voltage'],e:'Las batteries de la UPS cubren los segundos que tarda el generador.'},
-   {q:'¿Por qué los racks tienen alimentación A y B?',o:['Si una falla, la otra sigue dando energía','Para ahorrar wire','Para tener más voltage'],e:'Eso se llama redundancia.'}];
+   {q:'¿Cuál wire es más grueso?',o:['10 AWG','12 AWG','14 AWG'],e:'En AWG, mientras más pequeño el número, más grueso el wire.'},
+   {q:'¿Con qué se miden los amps sin cortar el wire?',o:['Con la pinza (clamp meter) en un solo wire','Con los cables del multímetro en el receptacle','Con el tester de voltage'],e:'La pinza abraza un solo wire; si abraza todo el cable marca 0.'}];
   let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
   const show=()=>{if(i>=qs.length){const pass=ok>=7;
       el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button>${pass?'<button id="m1fa">Repetir el quiz</button>':''}</div>`;
@@ -5645,7 +5788,7 @@ function drawRouteMap(){const svg=$('#routemap');if(!svg)return;const cur=MODS.f
   const seg=(i)=>{const[a,b]=[RPOS[i],RPOS[i+1]];if(a[1]===b[1])return`M${a[0]} ${a[1]}H${b[0]}`;const side=a[0]>200?1:-1;const cx=a[0]+side*58;return`M${a[0]} ${a[1]}C${cx} ${a[1]} ${cx} ${b[1]} ${b[0]} ${b[1]}`};
   let s=`<rect width="360" height="360" rx="18" fill="#0f172a"/><path d="M0 0" /><g opacity=".12">${Array.from({length:18},(_,i)=>`<path d="M${i*20} 0V360M0 ${i*20}H360" stroke="#94a3b8" stroke-width=".5"/>`).join('')}</g>`;
   for(let i=0;i<RPOS.length-1;i++){const lit=P.done[MODS[i][0]];s+=`<path d="${seg(i)}" stroke="#334155" stroke-width="8" fill="none" stroke-linecap="round"/>`;if(lit)s+=`<path d="${seg(i)}" stroke="#facc15" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/><path class="flow" d="${seg(i)}" stroke="#fff7c2" stroke-width="2.5" fill="none" stroke-dasharray="3 12" stroke-linecap="round"/>`}
-  MODS.forEach((m,k)=>{const[x,y]=RPOS[k],d=P.done[m[0]],u=unlocked(m[0]),last=k===MODS.length-1,md=medalOf(m[0]);
+  MODS.forEach((m,k)=>{const[x,y]=RPOS[k]||[RPOS[RPOS.length-1][0],RPOS[RPOS.length-1][1]+60],d=P.done[m[0]],u=unlocked(m[0]),last=k===MODS.length-1,md=medalOf(m[0]);
     s+=`<g class="rnode" data-m="${m[0]}" style="cursor:${u?'pointer':'not-allowed'}" role="link" aria-label="${esc(m[1])}${d?', terminado':u?'':', bloqueado'}">`;
     if(k===cur)s+=`<circle class="pulse" cx="${x}" cy="${y}" r="31" fill="none" stroke="#facc15" stroke-width="3"/>`;
     if(last){s+=`${d?`<circle cx="${x}" cy="${y-4}" r="40" fill="#fde047" opacity=".25"/>`:''}<path d="M${x-17} ${y-8}a17 17 0 1 1 34 0c0 9-7 12-8 20h-18c-1-8-8-11-8-20z" fill="${d?'#fde047':u?'#f8fafc':'#475569'}" stroke="#facc15" stroke-width="2.5"/><rect x="${x-9}" y="${y+14}" width="18" height="9" rx="2" fill="#94a3b8"/><path d="M${x-5} ${y-6}l5 8 5-8" stroke="#0f172a" stroke-width="2" fill="none"/>`}
@@ -6230,7 +6373,7 @@ async function sendRem(x){const id=x.r.id;try{const mcp=window.claude&&window.cl
 $('#remlist').addEventListener('click',async e=>{const b=e.target.closest('[data-rem]');if(!b||REMING)return;const x=remRows().find(t=>t.r.id===b.dataset.rem);if(!x)return;REMING=true;drawRem();await sendRem(x);REMING=false;$('#remst').textContent=REMFAIL[x.r.id]?'No se pudo enviar.':'Recordatorio enviado a '+x.email+'.';drawRem()});
 $('#remall').addEventListener('click',async()=>{if(REMING)return;const todo=remRows().filter(x=>x.email&&!remRecent(x));if(!todo.length)return;REMING=true;drawRem();$('#remst').textContent=`Enviando ${todo.length} recordatorio(s)…`;for(const x of todo)await sendRem(x);REMING=false;const bad=todo.filter(x=>REMFAIL[x.r.id]).length;$('#remst').textContent=bad?`${todo.length-bad} enviado(s), ${bad} con problema.`:`Listo: ${todo.length} recordatorio(s) enviado(s).`;drawRem()});
 /* ---------- tiempo de cada módulo y plan de estudio ---------- */
-const MMIN={centros:130,seguridad:60,cinta:45,herramientas:75,materiales:60,videos:120,doblado:130,examen:40,certificado:5};
+const MMIN={centros:110,instal:40,seguridad:60,cinta:45,herramientas:75,materiales:60,videos:120,doblado:130,examen:40,certificado:5};
 const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:`${m} min`;
 const leftMin=()=>MODS.reduce((a,m)=>a+(P.done[m[0]]?0:MMIN[m[0]]),0);
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -6435,7 +6578,7 @@ function drawMyPrac(){const el=$('#myprac');if(!el)return;const d=P.pdoc||null,h
     if(!v.dias.length){m.textContent='Escoge al menos un día.';return}try{await DB.doc('agenda/'+UID).set(v);P.agenda=v;save();m.textContent='¡Listo! Tu instructor ya puede ver tu disponibilidad.'}catch(e){m.textContent='No se pudo guardar. Revisa tu conexión.'}}}
 
 
-const VIEWS=['buscar','nec','clases','avance','perfil','inicio','centros','seguridad','cinta','herramientas','materiales','videos','doblado','examen','certificado','panel','dia','ingles','repaso','verificar'];
+const VIEWS=['buscar','nec','clases','avance','perfil','inicio','centros','instal','seguridad','cinta','herramientas','materiales','videos','doblado','examen','certificado','panel','dia','ingles','repaso','verificar'];
 var OWNNOTE=null;function ownToast(t){let e=$('#owntoast');if(!e){e=document.createElement('div');e.id='owntoast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>{e.className=''},5000)}
 function route(){let v=location.hash.slice(1);let vcode='',sub=null;{const m=v.match(/^([a-z]+)\/(\d+)$/);if(m){v=m[1];sub=+m[2]}}if(/^verificar-/i.test(v)){vcode=v.slice(10);v='verificar'}if(!VIEWS.includes(v))v='inicio';
   if(v!=='panel'&&v!=='inicio'&&v!=='certificado'&&!unlocked(v)&&!READY){PENDR=true;v='inicio'}
@@ -6830,7 +6973,7 @@ Object.keys(RESUM).forEach(id=>{if(id==='centros')return;const sec=document.quer
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('m1sec')||!d.open)return;$$('#v-centros .m1sec[open]').forEach(x=>{if(x!==d&&!false)x.open=false});setTimeout(()=>{try{d.scrollIntoView({block:'start',behavior:'smooth'})}catch(_){}},60)},true);
 /* lecciones: una por pantalla */
 var PG={};
-['centros','seguridad','cinta','herramientas','materiales','videos','doblado'].forEach(id=>{const sec=$('#v-'+id);if(!sec)return;const w=sec.querySelector('.wrap'),hero=w&&w.querySelector(':scope>.ebhero');if(!hero)return;
+['centros','instal','seguridad','cinta','herramientas','materiales','videos','doblado'].forEach(id=>{const sec=$('#v-'+id);if(!sec)return;const w=sec.querySelector('.wrap'),hero=w&&w.querySelector(':scope>.ebhero');if(!hero)return;
   const kids=[...w.children],hi=kids.indexOf(hero),pre=kids.slice(0,hi).filter(e=>e.tagName==='P'),head=kids.slice(0,hi).filter(e=>e.tagName!=='P');
   const isStart=e=>e.classList.contains('lesson')||!!e.querySelector('.lesson')||e.tagName==='H2';
   const pages=[];kids.slice(hi+1).forEach(e=>{if(!pages.length||(isStart(e)&&pages[pages.length-1].length))pages.push([]);pages[pages.length-1].push(e)});
@@ -6904,22 +7047,22 @@ function pgSet(id,i){const g=PG[id];if(!g)return;if(id==='doblado'&&i===6)setTim
   const last=g.i===n-1,k=modIdx(id),nx=MODS[k+1],nb=g.nav.querySelector('.pgn');
   g.nav.querySelector('.pgp').textContent=g.i===0?'‹ Lecciones':'‹ Anterior';
   const hasR=!!g.nav.parentElement.querySelector('.rcur');nb.textContent=!last?'Siguiente ›':(P.done[id]&&nx&&unlocked(nx[0])?'Siguiente módulo ›':(hasR&&!P.done[id]?'Sigue con los juegos ↑':'Terminar'));
-  g.nav.querySelector('.pgnote').textContent=last&&!P.done[id]?(hasR?'Para terminar este módulo tienes que pasar todos los juegos, en orden.':(id==='doblado'?'Para terminar este módulo, resuelve bien en «Verifica» los 4 dobleces básicos: 90°, back to back, offset y saddle de 3 puntos.':(id==='centros'?'Aprueba el quiz (7 de 10) para abrir el siguiente módulo.':'Para abrir el siguiente módulo, aprueba el repaso o los juegos de este módulo.'))):'';
+  g.nav.querySelector('.pgnote').textContent=last&&!P.done[id]?(hasR?'Para terminar este módulo tienes que pasar todos los juegos, en orden.':(id==='doblado'?'Para terminar este módulo, resuelve bien en «Verifica» los 4 dobleces básicos: 90°, back to back, offset y saddle de 3 puntos.':(id==='centros'||id==='instal'?'Aprueba el quiz (7 de 10) para abrir el siguiente módulo.':'Para abrir el siguiente módulo, aprueba el repaso o los juegos de este módulo.'))):'';
   {const rc=(g.pages[g.i]||[]).find(e=>e.classList&&e.classList.contains('resum'));const hide=!!(rc&&!rc.dataset.fin&&!seenOf(id).includes(g.i));nb.style.display=hide?'none':'';if(hide)g.nav.querySelector('.pgnote').textContent='🔒 Completa el repaso del módulo y aparecerá el botón para terminar.'}
   if(id==='cinta'){try{legend();if(T.target!=null)tapeDraw()}catch(e){}}}
 /* módulo 1: páginas seguidas, una parte por pantalla */
-{const m1R=()=>{const g=PG.centros;if(!g||g.shown==null)return;const els=g.pages[g.i]||[];const secs=els.filter(e=>e.classList&&e.classList.contains('m1sec'));const n=Math.max(1,secs.length);g.m1s=Math.max(0,Math.min(g.m1s||0,n-1));const k=g.m1s;
+{const m1R=(id='centros')=>{const g=PG[id];if(!g||g.shown==null)return;const els=g.pages[g.i]||[];const secs=els.filter(e=>e.classList&&e.classList.contains('m1sec'));const n=Math.max(1,secs.length);g.m1s=Math.max(0,Math.min(g.m1s||0,n-1));const k=g.m1s;
  els.forEach(e=>{if(!e.classList)return;let on=true;if(e.classList.contains('m1sec'))on=secs.indexOf(e)===k;else if(e.classList.contains('m1blk')&&secs.length)on=k===0;e.classList.toggle('m1hide',!on)});
  const hb=g.top.querySelector('.pghead b');if(hb&&n>1)hb.textContent=`Lección ${g.i+1} · Parte ${k+1} de ${n}`;
  const bi=g.top.querySelector('.pgbar i');if(bi)bi.style.width=Math.round((g.i+(k+1)/n)/g.pages.length*100)+'%';
  if(g.i===0)g.nav.querySelector('.pgp').textContent=k?'‹ Anterior':'‹ Lecciones';
  if(k<n-1){const nb=g.nav.querySelector('.pgn');nb.textContent='Siguiente ›';nb.style.display=''}};
  const _ps=pgSet;let back=false;
- pgSet=function(id,i){const g=PG[id];const before=g&&g.i;const r=_ps.apply(this,arguments);if(id==='centros'&&g){if(g.i!==before||g.m1last!==g.i){g.m1s=back?99:0;g.m1last=g.i}back=false;m1R()}return r};
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn,#v-centros .pgp');if(!b)return;const g=PG.centros;if(!g||g.shown==null)return;
+ pgSet=function(id,i){const g=PG[id];const before=g&&g.i;const r=_ps.apply(this,arguments);if((id==='centros'||id==='instal')&&g){if(g.i!==before||g.m1last!==g.i){g.m1s=back?99:0;g.m1last=g.i}back=false;m1R(id)}return r};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn,#v-centros .pgp,#v-instal .pgn,#v-instal .pgp');if(!b)return;const mid=b.closest('#v-instal')?'instal':'centros';const g=PG[mid];if(!g||g.shown==null)return;
   const secs=(g.pages[g.i]||[]).filter(x=>x.classList&&x.classList.contains('m1sec'));const n=Math.max(1,secs.length),k=g.m1s||0;
-  if(b.classList.contains('pgn')&&k<n-1){e.preventDefault();e.stopImmediatePropagation();g.m1s=k+1;m1R();scrollTo({top:0})}
-  else if(b.classList.contains('pgp')&&k>0){e.preventDefault();e.stopImmediatePropagation();g.m1s=k-1;m1R();scrollTo({top:0})}
+  if(b.classList.contains('pgn')&&k<n-1){e.preventDefault();e.stopImmediatePropagation();g.m1s=k+1;m1R(mid);scrollTo({top:0})}
+  else if(b.classList.contains('pgp')&&k>0){e.preventDefault();e.stopImmediatePropagation();g.m1s=k-1;m1R(mid);scrollTo({top:0})}
   else if(b.classList.contains('pgp')&&g.i>0)back=true},true)}
 /* menú de tres rayitas */
 {const hd=$('header.top');if(hd&&!$('#hmenu')){const mb=document.createElement('button');mb.type='button';mb.id='hmenu';mb.className='hmenu';mb.setAttribute('aria-label','Menú');mb.setAttribute('aria-expanded','false');mb.innerHTML='<span></span><span></span><span></span>';hd.append(mb);
