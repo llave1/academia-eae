@@ -6661,9 +6661,9 @@ function lnPickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^es/i
     if(/^es[-_](US|MX|419)/i.test(v.lang))s+=8;
     if(male.test(nm))s-=60;if(/compact|eloquence|espeak/i.test(nm))s-=20;return s};
   return vs.slice().sort((a,b)=>score(b)-score(a))[0]}catch(e){return null}}
-function lnClip(n){return new Promise(res=>{try{if(LINA.clip)LINA.clip.pause();if(!LINA.voz)return res();const a=new Audio('audio/lina/'+n+'.mp3');LINA.clip=a;
+function lnClip(n){return new Promise(res=>{try{if(LINA.clip)LINA.clip.pause();if(!LINA.voz)return res();const a=new Audio('audio/lina/'+n+'.mp3?v=2');LINA.clip=a;
   if(n==='hola')LINA.greet=true;
-  const f=()=>{LINA.greet=false;lnTalk(false);res()};a.onended=f;a.onerror=f;a.onpause=f;lnTalk(true,n==='hola'?'Hola soy Lina en que te ayudo hoy':'Buscando en el curso');a.play().catch(f)}catch(e){LINA.greet=false;res()}})}
+  const f=()=>{LINA.greet=false;lnTalk(false);res()};a.onended=f;a.onerror=f;a.onpause=f;lnTalk(true,n==='hola'?'¡Hola! Soy Lina. ¿Qué quieres saber del curso?':'Buscando en el curso');a.play().catch(f)}catch(e){LINA.greet=false;res()}})}
 function lnStopVoice(){LINA.greet=false;try{if(LINA.clip)LINA.clip.pause()}catch(e){}try{LINA.T&&LINA.T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lnTalk(false)}
 function lnSay(t){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{t=String(t).replace(/https?:\S+/g,'').slice(0,1900);if(!LINA.voz||!t.trim())return res();let done=false;const f=()=>{if(done)return;done=true;lnTalk(false);res()};lnTalk(true,t);
   if(LINA.T){LINA.T.speak(t,{language:'es'}).then(f,e=>{if(e&&e.code==='viewer_stopped')f();else lnSS(t,f)})}else lnSS(t,f)})}
