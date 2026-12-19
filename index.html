@@ -2053,6 +2053,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 .necb{padding:0 14px 14px}.necb>p{margin:0 0 10px;font-size:16px;line-height:1.5}
 .necw{background:#0f172a;border-radius:12px;padding:10px 12px;color:#e2e8f0}.necw b{color:#facc15;font-size:13px;text-transform:uppercase;letter-spacing:.05em}.necw p{margin:4px 0 0;color:#e2e8f0;font-size:15px}
 .necnote{margin-top:16px;font-size:13px;color:#64748b;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;line-height:1.5}
+.m1dgl{display:inline-block;background:#7f1d1d;color:#fecaca;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:900;margin-right:4px}.m1dgl.ok{background:#14532d;color:#bbf7d0}
 </style>
 </head>
 <body>
@@ -2133,8 +2134,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <svg id="m1elsv" viewBox="0 0 320 130" role="img" aria-label="Electrones dentro de un material"></svg>
       <p class="m1st" id="m1elt"></p>
     </div>
-    <h3 style="margin-top:14px">Juego: ¿conductor o aislante?</h3>
-    <div id="m1cond"></div>
+    <div id="m1cond" hidden></div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>De dónde viene la electricidad</h3><div class="m1sb">
     <p>La electricidad que usas en la obra viaja un camino largo. Toca cada paso.</p>
@@ -2183,7 +2183,6 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <p class="m1st" id="m1pwst"></p>
     </div>
   </div></div>
-  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk1"></div></div></div>
   <div class="card m1blk"><h3>2 · El circuito</h3><p class="mut" style="margin:4px 0 0">Cómo prende una light: circuito abierto, cerrado, serie y paralelo. Prueba cada simulador.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Qué hace que prenda una light?</h3><div class="m1sb">
     <p>Una light necesita un <b>circuito</b>: un camino completo de ida y de regreso.</p>
@@ -2225,7 +2224,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
   <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>¿Qué es un panel?</h3><div class="m1sb">
     <p>El <b>electrical panel</b> (panelboard) es la caja donde llega la energía y se reparte en <b>circuits</b>. Cada circuit tiene su <b>breaker</b>. Toca las partes del panel y prende o apaga los breakers.</p>
     <div class="m1board" id="m1pn"><div class="m1bh"><span class="m1led on" id="m1pnl"></span><b>Simulador · panel 120/240 V</b></div>
-      <div class="m1tabs" id="m1pnmode"><button type="button" data-m="0" class="on">Explorar</button><button type="button" data-m="1">Reto: ¿cuál breaker?</button></div>
+      <div class="m1tabs" id="m1pnmode" hidden><button type="button" data-m="0" class="on">Explorar</button><button type="button" data-m="1">Reto: ¿cuál breaker?</button></div>
       <div class="m1tabs"><button type="button" id="m1pnm" class="on">Main ON</button><button type="button" id="m1pnx">Ver sin tapa</button></div>
       <p class="m1st" id="m1pnq"></p>
       <svg id="m1pnsv" viewBox="0 0 300 450" role="img" aria-label="Panel eléctrico"></svg>
@@ -2265,7 +2264,6 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <div class="m1cncols"><div><small>Light fixture</small><div id="m1cnl"></div></div><div><small>Box</small><div id="m1cnr"></div></div></div>
       <p class="m1st" id="m1cnt">Empieza por un wire de la light.</p></div>
   </div></div>
-  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk2"></div></div></div>
   <div class="card m1blk"><h3>3 · La electricidad en la obra</h3><p class="mut" style="margin:4px 0 0">Hot, neutral y ground, colores, voltajes, receptacles y switches, y los data centers.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>AC y DC</h3><div class="m1sb">
     <p>Hay dos tipos de corriente. Mira el osciloscopio y cómo se mueven los electrones.</p>
@@ -2294,11 +2292,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
     <ul class="pts"><li>El código (NEC) <b>obliga</b> solo dos colores: el neutral <b>blanco o gris</b> y el ground <b>verde, verde con amarillo o desnudo</b>.</li><li>Los colores de las fases son <b>costumbre</b> en EE. UU., pero casi todos los proyectos los exigen.</li></ul><div class="warnx">⚠️ Nunca uses blanco, gris o verde para una fase.</div>
     <p class="mut" style="margin-top:10px">En los planos y en el código vas a leer: <b>grounded conductor</b> = el neutral. <b>Equipment grounding conductor</b> = el ground.</p>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Practica los colores</h3><div class="m1sb">
-    <p>7 preguntas rápidas. Si fallas, te explico por qué.</p>
-    <div id="colquiz"></div>
-  </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Voltajes en la obra</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Voltajes en la obra</h3><div class="m1sb">
     <p>En edificios comerciales y data centers hay dos sistemas trifásicos (3 fases). Elige uno y <b>toca dos wires</b>: verás el voltaje entre ellos, como si midieras con el multímetro.</p>
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Simulador · multímetro</b></div>
       <div class="m1tabs" id="vsysb"><button type="button" class="on" data-s="0">120/208 V</button><button type="button" data-s="1">277/480 V</button></div>
@@ -2307,7 +2301,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <p id="vexp" class="m1st"></p></div>
     <p class="mut" style="margin-top:8px">¿Por qué 208 y no 240? Las fases están desfasadas: 120 × 1.732 = 208. En las casas (120/240) sí hay 240 V.</p>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>El receptacle y el switch</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>El receptacle y el switch</h3><div class="m1sb">
     <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
     <div class="m1board" id="cxb"><div class="m1bh"><span class="m1led on"></span><b>Simulador · conexiones</b></div>
       <div class="m1tabs" id="cxsc"><button type="button" class="on" data-s="sw">Switch y light</button><button type="button" data-s="rc">Receptacle</button><button type="button" data-s="tw">Three-way</button></div>
@@ -2316,14 +2310,14 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <p class="m1st" id="cxt"></p></div>
     <div class="items" id="conx" hidden></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Los receptacles que vas a ver</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Los receptacles que vas a ver</h3><div class="m1sb">
     <p>No todos los receptacles son iguales. Toca cada tipo.</p>
     <div class="m1board" id="m1rk"><div class="m1bh"><span class="m1led on"></span><b>Tipos de receptacle</b></div>
       <div class="m1pills" id="m1rkb"></div>
       <svg id="m1rksv" viewBox="0 0 320 200" role="img" aria-label="Receptacle"></svg>
       <div class="m1scard" id="m1rkt"></div></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">8</span>Tu lugar de trabajo: data centers</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Tu lugar de trabajo: data centers</h3><div class="m1sb">
 <p>Un <b>data center</b> (centro de datos) es un edificio lleno de servers: las computadoras que guardan fotos, correos, páginas web y hacen funcionar la inteligencia artificial.</p><ul class="pts"><li>Trabajan <b>las 24 horas</b>.</li><li>Necesitan <b>energía que nunca se corte</b> y mucho <b>enfriamiento</b>.</li><li>Por eso hay tanto trabajo eléctrico en ellos.</li></ul>
 
 
@@ -2334,7 +2328,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
     </div>
   </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">9</span>Cómo llega la energía al server</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">8</span>Cómo llega la energía al server</h3><div class="m1sb">
     <p>En un data center la energía pasa por muchos equipos antes de llegar al server. Toca cada equipo.</p>
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Del utility al rack</b></div>
       <div class="chain" id="chain" hidden></div>
@@ -2343,7 +2337,7 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <div class="m1tabs" id="chainnav"><button type="button" data-d="-1">‹ Anterior</button><button type="button" data-d="1">Siguiente equipo ›</button></div>
     </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">10</span>Tu camino en el oficio</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">9</span>Tu camino en el oficio</h3><div class="m1sb">
   <div class="card">
       <p><b>Trabajo típico del ayudante:</b></p><ul class="pts"><li>tender conduit EMT;</li><li>instalar soportes y cable tray (bandejas para los wires);</li><li>wire pulling (jalar wire);</li><li>mover y organizar material;</li><li>mantener el área limpia y segura, y ayudar al electricista.</li></ul></div>
   <div>
@@ -2361,18 +2355,17 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
   </div>
 
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">11</span>Vocabulario del data center</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">10</span>Vocabulario del data center</h3><div class="m1sb">
     <div class="items" id="dcvoc" hidden></div><p>Las palabras que vas a oír en un data center. Toca cada una.</p><div class="m1board" id="dcvbd"><div class="m1bh"><span class="m1led on"></span><b>Vocabulario</b></div><div class="m1pills" id="dcvb"></div><div class="m1scard" id="dcvt"></div></div>
   </div></div>
-  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk3"></div></div></div>
   <div class="card m1blk"><h3>4 · Práctica: encuentra la falla</h3><p class="mut" style="margin:4px 0 0">Piensa como electricista: mira el síntoma y encuentra la causa.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Por qué no prende?</h3><div class="m1sb">
     <p>Tres pasos: mira, prueba y resuelve sin pistas.</p>
     <div id="m1why"></div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Diagnóstico: problemas comunes</h3><div class="m1sb">
-    <p>Estos problemas los vas a ver en la obra. Elige la causa más probable.</p>
-    <div id="m1diag"></div>
+    <p>Estos problemas los vas a ver en la obra. Toca cada uno y mira <b>qué lo causa</b> y <b>qué se hace</b>.</p>
+    <div class="m1board" id="m1diag"><div class="m1bh"><span class="m1led on"></span><b>Problemas comunes</b></div><div class="m1pills" id="m1dgk"></div><div class="m1scard" id="m1dgt"></div></div>
     <div class="warn" style="margin-top:10px">⚠️ Nunca se pone un breaker más grande con el mismo wire. Si el breaker se dispara, el problema se busca con el circuit apagado.</div>
   </div></div>
   <div class="card m1blk"><h3>5 · Resumen</h3><p>Antes del quiz, comprueba si puedes explicar estas ideas sin mirar la respuesta.</p>
@@ -3433,13 +3426,16 @@ m1Chips('m1swi','m1swit',[
    '<b>Receptacle de 240 V</b><p>Para secadoras y estufas eléctricas (dryer y range). Tiene 4 terminales: dos hots (<b>L1</b> y <b>L2</b>, black y red), neutral (white) y ground (green). Entre L1 y L2 hay <b>240 V</b>. Las instalaciones nuevas usan el de 4 ranuras. Se comprueba con el multimeter.</p>']];
  const draw=()=>{$('#m1rkb').innerHTML=RK.map((r,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${r[0]}</button>`).join('');sv.innerHTML=RK[k][1]();const t=RK[k][2];$('#m1rkt').innerHTML=typeof t==='function'?t():t};
  $('#m1rk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k!=null){k=+b.dataset.k;gf=1}else if(b.dataset.g!=null){gf=+b.dataset.g}draw()});draw()})();
-(function(){const el=$('#m1diag');if(!el)return;quiz(el,shuf([
- {q:'La light parpadea (flickering).',o:['Una conexión floja o el bulb flojo','Falta otro breaker','El ground sobra'],e:'Con el circuit apagado se revisa el bulb y luego las conexiones de la light y del switch.'},
- {q:'El breaker se dispara cada vez que usan el microondas y la cafetera al mismo tiempo.',o:['El circuit está sobrecargado (overload)','El switch está al revés','La light es LED'],e:'Se pasa un equipo a otro circuit o se hace un circuit dedicado. Nunca un breaker más grande con el mismo wire.'},
- {q:'Los receptacles del baño no tienen energía, pero el breaker está ON.',o:['Se disparó un GFCI: hay que buscarlo y presionar RESET','El neutral es gris','Falta una light'],e:'Un GFCI puede proteger varios receptacles. Busca el que tiene botones TEST y RESET.'},
- {q:'Un receptacle está caliente al tocarlo.',o:['Conexión floja o dañada: se apaga y se revisa','Es normal','Le falta un USB'],e:'El calor indica una mala conexión. Puede provocar un incendio.'},
- {q:'El breaker se dispara en cuanto lo subes, aunque no hay nada conectado.',o:['Puede haber un short circuit','El bulb es muy pequeño','El switch es nuevo'],e:'Un hot tocando el neutral o el ground. No se sigue subiendo el breaker: el electricista busca el short con el circuit apagado.'},
- {q:'Las lights bajan (dim) cuando arranca el aire acondicionado.',o:['El equipo grande necesita su propio circuit (dedicated circuit)','Las lights están en paralelo','El neutral es blanco'],e:'Los equipos grandes van en un circuit dedicado.'}]),null,4)})();
+(function(){if(!$('#m1dgk'))return;let k=0;
+ const D=[['Light parpadea','La light parpadea (flickering).','Un bulb flojo o una conexión floja en la light o en el switch.','Con el circuit apagado se aprieta el bulb y se revisan las conexiones.'],
+  ['Breaker se dispara','El breaker se dispara cuando usan el microondas y la cafetera al mismo tiempo.','<b>Overload</b> (sobrecarga): los dos juntos piden más amps de los que aguanta el circuit.','Se pasa un equipo a otro circuit o se hace un circuit dedicado. <b>Nunca</b> un breaker más grande con el mismo wire.'],
+  ['Baño sin energía','Los receptacles del baño no tienen energía, pero el breaker está ON.','Se disparó un <b>GFCI</b>. Un solo GFCI puede proteger varios receptacles.','Se busca el receptacle con botones TEST y RESET y se presiona RESET.'],
+  ['Receptacle caliente','Un receptacle está caliente al tocarlo.','Una conexión floja o dañada que se está calentando.','Se apaga el circuit y se revisa: puede provocar un incendio.'],
+  ['Trip al subirlo','El breaker se dispara en cuanto lo subes, sin nada conectado.','Probablemente un <b>short circuit</b>: un hot toca el neutral o el ground.','No se sigue subiendo el breaker. El electricista busca el short con el circuit apagado.'],
+  ['Lights bajan','Las lights bajan (dim) cuando arranca el aire acondicionado.','El equipo grande comparte circuit y al arrancar pide mucha corriente.','Los equipos grandes van en su propio circuit (dedicated circuit).']];
+ const draw=()=>{const x=D[k];$('#m1dgk').innerHTML=D.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
+  $('#m1dgt').innerHTML=`<b>${x[1]}</b><p><span class="m1dgl">Causa</span> ${x[2]}</p><p><span class="m1dgl ok">Qué se hace</span> ${x[3]}</p>`};
+ $('#m1dgk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw()}});draw()})();
 
 /* circuito real: panel → home run → J-box → switch → lights */
 (function(){const sv=$('#m1crsv');if(!sv)return;let bon=true,son=false,k=0;
@@ -3734,7 +3730,7 @@ m1Chips('m1swi','m1swit',[
       const f=el.querySelector('.fb');f.className='fb '+(r?'ok':'no');f.innerHTML=(r?'Correcto. ':`No. La respuesta correcta es <b>${q.o[0]}</b>. `)+q.e;
       const n=document.createElement('button');n.className='pri';n.textContent=i<9?'Siguiente':'Ver resultado';n.style.marginTop='6px';n.onclick=()=>{i++;show()};el.appendChild(n)}};
   start()})();
-(function(){if(!$('#m1chk1'))return;
+(function(){return;
  quiz($('#m1chk1'),[{q:'¿Qué es la electricidad?',o:['El movimiento de electrones por un camino','Un tipo de metal','El forro del wire'],e:'Los electrones se mueven por un conductor, como el copper.'},{q:'¿Qué frena la corriente?',o:['La resistance','El voltage','La power'],e:'Resistance = lo que frena, se mide en ohms.'},{q:'Un equipo usa 120 V y 5 A. ¿Cuántos watts?',o:['600 W','125 W','24 W'],e:'Watts = volts × amps: 120 × 5 = 600.'},{q:'¿Qué empuja la electricidad, como la presión del agua?',o:['El voltage','La resistance','El ground'],e:'Voltage = presión, se mide en volts.'},{q:'Si subes la resistance y el voltage no cambia, ¿qué pasa con la current?',o:['Baja','Sube','No cambia'],e:'I = V ÷ R: más resistance, menos current.'},{q:'¿Cuál de estos es un buen conductor?',o:['Copper','Plástico','Goma'],e:'El copper tiene electrones libres; el plástico y la goma aíslan.'},{q:'El breaker está abajo y la light apagada. ¿Ya es seguro tocar los wires?',o:['No: primero se comprueba con el tester','Sí, siempre','Sí, si el wire es blanco'],e:'Apagado no es seguro: vivo–muerto–vivo.'}],null,2);
  quiz($('#m1chk2'),[{q:'¿Con qué wire de la box se conecta el wire blanco de una light?',o:['Con el neutral blanco','Con el switch leg','Con el ground'],e:'White con white: el neutral.'},{q:'Un circuit tiene breaker de 20 A. ¿Qué wire usa?',o:['12 AWG','14 AWG','18 AWG'],e:'20 A va con 12 AWG; 15 A con 14 AWG.'},{q:'El switch está abierto. ¿Prende la light?',o:['No: el camino está cortado','Sí, siempre','Solo si es de día'],e:'Sin camino completo no hay corriente.'},{q:'Tres lights en serie; se funde una. ¿Qué pasa?',o:['Se apagan todas','Las otras siguen prendidas','Prenden más fuerte'],e:'En serie hay un solo camino.'},{q:'¿Cómo se conectan las lights de un edificio?',o:['En paralelo','En serie','No se conectan'],e:'Así, si una falla, las demás siguen.'}],null,2);
  quiz($('#m1chk3'),[{q:'¿Qué wire regresa la corriente al panel cuando el circuito trabaja?',o:['Neutral','Ground','Switch leg'],e:'El ground solo lleva corriente si hay una falla.'},{q:'En 277/480 V, ¿de qué color es el neutral?',o:['Gris','Blanco','Verde'],e:'Blanco es el neutral del 120/208 V.'},{q:'¿A qué tornillo del receptacle va el wire negro (hot)?',o:['Al dorado (brass)','Al plateado (silver)','Al verde'],e:'Blanco con plata; el negro al dorado.'},{q:'¿Para qué sirve la UPS en un data center?',o:['Dar energía sin cortes mientras arranca el generador','Enfriar los servers','Medir el voltage'],e:'Sus batteries cubren esos segundos.'}],null,2)})();
@@ -3836,7 +3832,7 @@ const sw=(c,n)=>`<span style="display:inline-block;width:14px;height:14px;border
  $('#colviz').innerHTML=sys('120/208 V','BRB',pill('B','#111827','#fff')+pill('R','#dc2626','#fff')+pill('B','#2563eb','#fff'),'<b>B</b>lack, <b>R</b>ed, <b>B</b>lue',row('negro','Fase A','Negro · black')+row('rojo','Fase B','Rojo · red')+row('azul','Fase C','Azul · blue')+row('blanco','Neutral','Blanco · white'),'')
   +sys('277/480 V','BOY',pill('B','#7c4a1e','#fff')+pill('O','#ea580c','#fff')+pill('Y','#eab308','#111827'),'<b>B</b>rown, <b>O</b>range, <b>Y</b>ellow (como “boy”)',row('cafe','Fase A','Café · brown')+row('naranja','Fase B','Naranja · orange')+row('amarillo','Fase C','Amarillo · yellow')+row('gris','Neutral','Gris · gray'),'')
   +`<div style="border:1px solid var(--line);border-radius:14px;padding:12px;grid-column:1/-1"><b style="font-size:18px">Ground en los dos sistemas</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 12px">${row('verde','Verde','green')}${row('verde-amarillo','Verde con amarillo','green/yellow')}${row('desnudo','Cobre desnudo','bare copper')}</div></div>`})();
-quiz($('#colquiz'),shuf([
+if($('#colquiz'))quiz($('#colquiz'),shuf([
  {q:'En 208 V, ¿de qué color es la fase B?',o:['Rojo','Azul','Naranja','Negro']},
  {q:'En 480 V, ¿de qué color es la fase A?',o:['Café','Negro','Amarillo','Gris']},
  {q:'En 480 V, ¿de qué color es la fase C?',o:['Amarillo','Azul','Naranja','Café']},
@@ -6880,8 +6876,7 @@ function seenOf(id){if(id==='centros'&&!P.m1v3){if(P.seen&&P.seen.centros)P.seen
 function lsnSeen(id,i){P.seen=P.seen||{};const s=P.seen[id]=P.seen[id]||[];if(s.includes(i))return;s.push(i);if(P.pend&&P.pend[id]&&allSeen(id)){delete P.pend[id];markDone(id)}save();try{hud()}catch(e){}}
 function lsnMin(id){const g=PG[id];if(!g)return 0;const w=g.pages[g.i].map(e=>e.innerText||'').join(' ').split(/\s+/).filter(Boolean).length;return Math.max(8,Math.min(45,Math.round(w/5)))}
 function lsnTry(id){const g=PG[id];if(!g||g.i==null)return;if(seenOf(id).includes(g.i))return true;const pg=g.pages[g.i];{const rs=pg.find(e=>e.classList&&e.classList.contains('resum'));if(rs){if(rs.dataset.fin){lsnSeen(id,g.i);return true}ownToast('Termina el repaso del módulo: los puntos, las 3 preguntas y tu compromiso.');return false}}if(pg.some(e=>e.querySelector&&(e.querySelector('.rcur')||e.classList.contains('rcur'))))return false;
-  if((Date.now()-(g.t0||Date.now()))/1000>=lsnMin(id)){lsnSeen(id,g.i);return true}
-  ownToast('Esta lección no quedó marcada: la pasaste muy rápido. Léela o escúchala completa para que cuente.');return false}
+  lsnSeen(id,g.i);return true}
 function nextLesson(id){const g=PG[id];if(!g)return null;const s=seenOf(id);const j=g.pages.findIndex((_,x)=>!s.includes(x));if(j>=0)return j;if(P.done[id])return 0;let q=-1;g.pages.forEach((p,x)=>{if(/^(Repaso|Juego|Comprueba)/i.test(g.title(p)))q=x});return q<0?0:q}
 const LSIC={lec:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h7"/>',jue:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="14" r="1"/>',pra:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.7-7.7a4 4 0 0 0-5-5z" transform="translate(-2 1)"/>',vid:'<rect x="2" y="5" width="15" height="14" rx="3"/><path d="M17 10l5-3v10l-5-3z"/>',res:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
 function lsType(t){t=t.toLowerCase();if(/^resumen|^repaso final|^repaso del m/.test(t))return['res','Repaso'];if(/juego|repaso|reto|quiz|examen|prueba tu/.test(t))return['jue','Juego'];if(/video/.test(t))return['vid','Video'];if(/taller|simul|práctica|practica|hazlo|arma |arma el|mide y marca|verifica|calcula|dobla|conexión guiada|multímetro/.test(t))return['pra','Práctica'];return['lec','Lección']}
