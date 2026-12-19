@@ -1675,6 +1675,35 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .cmodal .cmb2{display:flex;justify-content:center;gap:16px;margin-top:8px}.cmodal .cmb2 .clink{color:#fca5a5}
 
 #panelbtn{display:none!important}
+
+/* === Menú: «Mi perfil» para alumnos, «Oficina» para el instructor === */
+.bnav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bnav .bl{font-size:11px}.bnav .bi{width:42px!important}
+#bnav.own #nperf{display:none!important}
+.bnav a[data-n=perfil]{--nc:#f472b6}
+/* === Página Mi perfil === */
+#v-perfil .pfband{background:#0b1222;min-height:calc(100vh - 140px);color:#e2e8f0}
+#v-perfil .mpf{position:relative;text-align:center;background:linear-gradient(180deg,#141b34,#0b1020);border:1px solid rgba(250,204,21,.25);border-radius:26px;overflow:hidden;padding:0 16px 18px;margin-top:6px}
+#v-perfil .mpban{height:120px;margin:0 -16px -66px;background:radial-gradient(circle at 20% 30%,rgba(236,72,153,.75),transparent 55%),radial-gradient(circle at 80% 20%,rgba(59,130,246,.8),transparent 55%),radial-gradient(circle at 60% 90%,rgba(250,204,21,.6),transparent 60%),#1e1b4b}
+#v-perfil .mped{position:absolute;right:12px;top:12px;background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border:0;border-radius:999px;padding:8px 14px;font:800 14px Montserrat,sans-serif;z-index:2}
+#v-perfil .mpav{position:relative;width:124px;height:124px;margin:0 auto;border-radius:50%;overflow:hidden;border:4px solid #d08b4f;background:#0f172a;display:flex;align-items:center;justify-content:center;font-size:64px}
+#v-perfil .mpav.av-plata{border-color:#e2e8f0}#v-perfil .mpav.av-oro{border-color:#facc15;box-shadow:0 0 0 4px rgba(250,204,21,.3),0 0 26px rgba(250,204,21,.55)}
+#v-perfil .mpav img{width:100%;height:100%;object-fit:cover}
+#v-perfil .mpnm{color:#fff;margin:10px 0 2px;font-size:1.7rem}
+#v-perfil .mpfr{color:#fde68a;font-style:italic;margin:2px 0 8px;min-height:0}
+#v-perfil .mplv{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:800;font-size:.9rem}
+#v-perfil .mpmeta{color:#cbd5e1;margin:10px 0 0;white-space:pre-wrap}
+#v-perfil .mpst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#v-perfil .mpst div{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:10px 4px;text-align:center}
+#v-perfil .mpst b{display:block;color:#fff;font-size:1.15rem}#v-perfil .mpst small{color:#94a3b8;font-size:.68rem;line-height:1.1;display:block}
+#v-perfil .mpcard{background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:14px;margin:12px 0}
+#v-perfil .mpcard h3{color:#fde68a;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;font-size:1.05rem}
+#v-perfil .mpcard h3 em{font-style:normal;font-size:.8rem;background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;padding:2px 10px;border-radius:999px}
+#v-perfil .mpbd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#v-perfil .mpbd div{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04);filter:grayscale(1);opacity:.45}
+#v-perfil .mpbd div.on{filter:none;opacity:1;background:linear-gradient(160deg,rgba(250,204,21,.2),rgba(236,72,153,.1));border:1px solid rgba(250,204,21,.35)}
+#v-perfil .mpbd span{grid-row:1/3;font-size:26px;text-align:center}#v-perfil .mpbd b{color:#fff;font-size:.8rem}#v-perfil .mpbd small{color:#94a3b8;font-size:.68rem}
+#v-perfil .mpgo{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;text-align:left;background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:14px;margin:10px 0;color:#e2e8f0;text-decoration:none;font:inherit;cursor:pointer}
+#v-perfil .mpgo span{font-size:28px}#v-perfil .mpgo div{flex:1}#v-perfil .mpgo b{display:block;color:#fff}#v-perfil .mpgo small{color:#94a3b8}#v-perfil .mpgo i{font-style:normal;color:#facc15;font-size:1.6rem}
 </style>
 </head>
 <body>
@@ -2419,6 +2448,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <p class="mut">El certificado lleva la firma electrónica de Jesús Moreno, instructor de El Aprendiz Eléctrico, y un código de verificación único con QR: cualquiera puede escanearlo para comprobar que es auténtico. Este certificado demuestra que terminaste este curso introductorio; no reemplaza la capacitación OSHA, la de tu empresa ni una licencia.</p>
 </div></div></section>
 <section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button><button type="button" role="tab" data-cl="com">👥 Comunidad <b id="cltabc" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div><div id="clcom" hidden></div></div></div></section>
+<section class="view" id="v-perfil"><div class="band pfband"><div class="wrap" id="pfwrap"></div></div></section>
 <section class="view" id="v-avance"><div class="band"><div class="wrap" id="avwrap">
   <h2>Mi avance</h2>
 </div></div></section>
@@ -2434,7 +2464,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div class="eafr"><span>© 2026 Academia EAE</span><span>Hecho con orgullo para la obra 💛</span></div>
 </div></footer>
 
-<nav class="bnav" id="bnav" aria-label="Navegación principal"><a href="#inicio" data-n="inicio"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5a2.5 2.5 0 0 1 5 0v5"/></svg></span><span class="bl">Inicio</span></a><a href="#inicio" data-n="practica"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="bl">Práctica</span></a><a href="#avance" data-n="avance"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="du" x="3.5" y="3.5" width="17" height="17" rx="4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 16v-3M12 16V9.5M16 16v-5.5"/><path d="m7.5 10 3-2.5 2 1.5 3.5-3"/></svg></span><span class="bl">Mi avance</span></a><a href="#clases" data-n="clases" id="nmsg"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 5h16v11H8l-4 4z" fill="currentColor" fill-opacity=".12"/><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="bl">Sala</span><b class="bdg" id="nmsgn" hidden></b></a><a href="#panel" data-n="oficina" id="nofi" hidden><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 21V5l8-3 8 3v16z"/><path d="M4 21V5l8-3 8 3v16M2 21h20M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></svg></span><span class="bl">Oficina</span><b class="bdg" id="nofin" hidden></b></a></nav>
+<nav class="bnav" id="bnav" aria-label="Navegación principal"><a href="#inicio" data-n="inicio"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5v-5a2.5 2.5 0 0 1 5 0v5"/></svg></span><span class="bl">Inicio</span></a><a href="#inicio" data-n="practica"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span class="bl">Práctica</span></a><a href="#avance" data-n="avance"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect class="du" x="3.5" y="3.5" width="17" height="17" rx="4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 16v-3M12 16V9.5M16 16v-5.5"/><path d="m7.5 10 3-2.5 2 1.5 3.5-3"/></svg></span><span class="bl">Mi avance</span></a><a href="#clases" data-n="clases" id="nmsg"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 5h16v11H8l-4 4z" fill="currentColor" fill-opacity=".12"/><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="bl">Sala</span><b class="bdg" id="nmsgn" hidden></b></a><a href="#panel" data-n="oficina" id="nofi" hidden><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 21V5l8-3 8 3v16z"/><path d="M4 21V5l8-3 8 3v16M2 21h20M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></svg></span><span class="bl">Oficina</span><b class="bdg" id="nofin" hidden></b></a><a href="#perfil" data-n="perfil" id="nperf"><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle class="du" cx="12" cy="8" r="4"/><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span class="bl">Mi perfil</span></a></nav>
 <div id="vivobar" hidden role="status" aria-live="polite"></div><div id="aplay" hidden role="region" aria-label="Reproductor de la lección"><div class="apm"><b id="apt"></b><div class="apbar" id="apbar"><i id="api"></i></div><small id="aptime">0:00</small></div><div class="aprow"><button id="app" type="button" aria-label="Parte anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5 9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="apb" type="button" aria-label="Pausar"></button><button id="apnx" type="button" aria-label="Parte siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><button id="aps" type="button" aria-label="Velocidad de la voz">1x</button><button id="apx" type="button" aria-label="Cerrar el reproductor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div><button id="apn" type="button" hidden>Siguiente lección ›</button></div>
 <dialog id="dlg"><div class="in" id="dlgin"></div></dialog>
 
@@ -5360,7 +5390,7 @@ function drawMyPrac(){const el=$('#myprac');if(!el)return;const d=P.pdoc||null,h
     if(!v.dias.length){m.textContent='Escoge al menos un día.';return}try{await DB.doc('agenda/'+UID).set(v);P.agenda=v;save();m.textContent='¡Listo! Tu instructor ya puede ver tu disponibilidad.'}catch(e){m.textContent='No se pudo guardar. Revisa tu conexión.'}}}
 
 
-const VIEWS=['buscar','clases','avance','inicio','centros','seguridad','cinta','herramientas','materiales','videos','doblado','examen','certificado','panel','dia','ingles','repaso','verificar'];
+const VIEWS=['buscar','clases','avance','perfil','inicio','centros','seguridad','cinta','herramientas','materiales','videos','doblado','examen','certificado','panel','dia','ingles','repaso','verificar'];
 var OWNNOTE=null;function ownToast(t){let e=$('#owntoast');if(!e){e=document.createElement('div');e.id='owntoast';e.setAttribute('role','status');document.body.append(e)}e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>{e.className=''},5000)}
 function route(){let v=location.hash.slice(1);let vcode='',sub=null;{const m=v.match(/^([a-z]+)\/(\d+)$/);if(m){v=m[1];sub=+m[2]}}if(/^verificar-/i.test(v)){vcode=v.slice(10);v='verificar'}if(!VIEWS.includes(v))v='inicio';
   if(v!=='panel'&&v!=='inicio'&&v!=='certificado'&&!unlocked(v)&&!READY){PENDR=true;v='inicio'}
@@ -5834,8 +5864,8 @@ function nuAsk(id){const g=PG[id];if(!g)return;const i=g.i,t=g.title(g.pages[i])
   $('#nusend').onclick=()=>{P.nu=(P.nu||[]).concat([{m:id,i,t:String(t).slice(0,80),x:String($('#nutx').value||'').trim().slice(0,200),at:Date.now()}]).slice(-20);save();
     $('#dlgin').innerHTML=`<h3>¡Listo!</h3><p>Jesús ya puede ver que esta lección te costó. Mientras tanto puedes volver a leerla o tocar <b>Escuchar</b>.</p><div class="row"><a class="btn wabtn" href="${waUrl('Hola Jesús, no entendí la lección '+(i+1)+' de '+MODS[modIdx(id)][1]+': '+t)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a></div><div class="dlgfoot"><button id="dlgx">Cerrar</button></div>`;$('#dlgx').onclick=()=>$('#dlg').close()}}
 /* barra inferior, práctica y ayuda */
-function uiRoute(v,sub){hlClear();if(PG[v])pgSet(v,sub);if(v==='avance'){drawRd();drawPlan();try{pfCard()}catch(e){}}if(v==='inicio'){homeGo();try{lnHomeCard()}catch(e){}}if(v==='clases'){try{drawClases()}catch(e){}}
-  const c=curMod();$$('#bnav a').forEach(a=>a.classList.toggle('on',a.dataset.n==='inicio'?v==='inicio':a.dataset.n==='practica'?['dia','ingles','repaso'].includes(v):a.dataset.n==='avance'?v==='avance':a.dataset.n==='oficina'?v==='panel':a.dataset.n==='clases'?v==='clases':false));
+function uiRoute(v,sub){hlClear();if(PG[v])pgSet(v,sub);if(v==='avance'){drawRd();drawPlan();try{pfCard()}catch(e){}}if(v==='perfil'){try{drawPerfil()}catch(e){}}if(v==='inicio'){homeGo();try{lnHomeCard()}catch(e){}}if(v==='clases'){try{drawClases()}catch(e){}}
+  const c=curMod();$$('#bnav a').forEach(a=>a.classList.toggle('on',a.dataset.n==='inicio'?v==='inicio':a.dataset.n==='practica'?['dia','ingles','repaso'].includes(v):a.dataset.n==='avance'?v==='avance':a.dataset.n==='oficina'?v==='panel':a.dataset.n==='perfil'?v==='perfil':a.dataset.n==='clases'?v==='clases':false));
   if(v==='doblado'&&sub!=null&&PG.doblado&&PG.doblado.pages[sub]&&PG.doblado.pages[sub].some(e=>e.contains($('#simsel')))&&!LSX.get('guia_sim'))setTimeout(()=>{if($('#v-doblado').classList.contains('on')&&!$('#dlg').open)simGuide()},700)}
 function helpSheet(){dlg(`<div class="sheet"><h3>¿Necesitas ayuda?</h3><p>Escríbele a Jesús Moreno, tu instructor. Contesta por WhatsApp.</p>
   <a class="btn wabtn" href="${waUrl('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -6996,7 +7026,7 @@ function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d
     '<div class="pfsec"><h4>📸 Foto o avatar</h4><button type="button" class="pri" id="avph">📷 Subir mi foto</button><input type="file" id="avfile" accept="image/*" hidden>'+
     '<p class="avor">o elige tu avatar</p>'+AVG.map(([t,a],gi)=>'<div class="avg"><small>'+t+'</small><div>'+a.map((o,k)=>'<button type="button" data-a="'+gi+'-'+k+'" aria-label="Avatar"><img src="'+avMake(o)+'" alt="" loading="lazy"></button>').join('')+'</div></div>').join('')+'</div>'+
     '<div class="avrow"><button type="button" id="avskip">'+(P.av?'Quitar foto':'Ahora no')+'</button><button type="button" class="pri" id="avok">Guardar</button></div></div>';
-  document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard();comSync()}catch(e){}d.remove();if(next)setTimeout(next,200)};
+  document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard();comSync();if($('#v-perfil').classList.contains('on'))drawPerfil()}catch(e){}d.remove();if(next)setTimeout(next,200)};
   $('#pfap').value=P.apodo||'';$('#pffr').value=P.frase||'';$('#pfme').value=P.meta||'';$('#avnm').textContent=(P.apodo||String(P.alias||'').split(' ')[0]||'')+(P.frase?' · '+P.frase:'');
   $('#avx').onclick=()=>{d.remove();if(next)setTimeout(next,200)};
   const upd=()=>{$('#avpv').innerHTML=prev()};
@@ -7104,7 +7134,26 @@ async function comReps(){cBody('<div id="crl"><p class="cmut">Cargando…</p></d
   l.querySelectorAll('[data-v]').forEach(x=>x.onclick=async()=>{await comApi('vetar',{uid:x.dataset.v,on:x.dataset.on==='1'}).catch(e=>alert(e.message));comReps()})}
 setTimeout(()=>{comBadge();COM.bt=setInterval(()=>{if(!document.hidden)comBadge()},60000)},5000);
 
-function pfCard(){try{const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
+/* ---------- Mi perfil (vista de los alumnos; el instructor usa la Oficina en ese lugar) ---------- */
+function drawPerfil(){const w=$('#pfwrap');if(!w)return;const lv=pfLevel(),bd=pfBadges(),got=bd.filter(x=>x[3]).length;const a=P.av;
+  const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
+  const n=MODS.filter(m=>P.done[m[0]]).length,pct=Math.round(n/MODS.length*100);let sk=0;try{sk=streak()}catch(e){}
+  const dias=P.startedAt?Math.max(1,Math.ceil((Date.now()-(+P.startedAt||0))/864e5)):0;
+  w.innerHTML='<div class="mpf"><div class="mpban"></div><button type="button" class="mped" id="mped">✏️ Editar</button>'+
+   '<div class="mpav av-'+lv[0]+'">'+img+'</div><h2 class="mpnm"></h2><p class="mpfr"></p><span class="mplv" style="color:'+lv[2]+'">'+lv[1]+'</span><p class="mpmeta"></p></div>'+
+   '<div class="mpst"><div><b>'+pct+'%</b><small>del curso</small></div><div><b>'+n+'/'+MODS.length+'</b><small>módulos</small></div><div><b>🔥 '+sk+'</b><small>días seguidos</small></div><div><b>'+dias+'</b><small>días en la academia</small></div></div>'+
+   '<div class="mpcard"><h3>🏅 Mis insignias <em>'+got+'/'+bd.length+'</em></h3><div class="mpbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>'+
+   '<a class="mpgo" href="#clases" id="mpcom"><span>👥</span><div><b>Comunidad</b><small>Conoce compañeros, haz preguntas y escribe mensajes</small></div><i>›</i></a>'+
+   '<a class="mpgo" href="#avance"><span>📊</span><div><b>Mi avance</b><small>Módulos, medallas y mi plan de estudio</small></div><i>›</i></a>'+
+   '<button type="button" class="mpgo" id="mplina"><span>✨</span><div><b>Hablar con Lina</b><small>Tu tutora te ayuda a repasar</small></div><i>›</i></button>';
+  w.querySelector('.mpnm').textContent=P.apodo||String(P.alias||'').split(' ')[0]||'Mi perfil';
+  w.querySelector('.mpfr').textContent=P.frase?'«'+P.frase+'»':'';
+  w.querySelector('.mpmeta').textContent=[P.meta?'🎯 '+P.meta:'',P.ciudad?'📍 '+P.ciudad:''].filter(Boolean).join('   ');
+  $('#mped').onclick=()=>avDlg(()=>drawPerfil());
+  $('#mpcom').onclick=()=>{setTimeout(()=>{try{clTab('com')}catch(e){}},250)};
+  $('#mplina').onclick=()=>{try{lnOpen()}catch(e){}}}
+
+function pfCard(){try{if(!OWNER){const o=$('#pfcard');if(o)o.remove();return}const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
   const lv=pfLevel(),bd=pfBadges().filter(x=>x[3]),a=P.av;const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
   c.innerHTML='<div class="pfav av-'+lv[0]+'">'+img+'</div><div class="pfin"><b></b><small></small><div class="pfmini">'+bd.slice(-6).map(x=>'<span title="'+x[1]+'">'+x[0]+'</span>').join('')+'</div></div><button type="button" class="pri" id="pfed">✏️ Editar perfil</button>';
   c.querySelector('b').textContent=(P.apodo||P.alias||'Mi perfil');c.querySelector('small').textContent=lv[1]+(P.meta?' · Meta: '+P.meta:'')+(P.frase?' · '+P.frase:'');$('#pfed').onclick=()=>avDlg()}catch(e){}}
