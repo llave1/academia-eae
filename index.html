@@ -3948,23 +3948,25 @@ document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList
 const SXH=230,FY=215;
 const sxWall=()=>{let s=`<rect width="340" height="${FY}" fill="#e7e5e4"/>`;for(let r=0;r*20<FY;r++){const y=r*20;s+=`<path d="M0 ${y}H340" stroke="#c8c3bd" stroke-width=".8"/>`;for(let x=(r%2?20:0);x<340;x+=40)s+=`<path d="M${x} ${y}V${Math.min(y+20,FY)}" stroke="#c8c3bd" stroke-width=".8"/>`}return s+`<rect y="${FY}" width="340" height="15" fill="#a8a29e"/><path d="M0 ${FY}H340" stroke="#78716c" stroke-width="1.5"/>`};
 function sxArm(sx,sy,h,L=24){if(!h)return{e:{x:sx+3,y:sy+19},h:{x:sx+4,y:sy+37}};let dx=h[0]-sx,dy=h[1]-sy,d=Math.hypot(dx,dy);if(d>2*L-1){dx*=(2*L-1)/d;dy*=(2*L-1)/d;d=2*L-1}const mx=sx+dx/2,my=sy+dy/2,k=Math.sqrt(Math.max(0,L*L-d*d/4))/d;let ex=mx-dy*k,ey=my+dx*k;if(ey<my){ex=mx+dy*k;ey=my-dx*k}return{e:{x:ex,y:ey},h:{x:sx+dx,y:sy+dy}}}
-/* Barba candado dibujada pelo por pelo sobre la foto del instructor */
+/* Barba completa (candado + mejillas) dibujada pelo por pelo sobre la foto del instructor */
 function sxBeard(){if(sxBeard.c)return sxBeard.c;let sd=11;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
  const inP=(x,y,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>y)!=(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
  const dE=(x,y,P)=>{let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[j],[c,d]=P[i];const vx=c-a,vy=d-b,t=Math.max(0,Math.min(1,((x-a)*vx+(y-b)*vy)/(vx*vx+vy*vy)));m=Math.min(m,Math.hypot(x-a-t*vx,y-b-t*vy))}return m};
  const MU=[[178,592],[190,572],[222,556],[262,549],[300,556],[338,549],[378,556],[410,572],[422,592],[400,586],[360,578],[300,582],[240,578],[200,586]];
  const SL=[[170,588],[200,590],[206,630],[210,676],[194,690],[176,668],[168,628]];const SR=SL.map(([x,y])=>[600-x,y]).reverse();
  const CH=[[184,668],[240,676],[282,672],[300,662],[318,672],[360,676],[416,668],[410,712],[392,754],[360,786],[300,804],[240,786],[208,754],[190,712]];
- const Z=[[MU,(x,y)=>x<300?1.9+(300-x)/600:1.24-(x-300)/600,10,19,14],[SL,()=>1.62,13,22,14],[SR,()=>1.52,13,22,14],[CH,(x,y)=>Math.atan2(880-y,300-x),10,19,8]];
+ const CL=[[52,452],[74,474],[112,508],[158,540],[176,584],[180,640],[184,690],[196,730],[222,768],[262,796],[300,806],[338,796],[378,768],[404,730],[416,690],[420,640],[424,584],[442,540],[488,508],[526,474],[548,452],[552,530],[540,600],[518,670],[478,735],[420,782],[350,808],[300,812],[250,808],[180,782],[122,735],[82,670],[60,600],[48,530]];
+ const JL=[[62,466],[80,482],[114,512],[158,542],[176,584],[180,640],[184,690],[196,730],[222,768],[262,794],[238,792],[186,770],[134,724],[98,664],[76,600],[62,532]],JR=JL.map(([x,y])=>[600-x,y]).reverse();
+ const Z=[[JL,(x,y)=>Math.PI/2+(300-x)/900*(y>620?1.4:.3),10,19,17],[JR,(x,y)=>Math.PI/2-(x-300)/900*(y>620?1.4:.3),10,19,17],[MU,(x,y)=>x<300?1.9+(300-x)/600:1.24-(x-300)/600,10,19,14],[SL,()=>1.62,13,22,14],[SR,()=>1.52,13,22,14],[CH,(x,y)=>Math.atan2(880-y,300-x),9,17,9]];
  const col=['#050403','#0b0806','#130d09','#1d150f','#3b2e24'],pr=[.3,.3,.22,.12,.06];const P=col.map(()=>[]);
  for(const[poly,ang,l0,l1,dens]of Z){const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const n=Math.round((x1-x0)*(y1-y0)/dens);
-  for(let k=0;k<n;k++){const x=x0+R()*(x1-x0),y=y0+R()*(y1-y0);if(!inP(x,y,poly))continue;const e=dE(x,y,poly);if(R()>Math.min(1,.15+e/16))continue;
-   const a=ang(x,y)+(R()-.5)*.55,L=(l0+R()*(l1-l0))*(e<8?.7:1),c=(R()-.5)*L*.4;
+  for(let k=0;k<n;k++){const x=x0+R()*(x1-x0),y=y0+R()*(y1-y0);if(!inP(x,y,poly))continue;const e=dE(x,y,poly);if(R()>Math.min(1,.1+e/22))continue;
+   const a=ang(x,y)+(R()-.5)*.55,L=(l0+R()*(l1-l0))*(e<10?.6:1),c=(R()-.5)*L*.4;
    const dx=Math.cos(a)*L,dy=Math.sin(a)*L,mx=x+dx/2-Math.sin(a)*c,my=y+dy/2+Math.cos(a)*c;
    let r=R(),ci=0;while(ci<4&&r>pr[ci]){r-=pr[ci];ci++}
    P[ci].push(`M${x|0} ${y|0}Q${mx|0} ${my|0} ${(x+dx)|0} ${(y+dy)|0}`)}}
- const base=[MU,SL,SR,CH].map(p=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z"/>`).join('');
+ const base=[MU,SL,SR,CH,JL,JR].map(p=>`<path d="M${p.map(q=>q.join(' ')).join('L')}Z"/>`).join('');
  return sxBeard.c=`<defs><filter id="sxbb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter></defs><g fill="#0c0806" opacity=".55" filter="url(#sxbb)">${base}</g><g fill="none" stroke-linecap="round">${P.map((d,i)=>`<path d="${d.join('')}" stroke="${col[i]}" stroke-width="${[2,1.9,1.8,1.6,1.4][i]}" opacity="${[.85,.85,.8,.75,.7][i]}"/>`).join('')}</g>`}
 function sxMan(x,h1,h2,o={}){const sh=FY-88,hip=FY-50,hd=FY-113,SK='#c68b5e',SKd='#a86f45',GL='#57534e',GLd='#292524',SH='#2563eb',SHd='#1e40af',JE='#334e7a',JEd='#1e2f4d';
   const arm=(sx,h)=>{const sg=Math.sign(sx-x)||1,a=h?sxArm(sx,sh+4.6,h,o.L||24):{e:{x:sx+sg*3.5,y:sh+20},h:{x:sx+sg*3,y:sh+38}},e=a.e,w=a.h,mx=sx+(e.x-sx)*.38,my=sh+2+(e.y-sh-2)*.38,bx=sx+(e.x-sx)*.6,by=sh+2+(e.y-sh-2)*.6;
