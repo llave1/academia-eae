@@ -1673,6 +1673,8 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .cmodal .cx{position:absolute;right:12px;top:10px;z-index:2;background:linear-gradient(135deg,#fde047,#facc15);color:#0f172a;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
 .cmodal .cmb{margin-top:14px}.cmodal .cmb .cbtn{background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border:0;border-radius:999px;padding:12px 22px;font:800 16px Montserrat,sans-serif;width:100%}
 .cmodal .cmb2{display:flex;justify-content:center;gap:16px;margin-top:8px}.cmodal .cmb2 .clink{color:#fca5a5}
+
+#panelbtn{display:none!important}
 </style>
 </head>
 <body>
@@ -6025,7 +6027,7 @@ $('#simguide').addEventListener('click',()=>simGuide(0));
   const ph=$('#practica'),pp=ph&&ph.nextElementSibling,pg=hi.querySelector('.grid.practice');mv(ph);if(pp&&pp.tagName==='P')mv(pp);mv(pg);
   mv(hi.querySelector('.wacard'));mv($('#syncst'));
   const disc=[...hi.querySelectorAll('.wrap > p.mut')].find(p=>/se guarda en este tel/.test(p.textContent));mv(disc);mv($('#reset'))})();
-$('#helpbtn').addEventListener('click',()=>{welUnlock();playWelcome()});{const ib=$('#instbar'),hc=$('#v-inicio .cover > div');if(ib&&hc)hc.append(ib)}{const pb=$('#panelbtn');if(pb)pb.remove()}
+$('#helpbtn').addEventListener('click',()=>{welUnlock();playWelcome()});{const ib=$('#instbar'),hc=$('#v-inicio .cover > div');if(ib&&hc)hc.append(ib)}
 
 addEventListener('hashchange',()=>{if(CG!==null&&location.hash!=='#doblado')coachEnd()});
 
