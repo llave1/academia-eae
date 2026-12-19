@@ -6,5 +6,7 @@
   "workers_dev": true,
   "ai": { "binding": "AI" },
   "services": [{ "binding": "Api", "service": "academia-eae-api" }],
+  "durable_objects": { "bindings": [{ "name": "COM", "class_name": "Comunidad" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Comunidad"] }],
   "observability": { "enabled": true }
 }
