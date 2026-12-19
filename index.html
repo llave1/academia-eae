@@ -2016,6 +2016,10 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 .m1rooms span i{width:9px;height:9px;border-radius:50%;background:#334155}
 .m1rooms span.on{color:#e2e8f0;border-color:#166534}.m1rooms span.on i{background:#22c55e;box-shadow:0 0 6px #22c55e}
 #m1pnsv{margin-top:10px}
+.m1rooms{display:grid!important;grid-template-columns:1fr 1fr}
+.m1rooms span{font-size:11px!important;padding:5px 8px!important}.m1rooms span b{color:#facc15}
+.m1mini{min-height:34px!important;padding:0 12px!important;border-radius:10px!important;background:#facc15!important;color:#0f172a!important;border:0!important;font-weight:900;margin:0 0 0 6px!important}
+#m1pnq{min-height:24px}
 </style>
 </head>
 <body>
@@ -2161,8 +2165,11 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
   <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>¿Qué es un panel?</h3><div class="m1sb">
     <p>El <b>electrical panel</b> (panelboard) es la caja donde llega la energía y se reparte en <b>circuits</b>. Cada circuit tiene su <b>breaker</b>. Toca las partes del panel y prende o apaga los breakers.</p>
     <div class="m1board" id="m1pn"><div class="m1bh"><span class="m1led on" id="m1pnl"></span><b>Simulador · panel 120/240 V</b></div>
+      <div class="m1tabs" id="m1pnmode"><button type="button" data-m="0" class="on">Explorar</button><button type="button" data-m="1">Reto: ¿cuál breaker?</button></div>
       <div class="m1tabs"><button type="button" id="m1pnm" class="on">Main ON</button><button type="button" id="m1pnx">Ver sin tapa</button></div>
-      <svg id="m1pnsv" viewBox="0 0 320 270" role="img" aria-label="Panel eléctrico"></svg>
+      <p class="m1st" id="m1pnq"></p>
+      <svg id="m1pnsv" viewBox="0 0 300 450" role="img" aria-label="Panel eléctrico"></svg>
+      <p class="m1bkh">Directory · qué controla cada breaker</p>
       <div class="m1rooms" id="m1pnr"></div>
       <div class="m1pills" id="m1pnk"></div><div class="m1scard" id="m1pnt"></div>
     </div>
@@ -3386,40 +3393,60 @@ m1Chips('m1swi','m1swit',[
 
 
 /* simulador del panel */
-(function(){const sv=$('#m1pnsv');if(!sv)return;let main=true,open=false,k=0;
- const C=[{n:1,l:'Lights cocina',a:15,s:0,r:0},{n:2,l:'Receptacles cocina',a:20,s:1,r:0},{n:3,l:'Baño (GFCI)',a:20,s:0,r:1},{n:4,l:'Recámara (AFCI)',a:15,s:1,r:1},
-  {n:'5-7',l:'Secadora 240 V',a:30,s:0,r:2,p:2},{n:'6-8',l:'A/C 240 V',a:30,s:1,r:2,p:2},{n:9,l:'Garage',a:20,s:0,r:4},{n:10,l:'Libre (spare)',a:0,s:1,r:4}];
+(function(){const sv=$('#m1pnsv');if(!sv)return;let main=true,open=false,k=0,mode=0,task=null,score=0;
+ const C=[[1,'Lights cocina',15,0,0],[3,'Receptacles cocina',20,0,1],[5,'Baño (GFCI)',20,0,2],[7,'Recámara 1 (AFCI)',15,0,3],[9,'Sala (AFCI)',15,0,4],['11-13','Estufa (range) 240 V',50,0,5,2],['15-17','A/C 240 V',30,0,7,2],[19,'Exterior (GFCI)',20,0,9],
+  [2,'Microondas',20,1,0],[4,'Refrigerador',20,1,1],[6,'Lavadora',20,1,2],[8,'Recámara 2 (AFCI)',15,1,3],[10,'Lights pasillo',15,1,4],['12-14','Secadora 240 V',30,1,5,2],[16,'Garage',20,1,7],[18,'Lavaplatos',20,1,8],[20,'Libre (spare)',0,1,9]].map(x=>({n:x[0],l:x[1],a:x[2],s:x[3],r:x[4],p:x[5]||1}));
  const on=C.map(c=>c.a>0);
- const INF=[['Main breaker','Corta <b>todo</b> el panel de un golpe. Va arriba y es más grande (por ejemplo 200 A). Toca «Main» y mira cómo se apaga todo.'],
-  ['Bus bars','Dos barras de copper o aluminio detrás de los breakers. Cada una trae un hot (<b>L1</b> y <b>L2</b>). Los breakers se enchufan a ellas: uno de 1 polo toma 120 V; uno de 2 polos toma las dos barras y da 240 V.'],
-  ['Branch breakers','Cada breaker protege <b>un circuit</b>. Los números van impares a la izquierda (1, 3, 5…) y pares a la derecha (2, 4, 6…).'],
-  ['Neutral bar','Barra plateada donde se conectan todos los <b>neutrals</b> (white). En el panel principal está unida al ground; en un subpanel van separadas.'],
-  ['Ground bar','Barra donde se conectan los <b>grounds</b> (green o desnudos). Se une a la tierra del edificio (ground rod, water pipe, structure).'],
-  ['Directory','La lista en la puerta que dice qué controla cada breaker. Si está mal escrita, alguien puede apagar el breaker equivocado y trabajar con energía.'],
-  ['Panel comercial','En obra comercial vas a ver paneles <b>LP</b> (lights y receptacles, 120/208 V) y <b>HP</b> (277/480 V). Son de 3 fases y tienen 3 bus bars: <b>A, B, C</b>. Un circuit se llama, por ejemplo, «LP-1, 12».']];
- const BX=[[78,148],[172,242]],BY=r=>84+r*26;
- const draw=()=>{const hl=INF[k][0];let g=m1Bg().replace('height="200"','height="270"');
-  g+=`<path d="M150 4V30M170 4V30" stroke="#111827" stroke-width="5"/><path d="M150 4V30" stroke="#0f172a" stroke-width="3"/><path d="M170 4V30" stroke="#dc2626" stroke-width="3"/><path d="M128 4V16H70V${open?84:60}" fill="none" stroke="#e2e8f0" stroke-width="3"/>`;
-  g+=`<rect x="56" y="16" width="208" height="248" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2"/>`;
-  if(open){g+=`<rect x="156" y="70" width="8" height="${BY(4)+24-70}" fill="#d97706" stroke="${hl==='Bus bars'?'#facc15':'none'}" stroke-width="3"/>`
-   +`<rect x="64" y="84" width="8" height="150" rx="2" fill="#e2e8f0" stroke="${hl==='Neutral bar'?'#facc15':'none'}" stroke-width="3"/><rect x="248" y="84" width="8" height="150" rx="2" fill="#16a34a" stroke="${hl==='Ground bar'?'#facc15':'none'}" stroke-width="3"/>`
-   +[0,1,2,3,4,5,6].map(i=>`<circle cx="68" cy="${92+i*20}" r="2" fill="#64748b"/><circle cx="252" cy="${92+i*20}" r="2" fill="#bbf7d0"/>`).join('')
-   +`<g font-family="Arial" font-size="9" font-weight="900"><text x="68" y="248" text-anchor="middle" fill="#e2e8f0">N</text><text x="252" y="248" text-anchor="middle" fill="#4ade80">G</text></g>`}
-  else g+=`<rect x="64" y="70" width="192" height="${BY(4)+30-70}" rx="4" fill="#475569" stroke="${hl==='Bus bars'?'#facc15':'none'}" stroke-width="2"/>`;
-  g+=`<rect x="122" y="30" width="76" height="32" rx="4" fill="#0f172a" stroke="${hl==='Main breaker'?'#facc15':'#64748b'}" stroke-width="${hl==='Main breaker'?3:1.5}"/><rect x="${main?160:128}" y="36" width="34" height="20" rx="3" fill="${main?'#22c55e':'#ef4444'}"/><text x="${main?140:178}" y="50" text-anchor="middle" font-size="9" font-weight="900" fill="#facc15" font-family="Arial">MAIN</text><text x="210" y="50" font-size="9" font-weight="800" fill="#cbd5e1" font-family="Arial">200 A</text>`;
-  C.forEach((c,i)=>{const x=BX[c.s],y=BY(c.r),h=(c.p?2:1)*26-4,lit=main&&on[i]&&c.a>0;
-   g+=`<g data-c="${i}" style="cursor:pointer"><rect x="${x[0]}" y="${y}" width="70" height="${h}" rx="3" fill="${c.a?'#0f172a':'#1e293b'}" stroke="${hl==='Branch breakers'?'#facc15':'#64748b'}" stroke-width="${hl==='Branch breakers'?2:1}"/>`
-    +(c.a?`<rect x="${c.s?x[0]+6:x[1]-28}" y="${y+4}" width="22" height="${h-8}" rx="2" fill="${on[i]?'#e2e8f0':'#64748b'}"/><circle cx="${c.s?x[1]-10:x[0]+10}" cy="${y+h/2}" r="4" fill="${lit?'#22c55e':'#334155'}"/>`:'')
-    +`<text x="${c.s?x[0]+36:x[0]+26}" y="${y+h/2+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#facc15" font-family="Arial">${c.n}</text>`
-    +(c.a?`<text x="${c.s?x[1]-22:x[0]+10}" y="${y+h-3}" font-size="7" font-weight="800" fill="#94a3b8" font-family="Arial" text-anchor="middle">${c.a}</text>`:'')+`</g>`});
-  if(!open)g+=`<rect x="86" y="${BY(5)+6}" width="148" height="20" rx="3" fill="#f8fafc" stroke="${hl==='Directory'?'#facc15':'#94a3b8'}" stroke-width="${hl==='Directory'?3:1}"/><text x="160" y="${BY(5)+20}" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a" font-family="Arial">DIRECTORY · 1 Lights · 2 Cocina…</text>`;
-  sv.innerHTML=g;
-  $('#m1pnr').innerHTML=C.filter(c=>c.a).map(c=>{const i=C.indexOf(c),lit=main&&on[i];return`<span class="${lit?'on':''}"><i></i>${c.n} · ${c.l}</span>`}).join('');
+ const INF=[['Main breaker','Corta <b>todo</b> el panel de un golpe. Es el breaker grande de arriba: aquí de 200 A, con dos palancas amarradas (2 polos).'],
+  ['Bus bars','Detrás de los breakers hay dos barras de copper: <b>L1</b> y <b>L2</b>. Los breakers se enchufan a ellas (stabs). Uno de 1 polo toma una barra (120 V); uno de 2 polos toma las dos (240 V).'],
+  ['Branch breakers','Cada breaker protege <b>un circuit</b>. Impares a la izquierda (1, 3, 5…), pares a la derecha (2, 4, 6…). El número en la palanca es su tamaño en amps.'],
+  ['Neutral bar','Barra plateada donde llegan todos los <b>neutrals</b> (white). En el panel principal se une al ground con el main bonding jumper; en un subpanel van separadas.'],
+  ['Ground bar','Barra donde llegan los <b>grounds</b> (green o desnudos). Se une a la tierra del edificio: ground rod, water pipe o la estructura.'],
+  ['Directory','La lista de la puerta que dice qué controla cada breaker. Debe estar bien escrita: si no, alguien puede apagar el breaker equivocado y trabajar con energía.'],
+  ['Panel comercial','En obra comercial: paneles <b>LP</b> (120/208 V) y <b>HP</b> (277/480 V), de 3 fases con 3 bus bars <b>A, B, C</b> y 42 espacios o más. Un circuit se llama, por ejemplo, «LP-1, 12».']];
+ const X=[[82,146],[154,218]],RY=r=>108+r*30,T='font-family="Arial" font-weight="900"';
+ const brk=(c,i)=>{const [x0,x1]=X[c.s],y=RY(c.r),h=c.p*30-4,w=x1-x0,lit=on[i],tn=c.s?x0+6:x1-30;
+  const hx=c.s?(lit?x0+6:x0+24):(lit?x1-30:x1-48);let g=`<g data-c="${i}" style="cursor:pointer"><rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#bkG)" stroke="#000" stroke-width="1"/>`;
+  if(!c.a)return g+`<rect x="${x0}" y="${y}" width="${w}" height="${h}" rx="3" fill="#94a3b8"/><text x="${(x0+x1)/2}" y="${y+h/2+3}" text-anchor="middle" font-size="7" ${T} fill="#475569">SPACE</text></g>`;
+  for(let p=0;p<c.p;p++){const yy=y+p*30;g+=`<rect x="${c.s?x0+4:x1-52}" y="${yy+5}" width="48" height="16" rx="2" fill="#030712"/><rect x="${hx}" y="${yy+4}" width="24" height="18" rx="2.5" fill="url(#hdG)" stroke="#000" stroke-width=".8"/><text x="${hx+12}" y="${yy+16.5}" text-anchor="middle" font-size="9" ${T} fill="#f8fafc">${c.a}</text>`}
+  if(c.p>1)g+=`<rect x="${hx+9}" y="${y+20}" width="6" height="12" fill="#6b7280"/>`;
+  g+=`<text x="${c.s?x1-5:x0+5}" y="${y+10}" text-anchor="${c.s?'end':'start'}" font-size="5.5" ${T} fill="#9ca3af">${lit?'ON':'OFF'}</text>`;
+  if(task!=null&&task.done===i)g+=`<rect x="${x0-2}" y="${y-2}" width="${w+4}" height="${h+4}" rx="4" fill="none" stroke="#22c55e" stroke-width="3"/>`;
+  return g+'</g>'};
+ const draw=()=>{const hl=INF[k][0],H=c=>hl===c?'#facc15':'none';
+  let g=`<defs><linearGradient id="enG" x1="0" x2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset=".5" stop-color="#d1d5db"/><stop offset="1" stop-color="#9ca3af"/></linearGradient><linearGradient id="dfG" x1="0" x2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#e5e7eb"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient><linearGradient id="bkG" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#111827"/></linearGradient><linearGradient id="hdG" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#1f2937"/></linearGradient><linearGradient id="cuG" x1="0" x2="1"><stop offset="0" stop-color="#b45309"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>`;
+  g+=`<rect width="300" height="450" rx="14" fill="#0b1220"/><path d="M136 0V40M150 0V40M164 0V40" stroke="#111827" stroke-width="7"/><path d="M136 0V40" stroke="#1f2937" stroke-width="4"/><path d="M150 0V40" stroke="#e5e7eb" stroke-width="4"/><path d="M164 0V40" stroke="#dc2626" stroke-width="4"/>`;
+  g+=`<rect x="16" y="18" width="268" height="420" rx="6" fill="url(#enG)" stroke="#4b5563" stroke-width="2"/><circle cx="150" cy="26" r="9" fill="#6b7280"/>`;
+  if(open){g+=`<rect x="26" y="34" width="248" height="394" rx="4" fill="#1f2937"/>`
+    +`<rect x="140" y="96" width="9" height="310" fill="url(#cuG)" stroke="${H('Bus bars')}" stroke-width="3"/><rect x="151" y="96" width="9" height="310" fill="url(#cuG)" stroke="${H('Bus bars')}" stroke-width="3"/>`
+    +`<path d="M136 34V60H142V96M164 34V60H158V96" fill="none" stroke="#111827" stroke-width="6"/><path d="M136 34V60H142V96" fill="none" stroke="#1f2937" stroke-width="3"/><path d="M164 34V60H158V96" fill="none" stroke="#dc2626" stroke-width="3"/>`
+    +`<path d="M150 34V48H42V110" fill="none" stroke="#e5e7eb" stroke-width="4"/>`
+    +`<rect x="36" y="110" width="12" height="290" rx="2" fill="#d1d5db" stroke="${H('Neutral bar')}" stroke-width="3"/><rect x="252" y="110" width="12" height="290" rx="2" fill="#15803d" stroke="${H('Ground bar')}" stroke-width="3"/>`
+    +`<path d="M48 128H62" stroke="#16a34a" stroke-width="3"/>`
+    +[...Array(14)].map((_,i)=>`<circle cx="42" cy="${118+i*20}" r="2.6" fill="#6b7280"/><circle cx="258" cy="${118+i*20}" r="2.6" fill="#bbf7d0"/>`).join('');
+   C.forEach(c=>{if(!c.a)return;const y=RY(c.r)+13,lx=c.s?X[1][1]:X[0][0],gx=c.s?236:64;
+    g+=`<path d="M${lx} ${y}H${gx}V420" fill="none" stroke="${c.p>1?'#111827':'#111827'}" stroke-width="2.6"/>`;if(c.p>1)g+=`<path d="M${lx} ${y+30}H${gx+(c.s?4:-4)}V420" fill="none" stroke="#dc2626" stroke-width="2.6"/>`;
+    g+=`<path d="M42 ${y+4}H${c.s?60:56}V420" fill="none" stroke="#e5e7eb" stroke-width="1.6" opacity=".7"/><path d="M258 ${y+4}H${c.s?246:240}V420" fill="none" stroke="#a16207" stroke-width="1.4" opacity=".8"/>`});
+   g+=`<g ${T} font-size="9"><text x="42" y="414" text-anchor="middle" fill="#f8fafc">N</text><text x="258" y="414" text-anchor="middle" fill="#4ade80">G</text></g>`}
+  else{g+=`<rect x="26" y="34" width="248" height="394" rx="4" fill="url(#dfG)" stroke="#6b7280"/>`+[[34,42],[266,42],[34,420],[266,420]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="#9ca3af" stroke="#4b5563"/>`).join('')
+   +`<rect x="78" y="102" width="144" height="306" rx="3" fill="#1f2937" stroke="${H('Bus bars')}" stroke-width="2"/>`
+   +C.map(c=>`<text x="${c.s?226:74}" y="${RY(c.r)+17}" text-anchor="${c.s?'start':'end'}" font-size="9" ${T} fill="#1f2937">${c.n}</text>`).join('')
+   +`<rect x="36" y="44" width="70" height="40" rx="2" fill="#fef9c3" stroke="${H('Directory')}" stroke-width="3"/><g ${T} font-size="5.5" fill="#374151"><text x="40" y="53">DIRECTORY</text><text x="40" y="62" font-weight="600">1 LIGHTS COCINA</text><text x="40" y="69" font-weight="600">2 MICROONDAS</text><text x="40" y="76" font-weight="600">3 RECEPT. COCINA…</text></g>`
+   +`<rect x="196" y="46" width="68" height="34" rx="2" fill="#f8fafc" stroke="#9ca3af"/><g ${T} font-size="5.5" fill="#374151"><text x="200" y="56">120/240 V · 1Ø 3W</text><text x="200" y="65">200 A MAIN</text><text x="200" y="74">20 SPACES</text></g>`}
+  const mx=main?150:122;g+=`<g style="cursor:pointer" data-main="1"><rect x="112" y="44" width="76" height="46" rx="3" fill="url(#bkG)" stroke="${hl==='Main breaker'?'#facc15':'#000'}" stroke-width="${hl==='Main breaker'?3:1}"/><rect x="118" y="50" width="64" height="24" rx="2" fill="#030712"/><rect x="${mx}" y="49" width="28" height="26" rx="3" fill="url(#hdG)" stroke="#000"/><text x="${mx+14}" y="66" text-anchor="middle" font-size="10" ${T} fill="#f8fafc">200</text><text x="150" y="85" text-anchor="middle" font-size="7" ${T} fill="#facc15">MAIN · ${main?'ON':'OFF'}</text></g>`;
+  g+=C.map(brk).join('');sv.innerHTML=g;
+  $('#m1pnr').innerHTML=C.filter(c=>c.a).sort((p,q)=>parseInt(p.n)-parseInt(q.n)).map(c=>{const i=C.indexOf(c),lit=main&&on[i];return`<span class="${lit?'on':''}"><i></i><b>${c.n}</b> ${c.l}</span>`}).join('');
   $('#m1pnl').classList.toggle('on',main);const m=$('#m1pnm');m.textContent='Main '+(main?'ON':'OFF');m.classList.toggle('on',main);$('#m1pnx').textContent=open?'Poner la tapa':'Ver sin tapa';
+  $$('#m1pnmode button').forEach(b=>b.classList.toggle('on',+b.dataset.m===mode));
+  $('#m1pnq').innerHTML=mode?(task?(task.done!=null?'<b class="m1ok">¡Correcto!</b> Breaker '+C[task.i].n+' · '+C[task.i].l+'. Aciertos: '+score+'. <button type="button" id="m1pnnx" class="m1mini">Otro</button>':'Apaga el breaker de: <b>'+C[task.i].l+'</b>'+(task.err?'<br><span class="m1no">Ese no es. Lee el directory.</span>':'')):''):'Toca un breaker para apagarlo o prenderlo.';
   $('#m1pnk').innerHTML=INF.map((x,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${x[0]}</button>`).join('');$('#m1pnt').innerHTML=`<p>${INF[k][1]}</p>`};
- sv.addEventListener('click',e=>{const g=e.target.closest('[data-c]');if(!g)return;const i=+g.dataset.c;if(!C[i].a)return;on[i]=!on[i];k=2;draw()});
- $('#m1pnm').onclick=()=>{main=!main;k=0;draw()};$('#m1pnx').onclick=()=>{open=!open;if(open&&k<1)k=1;draw()};
- $('#m1pnk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;if((k===1||k===3||k===4)&&!open)open=true;if(k===5)open=false;draw()});draw()})();
+ const newTask=()=>{const ok=C.map((c,i)=>i).filter(i=>C[i].a&&(!task||i!==task.i));C.forEach((c,i)=>on[i]=c.a>0);main=true;task={i:ok[Math.floor(Math.random()*ok.length)],done:null,err:0}};
+ sv.addEventListener('click',e=>{if(e.target.closest('[data-main]')){main=!main;k=0;draw();return}const g=e.target.closest('[data-c]');if(!g)return;const i=+g.dataset.c;if(!C[i].a)return;
+  if(mode&&task&&task.done==null){if(i===task.i){on[i]=false;task.done=i;score++}else task.err=1;draw();return}on[i]=!on[i];k=2;draw()});
+ $('#m1pnq').addEventListener('click',e=>{if(e.target.id==='m1pnnx'){newTask();draw()}});
+ $('#m1pnmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.m;if(mode){open=false;newTask();k=5}else{task=null;C.forEach((c,i)=>on[i]=c.a>0)}draw()});
+ $('#m1pnm').onclick=()=>{main=!main;k=0;draw()};$('#m1pnx').onclick=()=>{open=!open;if(open&&(k===0||k===5))k=1;draw()};
+ $('#m1pnk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;if([1,3,4].includes(k))open=true;if(k===5)open=false;draw()});draw()})();
 /* simulador del breaker */
 (function(){const sv=$('#m1bksv');if(!sv)return;const D=[['Lights',2],['Cafetera',8],['Microondas',10],['Secador de pelo',12],['Cargador',1]];
  const on=new Set([0]);let st='on',sh=0,tm=null;
