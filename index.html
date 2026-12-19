@@ -1737,6 +1737,12 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .cper .cpi b{font-size:18px}
 .cper{flex-wrap:wrap}.cper .cpi{flex:1 1 0}.cper .cpb{flex-direction:row!important;width:100%;justify-content:flex-end;padding-top:10px;margin-top:2px;border-top:1px solid #1e293b}
 .cper .cpb .cbtn{height:42px!important;padding:0 18px!important;font-size:14px!important}
+.mod>svg:first-of-type{width:60px!important;height:60px!important;border-radius:16px;overflow:visible;filter:saturate(1.5) brightness(1.3) drop-shadow(0 0 10px color-mix(in srgb,var(--mc) 70%,transparent)) drop-shadow(0 4px 10px rgba(2,6,23,.35));transition:transform .2s}
+.mod>svg:first-of-type>rect:first-child{fill:color-mix(in srgb,var(--mc) 32%,#0b1222)!important;stroke:color-mix(in srgb,var(--mc) 85%,#fff);stroke-width:1.5}
+.mod.cur>svg:first-of-type{animation:modglow 2.4s ease-in-out infinite}
+@keyframes modglow{50%{filter:saturate(1.6) brightness(1.45) drop-shadow(0 0 18px var(--mc)) drop-shadow(0 4px 10px rgba(2,6,23,.35))}}
+.mod.locked>svg:first-of-type{filter:grayscale(.6) brightness(.95)}
+.mod:active>svg:first-of-type{transform:scale(.94)}
 </style>
 </head>
 <body>
