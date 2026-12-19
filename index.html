@@ -6782,19 +6782,27 @@ function lnWavRms(chunks){let s=0,n=0;chunks.forEach(c=>{for(let i=0;i<c.length;
 function lnRecUI(on){const m=$('#lnmic');if(!m)return;m.classList.toggle('rec',!!on);m.textContent=on?'⏹️':'🎤';m.setAttribute('aria-label',on?'Detener y enviar tu audio':'Hablar con Lina')}
 
 /* Detección de silencio: al dejar de hablar 7 s, envía solo. El brillo amarillo del 🎤 sigue el volumen de la voz. Si el AudioContext no corre, queda el ⏹️ manual. */
-function lnAutoStop(state,stream){if(!stream)return;let ctx=null;try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC()}catch(e){ctx=lnUnlockAC()}if(!ctx)return;try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}
-  let src,an;try{src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an)}catch(e){return}
-  const buf=new Uint8Array(an.fftSize);const t0=Date.now();let noise=0,n=0,spoke=false,lastV=t0,anyNZ=false;
-  const mic=$('#lnmic'),bx=$('#linabox');const end=()=>{clearInterval(state.vadIv);try{mic.style.removeProperty('--lv');bx.style.removeProperty('--lv');mic.classList.remove('hear')}catch(e){}try{src.disconnect()}catch(e){}if(ctx!==LN_AC){try{ctx.close()}catch(e){}}};
+function lnAutoStop(state,stream){if(!stream&&state.kind!=='wav')return;
+  /* Nivel de voz: en modo wav se lee del mismo audio grabado (sirve en iPhone); si no, analizador en el AudioContext desbloqueado con el toque. */
+  let ctx=null,src=null,an=null,buf=null;
+  if(state.kind!=='wav'){ctx=lnUnlockAC();if(!ctx){try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC()}catch(e){}}if(!ctx)return;
+    try{src=ctx.createMediaStreamSource(stream);an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);buf=new Uint8Array(an.fftSize)}catch(e){return}}
+  const level=()=>{if(state.kind==='wav'){if(!state.lvlT||Date.now()-state.lvlT>1500)return null;return state.lvl||0}
+    if(ctx.state!=='running'){try{ctx.resume()}catch(e){}return null}an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;q+=v*v}return Math.sqrt(q/buf.length)};
+  const t0=Date.now();let floor=null,spoke=false,lastV=t0,anyNZ=false,live=0;
+  const mic=$('#lnmic'),bx=$('#linabox');const end=()=>{clearInterval(state.vadIv);try{mic.style.removeProperty('--lv');bx.style.removeProperty('--lv');mic.classList.remove('hear')}catch(e){}try{src&&src.disconnect()}catch(e){}};
   state.vadIv=setInterval(()=>{if(LINA.vad!==state){end();return}
-    if(ctx.state!=='running'){try{ctx.resume()}catch(e){}return}
-    an.getByteTimeDomainData(buf);let q=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;q+=v*v}const r=Math.sqrt(q/buf.length);if(r>0)anyNZ=true;
-    const el=Date.now()-t0;if(el<350){noise+=r;n++;return}
-    const thr=Math.max(0.02,(n?noise/n:0.01)*2.2);
+    const el=Date.now()-t0;const r=level();
+    if(r==null){if(el>20000&&!live){end()}return}
+    live++;if(r>0)anyNZ=true;
+    /* piso de ruido que se adapta: baja rápido, sube despacio (ruido del carro, ventilador…) */
+    if(floor==null)floor=r;else if(r<floor)floor=floor*.7+r*.3;else floor+=(r-floor)*(spoke?.004:.02);
+    const thr=Math.max(.012,floor*2.4+.004);
     const lv=Math.min(1,Math.max(0,(r-thr*.6)/(thr*4)));try{mic.style.setProperty('--lv',lv.toFixed(2));bx.style.setProperty('--lv',lv.toFixed(2));mic.classList.toggle('hear',r>thr)}catch(e){}
+    if(live<4)return;
     if(r>thr){spoke=true;lastV=Date.now()}
     const sil=Date.now()-lastV;if(spoke&&sil>1500&&sil<5000){const st=$('#lnst');if(st)st.textContent='🟡 Te escucho… envío en '+Math.ceil((5000-sil)/1000)+' s (o toca ⏹️)'}
-    if(spoke&&sil>5000&&el>1000){end();lnStopVAD(false)}
+    if(spoke&&sil>=5000&&el>1000){end();lnStopVAD(false)}
     else if(!spoke&&anyNZ&&el>15000){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
 function lnRecTick(state){const s=Math.floor((Date.now()-state.started)/1000);const txt='🟡 Te escucho… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · habla tranquilo';
   const st=$('#lnst');if(st&&!/envío en/.test(st.textContent))st.textContent=txt;state.tickTxt=txt}
@@ -6842,7 +6850,7 @@ function lnStartWav(stream){
   const proc=ctx.createScriptProcessor(4096,1,1);
   const mute=ctx.createGain();mute.gain.value=0.0001;
   const state={kind:'wav',ctx,src,proc,mute,pcm:[],rate:ctx.sampleRate||48000,cancel:false,started:Date.now(),iv:null,maxT:null,done:false};
-  proc.onaudioprocess=e=>{if(state.done||state.cancel)return;try{state.pcm.push(new Float32Array(e.inputBuffer.getChannelData(0)))}catch(err){}};
+  proc.onaudioprocess=e=>{if(state.done||state.cancel)return;try{const d=e.inputBuffer.getChannelData(0);state.pcm.push(new Float32Array(d));let q=0;for(let i=0;i<d.length;i+=2)q+=d[i]*d[i];state.lvl=Math.sqrt(q/(d.length/2));state.lvlT=Date.now()}catch(err){}};
   src.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
   return state}
 
