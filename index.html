@@ -1938,6 +1938,21 @@ body:has(section.pgmod.on) footer.eaef,body:has(section.pgmod.on) #helpbtn{displ
 body.inles:has(section.pgmod.on) .bnav{display:none!important}
 body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{padding-bottom:24px}
 .bnav .bi{filter:grayscale(1) opacity(.75)}.bnav a.on .bi{filter:none}
+/* páginas seguidas + menú */
+#v-centros .m1hide{display:none!important}
+.m1sec>.m1h{display:flex;align-items:center;gap:12px;margin:0;padding:16px 16px 4px;font-size:20px;line-height:1.25}
+.m1sec>.m1sb{border-top:0}
+.bnav{display:none!important}
+#eaeSalir{display:none!important}
+body.inles:has(section.pgmod.on) #linafab{display:none!important}
+.hmenu{margin-left:auto;width:46px;height:46px;flex:none;border-radius:12px;border:1px solid #475569;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;cursor:pointer}
+.hmenu span{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff}
+#msgbtn{margin-left:auto}#msgbtn:not([hidden])~.hmenu{margin-left:6px}
+#hmpanel{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45)}
+#hmpanel .hmin{position:absolute;top:calc(70px + env(safe-area-inset-top,0px));right:12px;width:min(280px,calc(100vw - 24px));background:#0f172a;border:1px solid #334155;border-radius:18px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+#hmpanel button{display:flex;width:100%;justify-content:flex-start;align-items:center;gap:12px;background:none;border:0;color:#fff;font:700 17px Montserrat,sans-serif;padding:12px 10px;min-height:52px;border-radius:12px;text-align:left;cursor:pointer}
+#hmpanel button:active,#hmpanel button:hover{background:#1e293b}
+#hmpanel .bi{display:grid;place-items:center;width:34px;color:#facc15;font-size:20px}#hmpanel .bi svg{width:22px;height:22px}#hmpanel .du{fill:currentColor;fill-opacity:.16;stroke:none}
 </style>
 </head>
 <body>
@@ -1996,8 +2011,8 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
   <p>Empezamos desde cero: qué es la electricidad, cómo funciona un circuito y cómo la vas a encontrar en la obra. Los nombres de materiales, herramientas y equipos van en inglés, como los vas a oír en el trabajo.</p>
   <p class="mut">En la obra manda siempre lo que digan los planos, la especificación del proyecto y tu foreman.</p>
 
-  <div class="card m1blk"><h3>1 · Lo básico de la electricidad</h3><p class="mut" style="margin:4px 0 0">Qué es la electricidad y las 4 palabras que vas a oír siempre. Toca cada parte para abrirla.</p></div>
-  <details class="m1sec" open><summary><span class="m1n">1</span>Antes de empezar: apagado no es seguro</summary><div class="m1sb">
+  <div class="card m1blk"><h3>1 · Lo básico de la electricidad</h3><p class="mut" style="margin:4px 0 0">Qué es la electricidad y las 4 palabras que vas a oír siempre. Toca «Siguiente» para avanzar.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>Antes de empezar: apagado no es seguro</h3><div class="m1sb">
     <div class="m1stop"><span aria-hidden="true">🛑</span><p><b>Si no sabes si hay corriente, no toques.</b> No abras ningún panel ni ninguna box. Detente y avísale a tu foreman.</p></div>
     <ul class="pts">
       <li>Que la light esté apagada o el breaker esté abajo <b>no prueba</b> que no haya corriente.</li>
@@ -2005,8 +2020,8 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
       <li>Comprobar que no hay corriente lo hace <b>personal calificado</b>, con el procedimiento de la obra. Lo verás en el módulo de Seguridad.</li>
       <li>En este módulo practicas todo en el <b>simulador</b>, sin riesgo.</li>
     </ul>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">2</span>¿Qué es la electricidad?</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>¿Qué es la electricidad?</h3><div class="m1sb">
     <p>Todo está hecho de <b>átomos</b>: piezas tan pequeñas que no se ven. Dentro de los átomos hay <b>electrones</b>.</p>
     <p><b>La electricidad es el movimiento de electrones</b> por un camino. En la obra, ese camino casi siempre es un <b>copper wire</b> (wire de cobre).</p>
     <div class="svgbox2 m1wire"><svg viewBox="0 0 320 90" role="img" aria-label="Electrones moviéndose dentro de un wire de cobre"><rect x="6" y="18" width="308" height="54" rx="27" fill="#1f2937"/><rect x="6" y="33" width="308" height="24" rx="12" fill="#d97706"/><g class="m1e"><circle cx="-20" cy="45" r="4.5" fill="#fef3c7"/><circle cx="14" cy="45" r="4.5" fill="#fef3c7"/><circle cx="48" cy="45" r="4.5" fill="#fef3c7"/><circle cx="82" cy="45" r="4.5" fill="#fef3c7"/><circle cx="116" cy="45" r="4.5" fill="#fef3c7"/><circle cx="150" cy="45" r="4.5" fill="#fef3c7"/><circle cx="184" cy="45" r="4.5" fill="#fef3c7"/><circle cx="218" cy="45" r="4.5" fill="#fef3c7"/><circle cx="252" cy="45" r="4.5" fill="#fef3c7"/><circle cx="286" cy="45" r="4.5" fill="#fef3c7"/><circle cx="320" cy="45" r="4.5" fill="#fef3c7"/></g><text x="160" y="13" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b" font-family="Arial">Insulation (el forro)</text><text x="160" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309" font-family="Arial">Copper (cobre): por aquí corren los electrones</text></svg></div>
@@ -2016,15 +2031,15 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
     </div>
     <h3 style="margin-top:14px">Juego: ¿conductor o aislante?</h3>
     <div id="m1cond"></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">3</span>Voltage, current, resistance y power</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Voltage, current, resistance y power</h3><div class="m1sb">
     <p class="mut">Piensa en la electricidad como agua en una manguera. Toca cada una para oírla en inglés.</p>
     <div class="items" id="ebc"></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">4</span>La ley de Ohm (la manguera)</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>La ley de Ohm (la manguera)</h3><div class="m1sb">
     <div id="m1ohm"></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">5</span>Power: watts = volts × amps</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Power: watts = volts × amps</h3><div class="m1sb">
     <p>La <b>power</b> (potencia) es el trabajo que hace la electricidad. Se mide en <b>watts (W)</b>. Mueve la barra y mira cuántos watts usa un equipo.</p>
     <div class="calc" style="margin-top:12px">
       <p><b>Calculadora de potencia (watts = volts × amps)</b></p>
@@ -2035,10 +2050,10 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
       <p class="kpi" id="wout" style="margin:6px 0 0"></p>
       <p class="mut" id="wnote"></p>
     </div>
-  </div></details>
-  <details class="m1sec m1chk"><summary><span class="m1n">✓</span>Comprueba lo que aprendiste</summary><div class="m1sb"><div id="m1chk1"></div></div></details>
+  </div></div>
+  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk1"></div></div></div>
   <div class="card m1blk"><h3>2 · El circuito</h3><p class="mut" style="margin:4px 0 0">Cómo prende una light: circuito abierto, cerrado, serie y paralelo. Prueba cada simulador.</p></div>
-  <details class="m1sec" open><summary><span class="m1n">1</span>¿Qué hace que prenda una light?</summary><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Qué hace que prenda una light?</h3><div class="m1sb">
     <p>Una light necesita un <b>circuito</b>: un camino completo de ida y de regreso.</p>
     <div class="items m1parts">
       <div class="item"><b>🔋 La fuente</b><span>Da la energía: una <b>battery</b> o el <b>panel</b> del edificio.</span></div>
@@ -2050,44 +2065,44 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
     <div class="svgbox2"><svg id="m1lamp" viewBox="0 0 320 200" role="img" aria-label="Circuito con battery, switch y light" style="cursor:pointer"></svg></div>
     <p class="m1st" id="m1lampst"></p>
     <div class="row m1big" id="m1lampb"><button data-c="0">Abrir el switch</button><button data-c="1">Cerrar el switch</button></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">2</span>Serie y paralelo</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Serie y paralelo</h3><div class="m1sb">
     <p>Hay dos formas de conectar dos lights. <b>Quita una light</b> y mira qué pasa con la otra.</p>
     <div class="m1sp" id="m1sp">
       <div><h4>En serie (series)</h4><p class="mut">Un solo camino: la corriente pasa por una light y luego por la otra.</p><div class="svgbox2"><svg id="m1sps" viewBox="0 0 320 200" role="img" aria-label="Dos lights en serie"></svg></div><p class="m1st" id="m1spst"></p><div class="row m1big" id="m1spsb"><button data-k="s" data-i="0"></button><button data-k="s" data-i="1"></button></div></div>
       <div><h4>En paralelo (parallel)</h4><p class="mut">Cada light tiene su propio camino.</p><div class="svgbox2"><svg id="m1spp" viewBox="0 0 320 200" role="img" aria-label="Dos lights en paralelo"></svg></div><p class="m1st" id="m1sppt"></p><div class="row m1big" id="m1sppb"><button data-k="p" data-i="0"></button><button data-k="p" data-i="1"></button></div></div>
     </div>
     <div class="warn">💡 En los edificios, los receptacles y las lights van <b>en paralelo</b>: si una falla, las demás siguen funcionando.</div>
-  </div></details>
-  <details class="m1sec m1chk"><summary><span class="m1n">✓</span>Comprueba lo que aprendiste</summary><div class="m1sb"><div id="m1chk2"></div></div></details>
+  </div></div>
+  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk2"></div></div></div>
   <div class="card m1blk"><h3>3 · La electricidad en la obra</h3><p class="mut" style="margin:4px 0 0">Hot, neutral y ground, colores, voltajes, receptacles y switches, y los data centers.</p></div>
-  <details class="m1sec"><summary><span class="m1n">1</span>AC y DC</summary><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>AC y DC</h3><div class="m1sb">
     <div class="m1acdc">
       <div><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M4 40H156" stroke="#cbd5e1" stroke-width="2"/><path d="M4 40C17 4 30 4 43 40S69 76 82 40 108 4 121 40 147 76 156 52" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/></svg><b>AC · corriente alterna</b><span>Cambia de dirección todo el tiempo: 60 ciclos por segundo (60 Hz). Es la que llega a los edificios, a los receptacles y a las lights.</span></div>
       <div><svg viewBox="0 0 160 80" aria-hidden="true"><path d="M4 40H156" stroke="#cbd5e1" stroke-width="2"/><path d="M4 22H156" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/><path d="M130 12l12 10-12 10" fill="none" stroke="#0d9488" stroke-width="4"/></svg><b>DC · corriente directa</b><span>Siempre va en la misma dirección. La dan las batteries y los solar panels. En el data center, las batteries de la UPS son DC.</span></div>
     </div>
     <p class="mut" style="margin-top:10px">En la obra, casi todo lo que vas a instalar trabaja con AC.</p>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">2</span>Hot, neutral, ground y breaker</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Hot, neutral, ground y breaker</h3><div class="m1sb">
     <p>En la obra vas a oír estos nombres todos los días. Toca cada uno para oírlo en inglés.</p>
     <div class="items" id="ebc2"></div>
     <div class="warn" style="margin-top:10px">⚠️ <b>Ningún color prueba que un wire no tenga corriente.</b> Si no está comprobado, no se toca.</div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">3</span>Los colores de los wires</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Los colores de los wires</h3><div class="m1sb">
     <p>Cada sistema tiene sus colores. Apréndete la palabra de tres letras y ya sabes las tres fases.</p>
     <div id="colviz" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0"></div>
     <ul class="pts"><li>El código (NEC) <b>obliga</b> solo dos colores: el neutral <b>blanco o gris</b> y el ground <b>verde, verde con amarillo o desnudo</b>.</li><li>Los colores de las fases son <b>costumbre</b> en EE. UU., pero casi todos los proyectos los exigen.</li></ul><div class="warnx">⚠️ Nunca uses blanco, gris o verde para una fase.</div>
     <div class="fb no" style="display:block"><b>Ojo, confusión común:</b> el <i>grounded conductor</i> es el <b>neutral</b> (blanco o gris). El <i>equipment grounding conductor</i> es el <b>ground</b> (verde o desnudo). Suenan parecido, pero son distintos.</div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">4</span>Los colores en la obra: practica</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Los colores en la obra: practica</h3><div class="m1sb">
     <div id="colreal">
     <p style="margin:6px 0 0"><b>120/208 V</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-negro.jpg" alt="Cable Fase A · negro" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#111827;border:1px solid #94a3b8;flex:none"></span>Fase A · negro</figcaption></figure><figure style="margin:0"><img src="fotos/cable-rojo.jpg" alt="Cable Fase B · rojo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#dc2626;border:1px solid #94a3b8;flex:none"></span>Fase B · rojo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-azul.jpg" alt="Cable Fase C · azul" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#2563eb;border:1px solid #94a3b8;flex:none"></span>Fase C · azul</figcaption></figure><figure style="margin:0"><img src="fotos/cable-blanco.jpg" alt="Cable Neutro · blanco" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#f8fafc;border:1px solid #94a3b8;flex:none"></span>Neutral · blanco</figcaption></figure></div>
     <p style="margin:6px 0 0"><b>277/480 V</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-cafe.jpg" alt="Cable Fase A · café" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#7c4a1e;border:1px solid #94a3b8;flex:none"></span>Fase A · café</figcaption></figure><figure style="margin:0"><img src="fotos/cable-naranja.jpg" alt="Cable Fase B · naranja" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#ea580c;border:1px solid #94a3b8;flex:none"></span>Fase B · naranja</figcaption></figure><figure style="margin:0"><img src="fotos/cable-amarillo.jpg" alt="Cable Fase C · amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#eab308;border:1px solid #94a3b8;flex:none"></span>Fase C · amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-gris.jpg" alt="Cable Neutro · gris" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#9ca3af;border:1px solid #94a3b8;flex:none"></span>Neutral · gris</figcaption></figure></div>
     <p style="margin:6px 0 0"><b>Ground (tierra)</b></p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 14px"><figure style="margin:0"><img src="fotos/cable-verde.jpg" alt="Cable Tierra · verde" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde</figcaption></figure><figure style="margin:0"><img src="fotos/cable-verde-amarillo.jpg" alt="Cable Tierra · verde con amarillo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#16a34a;border:1px solid #94a3b8;flex:none"></span>Ground · verde con amarillo</figcaption></figure><figure style="margin:0"><img src="fotos/cable-desnudo.jpg" alt="Cable Tierra · desnudo" style="width:100%;border-radius:10px;display:block" loading="lazy" decoding="async"><figcaption style="font-weight:700;margin-top:4px;color:var(--ink);display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:50%;background:#c2410c;border:1px solid #94a3b8;flex:none"></span>Ground · desnudo</figcaption></figure></div></div>
     <h3 style="margin-top:14px">Practica los colores</h3>
     <div id="colquiz"></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">5</span>Voltajes en la obra</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Voltajes en la obra</h3><div class="m1sb">
     <p>En edificios comerciales y centros de datos hay dos sistemas trifásicos (3 fases). Elige uno y <b>toca dos wires</b>: verás el voltaje entre ellos, como si midieras con el multímetro.</p>
     <div class="row" id="vsysb" style="gap:8px;margin:8px 0"><button class="pri" data-s="0">120/208 V</button><button data-s="1">277/480 V</button></div>
     <div class="svgbox"><svg id="vsys" style="touch-action:manipulation" viewBox="0 0 640 230" style="width:100%;height:auto;background:#fff;border-radius:10px"></svg></div>
@@ -2101,8 +2116,8 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
       <div class="item"><b>240 V</b><span>En casas (monofásico 120/240): secadora, estufa, aire. Dos hots de 120 V.</span></div>
       <div class="item"><b>¿Por qué 208 y no 240?</b><span>Las fases están desfasadas: 120 × 1.732 = 208 y 277 × 1.732 = 480.</span></div>
     </div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">6</span>El receptacle y el switch</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>El receptacle y el switch</h3><div class="m1sb">
     <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
     <div class="svgbox2"><svg viewBox="0 0 320 190" role="img" aria-label="Diagrama: panel, switch y light"><rect x="8" y="20" width="62" height="150" rx="8" fill="#334155"/><rect x="22" y="40" width="34" height="20" rx="3" fill="#f59e0b"/><text x="39" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" font-family="Arial">Panel</text><text x="39" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Arial">breaker</text>
       <path d="M56 50H140" stroke="#111827" stroke-width="5"/><rect x="140" y="30" width="44" height="44" rx="6" fill="#fff" stroke="#334155" stroke-width="3"/><rect x="155" y="40" width="14" height="24" rx="3" fill="#cbd5e1"/><text x="162" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" font-family="Arial">Switch</text>
@@ -2110,8 +2125,8 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
       <path d="M70 140H270V112" stroke="#e5e7eb" stroke-width="6" fill="none"/><path d="M70 140H270V112" stroke="#94a3b8" stroke-width="1.5" fill="none"/><path d="M70 158H300V92H290" stroke="#16a34a" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
       <g font-family="Arial" font-size="11" font-weight="800"><text x="96" y="44" fill="#111827">hot</text><text x="200" y="44" fill="#dc2626">switch leg</text><text x="120" y="134" fill="#64748b">neutral</text><text x="120" y="176" fill="#16a34a">ground</text></g></svg></div>
     <div class="items" id="conx"></div>
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">7</span>Tu lugar de trabajo: data centers</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Tu lugar de trabajo: data centers</h3><div class="m1sb">
 <p>Un <b>data center</b> (centro de datos) es un edificio lleno de servers: las computadoras que guardan fotos, correos, páginas web y hacen funcionar la inteligencia artificial.</p><ul class="pts"><li>Trabajan <b>las 24 horas</b>.</li><li>Necesitan <b>energía que nunca se corte</b> y mucho <b>enfriamiento</b>.</li><li>Por eso hay tanto trabajo eléctrico en ellos.</li></ul>
 
   <div class="two">
@@ -2146,11 +2161,11 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
     </div>
   </div>
 
-  </div></details>
-  <details class="m1sec"><summary><span class="m1n">8</span>Vocabulario del data center</summary><div class="m1sb">
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">8</span>Vocabulario del data center</h3><div class="m1sb">
     <div class="items" id="dcvoc"></div>
-  </div></details>
-  <details class="m1sec m1chk"><summary><span class="m1n">✓</span>Comprueba lo que aprendiste</summary><div class="m1sb"><div id="m1chk3"></div></div></details>
+  </div></div>
+  <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk3"></div></div></div>
   <div class="card m1blk"><h3>4 · Práctica: ¿por qué no prende?</h3>
     <p>Tres pasos: mira, prueba y resuelve sin pistas.</p>
     <div id="m1why"></div>
@@ -2160,13 +2175,13 @@ body.inles:has(section.pgmod.on) main,body.inles:has(section.pgmod.on) .wrap{pad
     <div><b>El circuito</b><span>Camino cerrado: la light prende. Camino abierto: no hay corriente. Serie: un solo camino. Paralelo: cada carga con su camino.</span></div>
     <div><b>En la obra</b><span>El hot trae, el neutral regresa, el ground protege y el breaker corta. Un receptacle alimenta un equipo; un switch abre o cierra el circuito.</span></div></div>
   </div>
-  <details class="m1sec bolsillo" id="bolsillo"><summary><span class="m1n">🧰</span>Resumen de bolsillo completo</summary><div class="m1sb"><p class="mut">Lo más importante del módulo, en una sola pantalla.</p>
+  <div class="m1sec bolsillo" id="bolsillo"><h3 class="m1h"><span class="m1n">🧰</span>Resumen de bolsillo completo</h3><div class="m1sb"><p class="mut">Lo más importante del módulo, en una sola pantalla.</p>
     <h4>Seguridad</h4><ul class="boll"><li>Apagado <b>no</b> es seguro. Ni el color ni una light apagada prueban que no hay corriente: <b>detente y avisa</b>.</li></ul>
     <h4>El circuito</h4><ul class="boll"><li>Camino completo = la light prende. Camino abierto = no hay corriente.</li><li>Serie: un solo camino. Paralelo: cada carga con su camino (así van los edificios).</li></ul>
     <h4>Las palabras clave</h4><div class="bolg"><span><b>Voltage</b> = volts (V), empuja</span><span><b>Current</b> = amps (A), corre</span><span><b>Resistance</b> = ohms (Ω), frena</span><span><b>Power</b> = watts (W) = V × A</span></div>
     <h4>Los wires</h4><ul class="boll"><li><b>Hot</b> trae la energía · <b>neutral</b> regresa · <b>ground</b> protege · el <b>breaker</b> corta si pasa demasiada corriente.</li><li><i class="cb n"></i><i class="cb r"></i><i class="cb a"></i> 120/208 V: negro, rojo y azul · 277/480 V: café, naranja y amarillo.</li><li><i class="cb w"></i> Neutral blanco o gris · ground verde o desnudo.</li></ul>
     <h4>Voltajes y conexiones</h4><ul class="boll"><li>120 V receptacles · 208 V equipo · 277 V lights comerciales · 480 V motores y equipo grande.</li><li>Receptacle: negro al tornillo dorado, blanco al plateado, verde al verde.</li></ul>
-  </div></details>
+  </div></div>
   <p class="m1rsb" style="text-align:center;margin:14px 0"><a href="#centros/3">Volver a practicar la simulación</a></p>
   <div class="card m1blk" id="m1finalc"><h3>6 · Quiz</h3><p class="mut">10 preguntas. Con <b>7 correctas</b> se abre el siguiente módulo. Si no pasas, repasa y vuelve a intentarlo: no pierdes nada.</p><div id="m1final"></div></div>
 </div></div>
@@ -6305,6 +6320,29 @@ function pgSet(id,i){const g=PG[id];if(!g)return;if(id==='doblado'&&i===6)setTim
   g.nav.querySelector('.pgnote').textContent=last&&!P.done[id]?(hasR?'Para terminar este módulo tienes que pasar todos los juegos, en orden.':(id==='doblado'?'Para terminar este módulo, resuelve bien en «Verifica» los 4 dobleces básicos: 90°, back to back, offset y saddle de 3 puntos.':(id==='centros'?'Aprueba el quiz (7 de 10) para abrir el siguiente módulo.':'Para abrir el siguiente módulo, aprueba el repaso o los juegos de este módulo.'))):'';
   {const rc=(g.pages[g.i]||[]).find(e=>e.classList&&e.classList.contains('resum'));const hide=!!(rc&&!rc.dataset.fin&&!seenOf(id).includes(g.i));nb.style.display=hide?'none':'';if(hide)g.nav.querySelector('.pgnote').textContent='🔒 Completa el repaso del módulo y aparecerá el botón para terminar.'}
   if(id==='cinta'){try{legend();if(T.target!=null)tapeDraw()}catch(e){}}}
+/* módulo 1: páginas seguidas, una parte por pantalla */
+{const m1R=()=>{const g=PG.centros;if(!g||g.shown==null)return;const els=g.pages[g.i]||[];const secs=els.filter(e=>e.classList&&e.classList.contains('m1sec'));const n=Math.max(1,secs.length);g.m1s=Math.max(0,Math.min(g.m1s||0,n-1));const k=g.m1s;
+ els.forEach(e=>{if(!e.classList)return;let on=true;if(e.classList.contains('m1sec'))on=secs.indexOf(e)===k;else if(e.classList.contains('m1blk')&&secs.length)on=k===0;e.classList.toggle('m1hide',!on)});
+ const hb=g.top.querySelector('.pghead b');if(hb&&n>1)hb.textContent=`Lección ${g.i+1} · Parte ${k+1} de ${n}`;
+ const bi=g.top.querySelector('.pgbar i');if(bi)bi.style.width=Math.round((g.i+(k+1)/n)/g.pages.length*100)+'%';
+ if(g.i===0)g.nav.querySelector('.pgp').textContent=k?'‹ Anterior':'‹ Lecciones';
+ if(k<n-1){const nb=g.nav.querySelector('.pgn');nb.textContent='Siguiente ›';nb.style.display=''}};
+ const _ps=pgSet;let back=false;
+ pgSet=function(id,i){const g=PG[id];const before=g&&g.i;const r=_ps.apply(this,arguments);if(id==='centros'&&g){if(g.i!==before||g.m1last!==g.i){g.m1s=back?99:0;g.m1last=g.i}back=false;m1R()}return r};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn,#v-centros .pgp');if(!b)return;const g=PG.centros;if(!g||g.shown==null)return;
+  const secs=(g.pages[g.i]||[]).filter(x=>x.classList&&x.classList.contains('m1sec'));const n=Math.max(1,secs.length),k=g.m1s||0;
+  if(b.classList.contains('pgn')&&k<n-1){e.preventDefault();e.stopImmediatePropagation();g.m1s=k+1;m1R();scrollTo({top:0})}
+  else if(b.classList.contains('pgp')&&k>0){e.preventDefault();e.stopImmediatePropagation();g.m1s=k-1;m1R();scrollTo({top:0})}
+  else if(b.classList.contains('pgp')&&g.i>0)back=true},true)}
+/* menú de tres rayitas */
+{const hd=$('header.top');if(hd&&!$('#hmenu')){const mb=document.createElement('button');mb.type='button';mb.id='hmenu';mb.className='hmenu';mb.setAttribute('aria-label','Menú');mb.setAttribute('aria-expanded','false');mb.innerHTML='<span></span><span></span><span></span>';hd.append(mb);
+ const pn=document.createElement('div');pn.id='hmpanel';pn.hidden=true;document.body.append(pn);
+ const close=()=>{pn.hidden=true;mb.setAttribute('aria-expanded','false')};
+ const build=()=>{const it=[...document.querySelectorAll('#bnav a')].filter(a=>!a.hidden&&getComputedStyle(a).display!=='none'||a.dataset.n).map(a=>`<button type="button" data-n="${a.dataset.n}">${a.querySelector('.bi')?a.querySelector('.bi').outerHTML:''}<span>${esc((a.querySelector('.bl')||a).textContent.trim())}</span></button>`).join('');
+  pn.innerHTML=`<div class="hmin">${it}${$('#eaeSalir')?'<button type="button" data-x="1"><span class="bi">⎋</span><span>Salir</span></button>':''}</div>`};
+ mb.onclick=e=>{e.stopPropagation();if(pn.hidden){build();pn.hidden=false;mb.setAttribute('aria-expanded','true')}else close()};
+ pn.onclick=e=>{const b=e.target.closest('button');if(b){close();if(b.dataset.x){const x=$('#eaeSalir');if(x)x.click()}else{const a=$(`#bnav a[data-n="${b.dataset.n}"]`);if(a)a.click()}}else if(e.target===pn)close()};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})}}
 function nuAsk(id){const g=PG[id];if(!g)return;const i=g.i,t=g.title(g.pages[i]);
   dlg(`<h3>¿Qué no entendiste?</h3><p>Lección ${i+1}: <b>${esc(t)}</b></p><p class="mut">Escribe tu duda si quieres (no es obligatorio). Jesús la verá en su panel y te ayudará.</p><textarea class="nuta" id="nutx" maxlength="200" placeholder="Ejemplo: no entiendo las fracciones de 1/16"></textarea><div class="row"><button class="pri" id="nusend">Enviar a Jesús</button></div>`);
   $('#nusend').onclick=()=>{P.nu=(P.nu||[]).concat([{m:id,i,t:String(t).slice(0,80),x:String($('#nutx').value||'').trim().slice(0,200),at:Date.now()}]).slice(-20);save();
