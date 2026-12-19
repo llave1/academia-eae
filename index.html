@@ -6940,7 +6940,7 @@ window.lnLesson=function(id,mode,inside){const g=PG[id];if(!g)return;if(!LINA.S)
   if($('#linabox').hidden){LINA.askOpen=true;LINA.greeted2=true;lnOpen();LINA.askOpen=false;LINA.conv=false;try{lnMicStop()}catch(e){}lnConvUI()}
   setTimeout(()=>lnAsk(q),inside?0:350)};
 /* Tarjeta «Lina te sugiere» en Inicio */
-function lnHomeCard(){try{let c=$('#lnhome');const anc=$('#plazo');if(!anc)return;if(!c){c=document.createElement('div');c.id='lnhome';c.className='lnhome';anc.after(c)}
+function lnHomeCard(){try{const o=$('#lnhome');if(o)o.remove()}catch(e){}return;try{let c=$('#lnhome');const anc=$('#plazo');if(!anc)return;if(!c){c=document.createElement('div');c.id='lnhome';c.className='lnhome';anc.after(c)}
   const nm=String(P.alias||'').split(' ')[0];const ne=(P.err||[]).length;const pl=P.plan;const todayM=Math.floor(((P.st||{})[dkey()]||0)/60);const cm=curMod&&curMod();
   let msg,btn,act;const left=cm&&PG[cm[0]]?Math.max(0,PG[cm[0]].pages.length-seenOf(cm[0]).filter(x=>x<PG[cm[0]].pages.length).length):0;
   if(!cm){msg='¡Terminaste los módulos'+(nm?', '+nm:'')+'! 🎉 Ahora prepárate para tu práctica. ¿Repasamos juntos?';btn='Hablar con Lina';act=()=>{$('#linafab').click()}}
