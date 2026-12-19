@@ -1844,6 +1844,46 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .f2logo{background:#facc15!important;box-shadow:0 0 12px rgba(250,204,21,.25)!important}.f2logo svg{width:46px;height:46px}
 .f2inst img{width:84px!important;height:84px!important;background:#13204a;border:3px solid #facc15!important;box-shadow:0 0 0 4px rgba(250,204,21,.15),0 0 22px rgba(250,204,21,.45)!important}
 .f2inst{gap:16px!important;padding:16px!important}
+
+/* Sala moderna */
+.clband{background:radial-gradient(120% 60% at 0% 0%,rgba(56,189,248,.14),transparent 60%),radial-gradient(90% 50% at 100% 10%,rgba(168,85,247,.14),transparent 60%),#0b1222!important}
+.clhero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin:6px 0 4px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#0f2a44,#1e1b4b);border:1px solid #334155;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.clhero .clk{margin:0;color:#38bdf8;letter-spacing:.18em;font-size:11px;font-weight:800;text-transform:uppercase}
+.clhero .clh{margin:2px 0 2px;font-size:30px;line-height:1.05}
+.clhero .clsub{margin:0;font-size:14px;color:#cbd5e1!important}
+.clhic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#38bdf8,#6366f1);box-shadow:0 0 18px rgba(56,189,248,.45)}
+.clstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.clstats[hidden]{display:none}
+.clstats span{background:rgba(15,23,42,.7);border:1px solid #334155;border-radius:14px;padding:8px 6px;text-align:center;font-size:12px;color:#94a3b8;font-weight:700}
+.clstats b{display:block;font:400 26px Anton,Impact,sans-serif;color:#f8fafc;line-height:1.1}
+.clstats .g b{color:#4ade80}.clstats .r b{color:#f87171}
+.cltabs{grid-template-columns:repeat(2,1fr)!important;gap:8px!important;background:transparent!important;border:0!important;padding:0!important;margin:12px 0 6px!important;position:static!important}
+.cltabs button{position:relative;justify-content:flex-start!important;gap:10px!important;padding:10px!important;min-height:64px!important;border-radius:16px!important;background:#0f172a!important;border:1.5px solid #1e293b!important;color:#e2e8f0!important;font-size:15px!important;text-align:left}
+.cltabs button.on{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 30%,#0f172a),#0f172a)!important;border-color:var(--tc)!important;box-shadow:0 0 16px color-mix(in srgb,var(--tc) 35%,transparent)}
+.clti{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--tc) 22%,transparent);border:1px solid color-mix(in srgb,var(--tc) 50%,transparent)}
+.cltt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.cltt small{font:600 11.5px Montserrat,sans-serif;color:#94a3b8;margin-top:2px}
+.cltabs button.on .cltt small{color:#e2e8f0}
+.cltabs button>b,.cltabs button>i{position:absolute;top:8px;right:8px}
+.cltabs button>b[hidden],.cltabs button>i[hidden]{display:none}
+.clcard{border-radius:20px!important;background:#0f172a!important;border:1px solid #1e293b!important;border-top:0!important;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.clcard h3{font-size:22px}
+#clmsg #msearch{background:#111c33!important;color:#f8fafc!important;border:1.5px solid #334155!important;border-radius:14px!important;padding:13px 14px 13px 40px!important;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:12px center!important;background-size:20px!important}
+#clmsg #msearch::placeholder{color:#64748b}
+#clmsg #msearch:focus{outline:none;border-color:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.25)}
+#clmsg .mrow{background:#111c33!important;color:#f8fafc!important;border:1px solid #1e293b!important;border-radius:16px;margin:8px 0;padding:10px 12px!important;justify-content:flex-start!important;gap:12px!important}
+#clmsg .mrow:hover,#clmsg .mrow:focus{background:#16244a!important;border-color:#38bdf8!important}
+#clmsg .mrow .mt{flex:1}
+#clmsg .mrow .mt b{color:#f8fafc;font-size:16px}
+#clmsg .mrow .mt span{color:#94a3b8!important}
+.mav{position:relative;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 22px Anton,Impact,sans-serif;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 70% 50%),hsl(calc(var(--h) + 40) 70% 38%));border:2px solid rgba(255,255,255,.18)}
+.mav i{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2.5px solid #0f172a;box-shadow:0 0 8px #22c55e}
+.clempty{text-align:center;padding:22px 12px;border:1.5px dashed #334155;border-radius:16px;margin-top:10px;color:#cbd5e1}
+.clempty>span{display:block;font-size:34px;margin-bottom:6px}
+.clempty b{display:block;color:#f8fafc;font-size:16px}
+.clempty p{margin:6px 0 0;font-size:14px;color:#94a3b8}
+.clspin{width:30px!important;height:30px;margin:0 auto 8px;border-radius:50%;border:3px solid #334155;border-top-color:#38bdf8;animation:clsp .8s linear infinite}
+@keyframes clsp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -2589,7 +2629,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div class="card" style="border-top:6px solid #16a34a"><h3 style="margin-top:0">Verificación con código QR</h3><p>El código QR de tu certificado abre una página donde cualquier persona (por ejemplo, un patrón) puede comprobar que es auténtico. Ahí verá <b>tu nombre, el nombre del curso, las horas y la fecha</b>; nada más. Se activa cuando apruebes la prueba práctica.</p><div class="row"><button id="certvcopy">Copiar enlace de verificación</button></div><p class="mut" id="certvmsg" aria-live="polite"></p></div>
   <p class="mut">El certificado lleva la firma electrónica de Jesús Moreno, instructor de El Aprendiz Eléctrico, y un código de verificación único con QR: cualquiera puede escanearlo para comprobar que es auténtico. Este certificado demuestra que terminaste este curso introductorio; no reemplaza la capacitación OSHA, la de tu empresa ni una licencia.</p>
 </div></div></section>
-<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button><button type="button" role="tab" data-cl="com">👥 Comunidad <b id="cltabc" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div><div id="clcom" hidden></div></div></div></section>
+<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><div class="clhero"><div class="clhic" aria-hidden="true">💬</div><div><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p></div><div class="clstats" id="clstats" hidden></div></div><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on" style="--tc:#38bdf8"><span class="clti">💬</span><span class="cltt">Mensajes<small>Chat privado</small></span><b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo" style="--tc:#f87171"><span class="clti">📹</span><span class="cltt">Reuniones<small>Clases en vivo</small></span><i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos" style="--tc:#fbbf24"><span class="clti">📌</span><span class="cltt">Avisos<small>Noticias</small></span><b id="cltaba" hidden></b></button><button type="button" role="tab" data-cl="com" style="--tc:#4ade80"><span class="clti">👥</span><span class="cltt">Comunidad<small>Tu gente</small></span><b id="cltabc" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div><div id="clcom" hidden></div></div></div></section>
 <section class="view" id="v-perfil"><div class="band pfband"><div class="wrap" id="pfwrap"></div></div></section>
 <section class="view" id="v-avance"><div class="band"><div class="wrap" id="avwrap">
   <h2>Mi avance</h2>
@@ -2767,7 +2807,7 @@ function drawNews(rows){const el=$('#teamnews');if(!el)return;const ev=[];rows.f
   el.innerHTML=`<h3>Novedades</h3><ul>${ev.slice(0,8).map(e=>`<li><span>${e.h}</span><time datetime="${new Date(e.t).toISOString()}">${whenTxt(e.t)}</time></li>`).join('')}</ul>`}
 window.__drawTeam=drawTeam;async function drawTeam(){try{drawAccList()}catch(e){}let names={};try{const u=await window.claude.use('user');if(u&&TEAM.length)names=await u.profiles(TEAM.map(r=>r.id))||{}}catch(e){}
   const rows=TEAM.filter(r=>r.id!==UID).map(r=>{const n=MODS.filter(m=>r.done&&r.done[m[0]]).length;const st=stOf(r);const cur=MODS.find(m=>!(r.done&&r.done[m[0]]));
-    return{r,n,st,cur,name:(names[r.id]&&names[r.id].name)||r.alias||'Compañero sin nombre',alias:r.alias,email:r.email||(names[r.id]&&names[r.id].email)||''}});TEAMROWS=rows;setTimeout(()=>{drawSend();signKey().catch(()=>{SIGNERR='No pude crear tu llave de firma en este navegador: los QR no se pueden firmar aquí. Abre el panel en Safari o Chrome.';try{drawSend()}catch(e){}});signCerts();autoSend();drawRem();drawChart();pubCerts();drawPracList()},0);
+    return{r,n,st,cur,name:(names[r.id]&&names[r.id].name)||r.alias||'Compañero sin nombre',alias:r.alias,email:r.email||(names[r.id]&&names[r.id].email)||''}});TEAMROWS=rows;window.__teamOK=1;try{drawMsgList()}catch(e){}setTimeout(()=>{drawSend();signKey().catch(()=>{SIGNERR='No pude crear tu llave de firma en este navegador: los QR no se pueden firmar aquí. Abre el panel en Safari o Chrome.';try{drawSend()}catch(e){}});signCerts();autoSend();drawRem();drawChart();pubCerts();drawPracList()},0);
   const c={fin:0,go:0,stop:0,nuevo:0};rows.forEach(x=>c[x.st[0]]++);
   {const tn=$('#tdbn');if(tn)tn.textContent=rows.length}$('#teamsum').innerHTML=ofChips(rows);
   const list=rows.filter(x=>ofMatch(x,tfil)).sort((a,b)=>({stop:0,nuevo:1,go:2,fin:3}[a.st[0]]-{stop:0,nuevo:1,go:2,fin:3}[b.st[0]])||b.n-a.n);
@@ -6422,7 +6462,9 @@ function drawMsgList(){const el=$('#msglist');if(!el||!OWNER)return;const q=($('
   const ids=new Set([...(TEAMROWS||[]).map(x=>x.r.id),...Object.keys(MIN),...Object.keys(MAL)]);let rows=[...ids].map(id=>{const p=personOf(id),th=msgThread(MIN[id],MAL[id]),l=th[th.length-1];return{id,...p,l,u:unreadOf(id)}});
   if(q)rows=rows.filter(r=>(r.name+' '+r.email).toLowerCase().includes(q));rows.sort((a,b)=>(b.u-a.u)||((b.l?b.l.t:0)-(a.l?a.l.t:0))||a.name.localeCompare(b.name));
   const tot=Object.keys(MAL).reduce((s,id)=>s+unreadOf(id),0);[$('#ofm')].forEach(x=>{if(x){x.hidden=!tot;x.textContent=tot}});ofBadge2(tot);
-  el.innerHTML=rows.length?rows.map(r=>`<div class="mrow" data-chat="${esc(r.id)}" role="button" tabindex="0"><div class="mt"><b>${isOnline(r.id)?'<i class="onl" title="En línea"></i>':''}${esc(r.name)}</b><span class="mut">${r.l?(r.l.w==='in'?'Tú: ':'')+esc(r.l.x):esc(r.email||'Sin mensajes todavía')}</span></div><div>${r.u?`<span class="ofn2">${r.u}</span>`:r.l?`<small class="mut">${whenTxt(r.l.t)}</small>`:''}</div></div>`).join(''):'<p class="mut">No encontré alumnos.</p>'}
+  {const st=$('#clstats');if(st){const al=(TEAMROWS||[]).length,on=(TEAMROWS||[]).filter(x=>isOnline(x.r.id)).length;st.hidden=false;st.innerHTML=`<span><b>${al}</b>alumnos</span><span class="g"><b>${on}</b>en línea</span><span class="${tot?'r':''}"><b>${tot}</b>sin leer</span>`}}
+  if(!rows.length){el.innerHTML=q?`<div class="clempty"><span>🔎</span><b>No encontré a nadie con «${esc(q)}»</b><p>Prueba con otra parte del nombre o del correo.</p></div>`:!window.__teamOK?`<div class="clempty"><span class="clspin"></span><b>Cargando tus alumnos…</b></div>`:`<div class="clempty"><span>👋</span><b>Todavía no hay alumnos aquí</b><p>Cuando apruebes una solicitud en tu <b>Oficina</b>, el alumno aparece en esta lista para escribirle.</p></div>`;return}
+  el.innerHTML=rows.length?rows.map(r=>`<div class="mrow" data-chat="${esc(r.id)}" role="button" tabindex="0"><span class="mav" style="--h:${[...r.id].reduce((a,c)=>a+c.charCodeAt(0),0)%360}">${esc((r.name||'?').trim().charAt(0).toUpperCase())}${isOnline(r.id)?'<i></i>':''}</span><div class="mt"><b>${esc(r.name)}</b><span class="mut">${r.l?(r.l.w==='in'?'Tú: ':'')+esc(r.l.x):esc(r.email||'Sin mensajes todavía')}</span></div><div>${r.u?`<span class="ofn2">${r.u}</span>`:r.l?`<small class="mut">${whenTxt(r.l.t)}</small>`:''}</div></div>`).join(''):'<p class="mut">No encontré alumnos.</p>'}
 function ofBadge2(n){const b=$('#nofin');if(!b)return;const p=ofPend();const t=p+n;b.hidden=!t;b.textContent=t}
 let CHATUID=null;
 /* ---------- Clases y mensajes (un solo espacio) ---------- */
@@ -6434,7 +6476,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function clMove(){if(!OWNER)return;const m=document.querySelector('.ofpane[data-p="msj"] .card'),c=$('#clmsg');if(m&&c&&!c.contains(m)){c.innerHTML='';c.appendChild(m);m.classList.add('clcard');const h=m.querySelector('h3');if(h)h.textContent='💬 Mensajes de tus alumnos';const pp=m.querySelector('p.mut');if(pp)pp.textContent='Toca un alumno para abrir su chat. Puedes mandar fotos, videos y hacer videollamada. El punto verde 🟢 indica quién está en línea.'}
   const v=$('#vivocard'),cv=$('#clvivo');if(v&&cv&&!cv.contains(v))cv.appendChild(v)}
 function drawClases(){const sub=$('#clsub');if(sub)sub.textContent=OWNER?'Mensajes con tus alumnos, reuniones en vivo y avisos para todos.':'Mensajes con tu instructor, reuniones en vivo y avisos.';try{drawAvisos()}catch(e){}clTab();
-  if(OWNER){clMove();try{drawVivo()}catch(e){}try{drawMsgList()}catch(e){}if(!(TEAMROWS||[]).length){try{window.__startTeam&&window.__startTeam()}catch(e){}[1500,4000].forEach(t=>setTimeout(()=>{try{drawMsgList()}catch(e){}},t))}return}
+  if(OWNER){{const c0=$('#clvivo');if(c0)c0.querySelectorAll('.cloff,.clon').forEach(x=>x.remove())}clMove();try{drawVivo()}catch(e){}try{drawMsgList()}catch(e){}if(!window.__teamOK&&!window.__clTry){window.__clTry=1;const tt=n=>{if(window.__teamOK||n>20){window.__clTry=0;if(!window.__teamOK){window.__teamOK=1;try{drawMsgList()}catch(e){}}return}try{if(typeof teamUnsub==='undefined'||!teamUnsub)window.__startTeam&&window.__startTeam()}catch(e){}setTimeout(()=>{try{drawMsgList()}catch(e){}tt(n+1)},1500)};tt(0)}return}
   const cv=$('#clvivo');if(cv)cv.innerHTML=vivoOn()?`<div class="clcard clon"><div class="vvhead"><span class="vvdot"></span><b>CLASE EN VIVO AHORA</b></div><p class="vvtema">${esc(VIVO.tema||'Práctica con tu instructor')}</p><p class="mut">Por ${vivoApp(VIVO.url)}. Toca para entrar.</p><a class="vvgo big" href="${esc(VIVO.url)}" target="_blank" rel="noopener">▶ Entrar a la clase</a></div>`
     :`<div class="clcard cloff"><b>📅 No hay clase en vivo en este momento</b><p class="mut">Cuando tu instructor empiece una práctica en vivo, aquí y arriba de la pantalla te sale el botón verde para entrar.</p></div>`;
   const cm=$('#clmsg');if(!cm)return;let th=[];try{th=msgThread(MYIN,MYAL)}catch(e){}
@@ -6442,6 +6484,7 @@ function drawClases(){const sub=$('#clsub');if(sub)sub.textContent=OWNER?'Mensaj
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#clopen')){try{myChat()}catch(x){}}});
 addEventListener('hashchange',()=>{try{drawVivo()}catch(e){}if(location.hash==='#clases')setTimeout(()=>{try{drawClases()}catch(e){}},50)});
 setInterval(()=>{if(location.hash==='#clases'&&!$('#dlg').open&&!OWNER)try{drawClases()}catch(e){}},15000);
+setInterval(()=>{if(location.hash==='#clases'&&OWNER&&!window.__teamOK&&!window.__clTry)try{drawClases()}catch(e){}},2500);
 
 
 /* ---------- Tablón de avisos y materiales (Sala → 📌 Avisos). Se guarda en acceso/lista.avisos, igual que la práctica en vivo ---------- */
