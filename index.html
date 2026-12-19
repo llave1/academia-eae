@@ -1718,6 +1718,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 .cinsg span{grid-row:span 2;font-size:24px;text-align:center}.cinsg b{color:#fff;font-size:13px;line-height:1.2}.cinsg small{color:#94a3b8;font-size:11px;line-height:1.2}
 .cmodal .cmc{max-height:92vh;overflow:auto}
 .cper .clv{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.cper .cpi small{white-space:normal!important;text-overflow:clip!important}
+.lsgo.lsone{display:none!important}
 </style>
 </head>
 <body>
@@ -1735,14 +1736,14 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
       <div class="accbar" id="accbar" hidden><b>Tu avance todavía no llega a la nube.</b> Revisa tu internet: se guarda solo en cuanto vuelva la conexión.<a class="btn pri" id="accbtn" target="_blank" rel="noopener">Pedir acceso por WhatsApp</a><small>Si ya te dio acceso, vuelve a entrar con tu correo y tu PIN.</small></div>
       <h1 class="eaet" aria-label="Academia EAE, El Aprendiz Eléctrico"><span class="eaes">Academia</span> <span class="eaeb">EAE</span><small><span>El Aprendiz Eléctrico</span></small></h1>
       <div class="welhint" id="welhint" hidden><span class="welarr" aria-hidden="true">👇</span> Presiona aquí primero</div><button class="btn welbtn" id="welbtn" type="button">▶ Mira la bienvenida de tu instructor</button>
-      <a class="btn pri hgo" id="hgo" href="#centros">Empezar<small>Módulo 1 · Electricidad básica</small></a>
+      <a class="btn pri hgo" id="hgo" href="#centros">Continuar<small>Módulo 1 · Electricidad básica</small></a>
       <div class="mprog" id="mprog">Llevas <span>0 de 9</span> módulos</div><div class="plazo" id="plazo" hidden></div>
       <div class="lvl"><i id="mbar"></i></div>
       <div class="lvlsm"><b id="lvlname">Nivel 1 · Ayudante nuevo</b> · <span id="lvlinfo"></span></div>
       <div class="lvl" hidden><i id="lvlbar"></i></div>
       <div class="hsub"><a class="btn" href="#inicio" data-inst>Instalar en mi teléfono</a><a class="btn" href="#inicio" data-onb>¿Cómo funciona?</a></div>
     </div>
-    <img id="heroart" src="fotos/portada-eae2.webp?v=3" width="2172" height="724" alt="Logo de la Academia EAE, El Aprendiz Eléctrico, sobre un data center con tubería doblada" decoding="async">
+    <img id="heroart" src="fotos/portada-eae3.webp?v=1" width="1672" height="804" alt="Logo de la Academia EAE, El Aprendiz Eléctrico, sobre un data center con tubería doblada" decoding="async">
   </div></div>
   <div class="band"><div class="wrap">
     <div id="rdbox"></div>
@@ -5480,7 +5481,7 @@ function homeGo(){const n=MODS.filter(m=>P.done[m[0]]).length,c=curMod(),a=$('#h
 <span class="tpbar" role="img" aria-label="Llevas ${T}% del curso y te falta ${F}%"><span class="tpfill" style="width:${T}%"></span>${MODS.map((m,q)=>`<span class="tpseg${P.done[m[0]]?' ok':q===k?' cur':''}" title="${esc(m[1])}"></span>`).join('')}</span>
 <span class="tpnums">${MODS.map((m,q)=>`<b class="${P.done[m[0]]?'ok':q===k?'cur':''}">${q+1}</b>`).join('')}</span>
 <span class="tprow"><span>✅ Llevas <b>${T}%</b></span><span>⏳ Te falta <b>${F}%</b>${left?` · ≈ ${fmtMin(left)}`:''}</span></span>
-<span class="tpgo"><span><small>${st?'Sigue donde te quedaste':'Tu primer paso'}</small>Módulo ${k+1} · ${esc(c[1])}${tot&&nl!=null?(allSeen(c[0])&&!P.done[c[0]]?' · falta aprobar el repaso':` · lección ${nl+1} de ${tot}`):''}</span><span class="tpbtn">${st?'Continuar':'Empezar'} ▶</span></span>`}
+<span class="tpgo"><span><small>${st?'Sigue donde te quedaste':'Tu primer paso'}</small>Módulo ${k+1} · ${esc(c[1])}${tot&&nl!=null?(allSeen(c[0])&&!P.done[c[0]]?' · falta aprobar el repaso':` · lección ${nl+1} de ${tot}`):''}</span><span class="tpbtn">Continuar ▶</span></span>`}
   }
 const LSX={get(k){try{return localStorage.getItem(KEY+'_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem(KEY+'_'+k,v)}catch(e){}}};
 document.querySelectorAll('.nsl,#nsmode,#nsinfo,#nbadd,.nmeter,#nblist,#nbfb,#nbreset,#taller,#circstep,#circtabs,#insttabs,#instbox,#instintro,#mmtask,.mmlab,#mmdial,#mmjack,#mmprobe,#mmfb,#mmnav').forEach(e=>e.classList.add('noread'));
@@ -6741,7 +6742,7 @@ async function lnAsk(q,att){q=String(q||'').replace(/^\s*(hola|oye|hey|ey|ok|oka
     try{if(LINA.clip)LINA.clip.pause()}catch(e){}sp=lnSay(ans);
     const refs=LINA.refs.filter(x=>/\//.test(x.leccion)&&(typeof unlocked!=='function'||unlocked(x.leccion.split('/')[0]))).slice(0,2);
     if(refs.length){const b=document.createElement('div');b.className='lnrefs';refs.forEach(x=>{const a=document.createElement('a');a.href='#'+x.leccion;a.textContent='📖 '+(x.titulo||x.modulo);a.onclick=()=>lnClose();b.appendChild(a)});$('#lnmsgs').appendChild(b)}try{lnGoButtons(ans,refs)}catch(e){}}
-  $('#lnmsgs').scrollTop=1e9;LINA.busy=false;$('#lnsend').disabled=false;lnConvUI();if(LINA.conv){if(sp)await sp;if(LINA.conv&&!$('#linabox').hidden)lnListen()}}
+  $('#lnmsgs').scrollTop=1e9;LINA.busy=false;$('#lnsend').disabled=false;lnConvUI();if(LINA.conv){if(sp)await Promise.race([sp,new Promise(r=>setTimeout(r,Math.max(5000,(ans||'').length*85)+3500))]);if(LINA.conv&&!$('#linabox').hidden){await new Promise(r=>setTimeout(r,350));if(LINA.conv&&!LINA.listening&&!LINA.busy){lnStopVoice();lnListen()}}}}
 
 function lnSend(){clearTimeout(LINA.kbt);$('#lnq').classList.remove('kbon');let t=$('#lnq').value;$('#lnq').value='';if(LNATT&&!LINA.busy){LNATT.send=true;if(!String(t).trim())t=LNATT.kind==='image'?'Mira esta foto de la obra y explícame qué es.':'Revisa este archivo y explícame lo importante para la obra.';const a=LNATT;lnAsk(t,a);setTimeout(lnAttClear,50);return}lnAsk(t)}
 
@@ -6817,9 +6818,10 @@ function lnAutoStop(state,stream){if(!stream&&state.kind!=='wav')return;
     if(r>thr){spoke=true;lastV=Date.now()}
     const sil=Date.now()-lastV;if(spoke&&sil>1500&&sil<5000){const st=$('#lnst');if(st)st.textContent='🟡 Te escucho… envío en '+Math.ceil((5000-sil)/1000)+' s (o toca ⏹️)'}
     if(spoke&&sil>=5000&&el>1000){end();lnStopVAD(false)}
-    else if(!spoke&&anyNZ&&el>15000){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
+    else if(!spoke&&el>2500&&el<7000){const st=$('#lnst');if(st)st.textContent='🎤 Te escucho… si no hablas, me apago en '+Math.ceil((7000-el)/1000)+' s'}
+    if(!spoke&&el>=7000&&LINA.vad===state){end();LINA.conv=false;lnStopVAD(true);try{const st=$('#lnst');if(st)st.textContent='En línea · Toca 🎤 para hablar'}catch(e){}}},100)}
 function lnRecTick(state){const s=Math.floor((Date.now()-state.started)/1000);const txt='🟡 Te escucho… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · habla tranquilo';
-  const st=$('#lnst');if(st&&!/envío en/.test(st.textContent))st.textContent=txt;state.tickTxt=txt}
+  const st=$('#lnst');if(st&&!/envío en|me apago en/.test(st.textContent))st.textContent=txt;state.tickTxt=txt}
 
 function lnStopVAD(cancel){const v=LINA.vad;if(!v)return;v.cancel=!!cancel;
   if(v.kind==='wav'){lnFinishWav(v);return}
@@ -6835,7 +6837,7 @@ function lnFinishWav(v){if(v.done)return;v.done=true;if(LINA.vad===v)LINA.vad=nu
   lnAfterStop(v,blob)}
 
 async function lnAfterStop(state,blob){
-  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}lnConvUI();
+  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);if(!LINA.conv||state.cancel){lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}}lnConvUI();
   if(state.cancel)return;
   if(!blob||blob.size<400){lnAdd('ai','No se capturó audio ('+(blob?blob.size:0)+' bytes). Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');return}
   LINA.busy=true;const st=$('#lnst');if(st)st.textContent='⏳ Transcribiendo tu audio…';lnConvUI();if(st)st.textContent='⏳ Transcribiendo tu audio…';
@@ -6881,7 +6883,7 @@ function lnStartMR(stream){
   if(LN_IOS){rec.start()}else{try{rec.start(250)}catch(e){rec.start()}}
   return state}
 
-async function lnListenVAD(){
+async function lnListenVAD(auto){
   if(!lnMicSupported()){lnKbOn();if(LINA.conv)lnKbMode();return}
   lnQuietForMic();
   try{
@@ -6889,6 +6891,7 @@ async function lnListenVAD(){
     if(!LINA.stream)throw Object.assign(new Error('sin micrófono'),{name:'NoStreamError'});
   }catch(e){
     LINA.listening=false;lnConvUI();
+    if(auto){LINA.conv=false;lnConvUI();try{$('#lnst').textContent='Toca 🎤 para seguir hablando'}catch(x){}return}
     if(lnMicDenied(e)){lnAdd('ai','El micrófono está bloqueado para esta página ('+lnErrName(e)+'). En el iPhone: Ajustes → Safari → Micrófono → Permitir, o toca «aA» en la barra de direcciones → Ajustes del sitio web → Micrófono. Mientras tanto puedes escribir tu pregunta.');return}
     lnAdd('ai','No pude abrir el micrófono ahora ('+lnErrName(e)+'). Toca 🎤 otra vez para intentarlo, o escribe tu pregunta.');return}
   if($('#linabox').hidden){return}
@@ -6922,8 +6925,8 @@ function lnKbMode(){LINA.listening=false;$('#lnmic').classList.add('on');const t
 
 function lnListen(){if(LINA.listening||LINA.busy)return;lnStopVoice();if(LINA.kb){lnKbOn();lnKbMode();return}
   if(LN_IOS&&lnMicSupported()){/* iPhone: solo se graba cuando el alumno toca 🎤 (gesto del usuario); fuera de un toque iOS puede negar el micrófono o el AudioContext. */
-    if(!LINA.micTap){LINA.listening=false;lnConvUI();return}
-    LINA.micTap=false;lnListenVAD();return}
+    if(!LINA.micTap&&!LINA.conv){LINA.listening=false;lnConvUI();return}
+    const tap=LINA.micTap;LINA.micTap=false;lnListenVAD(!tap);return}
   const ta=$('#lnq');
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(SR&&!LINA.srBad){const r=new SR();LINA.R=r;r.lang='es-US';r.interimResults=true;r.continuous=false;let fin='',got=false;
@@ -7536,7 +7539,7 @@ try{m3Index()}catch(e){console.warn('m3Index',e)}
     boxes.forEach(function(box){
       var s=sess();var where=box.getAttribute('data-push');
       var who=s?(s.role==='instructor'?'instructor':'student'):null;
-      var show=!!who&&(where==='sala'||(where==='oficina'&&who==='instructor'))&&!!vapid;
+      var show=!!who&&((where==='sala'&&who==='student')||(where==='oficina'&&who==='instructor'))&&!!vapid;
       box.hidden=!show;if(!show)return;
       var iosHint=isIOS&&!standalone;
       var title=who==='instructor'?'Avisos en este teléfono':'Avisos de tu instructor';
