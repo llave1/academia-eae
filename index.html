@@ -7102,7 +7102,7 @@ async function comReps(){cBody('<div id="crl"><p class="cmut">Cargando…</p></d
   l.querySelectorAll('[data-v]').forEach(x=>x.onclick=async()=>{await comApi('vetar',{uid:x.dataset.v,on:x.dataset.on==='1'}).catch(e=>alert(e.message));comReps()})}
 setTimeout(()=>{comBadge();COM.bt=setInterval(()=>{if(!document.hidden)comBadge()},60000)},5000);
 
-function pfCard(){try{const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
+function pfCard(){try{const old=$('#pfcard');if(old)old.remove();return;const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
   const lv=pfLevel(),bd=pfBadges().filter(x=>x[3]),a=P.av;const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
   c.innerHTML='<div class="pfav av-'+lv[0]+'">'+img+'</div><div class="pfin"><b></b><small></small><div class="pfmini">'+bd.slice(-6).map(x=>'<span title="'+x[1]+'">'+x[0]+'</span>').join('')+'</div></div><button type="button" class="pri" id="pfed">✏️ Editar perfil</button>';
   c.querySelector('b').textContent=(P.apodo||P.alias||'Mi perfil');c.querySelector('small').textContent=lv[1]+(P.meta?' · Meta: '+P.meta:'')+(P.frase?' · '+P.frase:'');$('#pfed').onclick=()=>avDlg()}catch(e){}}
