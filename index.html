@@ -2034,6 +2034,13 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 @media (prefers-reduced-motion:reduce){.m1wave,.m1acel,.m1dcel,.m1elg .m1elm{animation:none}}
 #m1hnt .row button svg,#dcvt .row button svg,#m1rkt .row button svg{width:18px!important;height:18px!important}
 #m1ld .m1tabs button{font-size:13px!important}
+.m1sl{margin-top:12px}.m1sl label{display:flex;justify-content:space-between;color:#cbd5e1;font:800 14px Montserrat,sans-serif}.m1sl label b{color:#facc15}
+.m1sl input[type=range]{width:100%;accent-color:#facc15;height:28px;margin:4px 0 0}
+.m1lcd{margin-top:12px;background:#052e16;border:1px solid #166534;border-radius:14px;padding:10px 14px;text-align:center}.m1lcd small{display:block;color:#86efac;font:800 11px Montserrat,sans-serif;letter-spacing:.06em}.m1lcd b{display:block;color:#4ade80;font:900 34px ui-monospace,monospace}.m1lcd span{color:#86efac;font:700 13px ui-monospace,monospace}
+.m1tri{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin-top:6px}.m1tri svg{width:120px}
+#m1vr svg,#m1ohsv,#m1pw svg{margin-top:10px}
+#m1vrt .row button{min-height:44px;border-radius:12px!important;background:#1e293b!important;color:#fff!important;border:1px solid #475569!important;font-weight:800;margin:8px 0 0}#m1vrt .row button svg{width:18px!important;height:18px!important}
+@keyframes m1sp{to{transform:rotate(360deg)}}.m1spin{animation:m1sp 1.2s linear infinite}
 </style>
 </head>
 <body>
@@ -2123,15 +2130,30 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <div class="m1chips" id="m1src"></div><div class="m1scard" id="m1srct"></div></div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Voltage, current, resistance y power</h3><div class="m1sb">
-    <p class="mut">Piensa en la electricidad como agua en una manguera. Toca cada una para oírla en inglés.</p>
-    <div class="items" id="ebc"></div>
+    <p>Piensa en la electricidad como <b>agua en una manguera</b>. Toca cada palabra y mira qué parte de la manguera es.</p>
+    <div class="items" id="ebc" hidden></div>
+    <div class="m1board" id="m1vr"><div class="m1bh"><span class="m1led on"></span><b>Simulador · la manguera</b></div>
+      <div class="m1pills" id="m1vrk"></div>
+      <svg id="m1vrsv" viewBox="0 0 320 200" role="img" aria-label="Comparación con agua"></svg>
+      <div class="m1scard" id="m1vrt"></div>
+    </div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>La ley de Ohm (la manguera)</h3><div class="m1sb">
-    <div id="m1ohm"></div>
+    <div id="m1ohm" hidden></div>
+    <p>La <b>ley de Ohm</b> une las tres: <b>V = I × R</b>. Mueve las barras y mira qué pasa con la corriente y con la light.</p>
+    <div class="m1board" id="m1oh"><div class="m1bh"><span class="m1led on" id="m1ohl"></span><b>Simulador · ley de Ohm</b></div>
+      <svg id="m1ohsv" viewBox="0 0 320 170" role="img" aria-label="Circuito con fuente, resistencia y light"></svg>
+      <div class="m1sl"><label>Voltage <b id="m1ohvv">120 V</b></label><input type="range" id="m1ohv" min="0" max="240" step="10" value="120"></div>
+      <div class="m1sl"><label>Resistance <b id="m1ohrv">20 Ω</b></label><input type="range" id="m1ohr" min="5" max="120" step="5" value="20"></div>
+      <div class="m1meter"><div><small>Voltage</small><b id="m1oh1">120 V</b></div><div><small>Current</small><b id="m1oh2">6 A</b></div><div><small>Power</small><b id="m1oh3">720 W</b></div></div>
+      <p class="m1st" id="m1ohst"></p>
+      <p class="m1bkh">Triángulo de Ohm · toca lo que quieres calcular</p>
+      <div class="m1tri"><svg id="m1ohtr" viewBox="0 0 200 120" role="img" aria-label="Triángulo de Ohm"></svg><div class="m1scard" id="m1oht"></div></div>
+    </div>
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Power: watts = volts × amps</h3><div class="m1sb">
     <p>La <b>power</b> (potencia) es el trabajo que hace la electricidad. Se mide en <b>watts (W)</b>. Mueve la barra y mira cuántos watts usa un equipo.</p>
-    <div class="calc" style="margin-top:12px">
+    <div class="calc" hidden>
       <p><b>Calculadora de potencia (watts = volts × amps)</b></p>
       <div class="row" style="align-items:center;gap:10px">
         <label>Voltaje <select id="wv"><option>120</option><option>208</option><option>277</option><option>480</option></select> V</label>
@@ -2139,6 +2161,14 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       </div>
       <p class="kpi" id="wout" style="margin:6px 0 0"></p>
       <p class="mut" id="wnote"></p>
+    </div>
+    <div class="m1board" id="m1pw"><div class="m1bh"><span class="m1led on"></span><b>Simulador · watts</b></div>
+      <div class="m1pills" id="m1pwd"></div>
+      <div class="m1tabs" id="m1pwv"><button type="button" data-v="120" class="on">120 V</button><button type="button" data-v="208">208 V</button><button type="button" data-v="277">277 V</button></div>
+      <div class="m1sl"><label>Current <b id="m1pwav">10 A</b></label><input type="range" id="m1pwa" min="0.5" max="40" step="0.5" value="10"></div>
+      <div class="m1lcd"><small>WATTS = VOLTS × AMPS</small><b id="m1pwo">1200 W</b><span id="m1pwf">120 V × 10 A</span></div>
+      <svg id="m1pwsv" viewBox="0 0 320 60" role="img" aria-label="Barra de potencia"></svg>
+      <p class="m1st" id="m1pwst"></p>
     </div>
   </div></div>
   <div class="m1sec m1chk"><h3 class="m1h"><span class="m1n">✓</span>Comprueba lo que aprendiste</h3><div class="m1sb"><div id="m1chk1"></div></div></div>
@@ -3561,6 +3591,49 @@ m1Chips('m1swi','m1swit',[
   $('#m1hnl').classList.toggle('on',!fault);const f=$('#m1hnf');f.textContent=fault?'↻ Quitar la falla':'⚡ Falla: el hot toca el metal';const gb=$('#m1hng');gb.textContent=gnd?'Con ground':'Sin ground';gb.classList.toggle('on',gnd);
   $('#m1hnst').innerHTML=!fault?'<b class="m1ok">Normal:</b> la corriente va por el hot y regresa por el neutral. El ground no lleva corriente.':gnd?'<b class="m1ok">El ground funcionó:</b> la falla se fue por el ground, pasó mucha corriente y el <b>breaker se disparó</b>. Nadie se lastima.':'<b class="m1no">¡Peligro! Sin ground,</b> el metal del equipo queda energizado y el breaker no se dispara. Si alguien lo toca, la corriente pasa por su cuerpo.'};
  $('#m1hn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say){say(b.dataset.say);return}if(b.dataset.k!=null)k=+b.dataset.k;else if(b.id==='m1hnf'){fault=!fault;if(fault)k=2}else if(b.id==='m1hng')gnd=!gnd;draw()});draw()})();
+
+/* tableritos: manguera, ley de Ohm, watts */
+(function(){const sv=$('#m1vrsv');if(!sv)return;let k=0;
+ const K=[['Voltage','V · volts','#f59e0b','La <b>presión</b> que empuja la electricidad, como la bomba que empuja el agua. Se mide en <b>volts (V)</b>. En la obra: 120, 208, 277 y 480 V.','pump'],
+  ['Current','A · amps','#3b82f6','La <b>cantidad</b> de electricidad que pasa, como el agua que corre por la manguera. Se mide en <b>amps (A)</b>. El breaker vigila la current.','flow'],
+  ['Resistance','Ω · ohms','#ea580c','Lo que <b>frena</b> la electricidad, como apretar la manguera. Se mide en <b>ohms (Ω)</b>. Un wire delgado o largo tiene más resistance.','pinch'],
+  ['Power','W · watts','#ef4444','El <b>trabajo</b> que hace la electricidad, como la fuerza del chorro que mueve una rueda. Se mide en <b>watts (W)</b>: watts = volts × amps.','wheel']];
+ const draw=()=>{const x=K[k],c=x[2],h=n=>x[4]===n;let g='<rect width="320" height="200" rx="14" fill="#0b1220"/>';
+  g+=`<rect x="14" y="60" width="62" height="80" rx="8" fill="#1e293b" stroke="${h('pump')?c:'#475569'}" stroke-width="${h('pump')?4:2}"/><circle cx="45" cy="92" r="18" fill="#0f172a" stroke="#64748b" stroke-width="2"/><path d="M45 92l12-8" stroke="${h('pump')?c:'#94a3b8'}" stroke-width="3" stroke-linecap="round"/><text x="45" y="130" text-anchor="middle" font-size="9" font-weight="900" fill="#cbd5e1" font-family="Arial">BOMBA</text>`;
+  g+=`<path d="M76 100H240" stroke="#1d4ed8" stroke-width="22"/>`;
+  if(h('pinch'))g+=`<path d="M160 89q15 11 30 0M160 111q15-11 30 0" fill="#0b1220"/><path d="M160 89q15 11 30 0M160 111q15-11 30 0" fill="none" stroke="${c}" stroke-width="3"/>`;
+  g+=`<rect x="238" y="88" width="16" height="24" rx="3" fill="#94a3b8"/>`;
+  g+=`<g class="${h('flow')?'m1elg':''}">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${84+i*22}" cy="100" r="4" fill="#bfdbfe"${h('flow')?' class="m1elm"':''} style="animation-delay:-${(i*.1).toFixed(1)}s"/>`).join('')}</g>`;
+  g+=`<path d="M254 100q20 0 26 30" fill="none" stroke="#60a5fa" stroke-width="${h('wheel')?6:3}"/><g transform="translate(280 150)"><circle r="22" fill="none" stroke="${h('wheel')?c:'#475569'}" stroke-width="3"/><g class="${h('wheel')?'m1spin':''}">${[0,45,90,135].map(a=>`<path d="M-20 0H20" transform="rotate(${a})" stroke="${h('wheel')?c:'#64748b'}" stroke-width="3"/>`).join('')}</g></g>`;
+  g+=`<text x="160" y="36" text-anchor="middle" font-size="22" font-weight="900" fill="${c}" font-family="Arial">${x[0].toUpperCase()}</text><text x="160" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8" font-family="Arial">${x[1]}</text>`;
+  sv.innerHTML=g;$('#m1vrk').innerHTML=K.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
+  $('#m1vrt').innerHTML=`<p>${x[3]}</p><div class="row"><button type="button" data-say="${x[0]}">${SPK} Escuchar «${x[0]}»</button></div>`};
+ $('#m1vr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say){say(b.dataset.say);return}k=+b.dataset.k;draw()});draw()})();
+(function(){const sv=$('#m1ohsv');if(!sv)return;let t=1;
+ const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+ const draw=()=>{const V=+$('#m1ohv').value,R=+$('#m1ohr').value,I=V/R,W=V*I,br=Math.min(I/10,1);
+  $('#m1ohvv').textContent=V+' V';$('#m1ohrv').textContent=R+' Ω';$('#m1oh1').textContent=V+' V';$('#m1oh2').textContent=fmt(I)+' A';$('#m1oh3').textContent=Math.round(W)+' W';
+  const on=I>0.05;let g=m1Bg().replace('height="200"','height="170"')+m1Wire('M56 60V24H264V60M264 112V146H56V110',on);
+  g+=`<rect x="20" y="60" width="72" height="50" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><text x="56" y="82" text-anchor="middle" font-size="10" font-weight="900" fill="#cbd5e1" font-family="Arial">FUENTE</text><text x="56" y="100" text-anchor="middle" font-size="13" font-weight="900" fill="#facc15" font-family="Arial">${V} V</text>`;
+  g+=`<rect x="130" y="15" width="60" height="18" rx="4" fill="#ea580c"/>${[0,1,2,3].map(i=>`<rect x="${140+i*12}" y="15" width="4" height="18" fill="#7c2d12"/>`).join('')}<text x="160" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#fdba74" font-family="Arial">${R} Ω</text>`;
+  g+=(on?`<circle cx="264" cy="78" r="${26+br*18}" fill="#fde047" opacity="${(.08+br*.25).toFixed(2)}"/>`:'')+m1Bulb(264,86,on&&br>.05,'');
+  g+=`<rect x="120" y="128" width="80" height="32" rx="6" fill="#052e16" stroke="#166534"/><text x="160" y="150" text-anchor="middle" font-size="15" font-weight="900" fill="#4ade80" font-family="monospace">${fmt(I)} A</text>`;
+  sv.innerHTML=g;$('#m1ohl').classList.toggle('on',on);
+  $('#m1ohst').innerHTML=I>20?'<b class="m1no">'+fmt(I)+' A: mucha current.</b> Un breaker de 20 A se dispararía.':I<1?'<b style="color:#fbbf24">Poca current:</b> la light casi no prende. Más resistance = menos current.':'<b class="m1ok">'+fmt(I)+' A.</b> Más voltage = más current. Más resistance = menos current.';
+  const L={V:['V = I × R','Para sacar el <b>voltage</b>: multiplica current × resistance. Ejemplo: '+fmt(I)+' A × '+R+' Ω = '+V+' V.'],I:['I = V ÷ R','Para sacar la <b>current</b>: divide voltage ÷ resistance. Ejemplo: '+V+' V ÷ '+R+' Ω = '+fmt(I)+' A.'],R:['R = V ÷ I','Para sacar la <b>resistance</b>: divide voltage ÷ current. Ejemplo: '+V+' V ÷ '+fmt(I)+' A = '+R+' Ω.']};
+  const keys=['V','I','R'],sel=keys[t];
+  $('#m1ohtr').innerHTML=`<path d="M100 8L192 112H8Z" fill="#0f172a" stroke="#475569" stroke-width="3"/><path d="M48 66H152M100 66V112" stroke="#475569" stroke-width="3"/>`
+   +[['V',100,54],['I',62,100],['R',138,100]].map(([n,x,y])=>`<g data-t="${keys.indexOf(n)}" style="cursor:pointer"><circle cx="${x}" cy="${y-9}" r="17" fill="${n===sel?'#facc15':'#1e293b'}"/><text x="${x}" y="${y}" text-anchor="middle" font-size="24" font-weight="900" fill="${n===sel?'#0f172a':'#e2e8f0'}" font-family="Arial">${n}</text></g>`).join('');
+  $('#m1oht').innerHTML=`<b>${L[sel][0]}</b><p>${L[sel][1]}</p>`};
+ $('#m1ohv').oninput=draw;$('#m1ohr').oninput=draw;$('#m1ohtr').addEventListener('click',e=>{const g=e.target.closest('[data-t]');if(g){t=+g.dataset.t;draw()}});draw()})();
+(function(){const sv=$('#m1pwsv');if(!sv)return;let V=120,d=-1;
+ const D=[['LED light',0.5],['Laptop',1],['TV',1.5],['Taladro (drill)',6],['Microondas',10],['Secador de pelo',12.5],['Space heater',12.5]];
+ const draw=()=>{const A=+$('#m1pwa').value,W=Math.round(V*A),max=V*40;$('#m1pwav').textContent=A+' A';$('#m1pwo').textContent=W.toLocaleString('en-US')+' W';$('#m1pwf').textContent=V+' V × '+A+' A';
+  $('#m1pwd').innerHTML=D.map((x,i)=>`<button type="button" data-d="${i}" class="${i===d?'on':''}">${x[0]}</button>`).join('');$$('#m1pwv button').forEach(b=>b.classList.toggle('on',+b.dataset.v===V));
+  const p=Math.min(W/max,1),col=A>16?'#ef4444':A>12?'#f59e0b':'#22c55e';
+  sv.innerHTML=`<rect width="320" height="60" rx="12" fill="#0b1220"/><rect x="12" y="20" width="296" height="20" rx="10" fill="#1e293b"/><rect x="12" y="20" width="${(296*p).toFixed(1)}" height="20" rx="10" fill="${col}"/><text x="12" y="54" font-size="9" font-weight="800" fill="#94a3b8" font-family="Arial">0 W</text><text x="308" y="54" text-anchor="end" font-size="9" font-weight="800" fill="#94a3b8" font-family="Arial">${max.toLocaleString('en-US')} W</text>`;
+  $('#m1pwst').innerHTML=(d>=0?'<b>'+D[d][0]+'</b>: unos '+D[d][1]+' A. ':'')+(A>16?'<b class="m1no">Más de 16 A:</b> en un circuit de 20 A es demasiada carga continua (regla del 80 %).':'Cuantos más amps, más watts. 1,000 W = 1 kW.')};
+ $('#m1pw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){V=+b.dataset.v}else if(b.dataset.d!=null){d=+b.dataset.d;$('#m1pwa').value=D[d][1];V=120}draw()});$('#m1pwa').oninput=()=>{d=-1;draw()};draw()})();
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
