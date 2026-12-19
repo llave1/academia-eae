@@ -2008,6 +2008,9 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
 .m1vl{position:absolute;right:8%;bottom:12%;width:26%;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid #facc15;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .m1vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(250,204,21,.92);color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:24px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .m1vtx{padding:10px 14px 12px;display:flex;flex-direction:column;gap:2px}.m1vtx b{color:#fff;font-size:16px}.m1vtx span{color:#cbd5e1;font-size:14px}.m1vtx em{color:#facc15;font-style:normal;font-weight:800}
+.m1bkh{margin:10px 0 0!important;color:#94a3b8!important;font-size:13px;font-weight:800}
+#m1bkd button{font-size:13px!important;min-height:38px}
+#m1bk svg{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2150,18 +2153,30 @@ body.inles:has(section.pgmod.on) #linafab{display:none!important}
       <div class="m1pills" id="m1crk"></div><div class="m1scard" id="m1crt"></div>
     </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Cómo se instala una light</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>¿Qué es un breaker?</h3><div class="m1sb">
+    <p>El <b>breaker</b> (circuit breaker) es el guardián del circuit. Si pasa más corriente de la que aguanta el wire, <b>se dispara (trip)</b> y corta la energía antes de que el wire se caliente y empiece un fuego.</p>
+    <div class="m1board" id="m1bk"><div class="m1bh"><span class="m1led on" id="m1bkl"></span><b>Simulador · breaker 20 A</b></div>
+      <p class="m1bkh">Conecta equipos al circuit:</p>
+      <div class="m1pills" id="m1bkd"></div>
+      <svg id="m1bksv" viewBox="0 0 320 170" role="img" aria-label="Breaker y amperímetro"></svg>
+      <p class="m1st" id="m1bkst"></p>
+      <div class="m1tabs"><button type="button" id="m1bks">⚡ Short circuit</button><button type="button" id="m1bkr">Reset: OFF → ON</button></div>
+    </div>
+    <div class="m1board" style="margin-top:12px"><div class="m1bh"><span class="m1led on"></span><b>Lo que debes saber</b></div>
+      <div class="m1pills" id="m1bki"></div><div class="m1scard" id="m1bkt"></div></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Cómo se instala una light</h3><div class="m1sb">
     <p>Así se instala una <b>light fixture</b> paso a paso. Toca cada número.</p>
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de una light</b></div>
       <div class="m1chips" id="m1fx"></div><div class="m1scard" id="m1fxt"></div></div>
     <div class="warn" style="margin-top:10px">⚠️ Como ayudante, tú preparas material y ayudas. Apagar, bloquear (LOTO) y comprobar que no hay energía lo hace el electricista calificado.</div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Cómo se instala un switch</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Cómo se instala un switch</h3><div class="m1sb">
     <p>El <b>single pole switch</b> prende y apaga una light desde un lugar. Toca cada número.</p>
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de un switch</b></div>
       <div class="m1chips" id="m1swi"></div><div class="m1scard" id="m1swit"></div></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Práctica: conecta la light</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Práctica: conecta la light</h3><div class="m1sb">
     <p>Toca un wire de la <b>light</b> y luego el wire de la <b>box</b> donde va.</p>
     <div class="m1board" id="m1cn"><div class="m1bh"><span class="m1led" id="m1cnled"></span><b>Simulador · conecta la light</b></div>
       <svg id="m1cnsv" viewBox="0 0 320 180" role="img" aria-label="Wires de la light y de la box"></svg>
@@ -3353,6 +3368,38 @@ m1Chips('m1swi','m1swit',[
  const nv=$('#chainnav');if(nv)nv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chi=Math.max(0,Math.min(CHAIN.length-1,chi+(+b.dataset.d)));drawChain()});
  const vb=$('#dcvb');if(!vb)return;let v=0;const dv=()=>{vb.innerHTML=DCV.map((x,i)=>`<button type="button" data-v="${i}" class="${i===v?'on':''}">${x[0]}</button>`).join('');const x=DCV[v];$('#dcvt').innerHTML=`<b>${x[0]}</b><p><em>${x[1]}</em>. ${x[2]}</p><div class="row" style="gap:8px"><button type="button" data-say="${esc(x[0])}">${SPK} Escuchar</button><button type="button" data-n="1">Siguiente palabra ›</button></div>`};
  $('#dcvbd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v!=null)v=+b.dataset.v;else if(b.dataset.n)v=(v+1)%DCV.length;else if(b.dataset.say){say(b.dataset.say);return}dv()});dv()})();
+
+/* simulador del breaker */
+(function(){const sv=$('#m1bksv');if(!sv)return;const D=[['Lights',2],['Cafetera',8],['Microondas',10],['Secador de pelo',12],['Cargador',1]];
+ const on=new Set([0]);let st='on',sh=0,tm=null;
+ const amps=()=>[...on].reduce((a,i)=>a+D[i][1],0);
+ const draw=()=>{const A=st==='on'?amps():0,raw=amps(),pct=Math.min(raw/30,1),col=raw>20?'#ef4444':raw>16?'#f59e0b':'#22c55e';
+  const hy=st==='on'?44:st==='trip'?66:88;
+  sv.innerHTML=m1Bg().replace('height="200"','height="170"')+`<rect x="22" y="16" width="76" height="138" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><rect x="40" y="34" width="40" height="76" rx="5" fill="#0f172a" stroke="#475569"/>
+   <rect x="44" y="${hy}" width="32" height="20" rx="4" fill="${st==='on'?'#e2e8f0':st==='trip'?'#f59e0b':'#64748b'}" stroke="#0f172a" stroke-width="1.5"/>
+   <text x="60" y="130" text-anchor="middle" font-size="18" font-weight="900" fill="#facc15" font-family="Arial">20</text><text x="60" y="146" text-anchor="middle" font-size="9" font-weight="800" fill="#94a3b8" font-family="Arial">AMPS</text>
+   <g font-family="Arial" font-size="9" font-weight="800" fill="#94a3b8"><text x="84" y="50">ON</text><text x="84" y="104">OFF</text></g>
+   <text x="210" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#94a3b8" font-family="Arial">CORRIENTE EN EL WIRE</text>
+   <rect x="130" y="46" width="160" height="22" rx="11" fill="#0b1220" stroke="#334155"/><rect x="132" y="48" width="${(156*Math.min(A/30,1)).toFixed(1)}" height="18" rx="9" fill="${col}"/>
+   <path d="M${132+156*20/30} 42v30" stroke="#f87171" stroke-width="2" stroke-dasharray="3 3"/><text x="${132+156*20/30}" y="84" text-anchor="middle" font-size="9" font-weight="800" fill="#f87171" font-family="Arial">LÍMITE 20 A</text>
+   <rect x="160" y="96" width="100" height="44" rx="8" fill="#052e16" stroke="#166534"/><text x="210" y="127" text-anchor="middle" font-size="24" font-weight="900" fill="${st==='on'?'#4ade80':'#64748b'}" font-family="monospace">${sh&&st!=='on'?'---':A+' A'}</text>`;
+  $('#m1bkd').innerHTML=D.map((d,i)=>`<button type="button" data-d="${i}" class="${on.has(i)?'on':''}">${d[0]} · ${d[1]} A</button>`).join('');
+  $('#m1bkl').classList.toggle('on',st==='on');
+  $('#m1bkst').innerHTML=st==='trip'?(sh?'<b class="m1no">TRIP por short circuit</b>: el hot tocó el neutral o el ground. La corriente subió muchísimo en un instante y el breaker cortó. Primero se busca y se repara el short; después se resetea.':'<b class="m1no">TRIP por overload</b>: pasaron '+raw+' A por un circuit de 20 A. Quita equipos y luego haz el reset.')
+   :st==='off'?'Breaker en <b>OFF</b>. Súbelo a ON con el botón de reset.':raw>20?'<b class="m1no">Overload: '+raw+' A</b>… el breaker se va a disparar.':raw>16?'<b style="color:#fbbf24">'+raw+' A: cerca del límite</b>. Una carga continua no debe pasar del 80 % (16 A en un breaker de 20 A).':'<b class="m1ok">'+raw+' A</b>: el circuit trabaja normal.'};
+ const check=()=>{clearTimeout(tm);if(st==='on'&&amps()>20)tm=setTimeout(()=>{st='trip';sh=0;draw()},1200)};
+ $('#m1bkd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d;on.has(i)?on.delete(i):on.add(i);draw();check()});
+ $('#m1bks').onclick=()=>{if(st!=='on')return;clearTimeout(tm);st='trip';sh=1;draw()};
+ $('#m1bkr').onclick=()=>{clearTimeout(tm);if(st==='on'){st='off';draw();return}st='off';draw();setTimeout(()=>{sh=0;st='on';draw();check()},500)};
+ draw();
+ m1Chips('m1bki','m1bkt',[
+  [M1I.panel,'Para qué sirve','El breaker protege el <b>wire</b>, no el equipo. Si el wire lleva más corriente de la que aguanta, se calienta y puede quemarse. El breaker lo corta antes.'],
+  [M1I.tester,'Por qué se dispara','<b>Overload</b> (sobrecarga): demasiados equipos en el mismo circuit. <b>Short circuit</b> (corto): el hot toca el neutral o el ground. <b>Ground fault</b>: la corriente se escapa a tierra (lo detecta un GFCI).'],
+  [M1I.box,'Tamaño = wire','15 A → wire 14 AWG · 20 A → wire 12 AWG · 30 A → wire 10 AWG. Nunca se pone un breaker más grande para que «no se dispare»: el wire se quemaría.'],
+  [M1I.xfmr,'1 polo y 2 polos','<b>Single pole</b>: ocupa un espacio y da <b>120 V</b> (o 277 V en comercial). <b>Double pole</b>: ocupa dos espacios y da <b>240 V o 208 V</b> para equipos grandes como el A/C o la secadora.'],
+  [M1I.lock,'GFCI y AFCI breakers','También hay breakers con protección: el <b>GFCI breaker</b> protege a las personas de un choque y el <b>AFCI breaker</b> protege contra chispas que causan fuego. Tienen un botón TEST.'],
+  [M1I.driver,'Cómo se resetea','Un breaker disparado queda en el <b>medio</b>. Se empuja primero a <b>OFF</b> y luego a <b>ON</b>. Si se vuelve a disparar, no se insiste: hay un problema y lo revisa el electricista.']]);
+})();
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
