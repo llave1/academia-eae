@@ -1618,6 +1618,61 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 @keyframes lnHearBlink{from{filter:brightness(1)}to{filter:brightness(1.45) saturate(1.2)}}
 #linabox .lnav-wrap{transition:box-shadow .1s linear}
 #linabox:has(#lnmic.rec) .lnav-wrap{box-shadow:0 0 0 calc(3px + var(--lv,0)*10px) rgba(250,204,21,.45),0 0 calc(20px + var(--lv,0)*40px) rgba(250,204,21,.55)}
+
+/* === Comunidad === */
+#v-clases .cltabs{grid-template-columns:repeat(2,1fr)!important}
+#clcom[hidden]{display:none!important}
+#clcom{color:#e2e8f0;padding-bottom:20px}
+#clcom .ccard{background:#0f172a;border:1px solid #1e293b;border-radius:20px;padding:16px;margin:12px 0}
+#clcom .cmut{color:#94a3b8;text-align:center;padding:14px 6px}
+#clcom .cbtn{background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border:0;border-radius:999px;padding:9px 14px;font:800 14px Montserrat,sans-serif;min-height:40px;cursor:pointer}
+#clcom .cbtn.cgh{background:rgba(255,255,255,.08);color:#cbd5e1}#clcom .cbtn.cred{background:#ef4444;color:#fff}#clcom .cbtn.cbig{width:100%;min-height:52px;font-size:16px;margin-top:6px}
+#clcom .clink,.cmodal .clink{background:none;border:0;color:#93c5fd;font:700 14px Montserrat,sans-serif;padding:8px;cursor:pointer}
+.cav{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;border:3px solid #d08b4f;background:linear-gradient(135deg,#334155,#1e293b);flex:0 0 auto;vertical-align:middle;box-sizing:border-box}
+.cav.av-plata{border-color:#e2e8f0}.cav.av-oro{border-color:#facc15;box-shadow:0 0 12px rgba(250,204,21,.5)}
+.cav img{width:100%;height:100%;object-fit:cover}.cav b{color:#fde68a;font-size:1.2em}
+.cins{font-style:normal;font-size:.68rem;background:#38bdf8;color:#0b1222;padding:1px 7px;border-radius:99px;margin-left:4px;vertical-align:middle}
+#clcom .cjoin{text-align:center;background:radial-gradient(circle at 20% 0%,rgba(236,72,153,.35),transparent 50%),radial-gradient(circle at 90% 10%,rgba(59,130,246,.4),transparent 50%),#0f172a}
+#clcom .cjhero{font-size:54px}#clcom .cjoin h3{color:#fff;margin:.2em 0}#clcom .cjoin p{color:#cbd5e1}
+#clcom .cjme{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px 0;text-align:left}#clcom .cjme b{display:block;color:#fff}#clcom .cjme small{color:#94a3b8}
+#clcom label{display:block;text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.8px;color:#94a3b8;font-weight:800;margin:8px 0}
+#clcom input,#clcom textarea{display:block;width:100%;box-sizing:border-box;background:#0b1222;color:#fff;border:1px solid #334155;border-radius:14px;padding:12px;font:500 16px Montserrat,sans-serif;margin-top:5px;text-transform:none;resize:none}
+#clcom input:focus,#clcom textarea:focus{outline:0;border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.2)}
+#clcom .cjpriv{font-size:.85rem;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);border-radius:12px;padding:10px;text-align:left}
+#clcom .csub{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:6px 0 4px;scrollbar-width:none}
+#clcom .csub button{flex:0 0 auto;background:#0f172a;border:1px solid #1e293b;color:#cbd5e1;border-radius:999px;padding:9px 14px;font:800 14px Montserrat,sans-serif;white-space:nowrap}
+#clcom .csub button.on{background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border-color:transparent}
+#clcom .csub b,#clcom .cct b{background:#ef4444;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px}
+#clcom .csub b[hidden]{display:none}
+#clcom .csearch{margin:6px 0 10px}
+#clcom .cgrid{display:grid;gap:10px}
+#clcom .cper,#clcom .cchat{display:flex;align-items:center;gap:12px;background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:12px;cursor:pointer;margin-bottom:8px}
+#clcom .cpi{flex:1;min-width:0}#clcom .cpi b{display:block;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#clcom .cpi small{display:block;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clcom .cbd{font-size:16px;letter-spacing:1px}.cbd.big{font-size:26px;margin:6px 0}
+#clcom .cpb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#clcom .cct{text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end}#clcom .cct small{color:#64748b;font-size:.7rem}
+#clcom .cconv{display:flex;flex-direction:column;background:#0f172a;border:1px solid #1e293b;border-radius:20px;overflow:hidden;height:calc(100vh - 290px);min-height:380px}
+#clcom .cch{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #1e293b;background:#111c33}#clcom #cchn{flex:1;display:flex;align-items:center;gap:8px;color:#fff;min-width:0}
+#clcom .cmsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+#clcom .cmsg{max-width:80%;align-self:flex-start;background:#1e293b;border-radius:18px 18px 18px 6px;padding:9px 12px}
+#clcom .cmsg.mio{align-self:flex-end;background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border-radius:18px 18px 6px 18px}
+#clcom .cmsg p{margin:0;white-space:pre-wrap;word-break:break-word}#clcom .cmsg small{display:block;font-size:.65rem;opacity:.6;margin-top:3px;text-align:right}
+#clcom .cin{display:flex;gap:8px;align-items:flex-end;padding:10px;border-top:1px solid #1e293b}#clcom .cin textarea{margin:0}#clcom .cin .cbtn{width:46px;height:46px;padding:0;flex:0 0 auto}
+#clcom .cask{display:flex;flex-direction:column;gap:8px}#clcom .cask textarea{margin:0}
+#clcom .cq{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:12px;margin:10px 0;cursor:pointer}
+#clcom .cq.cqmain{border-color:rgba(250,204,21,.4);cursor:default}#clcom .cq p,#clcom .cr p{margin:8px 0;color:#f1f5f9;white-space:pre-wrap;word-break:break-word}
+#clcom .cqh{display:flex;align-items:center;gap:8px}#clcom .cqh b{color:#fff;flex:1}#clcom .cqh small{color:#64748b}
+#clcom .cqn{color:#fde68a;font-weight:800;font-size:.85rem}
+#clcom .cr{background:#111c33;border-radius:16px;padding:10px 12px;margin:8px 0 8px 18px}
+#clcom .crh{color:#fde68a;margin:16px 0 6px}
+#clcom .crp p{margin:6px 0}#clcom .crp.done{opacity:.55}
+.cmodal{position:fixed;inset:0;background:rgba(2,6,23,.75);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+.cmodal .cmc{position:relative;width:min(480px,100%);background:linear-gradient(180deg,#141b34,#0b1020);border:1px solid rgba(250,204,21,.25);border-radius:26px 26px 0 0;padding:0 18px 26px;text-align:center;color:#e2e8f0;overflow:hidden}
+.cmodal .cmban{height:90px;margin:0 -18px -50px;background:radial-gradient(circle at 20% 30%,rgba(236,72,153,.75),transparent 55%),radial-gradient(circle at 80% 20%,rgba(59,130,246,.8),transparent 55%),#1e1b4b}
+.cmodal .cav{position:relative}.cmodal h3{color:#fff;margin:8px 0 2px}.cmodal .cfr{color:#fde68a;font-style:italic;margin:4px 0}.cmodal .cmut{color:#94a3b8;margin:4px 0}
+.cmodal .cx{position:absolute;right:12px;top:10px;z-index:2;background:linear-gradient(135deg,#fde047,#facc15);color:#0f172a;border:0;border-radius:999px;padding:8px 14px;font-weight:800}
+.cmodal .cmb{margin-top:14px}.cmodal .cmb .cbtn{background:linear-gradient(135deg,#fde047,#f59e0b);color:#0f172a;border:0;border-radius:999px;padding:12px 22px;font:800 16px Montserrat,sans-serif;width:100%}
+.cmodal .cmb2{display:flex;justify-content:center;gap:16px;margin-top:8px}.cmodal .cmb2 .clink{color:#fca5a5}
 </style>
 </head>
 <body>
@@ -2361,7 +2416,7 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
   <div class="card" style="border-top:6px solid #16a34a"><h3 style="margin-top:0">Verificación con código QR</h3><p>El código QR de tu certificado abre una página donde cualquier persona (por ejemplo, un patrón) puede comprobar que es auténtico. Ahí verá <b>tu nombre, el nombre del curso, las horas y la fecha</b>; nada más. Se activa cuando apruebes la prueba práctica.</p><div class="row"><button id="certvcopy">Copiar enlace de verificación</button></div><p class="mut" id="certvmsg" aria-live="polite"></p></div>
   <p class="mut">El certificado lleva la firma electrónica de Jesús Moreno, instructor de El Aprendiz Eléctrico, y un código de verificación único con QR: cualquiera puede escanearlo para comprobar que es auténtico. Este certificado demuestra que terminaste este curso introductorio; no reemplaza la capacitación OSHA, la de tu empresa ni una licencia.</p>
 </div></div></section>
-<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div></div></div></section>
+<section class="view" id="v-clases"><div class="band clband"><div class="wrap"><p class="clk">Academia EAE</p><h2 class="clh">Sala de reuniones</h2><p class="mut clsub" id="clsub"></p><div class="cltabs" role="tablist"><button type="button" role="tab" data-cl="msg" class="on">💬 Mensajes <b id="cltabn" hidden></b></button><button type="button" role="tab" data-cl="vivo">📹 Reuniones <i id="cltabv" hidden></i></button><button type="button" role="tab" data-cl="avisos">📌 Avisos <b id="cltaba" hidden></b></button><button type="button" role="tab" data-cl="com">👥 Comunidad <b id="cltabc" hidden></b></button></div><div id="clvivo"></div><div class="eaePush" data-push="sala" hidden></div><div class="clmsg" id="clmsg"></div><div id="clav" hidden></div><div id="clcom" hidden></div></div></div></section>
 <section class="view" id="v-avance"><div class="band"><div class="wrap" id="avwrap">
   <h2>Mi avance</h2>
 </div></div></section>
@@ -6163,7 +6218,7 @@ function ofBadge2(n){const b=$('#nofin');if(!b)return;const p=ofPend();const t=p
 let CHATUID=null;
 /* ---------- Clases y mensajes (un solo espacio) ---------- */
 var CLTAB=null;
-function clTab(t){if(t)CLTAB=t;if(!CLTAB)CLTAB=vivoOn()?'vivo':'msg';$$('.cltabs button').forEach(b=>b.classList.toggle('on',b.dataset.cl===CLTAB));const m=$('#clmsg'),v=$('#clvivo'),a=$('#clav');if(m)m.hidden=CLTAB!=='msg';if(v)v.hidden=CLTAB!=='vivo';if(a)a.hidden=CLTAB!=='avisos';if(t==='avisos'){avSeen();try{drawAvisos()}catch(e){}}
+function clTab(t){if(t)CLTAB=t;if(!CLTAB)CLTAB=vivoOn()?'vivo':'msg';$$('.cltabs button').forEach(b=>b.classList.toggle('on',b.dataset.cl===CLTAB));const m=$('#clmsg'),v=$('#clvivo'),a=$('#clav');if(m)m.hidden=CLTAB!=='msg';if(v)v.hidden=CLTAB!=='vivo';if(a)a.hidden=CLTAB!=='avisos';const cc=$('#clcom');if(cc)cc.hidden=CLTAB!=='com';if(CLTAB==='com'){try{comOpen()}catch(e){}}else{try{comStop()}catch(e){}}if(t==='avisos'){avSeen();try{drawAvisos()}catch(e){}}
   const tv=$('#cltabv');if(tv)tv.hidden=!vivoOn();const tn=$('#cltabn'),n=$('#nmsgn');if(tn&&n){tn.hidden=n.hidden;tn.textContent=n.textContent}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.cltabs button');if(b)clTab(b.dataset.cl)});
 
@@ -6939,7 +6994,7 @@ function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d
     '<div class="pfsec"><h4>📸 Foto o avatar</h4><button type="button" class="pri" id="avph">📷 Subir mi foto</button><input type="file" id="avfile" accept="image/*" hidden>'+
     '<p class="avor">o elige tu avatar</p>'+AVG.map(([t,a],gi)=>'<div class="avg"><small>'+t+'</small><div>'+a.map((o,k)=>'<button type="button" data-a="'+gi+'-'+k+'" aria-label="Avatar"><img src="'+avMake(o)+'" alt="" loading="lazy"></button>').join('')+'</div></div>').join('')+'</div>'+
     '<div class="avrow"><button type="button" id="avskip">'+(P.av?'Quitar foto':'Ahora no')+'</button><button type="button" class="pri" id="avok">Guardar</button></div></div>';
-  document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard()}catch(e){}d.remove();if(next)setTimeout(next,200)};
+  document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard();comSync()}catch(e){}d.remove();if(next)setTimeout(next,200)};
   $('#pfap').value=P.apodo||'';$('#pffr').value=P.frase||'';$('#pfme').value=P.meta||'';$('#avnm').textContent=(P.apodo||String(P.alias||'').split(' ')[0]||'')+(P.frase?' · '+P.frase:'');
   $('#avx').onclick=()=>{d.remove();if(next)setTimeout(next,200)};
   const upd=()=>{$('#avpv').innerHTML=prev()};
@@ -6947,6 +7002,106 @@ function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d
   $('#avph').onclick=()=>$('#avfile').click();
   $('#avfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const S=160,c=document.createElement('canvas');c.width=c.height=S;const k=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,S,S);sel={t:'img',d:c.toDataURL('image/jpeg',.82)};URL.revokeObjectURL(u);upd()};im.src=u};
   $('#avok').onclick=()=>{P.av=sel;P.apodo=String($('#pfap').value||'').trim().slice(0,24);P.frase=String($('#pffr').value||'').trim().slice(0,60);P.meta=$('#pfme').value||'';close()};$('#avskip').onclick=()=>{if(P.av){P.av=null;sel=null}close()}}
+
+/* ================= Comunidad: compañeros, preguntas, mensajes privados y amigos (servidor lina-ia /com) ================= */
+var COM={sub:'gente',yo:null,inst:false,chat:null,t:null,bt:null,q:'',nl:0,sol:0,rp:0};
+function comTok(){try{return (JSON.parse(localStorage.getItem('eaeBridge2_session')||'null')||{}).token||''}catch(e){return ''}}
+async function comApi(op,d){const r=await fetch('https://lina-ia.eae-aprendiz.workers.dev/com',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+comTok()},body:JSON.stringify(Object.assign({op},d||{}))});
+  let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.ok===false)throw new Error(j.error||('Error '+r.status));return j}
+function cEsc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function cAv(p,sz){sz=sz||48;const lv=(p&&p.lv)||'bronce';const src=p&&/^data:image\//.test(p.av||'')?p.av:'';
+  return '<span class="cav av-'+cEsc(lv)+'" style="width:'+sz+'px;height:'+sz+'px">'+(src?'<img src="'+cEsc(src)+'" alt="">':'<b>'+cEsc(((p&&p.nombre)||'?').charAt(0).toUpperCase())+'</b>')+'</span>'}
+function cHace(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return'ahora';if(m<60)return'hace '+m+' min';const h=Math.floor(m/60);if(h<24)return'hace '+h+' h';const d=Math.floor(h/24);return d<7?'hace '+d+' d':new Date(ts).toLocaleDateString('es')}
+function cName(p){return cEsc((p&&p.nombre)||'Compañero')+(p&&p.rol==='instructor'?' <em class="cins">Instructor</em>':'')}
+function cErr(id,e){const x=$(id);if(x)x.innerHTML='<p class="cmut">'+cEsc(e.message)+'</p>'}
+function comMyProfile(){const lv=pfLevel()[0];const a=P.av;let av='';if(a&&a.t==='img'&&a.d)av=a.d;
+  return{apodo:P.apodo||String(P.alias||'').split(' ')[0]||'',frase:P.frase||'',meta:P.meta||'',ciudad:P.ciudad||'',av,ins:pfBadges().filter(x=>x[3]).map(x=>x[0]),lv}}
+function comSync(){if(COM.yo&&COM.yo.visible)comApi('perfil',comMyProfile()).catch(()=>{})}
+async function comBadge(){if(!comTok())return;try{const j=await comApi('yo');COM.yo=j.yo;COM.inst=j.inst;COM.nl=j.noLeidos|0;COM.sol=j.solicitudes|0;COM.rp=j.reportes|0;
+  const n=COM.nl+COM.sol+COM.rp;const b=$('#cltabc');if(b){b.hidden=!n;b.textContent=n}comSubBadges()}catch(e){}}
+function comSubBadges(){const set=(k,n)=>{const e=document.querySelector('#clcom .csub [data-s="'+k+'"] b');if(e){e.hidden=!n;e.textContent=n}};set('chats',COM.nl);set('amigos',COM.sol);set('rep',COM.rp)}
+function comStop(){clearInterval(COM.t);COM.t=null}
+async function comOpen(){const box=$('#clcom');if(!box)return;comStop();
+  if(!comTok()){box.innerHTML='<div class="ccard">Entra a la academia para usar la Comunidad.</div>';return}
+  box.innerHTML='<div class="ccard cmut">Cargando la Comunidad…</div>';
+  await comBadge();
+  if(!COM.yo||!COM.yo.visible){comJoin();return}
+  comShell();comGo(COM.sub)}
+function comJoin(){const box=$('#clcom');const me=comMyProfile();
+  box.innerHTML='<div class="ccard cjoin"><div class="cjhero">👥</div><h3>Únete a la Comunidad EAE</h3><p>Conoce a otros alumnos y electricistas, hazles preguntas, escríbeles mensajes y haz amistades en el oficio.</p>'+
+   '<div class="cjme">'+cAv({av:me.av,nombre:me.apodo,lv:me.lv},64)+'<div><b>'+cEsc(me.apodo||'Tu apodo')+'</b><small>'+cEsc(me.meta||'Tu meta')+'</small></div></div>'+
+   '<label>Ciudad (opcional)<input id="cjcity" maxlength="40" placeholder="Ej.: Charlotte, NC" value="'+cEsc(P.ciudad||'')+'"></label>'+
+   '<p class="cjpriv">🔒 Los demás solo ven tu avatar, tu apodo, tu meta, tu ciudad y tus insignias. <b>Nunca</b> se muestran tu teléfono ni tu correo.</p>'+
+   '<button type="button" class="cbtn cbig" id="cjgo">Unirme a la Comunidad</button><button type="button" class="clink" id="cjed">✏️ Primero editar mi perfil</button></div>';
+  $('#cjed').onclick=()=>avDlg();
+  $('#cjgo').onclick=async()=>{P.ciudad=String($('#cjcity').value||'').trim().slice(0,40);save();const g=$('#cjgo');g.disabled=true;g.textContent='Uniéndote…';
+    try{await comApi('perfil',Object.assign(comMyProfile(),{visible:true}));COM.sub='gente';comOpen()}catch(e){g.disabled=false;g.textContent='Unirme a la Comunidad';alert(e.message)}}}
+function comShell(){const box=$('#clcom');
+  box.innerHTML='<div class="csub">'+[['gente','🧑‍🔧 Compañeros'],['preg','❓ Preguntas'],['chats','💬 Mensajes'],['amigos','🤝 Amigos']].concat(COM.inst?[['rep','🚩 Reportes']]:[]).map(([k,t])=>'<button type="button" data-s="'+k+'">'+t+' <b hidden></b></button>').join('')+'</div><div id="cbody"></div>';
+  box.querySelectorAll('.csub button').forEach(b=>b.onclick=()=>comGo(b.dataset.s));comSubBadges()}
+function comTabOn(k){document.querySelectorAll('#clcom .csub button').forEach(b=>b.classList.toggle('on',b.dataset.s===k))}
+function comGo(k){COM.sub=k;COM.chat=null;comStop();comTabOn(k);({gente:comGente,preg:comPregs,chats:comChats,amigos:comAmigos,rep:comReps}[k]||comGente)()}
+function cBody(h){const b=$('#cbody');if(b)b.innerHTML=h;return b}
+async function comGente(){cBody('<input class="csearch" id="cq" placeholder="🔎 Buscar por apodo, ciudad o meta…" value="'+cEsc(COM.q)+'"><div class="cgrid" id="cgl"><p class="cmut">Cargando…</p></div>');
+  let j;try{j=await comApi('directorio')}catch(e){cErr('#cgl',e);return}
+  const draw=()=>{const q=COM.q.toLowerCase();const L=j.lista.filter(p=>!q||[p.nombre,p.ciudad,p.meta,p.frase].join(' ').toLowerCase().includes(q));const g=$('#cgl');if(!g)return;
+    g.innerHTML=L.length?L.map(p=>'<div class="cper" data-u="'+cEsc(p.uid)+'">'+cAv(p,58)+'<div class="cpi"><b>'+cName(p)+'</b><small>'+cEsc([p.meta,p.ciudad].filter(Boolean).join(' · ')||'Aprendiz EAE')+'</small>'+(p.ins&&p.ins.length?'<span class="cbd">'+p.ins.slice(-5).map(cEsc).join('')+'</span>':'')+'</div>'+
+      '<div class="cpb"><button type="button" class="cbtn" data-w="'+cEsc(p.uid)+'" aria-label="Escribir">💬</button>'+(p.amistad==='amigos'?'<button type="button" class="cbtn cgh" disabled>✓ Amigos</button>':p.amistad==='enviada'?'<button type="button" class="cbtn cgh" disabled>Enviada</button>':'<button type="button" class="cbtn cad" data-f="'+cEsc(p.uid)+'">'+(p.amistad==='recibida'?'Aceptar':'➕ Agregar')+'</button>')+'</div></div>').join(''):'<p class="cmut">Todavía no hay compañeros aquí. ¡Invita a tus amigos del curso! 💛</p>';
+    g.querySelectorAll('[data-w]').forEach(x=>x.onclick=e=>{e.stopPropagation();comChat(x.dataset.w)});
+    g.querySelectorAll('[data-f]').forEach(x=>x.onclick=async e=>{e.stopPropagation();x.disabled=true;try{const r=await comApi('amigo',{to:x.dataset.f});x.textContent=r.estado==='amigos'?'✓ Amigos':'Enviada';x.classList.add('cgh');const p=j.lista.find(y=>y.uid===x.dataset.f);if(p)p.amistad=r.estado;comBadge()}catch(er){x.disabled=false;alert(er.message)}});
+    g.querySelectorAll('.cper').forEach(x=>x.onclick=()=>comPerfil(j.lista.find(p=>p.uid===x.dataset.u)))};
+  draw();$('#cq').oninput=e=>{COM.q=e.target.value;draw()}}
+function comPerfil(p){if(!p)return;const d=document.createElement('div');d.className='cmodal';
+  d.innerHTML='<div class="cmc"><button type="button" class="cx">✕ Cerrar</button><div class="cmban"></div>'+cAv(p,96)+'<h3>'+cName(p)+'</h3>'+(p.frase?'<p class="cfr">«'+cEsc(p.frase)+'»</p>':'')+'<p class="cmut">'+cEsc([p.meta,p.ciudad].filter(Boolean).join(' · '))+'</p>'+(p.ins&&p.ins.length?'<div class="cbd big">'+p.ins.map(cEsc).join(' ')+'</div>':'')+
+   '<div class="cmb"><button type="button" class="cbtn" id="cpw">💬 Escribir</button></div><div class="cmb2"><button type="button" class="clink" id="cpb">🚫 Bloquear</button><button type="button" class="clink" id="cpr">🚩 Reportar</button></div></div>';
+  document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.cx').onclick=close;d.onclick=e=>{if(e.target===d)close()};
+  $('#cpw').onclick=()=>{close();comChat(p.uid)};$('#cpb').onclick=()=>{close();comBlock(p)};$('#cpr').onclick=()=>{close();comReport(p)}}
+async function comBlock(p){if(!confirm('¿Bloquear a '+(p.nombre||'esta persona')+'? Ya no podrán escribirse ni verse en la Comunidad.'))return;try{await comApi('bloquear',{uid:p.uid});comGo('gente')}catch(e){alert(e.message)}}
+async function comReport(p,ref){const m=prompt('¿Qué pasó? Cuéntale a Jesús en pocas palabras (se envía en privado):');if(m==null)return;try{await comApi('reportar',{uid:p.uid,motivo:m,ref:ref||''});alert('Gracias. Jesús va a revisar tu reporte. 💛')}catch(e){alert(e.message)}}
+async function comChats(){cBody('<div id="ccl"><p class="cmut">Cargando…</p></div>');let j;try{j=await comApi('chats')}catch(e){cErr('#ccl',e);return}
+  const l=$('#ccl');if(!l)return;
+  l.innerHTML=j.lista.length?j.lista.map(c=>'<div class="cchat" data-u="'+cEsc(c.con.uid)+'">'+cAv(c.con,50)+'<div class="cpi"><b>'+cName(c.con)+'</b><small>'+(c.mio?'Tú: ':'')+cEsc(String(c.ultimo).slice(0,60))+'</small></div><div class="cct"><small>'+cHace(c.ts)+'</small>'+(c.nl?'<b>'+c.nl+'</b>':'')+'</div></div>').join(''):'<p class="cmut">Aún no tienes mensajes. Ve a <b>Compañeros</b> y toca 💬 para saludar a alguien.</p>';
+  l.querySelectorAll('.cchat').forEach(x=>x.onclick=()=>comChat(x.dataset.u))}
+async function comChat(uid){COM.sub='chats';comTabOn('chats');comStop();COM.chat={uid,last:0};
+  cBody('<div class="cconv"><div class="cch"><button type="button" class="clink" id="cback">‹ Volver</button><span id="cchn"></span><button type="button" class="clink" id="cmore" aria-label="Más opciones">⋯</button></div><div class="cmsgs" id="cms"><p class="cmut">Cargando…</p></div><div class="cin"><textarea id="cmi" rows="1" maxlength="1000" placeholder="Escribe un mensaje…"></textarea><button type="button" class="cbtn" id="cms2" aria-label="Enviar">➤</button></div></div>');
+  $('#cback').onclick=()=>comGo('chats');let con=null,first=true;
+  const load=async()=>{if(!COM.chat||COM.chat.uid!==uid||!$('#cms'))return;try{const j=await comApi('msgs',{con:uid,desde:COM.chat.last});if(!COM.chat||COM.chat.uid!==uid)return;con=j.con||con;const m=$('#cms');if(!m)return;
+    if(first){$('#cchn').innerHTML=con?cAv(con,34)+' <b>'+cName(con)+'</b>':'';m.innerHTML=j.lista.length?'':'<p class="cmut cfirst">Saluda 👋 y preséntate. ¡Recuerda ser amable y respetuoso!</p>';first=false}
+    if(j.lista.length){const f=m.querySelector('.cfirst');if(f)f.remove();j.lista.forEach(x=>{const e=document.createElement('div');e.className='cmsg'+(x.mio?' mio':'');e.innerHTML='<p></p><small>'+cHace(x.ts)+'</small>';e.querySelector('p').textContent=x.texto;m.appendChild(e)});COM.chat.last=j.lista[j.lista.length-1].id;m.scrollTop=m.scrollHeight}
+    if(j.bloq){$('#cmi').disabled=true;$('#cmi').placeholder='No puedes escribir en esta conversación.'}comBadge()}catch(e){if(first)cErr('#cms',e)}};
+  const send=async()=>{const i=$('#cmi'),t=i.value.trim();if(!t)return;i.value='';try{await comApi('enviar',{para:uid,texto:t});load()}catch(e){i.value=t;alert(e.message)}};
+  $('#cms2').onclick=send;$('#cmi').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+  $('#cmore').onclick=()=>{if(con)comPerfil(con)};
+  await load();COM.t=setInterval(load,6000)}
+async function comPregs(){cBody('<div class="ccard cask"><textarea id="cpq" rows="2" maxlength="600" placeholder="Haz una pregunta al grupo… Ej.: ¿Qué bender usan para 3/4?"></textarea><button type="button" class="cbtn" id="cpqs">Publicar pregunta</button></div><div id="cpl"><p class="cmut">Cargando…</p></div>');
+  $('#cpqs').onclick=async()=>{const t=$('#cpq').value.trim();if(!t)return;$('#cpqs').disabled=true;try{await comApi('pregunta',{texto:t});comPregs()}catch(e){alert(e.message);$('#cpqs').disabled=false}};
+  let j;try{j=await comApi('preguntas')}catch(e){cErr('#cpl',e);return}const l=$('#cpl');if(!l)return;
+  l.innerHTML=j.lista.length?j.lista.map(q=>'<div class="cq"><div class="cqh">'+cAv(q.de,36)+'<b>'+cName(q.de)+'</b><small>'+cHace(q.ts)+'</small></div><p></p><span class="cqn">💬 '+q.nr+' '+(q.nr===1?'respuesta':'respuestas')+' · Responder ›</span></div>').join(''):'<p class="cmut">Sé el primero en preguntar algo al grupo. 🙌</p>';
+  l.querySelectorAll('.cq').forEach((x,i)=>{x.querySelector('p').textContent=j.lista[i].texto;x.onclick=()=>comPreg(j.lista[i].id)})}
+async function comPreg(id){cBody('<button type="button" class="clink" id="cpb2">‹ Todas las preguntas</button><div id="cpd"><p class="cmut">Cargando…</p></div>');$('#cpb2').onclick=()=>comGo('preg');
+  let j;try{j=await comApi('respuestas',{pid:id})}catch(e){cErr('#cpd',e);return}const d=$('#cpd');if(!d)return;
+  const it=(x,t)=>'<div class="'+(t==='p'?'cq cqmain':'cr')+'"><div class="cqh">'+cAv(x.de,t==='p'?40:32)+'<b>'+cName(x.de)+'</b><small>'+cHace(x.ts)+'</small>'+((x.mio||COM.inst)?'<button type="button" class="clink cdel" data-t="'+(t==='p'?'preg':'resp')+'" data-i="'+x.id+'" aria-label="Borrar">🗑️</button>':(x.de?'<button type="button" class="clink crep" data-u="'+cEsc(x.de.uid)+'" aria-label="Reportar">🚩</button>':''))+'</div><p data-tx="'+t+x.id+'"></p></div>';
+  d.innerHTML=it(j.p,'p')+'<h4 class="crh">'+j.lista.length+' '+(j.lista.length===1?'respuesta':'respuestas')+'</h4>'+j.lista.map(r=>it(r,'r')).join('')+'<div class="cin"><textarea id="cri" rows="2" maxlength="800" placeholder="Escribe tu respuesta…"></textarea><button type="button" class="cbtn" id="cris" aria-label="Responder">➤</button></div>';
+  d.querySelector('[data-tx="p'+j.p.id+'"]').textContent=j.p.texto;j.lista.forEach(r=>{d.querySelector('[data-tx="r'+r.id+'"]').textContent=r.texto});
+  d.querySelectorAll('.cdel').forEach(x=>x.onclick=async()=>{if(!confirm('¿Borrar esto?'))return;try{await comApi('borrar',{tipo:x.dataset.t,id:+x.dataset.i});x.dataset.t==='preg'?comGo('preg'):comPreg(id)}catch(e){alert(e.message)}});
+  d.querySelectorAll('.crep').forEach(x=>x.onclick=()=>{const y=[j.p].concat(j.lista).find(z=>z.de&&z.de.uid===x.dataset.u);if(y)comReport(y.de,'pregunta '+id)});
+  $('#cris').onclick=async()=>{const t=$('#cri').value.trim();if(!t)return;$('#cris').disabled=true;try{await comApi('responder',{pid:id,texto:t});comPreg(id)}catch(e){alert(e.message);$('#cris').disabled=false}}}
+async function comAmigos(){cBody('<div id="cal"><p class="cmut">Cargando…</p></div>');let j;try{j=await comApi('directorio')}catch(e){cErr('#cal',e);return}const l=$('#cal');if(!l)return;
+  const rec=j.lista.filter(p=>p.amistad==='recibida'),am=j.lista.filter(p=>p.amistad==='amigos'),env=j.lista.filter(p=>p.amistad==='enviada');
+  const row=(p,btns)=>'<div class="cchat">'+cAv(p,46)+'<div class="cpi"><b>'+cName(p)+'</b><small>'+cEsc([p.meta,p.ciudad].filter(Boolean).join(' · '))+'</small></div><div class="cpb">'+btns+'</div></div>';
+  l.innerHTML=(rec.length?'<h4 class="crh">📩 Solicitudes de amistad</h4>'+rec.map(p=>row(p,'<button type="button" class="cbtn" data-ok="'+cEsc(p.uid)+'">Aceptar</button><button type="button" class="clink" data-no="'+cEsc(p.uid)+'" aria-label="Rechazar">✕</button>')).join(''):'')+
+    '<h4 class="crh">🤝 Mis amigos ('+am.length+')</h4>'+(am.length?am.map(p=>row(p,'<button type="button" class="cbtn" data-w="'+cEsc(p.uid)+'" aria-label="Escribir">💬</button>')).join(''):'<p class="cmut">Aún no tienes amigos aquí. Ve a <b>Compañeros</b> y toca ➕ Agregar.</p>')+
+    (env.length?'<h4 class="crh">⏳ Esperando respuesta</h4>'+env.map(p=>row(p,'<button type="button" class="clink" data-no="'+cEsc(p.uid)+'">Cancelar</button>')).join(''):'');
+  l.querySelectorAll('[data-ok]').forEach(x=>x.onclick=async()=>{await comApi('amigo',{to:x.dataset.ok}).catch(e=>alert(e.message));comBadge();comAmigos()});
+  l.querySelectorAll('[data-no]').forEach(x=>x.onclick=async()=>{await comApi('amigo',{to:x.dataset.no,accion:'quitar'}).catch(e=>alert(e.message));comBadge();comAmigos()});
+  l.querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>comChat(x.dataset.w))}
+async function comReps(){cBody('<div id="crl"><p class="cmut">Cargando…</p></div>');let j;try{j=await comApi('reportes')}catch(e){cErr('#crl',e);return}const l=$('#crl');if(!l)return;
+  l.innerHTML=j.lista.length?j.lista.map(r=>'<div class="ccard crp'+(r.hecho?' done':'')+'"><b>🚩 '+cEsc(r.deP?r.deP.nombre:'?')+' reportó a '+cEsc(r.contraP?(r.contraP.real||r.contraP.nombre):'?')+'</b><p></p><small>'+cHace(r.ts)+(r.ref?' · '+cEsc(r.ref):'')+'</small><div class="cpb">'+(r.hecho?'':'<button type="button" class="cbtn" data-r="'+r.id+'">✓ Resuelto</button>')+'<button type="button" class="cbtn '+(r.vetado?'':'cred')+'" data-v="'+cEsc(r.contra)+'" data-on="'+(r.vetado?0:1)+'">'+(r.vetado?'Reactivar en Comunidad':'Pausar en Comunidad')+'</button></div></div>').join(''):'<p class="cmut">No hay reportes. Todo tranquilo. 😊</p>';
+  l.querySelectorAll('.crp').forEach((x,i)=>{x.querySelector('p').textContent=j.lista[i].motivo||'(sin detalle)'});
+  l.querySelectorAll('[data-r]').forEach(x=>x.onclick=async()=>{await comApi('resolver',{id:+x.dataset.r}).catch(e=>alert(e.message));comBadge();comReps()});
+  l.querySelectorAll('[data-v]').forEach(x=>x.onclick=async()=>{await comApi('vetar',{uid:x.dataset.v,on:x.dataset.on==='1'}).catch(e=>alert(e.message));comReps()})}
+setTimeout(()=>{comBadge();COM.bt=setInterval(()=>{if(!document.hidden)comBadge()},60000)},5000);
+
 function pfCard(){try{const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
   const lv=pfLevel(),bd=pfBadges().filter(x=>x[3]),a=P.av;const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
   c.innerHTML='<div class="pfav av-'+lv[0]+'">'+img+'</div><div class="pfin"><b></b><small></small><div class="pfmini">'+bd.slice(-6).map(x=>'<span title="'+x[1]+'">'+x[0]+'</span>').join('')+'</div></div><button type="button" class="pri" id="pfed">✏️ Editar perfil</button>';
