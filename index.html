@@ -3957,11 +3957,13 @@ function sxBeard(){if(sxBeard.c)return sxBeard.c;let sd=11;const R=()=>(sd=(sd*1
  const CH=[[182,640],[205,648],[232,660],[268,652],[300,646],[332,652],[368,660],[395,648],[418,640],[410,712],[392,754],[360,786],[300,804],[240,786],[208,754],[190,712]];
  const CL=[[52,452],[74,474],[112,508],[158,540],[176,584],[180,640],[184,690],[196,730],[222,768],[262,796],[300,806],[338,796],[378,768],[404,730],[416,690],[420,640],[424,584],[442,540],[488,508],[526,474],[548,452],[552,530],[540,600],[518,670],[478,735],[420,782],[350,808],[300,812],[250,808],[180,782],[122,735],[82,670],[60,600],[48,530]];
  const JL=[[62,466],[80,482],[114,512],[158,542],[176,584],[180,640],[184,690],[196,730],[222,768],[262,794],[238,792],[186,770],[134,724],[98,664],[76,600],[62,532]],JR=JL.map(([x,y])=>[600-x,y]).reverse();
- const Z=[[JL,(x,y)=>Math.PI/2+(300-x)/900*(y>620?1.4:.3),9,18,10],[JR,(x,y)=>Math.PI/2-(x-300)/900*(y>620?1.4:.3),9,18,10],[MU,(x,y)=>x<300?1.9+(300-x)/600:1.24-(x-300)/600,10,19,9],[SL,()=>1.62,13,22,10],[SR,()=>1.52,13,22,10],[CH,(x,y)=>Math.atan2(880-y,300-x),9,17,6]];
+const FL=(x,y)=>{const w=Math.min(1,Math.max(0,(y-560)/200));return Math.PI/2*(1-w)+Math.atan2(900-y,300-x)*w};
+ const Z=[[JL,FL,9,18,10],[JR,FL,9,18,10],[MU,(x,y)=>x<300?1.9+(300-x)/600:1.24-(x-300)/600,10,19,9],[SL,FL,12,21,9],[SR,FL,12,21,9],[CH,FL,9,17,6]];
  const col=['#140e0a','#22170f','#312218','#453426','#6a5544'],pr=[.22,.28,.24,.16,.1];const P=col.map(()=>[]);
+ const ALL=Z.map(z=>z[0]);
  for(const[poly,ang,l0,l1,dens]of Z){const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const n=Math.round((x1-x0)*(y1-y0)/dens);
-  for(let k=0;k<n;k++){const x=x0+R()*(x1-x0),y=y0+R()*(y1-y0);if(!inP(x,y,poly))continue;const e=dE(x,y,poly);if(R()>Math.min(1,.1+e/22))continue;
+  for(let k=0;k<n;k++){const x=x0+R()*(x1-x0),y=y0+R()*(y1-y0);if(!inP(x,y,poly))continue;let f=0;for(let q=0;q<8;q++){const t=q*Math.PI/4;if(ALL.some(P=>inP(x+Math.cos(t)*16,y+Math.sin(t)*16,P)))f++}f/=8;const e=f>=1?99:f*16;if(R()>Math.min(1,.1+e/14))continue;
    const a=ang(x,y)+(R()-.5)*.55,L=(l0+R()*(l1-l0))*(e<10?.6:1),c=(R()-.5)*L*.4;
    const dx=Math.cos(a)*L,dy=Math.sin(a)*L,mx=x+dx/2-Math.sin(a)*c,my=y+dy/2+Math.cos(a)*c;
    let r=R(),ci=0;while(ci<4&&r>pr[ci]){r-=pr[ci];ci++}
