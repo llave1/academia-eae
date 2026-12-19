@@ -1743,6 +1743,23 @@ a.back.back::after{content:"";position:absolute;top:0;left:-60%;width:40%;height
 @keyframes modglow{50%{filter:saturate(1.6) brightness(1.45) drop-shadow(0 0 18px var(--mc)) drop-shadow(0 4px 10px rgba(2,6,23,.35))}}
 .mod.locked>svg:first-of-type{filter:grayscale(.6) brightness(.95)}
 .mod:active>svg:first-of-type{transform:scale(.94)}
+.bnav a[data-n=perfil]{--nc:#f472b6}
+.bnav .bi{width:50px!important;height:38px!important;border-radius:14px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--nc) 38%,transparent),color-mix(in srgb,var(--nc) 12%,transparent))!important;border:1.5px solid color-mix(in srgb,var(--nc) 65%,transparent)!important;box-shadow:0 0 14px color-mix(in srgb,var(--nc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+.bnav .bi svg{width:24px;height:24px;color:color-mix(in srgb,var(--nc) 80%,#fff);filter:drop-shadow(0 0 6px var(--nc))!important}
+.bnav a .bl{color:color-mix(in srgb,var(--nc) 55%,#cbd5e1)!important}
+.bnav a.on .bi{background:linear-gradient(160deg,color-mix(in srgb,var(--nc) 95%,#fff),var(--nc))!important;color:#0f172a!important;box-shadow:0 0 22px color-mix(in srgb,var(--nc) 70%,transparent),0 4px 14px rgba(2,6,23,.4)!important;transform:translateY(-3px)}
+.bnav a.on .bi svg{color:#0f172a;filter:none!important}
+.bnav a.on .bl{color:var(--nc)!important}
+#linafab{border:3px solid transparent!important;background:linear-gradient(#0f172a,#0f172a) padding-box,conic-gradient(from var(--la,0deg),#facc15,#f472b6,#38bdf8,#4ade80,#facc15) border-box!important;box-shadow:0 0 0 4px rgba(250,204,21,.18),0 0 24px rgba(250,204,21,.55),0 8px 22px rgba(2,6,23,.45)!important;animation:lnFloat 3.2s ease-in-out infinite,lnSpin 4s linear infinite}
+#linafab .lnimg{animation:lnTilt 3.2s ease-in-out infinite}
+#linafab b{background:linear-gradient(135deg,#facc15,#f59e0b)!important;color:#0f172a!important;box-shadow:0 2px 8px rgba(250,204,21,.5)}
+#linafab::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(250,204,21,.55);animation:lnRing 2.4s ease-out infinite;pointer-events:none}
+@property --la{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes lnSpin{to{--la:360deg}}
+@keyframes lnFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lnTilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes lnRing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){#linafab,#linafab .lnimg,#linafab::after{animation:none!important}}
 </style>
 </head>
 <body>
