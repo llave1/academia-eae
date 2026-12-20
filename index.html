@@ -2133,6 +2133,9 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
 .bkres{margin-top:12px;padding:10px 12px;border-radius:10px;background:#1e293b;line-height:1.55}.bkres .ok{color:#4ade80}.bkres .no{color:#f87171}.bkres small{color:#94a3b8}
 .bkcv-top{text-align:left;margin-top:18px}.bkcv-top>b{font:800 14px Montserrat,sans-serif}.bkcv-top>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .bkcv-top button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:54px;padding:8px 10px!important;border-radius:12px!important;background:var(--cd)!important;color:var(--tx)!important;border:1px solid var(--ln)!important;font:600 13px Montserrat,sans-serif}.bkcv-top button span{font:900 14px Montserrat,sans-serif;color:var(--ac)}
+.m1h{position:relative}.m1lina{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 4px!important;border-radius:999px!important;background:#0f172a!important;color:#facc15!important;border:2px solid #facc15!important;font:800 13px Montserrat,sans-serif}
+.m1lina img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fde68a}
+#linafab{touch-action:none}#linafab.lndrag{animation:none!important;transform:scale(1.1);opacity:.9}
 </style>
 </head>
 <body>
@@ -4096,6 +4099,24 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   $('#m1ptk').innerHTML=T.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
   $('#m1ptt').innerHTML=`<p>${x[2]}</p>`};
  $('#m1ptk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw()}});draw()})();
+
+/* Lina en cada parte del módulo 1 */
+(function(){$$('#v-centros .m1sec').forEach(sec=>{const h=sec.querySelector('.m1h');if(!h||h.querySelector('.m1lina'))return;const b=document.createElement('button');b.type='button';b.className='m1lina';b.innerHTML='<img src="fotos/lina_cara.webp" alt="">Lina';b.setAttribute('aria-label','Repasa esta parte con Lina');h.appendChild(b);
+  b.addEventListener('click',e=>{e.stopPropagation();const tl=(h.childNodes[1]&&h.childNodes[1].textContent||h.textContent).trim();
+   if(!LINA.S){try{toast('Lina no está disponible ahora. Intenta en un momento.')}catch(_){}return}
+   const txt=(sec.querySelector('.m1sb')||sec).innerText.replace(/\s+/g,' ').slice(0,1800);
+   LINA.ctx='PARTE QUE ESTÁ VIENDO: Módulo 1 «Electricidad básica», parte «'+tl+'». Contenido: '+txt+'. Haz un repaso corto y claro de esta parte con un ejemplo de la obra y al final pregúntale si quiere que le hagas 2 preguntas.';
+   if($('#linabox').hidden){LINA.askOpen=true;LINA.greeted2=true;lnOpen();LINA.askOpen=false;LINA.conv=false;try{lnMicStop()}catch(_){}lnConvUI()}
+   setTimeout(()=>lnAsk('Repasa conmigo «'+tl+'»'),350)})})})();
+/* botón flotante de Lina: se puede arrastrar */
+(function(){const f=$('#linafab');if(!f)return;let sx=0,sy=0,ox=0,oy=0,drag=false,down=false,skip=false;
+ const put=(x,y)=>{const w=f.offsetWidth||66,h=f.offsetHeight||66;x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(70,Math.min(innerHeight-h-6,y));f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto';return[x,y]};
+ try{const p=JSON.parse(localStorage.getItem('eae_lnpos')||'null');if(p)put(p[0],p[1])}catch(e){}
+ addEventListener('resize',()=>{if(f.style.left)put(parseFloat(f.style.left),parseFloat(f.style.top))});
+ f.addEventListener('pointerdown',e=>{down=true;drag=false;sx=e.clientX;sy=e.clientY;const r=f.getBoundingClientRect();ox=sx-r.left;oy=sy-r.top});
+ addEventListener('pointermove',e=>{if(!down)return;if(!drag&&Math.hypot(e.clientX-sx,e.clientY-sy)>10){drag=true;f.classList.add('lndrag')}if(drag){e.preventDefault();put(e.clientX-ox,e.clientY-oy)}},{passive:false});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;if(drag){skip=true;f.classList.remove('lndrag');try{localStorage.setItem('eae_lnpos',JSON.stringify([parseFloat(f.style.left),parseFloat(f.style.top)]))}catch(e){}setTimeout(()=>{skip=false},350)}});
+ f.addEventListener('click',e=>{if(skip){e.stopImmediatePropagation();e.preventDefault()}},true)})();
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
@@ -8172,11 +8193,11 @@ function lnPickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^es/i
   return vs.slice().sort((a,b)=>score(b)-score(a))[0]}catch(e){return null}}
 const LNT={hola:'¡Hola, cariño! Soy Lina. ¿En qué te puedo ayudar hoy?',busco:'Dame un segundito, cariño, ya te busco eso.',repite:'Ay, perdón, cariño, no te escuché bien. ¿Me lo repites?',chao:'¡Con mucho gusto, cariño! Aquí estoy cuando me necesites. ¡Cuídate mucho y mucho éxito en la obra!',fin:'Listo, cariño. Cuando me quieras volver a hablar, toca el micrófono.',calla:'Bueno, cariño, me quedo calladita. Toca el micrófono cuando quieras hablarme.',felicidades:'¡Felicidades, cariño! Terminaste un módulo. Estoy muy orgullosa de ti.',extrane:'¡Qué alegría verte otra vez! Te extrañaba, cariño.',racha:'¡Llevas varios días seguidos estudiando! Así me gusta, cariño. Sigue así.',ocupada:'Ay, cariño, estoy atendiendo a muchos alumnos al mismo tiempo. Espérame un minutito y pregúntame otra vez.',sinred:'Ay, cariño, no pude responderte ahora. Revisa tu conexión y vuelve a intentarlo.'};
 async function lnXclips(){const l=LINA.xcl||[];LINA.xcl=[];for(const c of l){if($('#linabox').hidden)break;await lnClip(c)}}
-function lnClip(n){return new Promise(res=>{try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}if(!LINA.voz)return res();const a=new Audio('audio/lina/'+n+'.mp3?v=4');LINA.clip=a;
+function lnClip(n){if(!LINA.listening)lnReleaseStream();try{if(navigator.audioSession&&!LINA.listening)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}if(!LINA.voz)return res();const a=new Audio('audio/lina/'+n+'.mp3?v=4');LINA.clip=a;
   if(n==='hola')LINA.greet=true;
   let dn=0;const f=()=>{if(dn)return;dn=1;LINA.greet=false;lnTalk(false);res()};a.onended=f;a.onerror=f;a.onpause=()=>setTimeout(()=>{if(dn||a.ended||!a.paused)return;if(!a._stop&&!a._re&&LINA.clip===a&&!$('#linabox').hidden){a._re=1;a.play().catch(f)}else f()},300);setTimeout(f,n==='busco'?6000:12000);lnTalk(true,LNT[n]||'');a.play().catch(f)}catch(e){LINA.greet=false;res()}})}
 function lnStopVoice(){LINA.greet=false;try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}}catch(e){}try{LINA.T&&LINA.T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lnTalk(false)}
-function lnSay(t){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{t=String(t).replace(/https?:\S+/g,'').slice(0,1900);if(!LINA.voz||!t.trim())return res();let done=false;const f=()=>{if(done)return;done=true;lnTalk(false);res()};lnTalk(true,t);
+function lnSay(t){if(!LINA.listening)lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{t=String(t).replace(/https?:\S+/g,'').slice(0,1900);if(!LINA.voz||!t.trim())return res();let done=false;const f=()=>{if(done)return;done=true;lnTalk(false);res()};lnTalk(true,t);
   if(LINA.T){LINA.T.speak(t,{language:'es'}).then(f,e=>{if(e&&e.code==='viewer_stopped')f();else lnSS(t,f)})}else lnSS(t,f)})}
 function lnSS(t,f){try{const ss=speechSynthesis;let started=false,tries=0,fin=false;const end=()=>{if(fin)return;fin=true;f()};
   /* iPhone: voz del sistema por idioma (las voces «premium» elegidas a mano suelen no estar descargadas y quedan mudas). */
@@ -8330,7 +8351,7 @@ function lnFinishWav(v){if(v.done)return;v.done=true;if(LINA.vad===v)LINA.vad=nu
   lnAfterStop(v,blob)}
 
 async function lnAfterStop(state,blob){
-  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);if(!LINA.conv||state.cancel){lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}}lnConvUI();
+  LINA.listening=false;$('#lnmic').classList.remove('on');lnRecUI(false);lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}lnConvUI();
   if(state.cancel)return;
   if(!blob||blob.size<400){lnAdd('ai','No se capturó audio ('+(blob?blob.size:0)+' bytes). Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');return}
   LINA.busy=true;const st=$('#lnst');if(st)st.textContent='⏳ Transcribiendo tu audio…';lnConvUI();if(st)st.textContent='⏳ Transcribiendo tu audio…';
