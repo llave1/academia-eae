@@ -2331,6 +2331,14 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
 .lsl2 .lsi.v .lsc b{color:#0f172a}
 .lsl2 .lsc b{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
 .lsl2 .lsm i{font-size:12px;padding:3px 10px}
+/* selector de avatar: pestañas + carrusel */
+.avtabs{display:flex;gap:6px;background:rgba(255,255,255,.06);padding:4px;border-radius:14px;margin:6px 0 4px;overflow-x:auto}
+.avtb{flex:1 0 auto;min-height:40px;padding:6px 12px;border-radius:11px;border:0;background:none;color:#cbd5e1;font-weight:800;font-size:14px;white-space:nowrap}
+.avtb.on{background:#facc15;color:#0f172a}
+.avrow{margin-top:6px!important}.avrow small{display:none}
+.avrow>div{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,76px);grid-auto-columns:76px;grid-template-columns:none!important;gap:10px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:0!important;scrollbar-width:thin}
+.avrow button{scroll-snap-align:start;width:76px;height:76px}
+.pfbd span .ebdg{width:38px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -9695,7 +9703,7 @@ function pfBadges(){const E=['⚡','🦺','📏','🔧','🔩','🎬','🪛','�
   return MODS.map((m,i)=>[E[i]||'🏅',m[1],P.done[m[0]]?'¡Módulo completado!':'Completa el módulo '+(i+1),!!P.done[m[0]]])}
 var PF_CIVIL=[['','Prefiero no decirlo'],['soltero','Soltero/a'],['casado','Casado/a'],['relacion','En una relación']];function civTxt(c){const x=PF_CIVIL.find(y=>y[0]===c);return c&&x?x[1]:''}
 PF_META=['Ayudante eléctrico','Electricista residencial','Electricista comercial','Electricista industrial','Tener mi propio negocio','Sacar mi licencia'];
-function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d.id='avz';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tu foto o sticker');let sel=P.av||null;
+function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d.id='avz';d.setAttribute('role','dialog');d.setAttribute('aria-label','Tu foto o sticker');d.addEventListener('click',e=>{const b=e.target.closest('.avtb');if(!b)return;d.querySelectorAll('.avtb').forEach(x=>x.classList.toggle('on',x===b));d.querySelectorAll('.avrow').forEach(r=>{r.hidden=r.dataset.g!==b.dataset.g;if(!r.hidden)r.firstChild.scrollLeft=0})});let sel=P.av||null;
   const prev=()=>sel?(sel.t==='img'?'<img src="'+sel.d+'" alt="">':'<span>'+sel.e+'</span>'):'<span>👤</span>';
   const lv=pfLevel(),bd=pfBadges(),got=bd.filter(x=>x[3]).length;
   d.innerHTML='<div class="avc"><button type="button" class="avx" id="avx">✕ Cerrar</button><h3>Mi perfil</h3>'+
@@ -9705,9 +9713,9 @@ function avDlg(next){if($('#avz'))return;const d=document.createElement('div');d
     '<label>Meta<select id="pfme"><option value="">Elige tu meta…</option>'+PF_META.map(m=>'<option>'+m+'</option>').join('')+'</select></label>'+
     '<label>Ciudad<input id="pfci" maxlength="40" placeholder="Ej.: Charlotte, NC"></label>'+
     '<label>Estado civil (opcional)<select id="pfec">'+PF_CIVIL.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join('')+'</select></label></div>'+
-    '<div class="pfsec"><h4>🏅 Insignias <em>'+got+'/'+bd.length+'</em></h4>'+'<div style="display:none">'+'</div><div class="pfbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'" title="'+x[2]+'"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div></div>'+
+    '<div class="pfsec"><h4>🏅 Insignias <em>'+got+'/'+bd.length+'</em></h4>'+'<div style="display:none">'+'</div><div class="pfbd">'+bd.map((x,i)=>'<div class="'+(x[3]?'on':'')+'" title="'+x[2]+'"><span>'+badgeSVG(i,x[3])+'</span><small>'+x[1]+'</small></div>').join('')+'</div></div>'+
     '<div class="pfsec"><h4>📸 Foto o avatar</h4><button type="button" class="pri" id="avph">📷 Subir mi foto</button><input type="file" id="avfile" accept="image/*" hidden>'+
-    '<p class="avor">o elige tu avatar</p>'+AVG.map(([t,a],gi)=>'<div class="avg"><small>'+t+'</small><div>'+a.map((o,k)=>'<button type="button" data-a="'+gi+'-'+k+'" aria-label="Avatar"><img src="'+avMake(o)+'" alt="" loading="lazy"></button>').join('')+'</div></div>').join('')+'</div>'+
+    '<p class="avor">o elige tu avatar</p><div class="avtabs">'+AVG.map(([t],gi)=>'<button type="button" class="avtb'+(gi?'':' on')+'" data-g="'+gi+'">'+t+'</button>').join('')+'</div>'+AVG.map(([t,a],gi)=>'<div class="avg avrow" data-g="'+gi+'"'+(gi?' hidden':'')+'><div>'+a.map((o,k)=>'<button type="button" data-a="'+gi+'-'+k+'" aria-label="Avatar"><img src="'+avMake(o)+'" alt="" loading="lazy"></button>').join('')+'</div></div>').join('')+'</div>'+
     '<div class="avrow"><button type="button" id="avskip">'+(P.av?'Quitar foto':'Ahora no')+'</button><button type="button" class="pri" id="avok">Guardar</button></div></div>';
   document.body.appendChild(d);const close=()=>{P.avAsk=1;save();avApply();try{pfCard();comSync();if($('#v-perfil').classList.contains('on'))drawPerfil()}catch(e){}d.remove();if(next)setTimeout(next,200)};
   $('#pfap').value=P.apodo||'';$('#pffr').value=P.frase||'';$('#pfme').value=P.meta||'';$('#pfci').value=P.ciudad||'';$('#pfec').value=P.civil||'';$('#avnm').textContent=(P.apodo||String(P.alias||'').split(' ')[0]||'')+(P.frase?' · '+P.frase:'');
