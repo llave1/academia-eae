@@ -38,8 +38,8 @@ El código del Worker de Cloudflare **no** está en este repositorio público.
 La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation' | 'mcp' | 'downloads')`. El adaptador define `window.claude` y responde así:
 
 - **`user` (acceso):**
-  - **Soy alumno nuevo:** formulario con nombre completo, correo, teléfono y "¿Quién te recomendó o cómo nos conociste?". Llama a `POST /api/register`, que aprueba al alumno automáticamente y devuelve un **código de 6 dígitos**. La pantalla de éxito muestra el código grande, con botón "📋 Copiar código" y "Entrar a la academia ahora".
-  - **Ya tengo código:** correo + código de 6 dígitos → `POST /api/login`.
+  - **Registro (20-12-2026):** pantalla de bienvenida → «Soy nuevo»: nombre, correo, teléfono y cómo nos conociste → `POST /api/auth/start` envía un código de 6 dígitos al correo (Resend, desde hola@elaprendizelectrico.com; el correo trae un botón que abre `#vcode-NNNNNN`) → `POST /api/auth/verify` → crear contraseña → `POST /api/auth/password` (casilla «Mantener la sesión abierta», marcada por defecto; sesión de 365 días).
+  - **Ya tengo cuenta:** correo + contraseña → `POST /api/auth/login` (si es temporal, obliga a crear una nueva). «¿Olvidaste tu contraseña?»: correo + últimos 4 del teléfono → `POST /api/auth/forgot` → código por correo → contraseña nueva. Cuentas antiguas: correo + código de 6 dígitos → `POST /api/login`, que pide crear contraseña. El acceso de instructor ya no se muestra: se entra con `/#instructor`.
   - **Soy el instructor:** la primera vez crea su PIN privado (4 a 6 números) con `POST /api/instructor/setup`; después entra con `POST /api/instructor/login`. El PIN se guarda como hash en la base D1, así que sirve desde cualquier dispositivo.
   - La sesión (token firmado) se guarda en `localStorage` (`eaeBridge2_session`). El alumno queda con `isOwner() = false`; el instructor con `isOwner() = true`, y solo él ve la Oficina.
   - Al registrarse o entrar, el nombre y el correo se guardan en `localStorage` (`eaeAcademy1`) para que la app no los vuelva a pedir.
@@ -64,6 +64,8 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
 | `GET /api/health` | Comprobar que el Worker responde. |
 | `POST /api/register` | Registro de alumno nuevo. Devuelve el código de 6 dígitos y la sesión. Avisa a Jesús por Telegram. |
 | `POST /api/login` | Entrada de alumno con correo + código. |
+| `POST /api/auth/start`, `/api/auth/resend`, `/api/auth/verify`, `/api/auth/password`, `/api/auth/login`, `/api/auth/forgot` | Registro con código por correo y contraseña (PBKDF2). Secreto del servidor: `RESEND_API_KEY` (solo el nombre; el valor está en Cloudflare). |
+| `POST /api/instructor/temp-password` | Solo instructor: crea una contraseña temporal (botón «🔑 Crear contraseña temporal» en la ficha del alumno de la Oficina). |
 | `GET /api/instructor/status` | Dice si el PIN de instructor ya fue creado. |
 | `POST /api/instructor/setup` | Crea el PIN de instructor (solo si no existe). |
 | `POST /api/instructor/login` | Entrada del instructor con su PIN (máximo 5 intentos). |
