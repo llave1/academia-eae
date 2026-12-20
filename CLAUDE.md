@@ -24,6 +24,7 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 | `README.txt` | Notas originales del paquete exportado desde Claude. |
 | `LEEME-PRUEBA.txt` | Resumen corto de la versión de prueba. |
 | `.nojekyll` | Evita que GitHub Pages procese los archivos con Jekyll. |
+| `admin/` | Página de administración aparte (20-12-2026): https://academia.elaprendizelectrico.com/admin/ — entra con el PIN de instructor; Resumen, Alumnos (buscador, filtros, ficha, contraseña temporal, quitar/devolver acceso, WhatsApp), Mensajes (`msjal`/`msjin`), Avisos y clase en vivo (`acceso/lista`), Ajustes. Instalable como «EAE Admin» (`admin/manifest.json`, íconos `admin/icono-admin-*.png`). Sesión en `localStorage` `eaeAdmin1`. Usa `GET /api/instructor/mailcount` (correos enviados hoy). |
 | `manifest.json` | Hace la app instalable (nombre "Academia EAE", ícono ⚡, pantalla completa). |
 | `sw.js` | Service Worker: modo sin señal. HTML/JS primero desde internet (siempre la versión nueva); fotos y audios se guardan al usarlos. Si cambias su lógica, sube la versión `V`. |
 | `portada.jpg` | Imagen 1200×630 de la vista previa al compartir el enlace (etiquetas `og:` del `<head>`). |
