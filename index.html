@@ -5254,7 +5254,7 @@ setInterval(gdLock,700);
 (function(){const PLY=new Set();const op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){PLY.add(this);return op.apply(this,arguments)};
  const stopAll=()=>{PLY.forEach(a=>{try{if(!a.paused)a.pause()}catch(e){}});document.querySelectorAll('audio,video').forEach(a=>{try{if(!a.paused)a.pause()}catch(e){}});
   try{speechSynthesis.cancel()}catch(e){}try{window.m1VozStop&&m1VozStop()}catch(e){}try{window.m1LayoStop&&m1LayoStop()}catch(e){}};
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopAll()});addEventListener('pagehide',stopAll);addEventListener('blur',()=>{setTimeout(()=>{if(document.visibilityState==='hidden')stopAll()},300)});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopAll()});addEventListener('pagehide',stopAll);addEventListener('beforeunload',stopAll);addEventListener('unload',stopAll);document.addEventListener('freeze',stopAll);addEventListener('blur',()=>{setTimeout(()=>{if(document.visibilityState==='hidden')stopAll()},300)});
  window.eaeStopAll=stopAll})();
 
 /* Comunidad (foro) separada de Clases en vivo */
