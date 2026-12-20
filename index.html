@@ -2267,10 +2267,10 @@ body.qzfull .pgnote{display:none}body.qzfull .qzq{font-size:24px;margin:8px 0 16
 .qztro{font-size:72px;text-align:center;animation:qztr 1s cubic-bezier(.2,1.6,.4,1) both}@keyframes qztr{from{transform:scale(0) rotate(-30deg)}to{transform:none}}.kpi.qzwin{background:none!important;box-shadow:none!important;transform:none;font-size:56px!important;text-align:center;color:#16a34a;animation:qztr .8s .2s cubic-bezier(.2,1.6,.4,1) both}
 body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-size:17px!important;white-space:nowrap!important;min-height:62px}.kpi.qzwin{display:block!important;border:0!important;width:100%;text-align:center!important}
 .pgp.qzhide{display:none!important}.kpi.qzwin~.row button.pri{width:100%;min-height:64px;font-size:20px}
-#m1final>button.pri,#insfinal>button.pri{display:block;margin:14px 0 0 auto!important;width:68%;min-height:66px;font-size:21px!important;border-radius:16px!important}
+#m1final>button.pri,#insfinal>button.pri,#m2final>button.pri{display:block;margin:14px 0 0 auto!important;width:68%;min-height:66px;font-size:21px!important;border-radius:16px!important}
 .qzwoncard{position:relative;overflow:hidden;min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,#fef9c3 0,#fff 60%)!important;border:3px solid #facc15!important}
 .qzwoncard .qzrays{position:absolute;left:50%;top:26%;width:620px;height:620px;margin:-310px 0 0 -310px;background:repeating-conic-gradient(rgba(250,204,21,.28) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:qzspin 14s linear infinite;pointer-events:none;z-index:0}@keyframes qzspin{to{transform:rotate(360deg)}}
-.qzwoncard #m1final,.qzwoncard #insfinal{position:relative;z-index:1}
+.qzwoncard #m1final,.qzwoncard #insfinal,.qzwoncard #m2final{position:relative;z-index:1}
 .qzwoncard .qztro{font-size:130px;line-height:1.1;filter:drop-shadow(0 8px 18px rgba(202,138,4,.55))}
 .qzstars{font-size:40px;letter-spacing:6px;animation:qztr .9s .4s cubic-bezier(.2,1.6,.4,1) both}
 .qzfel{font-family:Anton,Impact,sans-serif;font-size:40px;color:#0f172a;letter-spacing:1px;margin:6px 0 0;animation:qztr .8s .3s cubic-bezier(.2,1.6,.4,1) both}
@@ -2342,6 +2342,16 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
 .pwntbig{background:#facc15!important;color:#0f172a!important;border-color:#facc15!important;font-weight:900!important;font-size:18px!important;min-height:60px!important;box-shadow:0 5px 0 #a16207;animation:pwpulse 1.6s ease-in-out infinite}
 @keyframes pwpulse{50%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.pwntbig{animation:none}}
 .pwskip{background:none;border:0;color:#64748b;font-weight:700;font-size:15px;text-decoration:underline;min-height:44px;padding:0 10px}
+
+/* módulo 2 en el modelo del módulo 1 */
+.m2pi{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:#1e293b;color:#64748b;font-size:13px;font-weight:800;border:1px solid #334155;text-decoration:line-through}
+.m2pi.on{background:#facc15;color:#0f172a;border-color:#eab308;text-decoration:none}
+#m2gra button.ok{background:#16a34a!important;color:#fff!important;border-color:#15803d!important}#m2gra button.no{background:#dc2626!important;color:#fff!important;border-color:#b91c1c!important}
+#v-seguridad .m1sec .items{margin-top:8px}
+#v-seguridad .m1hide{display:none!important}
+#v-seguridad .m1tabs{flex-wrap:wrap}#v-seguridad .m1tabs button{white-space:normal;line-height:1.2;padding:6px 8px;min-width:30%}
+#m2gra{flex-direction:column}#m2gra button{width:100%;text-align:left!important;padding:10px 14px;font-size:16px;background:#1e293b;color:#f8fafc;margin:2px 0}
+body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowrap!important;min-height:62px}
 </style>
 </head>
 <body>
@@ -2802,71 +2812,171 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
 </div></div></section>
 
 <!-- SEGURIDAD -->
-<section class="view" id="v-seguridad"><div class="band"><div class="wrap">
+<section class="view m1mod" id="v-seguridad"><div class="band"><div class="wrap">
   <a class="back" href="#inicio">‹ Inicio</a>
   <h2>Seguridad y OSHA</h2>
-  <div class="two">
-    <div class="card">
-      <h3>¿Qué es OSHA?</h3>
-      <p><b>OSHA</b> (Occupational Safety and Health Administration) es la agencia federal de Estados Unidos que pone las reglas de seguridad en el trabajo.</p><p>En construcción, muchas empresas piden la tarjeta <b>OSHA 10</b> antes de dejarte entrar a la obra.</p>
-      <table><tr><th></th><th>OSHA 10</th><th>OSHA 30</th></tr>
-      <tr><td>Horas</td><td>10</td><td>30</td></tr>
-      <tr><td>Para</td><td>Trabajadores de entrada</td><td>Supervisores y líderes</td></tr>
-      <tr><td>Tarjeta</td><td colspan="2">La emite el Departamento de Trabajo (DOL) por medio de un proveedor autorizado.</td></tr></table>
+  <p>En la obra, lo primero es regresar sano a tu casa. Aquí aprendes las reglas de OSHA, tu equipo de protección, cómo evitar caídas, cómo trabajar seguro cerca de la electricidad y qué hacer en una emergencia. Los nombres de equipos y herramientas van en inglés, como los vas a oír en el trabajo. En la obra manda siempre lo que digan tu foreman, el plan de seguridad del proyecto y OSHA.</p>
+
+  <div class="card m1blk"><h3>1 · OSHA y tus derechos</h3><p class="mut" style="margin:4px 0 0">Quién pone las reglas de seguridad, qué tarjeta te piden y qué derechos tienes. Toca «Siguiente» para avanzar.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Qué es OSHA?</h3><div class="m1sb">
+    <p><b>OSHA</b> (Occupational Safety and Health Administration) es la agencia federal de Estados Unidos que pone las <b>reglas de seguridad</b> en el trabajo y puede multar a las empresas que no las cumplen.</p>
+    <p>En construcción, muchas empresas piden la tarjeta <b>OSHA 10</b> antes de dejarte entrar a la obra. Toca cada tarjeta para compararlas.</p>
+    <div class="m1board" id="m2os"><div class="m1bh"><span class="m1led on"></span><b>Simulador · ¿qué tarjeta necesitas?</b></div>
+      <div class="m1tabs" id="m2osk"></div>
+      <svg id="m2ossv" viewBox="0 0 320 170" role="img" aria-label="Tarjeta OSHA"></svg>
+      <div class="m1meter"><div><small>Horas</small><b id="m2os1">10</b></div><div><small>Para</small><b id="m2os2">Trabajador</b></div><div><small>Vence</small><b id="m2os3">No vence*</b></div></div>
+      <p class="m1st" id="m2ost"></p>
     </div>
-    <div class="card dark" style="border:0">
+    <div class="card dark" style="border:0;margin-top:12px">
       <h3 style="color:var(--y)">Saca tu OSHA 10 en línea</h3>
-      <p>360training es un proveedor en línea de los cursos OSHA 10 y OSHA 30 de construcción, con opción en español.</p><p>Busca <b>“OSHA 10-Hour Construction”</b> (o la versión en español) dentro de su página.</p>
+      <p>360training es un proveedor en línea de los cursos OSHA 10 y OSHA 30 de construcción, con opción en español. Busca <b>“OSHA 10-Hour Construction”</b> (o la versión en español).</p>
       <div class="row"><a class="btn pri" href="https://www.360training.com/osha-campus" target="_blank" rel="noopener">Abrir 360training.com</a><a class="btn" style="border-color:#fff;color:#fff" href="https://www.osha.gov/training/outreach" target="_blank" rel="noopener">Info oficial de OSHA</a></div>
       <p class="mut" style="color:#94a3b8;margin-top:10px">Revisa el precio, el idioma y los requisitos antes de pagar. Esta academia no emite tarjetas OSHA.</p>
     </div>
-  </div>
-  <div class="card">
-    <h3>Los 4 peligros principales (Focus Four)</h3>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Tus derechos en la obra</h3><div class="m1sb">
+    <p>OSHA protege a <b>todos los trabajadores</b>, sin importar su estatus migratorio. Toca cada situación y mira qué dice la ley.</p>
+    <div class="m1board" id="m2rt"><div class="m1bh"><span class="m1led on"></span><b>Simulador · ¿puedo hacerlo?</b></div>
+      <div class="m1pills" id="m2rtk"></div>
+      <svg id="m2rtsv" viewBox="0 0 320 150" role="img" aria-label="Situación en la obra"></svg>
+      <div class="m1scard" id="m2rtt"></div>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Los 4 peligros principales (Focus Four)</h3><div class="m1sb">
+    <p>Casi todas las muertes en construcción vienen de <b>4 peligros</b>. OSHA los llama <b>Focus Four</b>. Toca cada uno.</p>
     <div class="items" id="focus4"></div>
-  </div>
-  <div class="card">
-    <h3>Juego: ¿qué peligro es?</h3>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Juego: encuentra los peligros</h3><div class="m1sb">
+    <p>Ahora pon a prueba tu ojo de seguridad. Primero adivina qué peligro es; luego busca los 5 errores en la obra.</p>
     <div id="hazgame"></div>
     <div class="hzbox"><h4>🔎 Encuentra los 5 peligros en la obra</h4><p class="mut">Mira la escena y toca cada cosa que esté mal. Encuéntralas todas.</p><div id="hzscene"></div></div>
-  </div>
-  <div class="card">
-    <h3>Prepárate para la obra (EPP / PPE)</h3>
+  </div></div>
+
+  <div class="card m1blk"><h3>2 · Tu equipo de protección (EPP)</h3><p class="mut" style="margin:4px 0 0">El EPP (en inglés PPE, personal protective equipment) es tu última barrera. Aprende qué usar en cada tarea.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>El EPP de todos los días</h3><div class="m1sb">
+    <p>Para un día normal en la obra necesitas 5 cosas: <b>hard hat</b>, <b>safety glasses</b>, <b>high-vis vest</b>, <b>gloves</b> y <b>work boots</b>.</p>
+    <div class="m1phs"><figure class="m1ph"><img src="fotos/t-hardhat.jpg" alt="Hard hat: protege tu cabeza de golpes y de objetos que caen." loading="lazy" decoding="async"><figcaption>Hard hat: protege tu cabeza de golpes y objetos que caen.</figcaption></figure><figure class="m1ph"><img src="fotos/t-glasses.jpg" alt="Safety glasses: protegen tus ojos de rebabas y polvo." loading="lazy" decoding="async"><figcaption>Safety glasses: protegen tus ojos de rebabas y polvo.</figcaption></figure></div>
+    <div class="m1board" id="m2pp"><div class="m1bh"><span class="m1led on"></span><b>Simulador · viste al trabajador según la tarea</b></div>
+      <div class="m1pills" id="m2ppk"></div>
+      <svg id="m2ppsv" viewBox="0 0 320 250" role="img" aria-label="Trabajador con su equipo de protección"></svg>
+      <div class="m1chips" id="m2ppl"></div>
+      <div class="m1scard" id="m2ppt"></div>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Prepárate para la obra</h3><div class="m1sb">
     <p>Toca lo que te pones para un día normal en la obra. Luego pulsa revisar.</p>
     <div class="items" id="ppe"></div>
     <div class="row" style="margin-top:10px"><button class="pri" id="ppecheck">Revisar</button></div>
     <div class="fb" id="ppefb"></div><div class="ppecl" id="ppecl"><h4>✅ Checklist rápido de EPP <small>(PPE)</small> antes de entrar a la obra</h4><p class="mut">Toca cada elemento cuando lo tengas puesto.</p><div class="ppeitems"><button type="button" class="ppei" data-ppe="0" aria-pressed="false"><span class="ppeck">☐</span><span><b>Hard hat</b> · casco</span></button><button type="button" class="ppei" data-ppe="1" aria-pressed="false"><span class="ppeck">☐</span><span><b>Safety glasses</b> · lentes de seguridad</span></button><button type="button" class="ppei" data-ppe="2" aria-pressed="false"><span class="ppeck">☐</span><span><b>High-vis vest</b> · chaleco reflectivo</span></button><button type="button" class="ppei" data-ppe="3" aria-pressed="false"><span class="ppeck">☐</span><span><b>EH-rated boots</b> · botas dieléctricas</span></button><button type="button" class="ppei" data-ppe="4" aria-pressed="false"><span class="ppeck">☐</span><span><b>Cut-resistant gloves</b> · guantes anticorte</span></button><button type="button" class="ppei" data-ppe="5" aria-pressed="false"><span class="ppeck">☐</span><span><b>Personal LOTO lock &amp; tag</b> · candado y tarjeta personal</span></button></div><p class="ppest" id="ppeclst" role="status">0 de 6 listos</p></div>
-  </div>
-  <div class="card">
-    <h3>En la obra: señales, equipos y escaleras</h3>
+    <p class="mut" style="margin-top:10px">En la obra, nada de sandalias, audífonos de música, cadenas ni anillos: se pueden atorar en una máquina o conducir electricidad.</p>
+  </div></div>
+
+  <div class="card m1blk"><h3>3 · Caídas y escaleras</h3><p class="mut" style="margin:4px 0 0">Las caídas son la causa número uno de muertes en construcción. Aquí aprendes a usar bien la escalera y el arnés.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>La regla 4 a 1 de la escalera</h3><div class="m1sb">
+    <p>Una <b>extension ladder</b> recargada en la pared va con la regla <b>4 a 1</b>: por cada <b>4 pies</b> de alto, la base se separa <b>1 pie</b> de la pared. Si subes a un techo, la escalera debe salir <b>3 pies</b> por arriba.</p>
+    <div class="m1phs"><figure class="m1ph"><img src="fotos/t-extladder.jpg" alt="Extension ladder: se recarga en la pared con la regla 4 a 1." loading="lazy" decoding="async"><figcaption>Extension ladder: se recarga con la regla 4 a 1.</figcaption></figure><figure class="m1ph"><img src="fotos/t-ladder.jpg" alt="Step ladder: se abre completa y con los seguros puestos." loading="lazy" decoding="async"><figcaption>Step ladder: ábrela completa, con los seguros puestos.</figcaption></figure></div>
+    <div class="m1board" id="m2ld"><div class="m1bh"><span class="m1led" id="m2ldl"></span><b>Simulador · coloca la escalera</b></div>
+      <div class="m1tabs" id="m2ldm"><button type="button" data-m="0" class="on">Contra la pared</button><button type="button" data-m="1">Para subir al techo</button></div>
+      <svg id="m2ldsv" viewBox="0 0 320 230" role="img" aria-label="Escalera recargada en la pared"></svg>
+      <div class="m1sl"><label>Base separada de la pared <b id="m2ldbv">2 ft</b></label><input type="range" id="m2ldb" min="1" max="8" step="0.5" value="2"></div>
+      <div class="m1sl" id="m2ldxw" hidden><label>Lo que sale arriba del techo <b id="m2ldxv">1 ft</b></label><input type="range" id="m2ldx" min="0" max="5" step="0.5" value="1"></div>
+      <div class="m1meter"><div><small>Alto</small><b>16 ft</b></div><div><small>Relación</small><b id="m2ld1">8 : 1</b></div><div><small>Ángulo</small><b id="m2ld2">83°</b></div></div>
+      <p class="m1st" id="m2ldst"></p>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Práctica: sube la escalera paso a paso</h3><div class="m1sb">
+    <p>Practica los 4 pasos para subir seguro. Siempre <b>3 puntos de contacto</b>: dos manos y un pie, o dos pies y una mano.</p>
+    <div class="sx3" id="esccard">
+      <div class="tmsteps" id="escsteps"></div>
+      <div class="svgbox"><svg id="escsvg" viewBox="0 0 360 230" aria-label="La escalera recargada en la pared"></svg></div>
+      <div id="escctl"></div>
+      <div class="fb" id="escfb"></div>
+      <div class="row"><button type="button" id="escnew">Empezar otra vez</button></div>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>El arnés: la regla de los 6 pies</h3><div class="m1sb">
+    <p>En construcción, si trabajas a <b>6 pies (1.8 m) o más</b> de altura sin baranda, necesitas protección contra caídas. En un <b>boom lift</b> siempre se usa <b>harness</b> amarrado al punto de anclaje de la canasta.</p>
+    <div class="m1phs"><figure class="m1ph"><img src="fotos/arnes.jpg" alt="Harness (arnés de cuerpo completo) con su lanyard." loading="lazy" decoding="async"><figcaption>Harness de cuerpo completo con su lanyard.</figcaption></figure></div>
+    <div class="m1board" id="m2fa"><div class="m1bh"><span class="m1led" id="m2fal"></span><b>Simulador · ¿te protege el arnés?</b></div>
+      <div class="m1tabs" id="m2fak"></div>
+      <svg id="m2fasv" viewBox="0 0 320 210" role="img" aria-label="Trabajador en un lift con arnés"></svg>
+      <div class="m1sl"><label>Altura de trabajo <b id="m2fahv">4 ft</b></label><input type="range" id="m2fah" min="2" max="30" step="1" value="4"></div>
+      <p class="m1st" id="m2fast"></p>
+      <p class="m1bkh">El sistema ABC de protección contra caídas · toca cada letra</p>
+      <div class="m1chips" id="m2abc"></div><div class="m1scard" id="m2abct"></div>
+    </div>
+  </div></div>
+
+  <div class="card m1blk"><h3>4 · La electricidad y tu cuerpo</h3><p class="mut" style="margin:4px 0 0">Qué le hace la corriente a una persona, cómo te protege el GFCI, la distancia a las líneas de alta tensión y el bloqueo (LOTO).</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Cuánta corriente es peligrosa?</h3><div class="m1sb">
+    <p>Lo que hace daño es la <b>current</b> que pasa por tu cuerpo, y se mide en <b>milliamps (mA)</b>: milésimas de amp. Un breaker de 20 A <b>no</b> te protege: corta a 20,000 mA. Mueve la barra y activa el <b>GFCI</b>.</p>
+    <div class="m1board" id="m2am"><div class="m1bh"><span class="m1led" id="m2aml"></span><b>Simulador · la corriente en el cuerpo</b></div>
+      <div class="m1tabs" id="m2amg"><button type="button" data-g="0" class="on">Sin GFCI</button><button type="button" data-g="1">Con GFCI</button></div>
+      <svg id="m2amsv" viewBox="0 0 320 220" role="img" aria-label="Persona tocando un equipo con falla"></svg>
+      <div class="m1sl"><label>Corriente que pasa por el cuerpo <b id="m2amv">0 mA</b></label><input type="range" id="m2ama" min="0" max="9" step="1" value="0"></div>
+      <div class="m1meter"><div><small>Current</small><b id="m2am1">0 mA</b></div><div><small>Efecto</small><b id="m2am2">Nada</b></div><div><small>GFCI</small><b id="m2am3">—</b></div></div>
+      <p class="m1st" id="m2amst"></p>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Líneas aéreas: la regla de los 10 pies</h3><div class="m1sb">
+    <p>Las <b>overhead power lines</b> (líneas aéreas) matan a muchos trabajadores. Con escaleras, tubos largos, lifts y grúas, mantente a <b>10 pies (3 m)</b> como mínimo de líneas de hasta 50,000 volts; más voltaje, más distancia. Y nunca uses escalera de aluminio cerca de ellas.</p>
+    <div class="m1board" id="m2ol"><div class="m1bh"><span class="m1led" id="m2oll"></span><b>Simulador · acerca el lift a la línea</b></div>
+      <div class="m1tabs" id="m2olk"><button type="button" data-k="0" class="on">Boom lift</button><button type="button" data-k="1">Tubo EMT de 10 ft</button><button type="button" data-k="2">Escalera de aluminio</button></div>
+      <svg id="m2olsv" viewBox="0 0 320 210" role="img" aria-label="Línea aérea y equipo acercándose"></svg>
+      <div class="m1sl"><label>Distancia a la línea <b id="m2oldv">16 ft</b></label><input type="range" id="m2old" min="1" max="20" step="1" value="16"></div>
+      <p class="m1st" id="m2olst"></p>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Bloqueo y etiquetado (lockout/tagout)</h3><div class="m1sb">
+    <p>Antes de trabajar en un circuito se <b>apaga</b>, se <b>bloquea</b> con tu candado, se <b>etiqueta</b> y se <b>prueba</b>. Practica los pasos en orden.</p>
+    <div class="lotogrid"><div class="svgbox2"><svg id="lotosvg" viewBox="0 0 420 300" role="img" aria-label="Panel eléctrico con breakers, candado y probador"></svg></div><div id="lotoq"></div></div><div class="ldl" id="ldl"><h4>⚡ Regla «Vivo–Muerto–Vivo» <small>(Live–Dead–Live)</small></h4><p class="mut">Después de bloquear y etiquetar, siempre se prueba así:</p><ol class="ldlsteps"><li><b>Vivo (Live):</b> prueba tu <i>voltage tester</i> o multímetro en una fuente viva conocida, para confirmar que el medidor funciona.</li><li><b>Muerto (Dead):</b> mide el circuito bloqueado: debe marcar <b>0 V</b>.</li><li><b>Vivo (Live):</b> vuelve a probar el medidor en la misma fuente viva conocida, para asegurar que no falló mientras medías.</li></ol><p class="ldlnote">Un ayudante nunca trabaja en equipo energizado: esto lo hace personal calificado.</p></div>
+    <div class="warnx">🔒 Nunca quites un candado o una etiqueta que no pusiste tú.</div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Extensiones y herramientas eléctricas</h3><div class="m1sb">
+    <p>Antes de usar una <b>extension cord</b> o una herramienta, revísala. Una extensión dañada es una de las causas más comunes de toques en la obra. Toca cada extensión: ¿se usa o se saca de servicio?</p>
+    <div class="m1board" id="m2ec"><div class="m1bh"><span class="m1led on"></span><b>Simulador · inspección de la extensión</b></div>
+      <div class="m1pills" id="m2eck"></div>
+      <svg id="m2ecsv" viewBox="0 0 320 150" role="img" aria-label="Extensión eléctrica"></svg>
+      <div class="m1tabs" id="m2eca"><button type="button" data-a="1">✅ Se usa</button><button type="button" data-a="0">🏷️ Fuera de servicio</button></div>
+      <div class="m1scard" id="m2ect"></div>
+    </div>
+  </div></div>
+
+  <div class="card m1blk"><h3>5 · Orden y emergencias</h3><p class="mut" style="margin:4px 0 0">Señales de la obra, cómo mover material sin lastimar a nadie y qué hacer si hay fuego.</p></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>Señales, equipos y escaleras de la obra</h3><div class="m1sb">
     <p>Toca cada foto para saber qué es y cómo trabajar seguro cerca de ella.</p>
     <div class="items" id="obra"></div>
-  </div>
-  <div class="card lesson sx3" id="esccard">
-    <h3>Simulación: usa bien la escalera</h3>
-    <p>Las caídas son el peligro número uno en la obra. Practica los 4 pasos para subir seguro.</p>
-    <div class="tmsteps" id="escsteps"></div>
-    <div class="svgbox"><svg id="escsvg" viewBox="0 0 360 230" aria-label="La escalera recargada en la pared"></svg></div>
-    <div id="escctl"></div>
-    <div class="fb" id="escfb"></div>
-    <div class="row"><button type="button" id="escnew">Empezar otra vez</button></div>
-  </div>
-  <div class="card" id="emtmv"><h3>Simulación: mover tubos EMT de 10 pies en el data center</h3>
-    <p>Los tubos EMT miden <b>10 pies (3 m)</b>. En un data center hay <b>muchos compañeros</b> trabajando y <b>racks con equipo encendido</b>. Una punta mal cuidada golpea a alguien o tumba un equipo. Hazlo tú y decide en cada paso.</p>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Mover tubos EMT de 10 pies</h3><div class="m1sb">
+    <div class="m1in" id="emtmv"><p>Los tubos EMT miden <b>10 pies (3 m)</b>. En un data center hay <b>muchos compañeros</b> trabajando y <b>racks con equipo encendido</b>. Una punta mal cuidada golpea a alguien o tumba un equipo. Hazlo tú y decide en cada paso.</p>
     <div class="emrules"><span>👥 Entre dos, uno en cada punta</span><span>📣 Avisa: «¡Pasando!»</span><span>👀 Cuida las dos puntas</span><span>🐢 Despacio, sin girar de golpe</span></div>
     <button type="button" class="pri emgo">▶ Empezar la simulación</button>
     <div class="emcap"></div>
     <div class="svgbox emsv" hidden><svg viewBox="0 0 1000 260"></svg></div>
-    <div class="emq"></div>
-  </div>
-  <div class="card">
-    <h3>Regla de oro: detente y pregunta</h3>
-    <ul class="pts"><li>Si algo no se ve seguro, <b>para</b> y avisa a tu foreman o supervisor.</li><li>Tienes derecho a negarte a un trabajo peligroso.</li><li>Un ayudante <b>nunca</b> trabaja en equipo energizado (con corriente): eso solo lo hace personal calificado, con el equipo apagado y bloqueado (<b>Lockout/Tagout</b>, LOTO).</li></ul><div class="warnx">🔒 Nunca quites un candado o una etiqueta que no pusiste tú.</div>
-  </div>
-  <div class="card"><h3>Bloqueo y etiquetado (lockout/tagout)</h3><p>Antes de trabajar en un circuito se <b>apaga, se bloquea, se etiqueta y se prueba</b>. Practica los pasos en orden.</p>
-    <div class="lotogrid"><div class="svgbox2"><svg id="lotosvg" viewBox="0 0 420 300" role="img" aria-label="Panel eléctrico con breakers, candado y probador"></svg></div><div id="lotoq"></div></div><div class="ldl" id="ldl"><h4>⚡ Regla «Vivo–Muerto–Vivo» <small>(Live–Dead–Live)</small></h4><p class="mut">Después de bloquear y etiquetar, siempre se prueba así:</p><ol class="ldlsteps"><li><b>Vivo (Live):</b> prueba tu <i>voltage tester</i> o multímetro en una fuente viva conocida, para confirmar que el medidor funciona.</li><li><b>Muerto (Dead):</b> mide el circuito bloqueado: debe marcar <b>0 V</b>.</li><li><b>Vivo (Live):</b> vuelve a probar el medidor en la misma fuente viva conocida, para asegurar que no falló mientras medías.</li></ol><p class="ldlnote">Un ayudante nunca trabaja en equipo energizado: esto lo hace personal calificado.</p></div></div>
-  <div class="card" id="neccard">
-    <h3>El NEC: el código eléctrico</h3>
+    <div class="emq"></div></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Fuego: escoge el extintor</h3><div class="m1sb">
+    <p>Cada tipo de fuego se apaga distinto. En un fuego <b>eléctrico</b> nunca se usa agua: conduce la electricidad. Toca el tipo de fuego y escoge el extintor.</p>
+    <div class="m1board" id="m2fx"><div class="m1bh"><span class="m1led" id="m2fxl"></span><b>Simulador · ¿con qué lo apagas?</b></div>
+      <div class="m1pills" id="m2fxk"></div>
+      <svg id="m2fxsv" viewBox="0 0 320 170" role="img" aria-label="Fuego y extintores"></svg>
+      <div class="m1tabs" id="m2fxe"><button type="button" data-e="0">💧 Agua</button><button type="button" data-e="1">🧯 ABC (polvo)</button><button type="button" data-e="2">❄️ CO2</button></div>
+      <p class="m1st" id="m2fxst"></p>
+      <p class="m1bkh">Cómo se usa el extintor: P.A.S.S. · toca cada paso</p>
+      <div class="m1chips" id="m2pass"></div><div class="m1scard" id="m2passt"></div>
+    </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Regla de oro: detente y pregunta</h3><div class="m1sb">
+    <ul class="pts"><li>Si algo no se ve seguro, <b>para</b> y avisa a tu foreman o supervisor.</li><li>Tienes derecho a negarte a un trabajo peligroso.</li><li>Un ayudante <b>nunca</b> trabaja en equipo energizado (con corriente): eso solo lo hace personal calificado, con el equipo apagado y bloqueado (<b>Lockout/Tagout</b>, LOTO).</li></ul>
+    <div class="m1board" id="m2gr"><div class="m1bh"><span class="m1led on"></span><b>Simulador · ¿qué haces tú?</b></div>
+      <div class="m1scard" id="m2grq"></div>
+      <div class="m1tabs" id="m2gra"></div>
+      <p class="m1st" id="m2grst"></p>
+    </div>
+  </div></div>
+
+  <div class="card m1blk"><h3>6 · El NEC y resumen</h3><p class="mut" style="margin:4px 0 0">El libro de reglas eléctricas y un repaso de todo el módulo.</p></div>
+  <div class="m1sec" id="neccard"><h3 class="m1h"><span class="m1n">1</span>El NEC: el código eléctrico</h3><div class="m1sb">
     <p>El <b>NEC</b> (<i>National Electrical Code</i>, también llamado <b>NFPA 70</b>) es el libro de reglas para instalar la electricidad de forma segura en Estados Unidos.</p><ul class="pts"><li>Se actualiza <b>cada 3 años</b> (2020, 2023, 2026…).</li><li>Cada estado adopta una edición.</li><li>En la obra manda el <b>inspector</b> (<i>AHJ</i>, la autoridad local).</li></ul><p>Como ayudante no tienes que memorizarlo, pero sí conocer las reglas que vas a ver todos los días.</p>
     <p><a class="btn pri btnlink" href="#nec">Abrir el libro del NEC ›</a></p>
     <h3 style="margin-top:14px">Lo que aplica a la electricidad</h3>
@@ -2879,12 +2989,16 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
       <div class="item"><b>210.8 · GFCI</b><span>Protección contra descargas en baños, cocinas, exteriores y otros lugares húmedos.</span></div>
       <div class="item"><b>314.16 · Cajas</b><span>Cuántos cables caben en una caja (<i>box fill</i>). Una caja demasiado llena se calienta.</span></div>
     </div>
-  </div>
-
-  <div class="card bolsillo" id="bolsillo2"><h3>🦺 Resumen de bolsillo de Seguridad</h3><p class="mut">Repaso rápido antes del resumen final del módulo.</p>
+  </div></div>
+  <div class="m1sec bolsillo" id="bolsillo2"><h3 class="m1h"><span class="m1n">🦺</span>Resumen de bolsillo de Seguridad</h3><div class="m1sb">
     <h4>Focus Four (los 4 peligros principales)</h4><div class="bolg b4"><span>🪜 <b>Caídas</b><small>Falls</small></span><span>🔨 <b>Golpes</b><small>Struck-by</small></span><span>⚡ <b>Electrocución</b><small>Electrocution</small></span><span>🪤 <b>Atrapado</b><small>Caught-in/between</small></span></div>
-    <h4>Escaleras</h4><ul class="boll"><li><b>Regla 4:1:</b> por cada 4 pies de alto, la base va a 1 pie de la pared.</li><li><b>3 puntos de contacto</b> al subir y bajar (dos manos y un pie, o dos pies y una mano).</li><li>Si subes a un techo, la escalera debe salir <b>3 pies</b> por arriba.</li></ul>
-    <h4>Bloqueo y etiquetado (LOTO) + Vivo–Muerto–Vivo</h4><ul class="boll"><li>Se <b>apaga</b>, se <b>bloquea</b> con tu candado, se <b>etiqueta</b> y se <b>prueba</b>.</li><li><b>Vivo:</b> prueba el medidor en una fuente viva conocida. <b>Muerto:</b> mide el circuito bloqueado (0 V). <b>Vivo:</b> vuelve a probar el medidor en la fuente viva.</li><li>Nunca quites un candado o una etiqueta que no pusiste tú.</li></ul></div>
+    <h4>EPP de todos los días</h4><ul class="boll"><li>Hard hat, safety glasses, high-vis vest, gloves y work boots.</li><li>Ruido fuerte → ear plugs. Polvo de concreto → mascarilla (respirator).</li></ul>
+    <h4>Escaleras y alturas</h4><ul class="boll"><li><b>Regla 4:1:</b> por cada 4 pies de alto, la base va a 1 pie de la pared.</li><li><b>3 puntos de contacto</b> al subir y bajar.</li><li>Si subes a un techo, la escalera debe salir <b>3 pies</b> por arriba.</li><li>A <b>6 pies</b> o más sin baranda: protección contra caídas. En boom lift, siempre harness.</li></ul>
+    <h4>Electricidad</h4><ul class="boll"><li>Con solo <b>50–100 mA</b> el corazón puede pararse. El GFCI corta a unos <b>5 mA</b>.</li><li>Líneas aéreas: mínimo <b>10 pies</b> de distancia.</li><li>Extensión dañada = <b>fuera de servicio</b>.</li></ul>
+    <h4>Bloqueo y etiquetado (LOTO) + Vivo–Muerto–Vivo</h4><ul class="boll"><li>Se <b>apaga</b>, se <b>bloquea</b> con tu candado, se <b>etiqueta</b> y se <b>prueba</b>.</li><li><b>Vivo:</b> prueba el medidor en una fuente viva conocida. <b>Muerto:</b> mide el circuito bloqueado (0 V). <b>Vivo:</b> vuelve a probar el medidor en la fuente viva.</li><li>Nunca quites un candado o una etiqueta que no pusiste tú.</li></ul>
+    <h4>Fuego</h4><ul class="boll"><li>Fuego eléctrico: <b>nunca agua</b>. Usa extintor <b>ABC</b> o <b>CO2</b>.</li><li>P.A.S.S.: Pull, Aim, Squeeze, Sweep.</li></ul>
+  </div></div>
+  <div class="card m1blk qzcard" id="m2finalc"><h3 class="qzh3">7 · Quiz final</h3><div id="m2final"></div></div>
 </div></div></section>
 
 <!-- CINTA -->
@@ -4724,7 +4838,7 @@ function qzWin(el,pass){try{eaeSnd(pass?'win':'err')}catch(_){}try{navigator.vib
   if(f<20){x.fillStyle='rgba(253,224,71,'+(.35-f*.017)+')';x.fillRect(0,0,W,H)}if(alive&&f<260)requestAnimationFrame(run);else c.remove()};run();
  setTimeout(()=>{const k=el.querySelector('.kpi');if(k){k.classList.add('qzwin');k.insertAdjacentHTML('beforebegin','<div class="qzrays"></div><div class="qzstars">⭐ ⭐ ⭐</div><div class="qztro">🏆</div><div class="qzfel">¡FELICITACIONES!</div>');const c=el.closest('.card');if(c)c.classList.add('qzwoncard')}},0)}
 const AYU=["Breaker OFF, lock, tag y comprobar con el tester", "Con el neutral blanco de la box", "El hot", "Al dorado (brass)", "Al plateado (silver)", "La larga", "Baños, cocinas, exteriores y lugares con agua", "TEST", "Prender una light desde dos lugares", "Travelers", "Una ranura tiene forma de T", "Black, white y ground desnudo", "El camino está abierto", "Current (la corriente)", "Me detengo y aviso", "Copper wire", "1200 watts", "La presión del agua", "Se apagan las dos", "En paralelo", "AC (alterna)", "Hot", "Verde o desnudo", "Café, naranja y amarillo", "Las lights de edificios comerciales", "Overload (sobrecarga)", "Ground fault", "Se apaga solo si pasa demasiada corriente", "10 AWG", "Con la pinza (clamp meter) en un solo wire", "El movimiento de electrones por un camino", "Hay voltage: no se toca", "El pen tester", "Probar en algo vivo, probar el circuit apagado y volver a probar en algo vivo", "Dice que el pen tester está encendido", "Para que la corriente no se salga y no te dé toque", "V~ (voltage AC)", "12 amps", "20 A", "Corta la energía si la corriente se escapa a tierra, para proteger a las personas", "Los 2 travelers", "Apagar el breaker, ponerle lock y comprobar que no hay voltage", "En una box para fan", "Para unir wires y cubrir el copper", "Un lock y un tag", "En el panel"];
-document.addEventListener('click',e=>{const b=e.target.closest('.qzop button');if(!b)return;const el=b.closest('#m1final,#insfinal');if(!el)return;setTimeout(()=>{if(!b.classList.contains('ok'))return;const nx=el.querySelector(':scope>button.pri');if(!nx)return;nx.classList.add('qzauto');const q=el.querySelector('.qzq');const t0=q&&q.textContent;setTimeout(()=>{const q2=el.querySelector('.qzq');if(document.body.contains(nx)&&q2&&q2.textContent===t0)nx.click()},1400)},0)});
+document.addEventListener('click',e=>{const b=e.target.closest('.qzop button');if(!b)return;const el=b.closest('#m1final,#insfinal,#m2final');if(!el)return;setTimeout(()=>{if(!b.classList.contains('ok'))return;const nx=el.querySelector(':scope>button.pri');if(!nx)return;nx.classList.add('qzauto');const q=el.querySelector('.qzq');const t0=q&&q.textContent;setTimeout(()=>{const q2=el.querySelector('.qzq');if(document.body.contains(nx)&&q2&&q2.textContent===t0)nx.click()},1400)},0)});
 function qzHelpAdd(el){setTimeout(()=>{if(!el.parentNode.querySelector('.qzexit')){const x=document.createElement('button');x.type='button';x.className='qzexit';x.innerHTML='✕ Salir del quiz';x.onclick=()=>{try{if(window._ayA)_ayA.pause()}catch(_){}location.hash='#'};el.parentNode.insertBefore(x,el)}const o=el.querySelector('.qzop');if(!o||el.querySelector('.qzhelp'))return;if(el._hl==null)el._hl=3;const w=document.createElement('div');w.className='qzhelp';
  const draw=()=>{const n=el._hl,ans=!!el.querySelector('.qzop button.ok,.qzop button.no');w.innerHTML=`<button type="button" ${n<=0||ans?'disabled':''}><img src="assets/lina/lina-poster.jpg" alt=""><span><b>Pide ayuda a Lina</b><small>${n>0?`Te quedan <b>${n}</b> ayuda${n===1?'':'s'} en este quiz`:'Ya usaste tus 3 ayudas'}</small></span><em>${'💡'.repeat(Math.max(n,0))}</em></button>`};draw();o.after(w);
  w.addEventListener('click',()=>{if(el._hl<=0||el.querySelector('.qzop button.ok,.qzop button.no'))return;const c=el.querySelector('.qzop button[data-k="0"]');if(!c)return;el._hl--;c.classList.add('qzhint');const t=c.textContent.trim();try{eaeSnd('ok')}catch(_){}
@@ -4751,6 +4865,223 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
   $('#m1ptk').innerHTML=T.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
   $('#m1ptt').innerHTML=`<p>${x[2]}</p>`};
  $('#m1ptk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw();m1Beep(!!T[k][1])}});draw()})();
+
+/* ===== Módulo 2 · Seguridad y OSHA: simuladores (modelo del módulo 1) ===== */
+function m2Snd(k){try{eaeSnd(k)}catch(_){}try{navigator.vibrate&&navigator.vibrate(k==='err'?[50,40,50]:20)}catch(_){}}
+function m2Pills(el,list,k){el.innerHTML=list.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y}</button>`).join('')}
+/* 1.1 tarjetas OSHA */
+(function(){const sv=$('#m2ossv');if(!sv)return;let k=0;const F='font-family="Arial" font-weight="900"';
+ const C=[['OSHA 10','10','Trabajador','No vence*','#2563eb','Para trabajadores de entrada, como el ayudante. Enseña los peligros principales de la obra y tus derechos. Muchas obras la piden el primer día.'],
+  ['OSHA 30','30','Supervisor','No vence*','#7c3aed','Para foremen, supervisores y líderes. Es más completa: cómo planear el trabajo seguro y cuidar a todo el equipo.']];
+ const draw=()=>{const c=C[k];
+  sv.innerHTML=`<rect width="320" height="170" rx="14" fill="#0b1220"/><g transform="translate(40 18)"><rect width="240" height="134" rx="12" fill="#f8fafc"/><rect width="240" height="34" rx="12" fill="${c[4]}"/><rect y="22" width="240" height="12" fill="${c[4]}"/>
+   <text x="14" y="23" font-size="14" fill="#fff" ${F}>U.S. DEPARTMENT OF LABOR</text><text x="14" y="62" font-size="26" fill="#0f172a" ${F}>${c[0]}</text><text x="14" y="82" font-size="11" fill="#475569" font-family="Arial" font-weight="700">Construction Safety &amp; Health</text>
+   <rect x="14" y="94" width="120" height="8" rx="4" fill="#cbd5e1"/><rect x="14" y="108" width="90" height="8" rx="4" fill="#e2e8f0"/><circle cx="196" cy="88" r="26" fill="${c[4]}" opacity=".15"/><text x="196" y="96" text-anchor="middle" font-size="22" fill="${c[4]}" ${F}>${c[1]}h</text></g>`;
+  $('#m2osk').innerHTML=C.map((x,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${x[0]}</button>`).join('');
+  $('#m2os1').textContent=c[1];$('#m2os2').textContent=c[2];$('#m2os3').textContent=c[3];
+  $('#m2ost').innerHTML=c[5]+'<br><small>* La tarjeta federal no vence, pero algunas empresas y estados piden repetirla cada 5 años.</small>'};
+ $('#m2osk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('tick');draw()}});draw()})();
+/* 1.2 derechos */
+(function(){const sv=$('#m2rtsv');if(!sv)return;let k=0;const F='font-family="Arial" font-weight="900"';
+ const R=[['🛑 Me piden algo peligroso','✅ Sí puedes negarte','Si el peligro es real e inmediato (por ejemplo, una zanja sin protección o trabajar con corriente), puedes negarte. Primero avísale a tu foreman y pide que lo arreglen.','#16a34a','STOP'],
+  ['📚 No entiendo la capacitación','✅ Tienes derecho a entender','La capacitación debe ser en un idioma y con palabras que entiendas. Pide que te expliquen en español.','#16a34a','?'],
+  ['🤕 Me lastimé trabajando','✅ Repórtalo el mismo día','Avisa a tu foreman de inmediato, aunque parezca poco. Tienes derecho a atención médica y a reportar sin castigo.','#16a34a','+'],
+  ['📞 Quiero reportar un peligro','✅ Puedes llamar a OSHA','Puedes quejarte con OSHA (1-800-321-6742) y pedir que no digan tu nombre. Es ilegal que te despidan por reportar.','#16a34a','☎'],
+  ['💸 ¿Pago yo el EPP?','⚠️ Casi siempre lo paga la empresa','OSHA dice que el empleador paga la mayoría del EPP (casco, lentes, arnés). Las botas y la ropa normal de trabajo a veces las pagas tú.','#f59e0b','$']];
+ const draw=()=>{const r=R[k];m2Pills($('#m2rtk'),R.map(x=>x[0]),k);
+  sv.innerHTML=`<rect width="320" height="150" rx="14" fill="#0b1220"/><circle cx="72" cy="75" r="46" fill="${r[3]}" opacity=".18"/><circle cx="72" cy="75" r="34" fill="${r[3]}"/><text x="72" y="86" text-anchor="middle" font-size="${r[4].length>2?14:30}" fill="#fff" ${F}>${r[4]}</text>
+   <text x="134" y="58" font-size="15" fill="#f8fafc" ${F}>${r[1].replace(/^[^ ]+ /,'')}</text><text x="134" y="82" font-size="11" fill="#94a3b8" font-family="Arial" font-weight="700">OSHA protege a todos</text><text x="134" y="98" font-size="11" fill="#94a3b8" font-family="Arial" font-weight="700">los trabajadores.</text>`;
+  $('#m2rtt').innerHTML=`<b>${r[1]}</b><p>${r[2]}</p>`};
+ $('#m2rtk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('tick');draw()}});draw()})();
+/* 2.1 EPP por tarea */
+(function(){const sv=$('#m2ppsv');if(!sv)return;let k=0;
+ const IT={hat:['⛑️','Hard hat'],gl:['🥽','Safety glasses'],ve:['🦺','High-vis vest'],gv:['🧤','Gloves'],bo:['🥾','Work boots'],ear:['🎧','Ear plugs'],mk:['😷','Respirator'],fs:['🛡️','Face shield'],hn:['🪢','Harness']};
+ const T=[['Día normal',['hat','gl','ve','gv','bo'],'Lo mínimo para caminar por la obra: casco, lentes, chaleco, guantes y botas.'],
+  ['Cortar strut con bandsaw',['hat','gl','ve','gv','bo','ear','fs'],'La sierra lanza rebabas y hace mucho ruido: agrega face shield (careta) sobre los lentes y ear plugs.'],
+  ['Taladrar concreto',['hat','gl','ve','gv','bo','ear','mk'],'El polvo de concreto tiene sílice, que daña los pulmones para siempre: usa respirator y ear plugs.'],
+  ['Trabajar en un boom lift',['hat','gl','ve','gv','bo','hn'],'En un boom lift siempre harness amarrado al punto de anclaje de la canasta, aunque vayas poquito arriba.'],
+  ['Halar cable (cable pull)',['hat','gl','ve','gv','bo'],'Guantes bien puestos: el cable y la cuerda queman las manos. Nunca te pares en la línea de la cuerda.']];
+ const draw=()=>{const t=T[k],on=c=>t[1].includes(c);m2Pills($('#m2ppk'),T.map(x=>x[0]),k);
+  const O=(c,s)=>on(c)?s:'',hl='#facc15';
+  let g=`<rect width="320" height="250" rx="14" fill="#0b1220"/><ellipse cx="160" cy="236" rx="70" ry="8" fill="#000" opacity=".35"/>`;
+  g+=`<rect x="128" y="96" width="64" height="86" rx="16" fill="${on('ve')?'#f97316':'#475569'}"/>`+O('ve','<path d="M134 120h52M134 140h52" stroke="#e5e7eb" stroke-width="6" opacity=".9"/>');
+  g+=`<rect x="134" y="176" width="22" height="50" rx="7" fill="#1e3a8a"/><rect x="164" y="176" width="22" height="50" rx="7" fill="#1e3a8a"/>`;
+  g+=`<rect x="128" y="218" width="30" height="16" rx="5" fill="${on('bo')?'#92400e':'#334155'}"/><rect x="162" y="218" width="30" height="16" rx="5" fill="${on('bo')?'#92400e':'#334155'}"/>`;
+  g+=`<rect x="104" y="100" width="20" height="62" rx="9" fill="#c68642"/><rect x="196" y="100" width="20" height="62" rx="9" fill="#c68642"/>`;
+  g+=`<circle cx="114" cy="166" r="11" fill="${on('gv')?'#eab308':'#c68642'}"/><circle cx="206" cy="166" r="11" fill="${on('gv')?'#eab308':'#c68642'}"/>`;
+  g+=`<rect x="152" y="80" width="16" height="16" fill="#c68642"/><circle cx="160" cy="62" r="24" fill="#c68642"/>`;
+  g+=on('hat')?`<path d="M132 58a28 26 0 0 1 56 0z" fill="#facc15"/><rect x="126" y="54" width="68" height="8" rx="4" fill="#eab308"/>`:`<path d="M138 52c4-14 40-14 44 0" fill="#3f2a1a"/>`;
+  g+=on('gl')?`<rect x="142" y="60" width="36" height="11" rx="5" fill="#93c5fd" opacity=".85" stroke="#1e3a8a" stroke-width="2"/>`:`<circle cx="152" cy="64" r="2.5" fill="#1f2937"/><circle cx="168" cy="64" r="2.5" fill="#1f2937"/>`;
+  g+=O('fs','<path d="M134 58h52v28c0 6-8 12-26 12s-26-6-26-12z" fill="#bae6fd" opacity=".45" stroke="#7dd3fc" stroke-width="2"/>');
+  g+=O('mk','<path d="M146 72h28v8c0 6-6 10-14 10s-14-4-14-10z" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>');
+  g+=O('ear','<circle cx="136" cy="66" r="5" fill="#f97316"/><circle cx="184" cy="66" r="5" fill="#f97316"/>');
+  g+=O('hn','<path d="M134 100l52 70M186 100l-52 70" stroke="#16a34a" stroke-width="6"/><path d="M160 100v-6" stroke="#16a34a" stroke-width="6"/><path d="M160 94C200 70 230 40 250 26" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="6 4"/><rect x="246" y="16" width="16" height="16" rx="3" fill="#94a3b8"/><text x="266" y="44" font-size="10" fill="#4ade80" font-family="Arial" font-weight="900">ANCLAJE</text>');
+  g+=`<text x="14" y="26" font-size="13" fill="${hl}" font-family="Arial" font-weight="900">${t[0].toUpperCase()}</text><text x="14" y="44" font-size="11" fill="#94a3b8" font-family="Arial" font-weight="700">${t[1].length} piezas de EPP</text>`;
+  sv.innerHTML=g;
+  $('#m2ppl').innerHTML=Object.keys(IT).map(c=>`<span class="m2pi${on(c)?' on':''}">${IT[c][0]} ${IT[c][1]}</span>`).join('');
+  $('#m2ppt').innerHTML=`<p>${t[2]}</p>`};
+ $('#m2ppk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('twist');draw()}});draw()})();
+/* 3.1 escalera 4:1 */
+(function(){const sv=$('#m2ldsv');if(!sv)return;let m=0,okOnce=false;const F='font-family="Arial" font-weight="900"';
+ const draw=()=>{const b=+$('#m2ldb').value,x=+$('#m2ldx').value,H=16,ang=Math.atan2(H,b)*180/Math.PI,ok=Math.abs(b-4)<=0.5,ext=m===1?x>=3:true,good=ok&&ext;
+  $('#m2ldbv').textContent=b+' ft';$('#m2ldxv').textContent=x+' ft';$('#m2ld1').textContent=(H/b).toFixed(1).replace('.0','')+' : 1';$('#m2ld2').textContent=Math.round(ang)+'°';
+  $('#m2ldxw').hidden=m!==1;
+  const S=11,gx=60,gy=206,wx=gx+8*S+14,top=gy-H*S,bx=wx-b*S,ex=m===1?x:0,len=Math.hypot(b,H+ex),ux=(wx-bx)/Math.hypot(wx-bx,H*S),uy=(H*S)/Math.hypot(wx-bx,H*S);
+  const tx=bx+(len*S)*ux,ty=gy-(len*S)*uy;
+  let g=`<rect width="320" height="230" rx="14" fill="#0b1220"/><rect x="0" y="${gy}" width="320" height="24" fill="#3f3f46"/><rect x="${wx}" y="${m===1?top:20}" width="70" height="${gy-(m===1?top:20)}" fill="#475569"/>`;
+  for(let yy=(m===1?top:20)+8;yy<gy;yy+=14)g+=`<path d="M${wx} ${yy}h70" stroke="#3f4a5c" stroke-width="1"/>`;
+  if(m===1)g+=`<rect x="${wx-4}" y="${top-6}" width="78" height="8" fill="#94a3b8"/><text x="${wx+35}" y="${top-12}" text-anchor="middle" font-size="9" fill="#cbd5e1" ${F}>TECHO</text>`;
+  const n=Math.floor(len*1.2);let rungs='';for(let i=1;i<n;i++){const t=i/n,px=bx+(tx-bx)*t,py=gy-(gy-ty)*t;rungs+=`<path d="M${px-7} ${py}h14" stroke="#e5e7eb" stroke-width="2.5"/>`}
+  const col=good?'#4ade80':'#f87171';
+  g+=`<path d="M${bx-7} ${gy}L${tx-7} ${ty}M${bx+7} ${gy}L${tx+7} ${ty}" stroke="#d1d5db" stroke-width="4" stroke-linecap="round"/>${rungs}`;
+  g+=`<path d="M${bx} ${gy+10}H${wx}" stroke="${col}" stroke-width="2"/><text x="${(bx+wx)/2}" y="${gy+20}" text-anchor="middle" font-size="9" fill="${col}" ${F}>${b} ft</text>`;
+  g+=`<path d="M${wx+76} ${gy}V${top}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${wx+80}" y="${(gy+top)/2}" font-size="9" fill="#cbd5e1" ${F}>16 ft</text>`;
+  if(m===1){g+=`<text x="${tx-10}" y="${ty-6}" text-anchor="end" font-size="9" fill="${x>=3?'#4ade80':'#f87171'}" ${F}>+${x} ft</text>`}
+  if(!ok&&b>4.5)g+=`<path d="M${bx-20} ${gy-4}l-14 0m4-5l-4 5 4 5" stroke="#f87171" stroke-width="2.5" fill="none"/><text x="${bx-24}" y="${gy-12}" text-anchor="middle" font-size="9" fill="#f87171" ${F}>SE RESBALA</text>`;
+  if(!ok&&b<3.5)g+=`<path d="M${tx-14} ${ty+10}a20 20 0 0 1-16 -14" stroke="#f87171" stroke-width="2.5" fill="none"/><text x="${tx-40}" y="${ty+30}" text-anchor="middle" font-size="9" fill="#f87171" ${F}>SE VA PARA ATRÁS</text>`;
+  g+=`<text x="14" y="26" font-size="13" fill="${col}" ${F}>${good?'✔ ESCALERA SEGURA':'✖ NO SUBAS TODAVÍA'}</text>`;
+  sv.innerHTML=g;$('#m2ldl').classList.toggle('on',good);
+  $('#m2ldst').innerHTML=good?'¡Perfecto! 16 pies de alto ÷ 4 = <b>4 pies</b> de base. La escalera queda a unos 75°.'+(m===1?' Y sale 3 pies o más del techo para que te agarres al bajar.':''):(b>4.5?'La base está muy lejos: la escalera queda muy acostada y <b>se resbala</b>. Acércala.':b<3.5?'La base está muy cerca: la escalera queda muy parada y <b>se puede ir para atrás</b>. Aléjala.':'La base está bien, pero la escalera debe salir <b>3 pies</b> por arriba del techo.');
+  if(good&&!okOnce){okOnce=true;m2Snd('ok')}else if(!good)okOnce=false};
+ $('#m2ldb').addEventListener('input',draw);$('#m2ldx').addEventListener('input',draw);
+ $('#m2ldm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m=+b.dataset.m;$('#m2ldm').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));m2Snd('tick');draw()});draw()})();
+/* 3.3 arnés + ABC */
+(function(){const sv=$('#m2fasv');if(!sv)return;let k=0;const F='font-family="Arial" font-weight="900"';
+ const K=['Sin arnés','Arnés amarrado','Arnés sin amarrar'];
+ const draw=()=>{const h=+$('#m2fah').value,need=h>=6,har=k===1,safe=!need||har;$('#m2fahv').textContent=h+' ft';
+  $('#m2fak').innerHTML=K.map((x,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${x}</button>`).join('');
+  const gy=196,py=gy-14-h*5.2,col=safe?'#4ade80':'#f87171';
+  let g=`<rect width="320" height="210" rx="14" fill="#0b1220"/><rect y="${gy}" width="320" height="14" fill="#3f3f46"/>`;
+  g+=`<rect x="70" y="${gy-14}" width="90" height="14" rx="3" fill="#f59e0b"/><circle cx="86" cy="${gy}" r="6" fill="#111"/><circle cx="144" cy="${gy}" r="6" fill="#111"/>`;
+  g+=`<path d="M115 ${gy-14}V${py+26}" stroke="#f59e0b" stroke-width="8"/><rect x="90" y="${py+20}" width="56" height="22" rx="3" fill="none" stroke="#fbbf24" stroke-width="3"/><path d="M90 ${py+30}h56" stroke="#fbbf24" stroke-width="2"/>`;
+  g+=`<circle cx="118" cy="${py-4}" r="8" fill="#c68642"/><path d="M110 ${py-8}a8 7 0 0 1 16 0z" fill="#facc15"/><rect x="110" y="${py+4}" width="16" height="20" rx="5" fill="#f97316"/>`;
+  if(k>0)g+=`<path d="M112 ${py+6}l12 16M124 ${py+6}l-12 16" stroke="#16a34a" stroke-width="3"/>`;
+  if(k===1)g+=`<path d="M118 ${py+6}C134 ${py},142 ${py+12},140 ${py+24}" fill="none" stroke="#16a34a" stroke-width="3"/><circle cx="140" cy="${py+26}" r="3.5" fill="#94a3b8"/>`;
+  if(k===2)g+=`<path d="M118 ${py+6}C126 ${py+20},110 ${py+34},122 ${py+42}" fill="none" stroke="#16a34a" stroke-width="3" stroke-dasharray="4 3"/>`;
+  g+=`<path d="M200 ${gy}V${gy-6*5.2-14}" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4 3"/><text x="206" y="${gy-6*5.2-12}" font-size="9" fill="#facc15" ${F}>6 ft</text>`;
+  g+=`<text x="14" y="26" font-size="13" fill="${col}" ${F}>${safe?'✔ PROTEGIDO':'✖ PELIGRO DE CAÍDA'}</text>`;
+  sv.innerHTML=g;$('#m2fal').classList.toggle('on',safe);
+  $('#m2fast').innerHTML=!need?'A menos de 6 pies, el arnés no es obligatorio en construcción, pero en un <b>boom lift</b> se usa siempre.':k===1?'¡Bien! Arnés puesto y el <b>lanyard</b> amarrado al punto de anclaje. Si te caes, te detiene.':k===2?'Tener el arnés puesto <b>sin amarrar</b> es como no tenerlo: no te detiene.':'A '+h+' pies sin arnés ni baranda, una caída puede matarte. Ponte el arnés y amárralo.'};
+ $('#m2fah').addEventListener('input',draw);$('#m2fak').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd(k===1?'ok':'tick');draw()}});draw();
+ m1Chips('m2abc','m2abct',[['⚓','A · Anchorage (anclaje)','El punto fuerte donde amarras: el anclaje de la canasta del lift o una viga aprobada. Nunca a un tubo, a un conduit o a un cable tray.'],['🦺','B · Body harness (arnés)','El arnés de cuerpo completo, bien ajustado: el anillo D en la espalda, entre los hombros.'],['🪢','C · Connector (lanyard)','La cuerda con amortiguador que une el arnés con el anclaje. Revísala antes de usarla: sin cortes ni costuras rotas.']])})();
+/* 4.1 corriente en el cuerpo + GFCI */
+(function(){const sv=$('#m2amsv');if(!sv)return;let gf=0;const F='font-family="Arial" font-weight="900"';
+ const L=[[0,'Nada','No pasa corriente.','#4ade80'],[1,'Cosquilleo','Apenas se siente un cosquilleo.','#4ade80'],[3,'Toque','Duele, pero puedes soltarte.','#facc15'],[5,'Toque fuerte','Aquí ya corta un GFCI: unos 5 mA.','#facc15'],[10,'No te sueltas','Los músculos se cierran: <b>ya no puedes soltar</b> el cable.','#fb923c'],[20,'Muy grave','Cuesta respirar: los músculos del pecho se paralizan.','#f87171'],[50,'¡Mortal!','El corazón puede perder el ritmo (fibrilación). <b>Puede matarte.</b>','#ef4444'],[75,'¡Mortal!','Fibrilación del corazón: muerte en segundos si no te ayudan.','#ef4444'],[100,'¡Mortal!','Fibrilación casi segura.','#ef4444'],[1000,'Quemaduras','Quemaduras graves por dentro y paro del corazón.','#ef4444']];
+ const draw=()=>{const i=+$('#m2ama').value,l=L[i],trip=gf&&l[0]>=5,mA=trip?0:l[0],col=trip?'#4ade80':l[3];
+  $('#m2amv').textContent=l[0]+' mA';$('#m2am1').textContent=(trip?'0 mA':l[0]+' mA');$('#m2am2').textContent=trip?'A salvo':l[1];$('#m2am3').textContent=gf?(trip?'CORTÓ ⚡':'Vigilando'):'—';
+  $('#m2amg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.g===gf));
+  const on=mA>0,ht=mA>=50;
+  let g=`<rect width="320" height="220" rx="14" fill="#0b1220"/><rect y="200" width="320" height="20" fill="#3f3f46"/>`;
+  g+=`<rect x="200" y="96" width="74" height="104" rx="6" fill="#64748b" stroke="#94a3b8" stroke-width="2"/><text x="237" y="120" text-anchor="middle" font-size="9" fill="#f8fafc" ${F}>EQUIPO</text><text x="237" y="132" text-anchor="middle" font-size="9" fill="#fca5a5" ${F}>CON FALLA</text>`;
+  g+=`<path d="M274 150H300V20H150" fill="none" stroke="#111827" stroke-width="5"/><rect x="128" y="10" width="40" height="22" rx="4" fill="${gf?(trip?'#16a34a':'#1e293b'):'#1e293b'}" stroke="#94a3b8" stroke-width="2"/><text x="148" y="25" text-anchor="middle" font-size="8" fill="#fff" ${F}>${gf?'GFCI':'OUTLET'}</text>`;
+  if(trip)g+=`<text x="148" y="48" text-anchor="middle" font-size="10" fill="#4ade80" ${F}>¡CORTÓ EN 1/40 s!</text>`;
+  g+=`<circle cx="120" cy="70" r="15" fill="#c68642"/><path d="M106 66a14 12 0 0 1 28 0z" fill="#facc15"/><rect x="106" y="86" width="28" height="56" rx="10" fill="#f97316"/><rect x="108" y="140" width="11" height="56" rx="5" fill="#1e3a8a"/><rect x="121" y="140" width="11" height="56" rx="5" fill="#1e3a8a"/>`;
+  g+=`<path d="M132 96L170 118L200 126" fill="none" stroke="#c68642" stroke-width="9" stroke-linecap="round"/><path d="M108 96L92 128" stroke="#c68642" stroke-width="9" stroke-linecap="round"/>`;
+  if(on){const d=(1.6-Math.min(i,8)*0.15).toFixed(2);g+=`<path class="m1flow" style="animation-duration:${d}s" d="M200 126L170 118L132 100L124 140L126 196V200" fill="none" stroke="${l[3]}" stroke-width="3" stroke-dasharray="3 10"/><circle cx="120" cy="104" r="${ht?9:6}" fill="${ht?'#ef4444':'#fb7185'}"><animate attributeName="r" values="${ht?'7;11;6;10;7':'6;8;6'}" dur="${ht?'.35s':'.9s'}" repeatCount="indefinite"/></circle>`;
+   if(i>=2)g+=`<path d="M186 108l6-8M194 116l9-4M180 100l2-10" stroke="#fde047" stroke-width="2.5"/>`}
+  else g+=`<circle cx="120" cy="104" r="6" fill="#fb7185"><animate attributeName="r" values="6;7.5;6" dur="1s" repeatCount="indefinite"/></circle>`;
+  g+=`<text x="14" y="190" font-size="13" fill="${col}" ${F}>${trip?'✔ EL GFCI TE SALVÓ':on?(l[0]>=50?'☠ '+l[1].toUpperCase():'⚡ '+l[1].toUpperCase()):'SIN CORRIENTE'}</text>`;
+  sv.innerHTML=g;$('#m2aml').classList.toggle('on',trip||!on);
+  $('#m2amst').innerHTML=trip?'El GFCI detectó que la corriente se escapaba por tu cuerpo y cortó la energía en menos de 1/40 de segundo. Por eso se usan en exteriores, baños y en <b>toda extensión de la obra</b>.':l[2]+(gf?'':' <i>Activa el GFCI y vuelve a probar.</i>');
+  if(on&&l[0]>=10)m2Snd('err');else if(trip)m2Snd('ok')};
+ $('#m2ama').addEventListener('input',draw);$('#m2amg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gf=+b.dataset.g;draw()}});draw()})();
+/* 4.2 líneas aéreas */
+(function(){const sv=$('#m2olsv');if(!sv)return;let k=0;const F='font-family="Arial" font-weight="900"';
+ const draw=()=>{const d=+$('#m2old').value,ok=d>=10&&k!==2,col=ok?'#4ade80':'#f87171';$('#m2oldv').textContent=d+' ft';
+  $('#m2olk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+  const ly=40,tipY=ly+12+d*7;let g=`<rect width="320" height="210" rx="14" fill="#0b1220"/><rect y="192" width="320" height="18" fill="#3f3f46"/><rect x="280" y="30" width="8" height="162" fill="#78350f"/><rect x="250" y="30" width="60" height="6" fill="#78350f"/>`;
+  g+=`<path d="M0 ${ly}Q160 ${ly+10} 320 ${ly}" fill="none" stroke="#111827" stroke-width="3"/><path d="M0 ${ly}Q160 ${ly+10} 320 ${ly}" fill="none" stroke="#facc15" stroke-width="1" stroke-dasharray="2 6" class="m1flow"/>`;
+  g+=`<path d="M0 ${ly+10+70}H320" stroke="#f87171" stroke-width="1" stroke-dasharray="5 4" opacity=".7"/><text x="8" y="${ly+76}" font-size="9" fill="#f87171" ${F}>ZONA PROHIBIDA · 10 ft</text>`;
+  if(k===0){g+=`<rect x="80" y="174" width="80" height="18" rx="3" fill="#f59e0b"/><circle cx="94" cy="192" r="6" fill="#111"/><circle cx="146" cy="192" r="6" fill="#111"/><path d="M120 174L150 ${tipY+18}" stroke="#f59e0b" stroke-width="8"/><rect x="136" y="${tipY}" width="34" height="18" rx="2" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="153" cy="${tipY-6}" r="6" fill="#c68642"/>`}
+  else if(k===1){g+=`<circle cx="120" cy="150" r="9" fill="#c68642"/><rect x="112" y="160" width="16" height="32" rx="5" fill="#f97316"/><path d="M122 166L150 ${tipY}" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>`}
+  else {g+=`<path d="M110 192L150 ${tipY}M126 192L166 ${tipY}" stroke="#cbd5e1" stroke-width="4"/>`;for(let t=.12;t<1;t+=.12)g+=`<path d="M${110+40*t} ${192-(192-tipY)*t}h16" stroke="#cbd5e1" stroke-width="2.5"/>`}
+  if(d<=2)g+=`<path d="M150 ${tipY-2}l-6 -10l8 2l-4 -10" stroke="#fde047" stroke-width="3" fill="none"/>`;
+  g+=`<path d="M200 ${ly+6}V${tipY}" stroke="${col}" stroke-width="1.5"/><text x="206" y="${(ly+tipY)/2}" font-size="10" fill="${col}" ${F}>${d} ft</text>`;
+  g+=`<text x="14" y="24" font-size="13" fill="${col}" ${F}>${k===2?'✖ NUNCA ALUMINIO CERCA DE LÍNEAS':ok?'✔ DISTANCIA SEGURA':d<=2?'☠ ¡ARCO ELÉCTRICO!':'✖ DEMASIADO CERCA'}</text>`;
+  sv.innerHTML=g;$('#m2oll').classList.toggle('on',ok);
+  $('#m2olst').innerHTML=k===2?'El aluminio conduce la electricidad. Cerca de líneas aéreas usa escalera de <b>fiberglass</b> y respeta los 10 pies.':ok?'Bien: '+d+' pies. La regla es mínimo <b>10 pies</b> para líneas de hasta 50,000 volts. Pon a alguien a vigilar (spotter) cuando muevas el equipo.':d<=2?'¡La electricidad puede <b>saltar por el aire</b> sin tocar la línea! A esta distancia hay arco eléctrico. Aléjate.':'Estás a '+d+' pies. Mínimo <b>10 pies</b>: nunca toques ni te acerques a una línea, aunque parezca apagada.';
+  if(!ok&&d<=3)m2Snd('err')};
+ $('#m2old').addEventListener('input',draw);$('#m2olk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('tick');draw()}});draw()})();
+/* 4.4 inspección de extensiones */
+(function(){const sv=$('#m2ecsv');if(!sv)return;let k=0;const F='font-family="Arial" font-weight="900"';
+ const C=[['Extensión 1',1,'Está completa: forro sin cortes, la pata de tierra (ground) en su lugar y conectada a un GFCI.',''],['Extensión 2',0,'Le falta la <b>pata redonda de tierra</b> (ground pin). Sin ella, una falla puede pasar por tu cuerpo.','pin'],['Extensión 3',0,'El forro está cortado y se ve el cobre. Nunca se arregla con tape: se saca de servicio.','cut'],['Extensión 4',0,'Está aplastada y amarrada con un nudo. El cable se daña por dentro y se calienta.','knot'],['Extensión 5',1,'Bien. Es de uso pesado (marca <b>SJOW</b>, para exteriores) y está colgada, no por el piso mojado.','']];
+ let ans=null;const draw=()=>{const c=C[k];m2Pills($('#m2eck'),C.map(x=>x[0]),k);
+  let g=`<rect width="320" height="150" rx="14" fill="#0b1220"/>`;
+  g+=c[3]==='knot'?`<path d="M30 80C80 80 90 40 120 60S110 110 150 90S230 80 250 80" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round"/><path d="M118 58c10 8 4 24-8 22" fill="none" stroke="#c2410c" stroke-width="10"/>`:`<path d="M30 80H250" stroke="#f97316" stroke-width="10" stroke-linecap="round"/>`;
+  if(c[3]==='cut')g+=`<rect x="128" y="72" width="26" height="16" fill="#0b1220"/><path d="M128 76h26M128 80h26M128 84h26" stroke="#d97706" stroke-width="2.5"/>`;
+  g+=`<rect x="250" y="62" width="40" height="36" rx="6" fill="#ea580c"/><rect x="290" y="68" width="16" height="5" fill="#d1d5db"/><rect x="290" y="86" width="16" height="5" fill="#d1d5db"/>`;
+  if(c[3]!=='pin')g+=`<rect x="290" y="76" width="12" height="7" rx="3" fill="#d1d5db"/>`;else g+=`<circle cx="292" cy="80" r="3" fill="#0b1220" stroke="#f87171" stroke-width="1.5"/><text x="300" y="112" text-anchor="middle" font-size="9" fill="#f87171" ${F}>¿GROUND?</text>`;
+  g+=`<text x="14" y="26" font-size="12" fill="#cbd5e1" ${F}>Revísala bien: ¿se usa?</text>`;
+  if(ans!=null){const ok=ans===c[1];g+=`<text x="14" y="134" font-size="13" fill="${ok?'#4ade80':'#f87171'}" ${F}>${ok?'✔ CORRECTO':'✖ REVISA OTRA VEZ'}</text>`}
+  sv.innerHTML=g;$('#m2ect').innerHTML=ans==null?'<p>Mira el forro, las patas del enchufe y cómo está el cable. Luego escoge.</p>':`<p>${c[2]}</p>`};
+ $('#m2eck').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;ans=null;draw()}});
+ $('#m2eca').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans=+b.dataset.a;m2Snd(ans===C[k][1]?'ok':'err');draw()});draw()})();
+/* 5.3 extintores + PASS */
+(function(){const sv=$('#m2fxsv');if(!sv)return;let k=0,e=null;const F='font-family="Arial" font-weight="900"';
+ const T=[['A · Madera, papel, cartón','#f59e0b',[1,1,0],'Clase A: materiales comunes. Sirven el agua y el ABC.'],['B · Gasolina, pintura','#ef4444',[0,1,1],'Clase B: líquidos que arden. El agua <b>riega el fuego</b>. Usa ABC o CO2.'],['C · Eléctrico (energizado)','#3b82f6',[0,1,1],'Clase C: equipo con corriente. <b>Nunca agua</b>: conduce y te electrocuta. Usa ABC o CO2, y si puedes, corta la energía.']];
+ const draw=()=>{const t=T[k];m2Pills($('#m2fxk'),T.map(x=>x[0]),k);const ok=e!=null&&t[2][e]===1,out=ok;
+  $('#m2fxe').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.e===e));
+  let g=`<rect width="320" height="170" rx="14" fill="#0b1220"/><rect y="150" width="320" height="20" fill="#3f3f46"/>`;
+  g+=k===0?`<rect x="40" y="128" width="70" height="22" fill="#a16207"/><rect x="52" y="112" width="48" height="16" fill="#ca8a04"/>`:k===1?`<rect x="54" y="108" width="40" height="42" rx="4" fill="#dc2626"/><rect x="62" y="100" width="12" height="10" fill="#991b1b"/>`:`<rect x="40" y="96" width="70" height="54" rx="4" fill="#475569" stroke="#94a3b8" stroke-width="2"/><path d="M60 110l8 14h-8l6 14" stroke="#facc15" stroke-width="3" fill="none"/>`;
+  if(!out){g+=`<path d="M75 ${k===2?96:104}c-26-20 -6-44 0-62c8 18 30 30 8 62z" fill="${t[1]}" opacity=".9"><animate attributeName="opacity" values=".9;.6;.9" dur=".5s" repeatCount="indefinite"/></path><path d="M75 ${k===2?94:102}c-12-12 -2-26 0-34c6 10 14 18 4 34z" fill="#fde047"/>`}
+  else g+=`<path d="M60 70c10-10 20-10 30 0" stroke="#94a3b8" stroke-width="3" fill="none" opacity=".7"/>`;
+  g+=`<rect x="222" y="70" width="34" height="80" rx="10" fill="#dc2626"/><rect x="230" y="56" width="18" height="16" fill="#111827"/><path d="M248 60h18v8" stroke="#111827" stroke-width="5" fill="none"/>`;
+  if(e!=null){const c=e===0?'#60a5fa':e===1?'#f8fafc':'#e0f2fe';g+=`<path d="M266 66Q190 40 110 ${k===2?110:118}" stroke="${c}" stroke-width="7" fill="none" opacity=".75" stroke-dasharray="${e===0?'4 6':'2 3'}" class="m1flow"/>`}
+  if(e===0&&k===2)g+=`<path d="M100 120l10-14 6 10 10-16" stroke="#fde047" stroke-width="3" fill="none"/>`;
+  g+=`<text x="14" y="24" font-size="13" fill="${e==null?'#cbd5e1':ok?'#4ade80':'#f87171'}" ${F}>${e==null?'ESCOGE EL EXTINTOR':ok?'✔ FUEGO APAGADO':e===0&&k===2?'☠ ¡EL AGUA CONDUCE!':'✖ ESE NO SIRVE'}</text>`;
+  sv.innerHTML=g;$('#m2fxl').classList.toggle('on',ok);$('#m2fxst').innerHTML=t[3]};
+ $('#m2fxk').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){k=+b.dataset.k;e=null;m2Snd('tick');draw()}});
+ $('#m2fxe').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;e=+b.dataset.e;m2Snd(T[k][2][e]?'ok':'err');draw()});draw();
+ m1Chips('m2pass','m2passt',[['📌','P · Pull (jala)','Jala el pasador (pin) que trae el extintor. Rompe el sello.'],['🎯','A · Aim (apunta)','Apunta la manguera a la <b>base</b> del fuego, no a las llamas.'],['✊','S · Squeeze (aprieta)','Aprieta la palanca despacio y parejo.'],['↔️','S · Sweep (barre)','Barre de lado a lado en la base hasta que se apague. Si el fuego crece, sal y llama al 911.']])})();
+/* 5.4 regla de oro: situaciones */
+(function(){const q=$('#m2grq');if(!q)return;let i=0,ok=0;
+ const Q=[['Tu foreman te pide cambiar un receptacle «rapidito» sin apagar el breaker.',['Lo hago con cuidado','Le digo que primero se apaga y se bloquea','Uso guantes y lo hago'],1,'Nunca se trabaja con corriente. Se apaga, se bloquea, se etiqueta y se prueba.'],
+  ['Ves un candado de otro electricista en un breaker que necesitas.',['Lo quito, ya terminó','Busco a su dueño o le aviso al foreman','Corto el candado'],1,'Solo el dueño quita su candado. Si no aparece, decide el supervisor con el procedimiento de la empresa.'],
+  ['Hay un hoyo en el piso sin tapa ni cinta.',['Le pongo algo encima y aviso','Sigo trabajando','Me salto el hoyo'],0,'Cubre o marca el peligro si puedes hacerlo seguro, y avisa de inmediato.'],
+  ['Te mandan a una zanja de 6 pies sin paredes protegidas.',['Entro rápido','Me niego y aviso','Entro con casco'],1,'Una zanja de 5 pies o más necesita protección (shoring, trench box). Tienes derecho a negarte.']];
+ const draw=()=>{if(i>=Q.length){q.innerHTML=`<b>${ok} de ${Q.length} correctas</b><p>${ok===Q.length?'¡Excelente! Tienes ojo de seguridad. 🦺':'Repasa: ante la duda, <b>para y pregunta</b>.'}</p>`;$('#m2gra').innerHTML='<button type="button" data-r="1">Empezar otra vez</button>';$('#m2grst').textContent='';return}
+  const x=Q[i];q.innerHTML=`<small>Situación ${i+1} de ${Q.length}</small><p><b>${x[0]}</b></p>`;$('#m2gra').innerHTML=x[1].map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('');$('#m2grst').textContent=''};
+ $('#m2gra').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){i=0;ok=0;draw();return}if($('#m2gra').dataset.lock)return;
+  const x=Q[i],j=+b.dataset.j,r=j===x[2];if(r)ok++;m2Snd(r?'ok':'err');b.classList.add(r?'ok':'no');$('#m2gra').dataset.lock=1;
+  $('#m2grst').innerHTML=(r?'✅ ':'❌ ')+x[3];setTimeout(()=>{delete $('#m2gra').dataset.lock;i++;draw()},2600)});draw()})();
+/* Quiz final módulo 2 */
+(function(){const el=$('#m2final');if(!el)return;
+ const BANK=[{q:'¿Qué es OSHA?',o:['La agencia que pone las reglas de seguridad en el trabajo','Una marca de cascos','El código eléctrico'],e:'OSHA pone y vigila las reglas de seguridad en Estados Unidos.'},
+  {q:'¿Qué tarjeta OSHA es para trabajadores de entrada?',o:['OSHA 10','OSHA 30','OSHA 70'],e:'OSHA 10 para trabajadores; OSHA 30 para supervisores.'},
+  {q:'¿Cuáles son los 4 peligros principales (Focus Four)?',o:['Caídas, golpes, electrocución y atrapado','Ruido, calor, frío y lluvia','Polvo, humo, olor y luz'],e:'Falls, struck-by, electrocution y caught-in/between.'},
+  {q:'¿Cuál es la causa número uno de muertes en construcción?',o:['Las caídas','El ruido','El calor'],e:'Las caídas son la causa número uno.'},
+  {q:'Regla 4 a 1: la escalera toca la pared a 12 pies de alto. ¿A qué distancia va la base?',o:['3 pies','12 pies','1 pie'],e:'12 ÷ 4 = 3 pies.'},
+  {q:'Si subes a un techo, ¿cuánto debe salir la escalera por arriba?',o:['3 pies','6 pulgadas','10 pies'],e:'3 pies arriba para agarrarte al subir y bajar.'},
+  {q:'¿Cuántos puntos de contacto al subir la escalera?',o:['3','1','2'],e:'Dos manos y un pie, o dos pies y una mano.'},
+  {q:'¿A partir de qué altura necesitas protección contra caídas en construcción?',o:['6 pies','20 pies','2 pies'],e:'A 6 pies o más sin baranda.'},
+  {q:'En un boom lift, ¿a dónde amarras el lanyard del arnés?',o:['Al punto de anclaje de la canasta','A un conduit','A la baranda de una escalera'],e:'Solo a un anclaje aprobado: el de la canasta.'},
+  {q:'¿Cuánta corriente puede parar el corazón?',o:['50 a 100 milliamps','20 amps','5 volts'],e:'Con 50–100 mA el corazón puede fibrilar.'},
+  {q:'¿A cuántos milliamps corta un GFCI?',o:['Unos 5 mA','20,000 mA','500 mA'],e:'El GFCI corta a unos 5 mA en menos de 1/40 de segundo.'},
+  {q:'¿Te protege el breaker de 20 A de un toque en tu cuerpo?',o:['No: corta a 20 amps, demasiado para el corazón','Sí, siempre','Solo si es nuevo'],e:'El breaker protege el wire; el GFCI protege a las personas.'},
+  {q:'¿Distancia mínima a una línea aérea de hasta 50,000 volts?',o:['10 pies','2 pies','1 pie'],e:'Mínimo 10 pies; más voltaje, más distancia.'},
+  {q:'Cerca de líneas aéreas, ¿qué escalera NO se usa?',o:['De aluminio','De fiberglass','Ninguna'],e:'El aluminio conduce la electricidad.'},
+  {q:'Una extensión tiene el forro cortado. ¿Qué haces?',o:['La saco de servicio y aviso','La arreglo con tape','La uso con cuidado'],e:'Una extensión dañada se marca y se saca de servicio.'},
+  {q:'¿Cuál es el orden de LOTO?',o:['Apagar, bloquear, etiquetar y probar','Probar, apagar y trabajar','Etiquetar y trabajar'],e:'Apagar, bloquear con tu candado, etiquetar y probar.'},
+  {q:'Prueba vivo–muerto–vivo: ¿para qué se prueba al final en algo vivo?',o:['Para saber que el medidor no falló','Para prender el circuito','No hace falta'],e:'Así confirmas que el medidor funcionaba cuando marcó 0 V.'},
+  {q:'¿Quién puede quitar tu candado de LOTO?',o:['Solo tú','Cualquier compañero','El cliente'],e:'Nunca quites un candado que no pusiste tú.'},
+  {q:'Fuego en un panel con corriente. ¿Qué NO usas?',o:['Agua','Extintor ABC','Extintor CO2'],e:'El agua conduce la electricidad.'},
+  {q:'P.A.S.S.: ¿a dónde apuntas el extintor?',o:['A la base del fuego','A las llamas de arriba','Al humo'],e:'Pull, Aim (a la base), Squeeze, Sweep.'},
+  {q:'Taladras concreto. ¿Qué EPP agregas?',o:['Respirator y ear plugs','Solo el chaleco','Nada más'],e:'El polvo de sílice daña los pulmones y el taladro hace mucho ruido.'},
+  {q:'¿Puedes negarte a un trabajo peligroso?',o:['Sí, y avisas a tu foreman','No, nunca','Solo si tienes OSHA 30'],e:'Tienes derecho a negarte a un peligro real.'},
+  {q:'¿Cada cuánto se actualiza el NEC?',o:['Cada 3 años','Cada año','Cada 10 años'],e:'2020, 2023, 2026…'},
+  {q:'¿Qué no se usa en la obra?',o:['Sandalias y anillos','Botas de trabajo','Casco'],e:'Las sandalias no protegen y los anillos se atoran o conducen.'}];
+ let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
+ const show=()=>{if(i>=qs.length){const pass=ok>=7;
+    try{qzWin(el,pass)}catch(_){}el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 2!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m2fr">${pass?'Ir al módulo 3 ›':'Intentar otra vez'}</button></div>`;
+    if(pass){try{const g=PG.seguridad;if(g)g.pages.forEach((_,x)=>lsnSeen('seguridad',x))}catch(_){}P.m2q=Math.max(P.m2q||0,ok);try{addXP(0,'seguridad')}catch(_){}}
+    $('#m2fr').onclick=()=>{const nx=MODS[modIdx('seguridad')+1];if(pass&&nx&&unlocked(nx[0]))location.hash=nx[0];else start()};return}
+  const q=qs[i],o=shuf(q.o.map((t,k)=>({t,k})));
+  if(i===0){el._rs=[];el._hl=3}el.innerHTML=qzHead(el,i,ok)+`<p class="qzq">${q.q}</p><div class="opts qzop">${o.map(x=>`<button data-k="${x.k}">${x.t}</button>`).join('')}</div><div class="fb"></div>`;
+  let lock=0;el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=1;const r=+b.dataset.k===0;(el._rs=el._rs||[])[i]=r;if(r)ok++;try{const h=el.querySelector('.qzh');if(h)h.outerHTML=qzHead(el,i,ok)}catch(_){}if(!r){try{logErr('Seguridad y OSHA',q.q,q.o,q.e,1)}catch(_){}}try{axBeep(r?1:0)}catch(_){}
+   el.querySelectorAll('.opts button').forEach(x=>{if(+x.dataset.k===0)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+   const f=el.querySelector('.fb');f.className='fb '+(r?'ok':'no');f.innerHTML=(r?'Correcto. ':`No. La respuesta correcta es <b>${q.o[0]}</b>. `)+q.e;
+   const n=document.createElement('button');n.className='pri';n.textContent=i<9?'Siguiente':'Ver resultado';n.style.marginTop='6px';n.onclick=()=>{i++;show()};el.appendChild(n)}};
+ start()})();
 
 /* Lina en cada parte del módulo 1 */
 (function(){$$('#v-centros .m1sec').forEach(sec=>{const h=sec.querySelector('.m1h');if(!h||h.querySelector('.m1lina'))return;const b=document.createElement('button');b.type='button';b.className='m1lina';b.innerHTML='<img src="fotos/lina_cara.webp" alt="">Lina';b.setAttribute('aria-label','Repasa esta parte con Lina');h.appendChild(b);
@@ -5263,7 +5594,7 @@ function comModeSync(){const on=location.hash==='#comunidad';document.body.class
   if(/^#clases|^#comunidad$/.test(location.hash)){try{if(on)clTab('com');else if(CLTAB==='com')clTab('vivo')}catch(e){}}}
 addEventListener('hashchange',()=>setTimeout(comModeSync,60));setTimeout(comModeSync,900);
 
-setInterval(()=>{let fq=false;for(const id of ['centros','instal']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q);if(q&&location.hash.slice(1).split('/')[0]===id){fq=true;const fin=!!document.querySelector('#v-'+id+' #m1final .kpi,#v-'+id+' #insfinal .kpi'),won=!!document.querySelector('#v-'+id+' .kpi.qzwin');const nb=g.nav&&g.nav.querySelector('.pgn'),pb=g.nav&&g.nav.querySelector('.pgp');if(nb)nb.classList.add('qzhide');if(pb)pb.classList.toggle('qzhide',fin)}else{g.nav&&g.nav.querySelectorAll('.qzhide').forEach(x=>x.classList.remove('qzhide'))}}document.body.classList.toggle('qzfull',fq)},300);
+setInterval(()=>{let fq=false;for(const id of ['centros','instal','seguridad']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q);if(q&&location.hash.slice(1).split('/')[0]===id){fq=true;const fin=!!document.querySelector('#v-'+id+' #m1final .kpi,#v-'+id+' #insfinal .kpi,#v-'+id+' #m2final .kpi'),won=!!document.querySelector('#v-'+id+' .kpi.qzwin');const nb=g.nav&&g.nav.querySelector('.pgn'),pb=g.nav&&g.nav.querySelector('.pgp');if(nb)nb.classList.add('qzhide');if(pb)pb.classList.toggle('qzhide',fin)}else{g.nav&&g.nav.querySelectorAll('.qzhide').forEach(x=>x.classList.remove('qzhide'))}}document.body.classList.toggle('qzfull',fq)},300);
 /* ---------- electricidad básica: diseño visual ---------- */
 const ECOL=['#f59e0b','#dc2626','#2563eb','#7c3aed','#ea580c','#0d9488','#16a34a','#0891b2','#db2777','#4f46e5','#0f172a'];
 const EICO={
@@ -8381,7 +8712,7 @@ function rsClimb(c,st){const g=c&&c.querySelector('.rsclimb');if(!g)return;g.dat
 
 function rsSay(t){try{if(typeof inSay==='function')inSay(String(t).replace(/<[^>]+>/g,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,''))}catch(e){}}
 function rsHearts(el){for(let i=0;i<10;i++){const h=document.createElement('i');h.className='rsheart';h.textContent=['❤️','💛','🧡'][i%3];h.style.left=(10+Math.random()*80)+'%';h.style.animationDelay=(i*80)+'ms';el.appendChild(h);setTimeout(()=>h.remove(),1900)}}
-Object.keys(RESUM).forEach(id=>{if(id==='centros')return;const sec=document.querySelector('#v-'+id),w=sec&&sec.querySelector('.wrap');if(!w)return;const R=RESUM[id];
+Object.keys(RESUM).forEach(id=>{if(id==='centros'||id==='seguridad')return;const sec=document.querySelector('#v-'+id),w=sec&&sec.querySelector('.wrap');if(!w)return;const R=RESUM[id];
   const c=document.createElement('div');c.className='card lesson resum';c.dataset.mod=id;
   c.innerHTML=`<h3>Repaso del módulo</h3>
   <div class="rsbub"><span class="rstxt">${R.hi}</span><button type="button" class="rsspk" aria-label="Escuchar">🔊</button></div>
@@ -8463,7 +8794,7 @@ pgSplit('videos','Empieza aquí',o=>{const wr=o[0],k=[...wr.children],cards=k.fi
 const REN2={"Agua vs. electricidad (ley de Ohm)": "La ley de Ohm (comparada con el agua)", "¿Cada cuánto va un one-hole strap?": "Separación de los soportes (one-hole strap)", "Cómo se conecta: neutro, tomacorriente e interruptores": "Conexiones: neutro, tomacorrientes e interruptores", "Datos que caen en el examen": "Datos clave para el examen", "Lo que aplica al doblado de tubo (EMT, artículo 358)": "El NEC en el doblado de EMT (artículo 358)", "El multímetro: cómo medir la energía": "El multímetro: cómo tomar medidas", "Dónde vas a trabajar: centros de datos": "Tu lugar de trabajo: los centros de datos", "¿Por qué hay tanta demanda?": "¿Por qué hay tanta demanda de electricistas?", "Juego: ¿qué peligro es?": "Juego: identifica el peligro", "Conoce cada rayita": "Las divisiones de la pulgada", "🔥 Truco: «quemar una pulgada» (burn an inch)": "🔥 Técnica: «quemar una pulgada» (burn an inch)", "➗ Mitades rápidas + marcas rojas cada 16″": "➗ Mitades rápidas y marcas rojas cada 16″", "Calculadora de la obra": "Calculadora de medidas", "Videos: Empieza aquí": "Videos: introducción", "Videos: El 90° y Back to back": "Videos: 90° y back to back", "Escoge el doblez y mira cómo se hace": "Elige un doblez y observa el proceso", "Verifica": "Verifica el doblez", "Taller: hazlo tú mismo": "Taller práctico: hazlo tú", "Lo que pide el NEC al doblar EMT": "Requisitos del NEC para doblar EMT", "Videos: Cómo leer la cinta métrica y Bloqueo y etiquetado": "Videos: cinta métrica y bloqueo y etiquetado"};
 Object.values(PG).forEach(g=>{const t1=g.title;g.title=p=>{const l=t1(p);return REN2[l]||l}});
 function lpOf(){try{const cm=MODS.find(m=>!P.done[m[0]]);if(!cm)return null;const g=PG&&PG[cm[0]];if(!g||!g.pages)return{m:cm[0],s:0,n:0};const n=g.pages.length;return{m:cm[0],s:Math.min(n,seenOf(cm[0]).filter(x=>x<n).length),n}}catch(e){return null}}
-function seenOf(id){if(id==='centros'&&P&&!P.m1v4){P.m1v4=1;if(P.seen&&P.seen.centros)P.seen.centros=P.seen.centros.map(x=>x>=3?x+1:x)}if(id==='centros'&&!P.m1v3){if(P.seen&&P.seen.centros)P.seen.centros=[];P.nec2=1;P.mm1=1;P.m1v3=1;try{save()}catch(e){}}{const mv={materiales:['mvM','phtape',4],herramientas:['mvH','mmcard1',2],doblado:['mvD','swcard',2],seguridad:['mvS','neccard',1]}[id];if(mv&&!P[mv[0]]&&PG[id]&&PG[id].pages){if(P.seen&&P.seen[id]){const j=PG[id].pages.findIndex(p=>p.some(e=>e.id===mv[1]||(e.querySelector&&e.querySelector('#'+mv[1]))));if(j>=0)P.seen[id]=P.seen[id].map(x=>x>=j?x+mv[2]:x)}P[mv[0]]=1;try{save()}catch(e){}}}if(id==='cinta'&&!P.cs1){if(P.seen&&P.seen.cinta){P.seen.cinta=P.seen.cinta.map(x=>x>=5?x+1:x);try{save()}catch(e){}}P.cs1=1}if(id==='seguridad'&&!P.es1){if(P.seen&&P.seen.seguridad){P.seen.seguridad=P.seen.seguridad.map(x=>x>=9?x+1:x);try{save()}catch(e){}}P.es1=1}if(id==='materiales'&&!P.ms1){if(P.seen&&P.seen.materiales){P.seen.materiales=P.seen.materiales.map(x=>x>=6?x+2:x);try{save()}catch(e){}}P.ms1=1}if(id==='cinta'&&!P.tm1){if(P.seen&&P.seen.cinta){P.seen.cinta=P.seen.cinta.map(x=>x>=3?x+1:x);try{save()}catch(e){}}P.tm1=1}if(id==='centros'&&!P.nec2&&P.seen&&P.seen.centros){const a=P.seen.centros,b=a.map(x=>x>14?x+1:x);if(a.includes(14)&&!b.includes(15))b.push(15);P.seen.centros=b;P.nec2=1;try{save()}catch(e){}}if(id==='centros'&&!P.nec2)P.nec2=1;if(id==='centros'&&!P.mm1){if(P.seen&&P.seen.centros){P.seen.centros=P.seen.centros.map(x=>x>=17?x+1:x);try{save()}catch(e){}}P.mm1=1}return ((P.seen||{})[id])||[]}
+function seenOf(id){if(id==='seguridad'&&P&&!P.m2v2){P.m2v2=1;P.mvS=1;P.es1=1;if(P.seen&&P.seen.seguridad)P.seen.seguridad=[];try{save()}catch(e){}}if(id==='centros'&&P&&!P.m1v4){P.m1v4=1;if(P.seen&&P.seen.centros)P.seen.centros=P.seen.centros.map(x=>x>=3?x+1:x)}if(id==='centros'&&!P.m1v3){if(P.seen&&P.seen.centros)P.seen.centros=[];P.nec2=1;P.mm1=1;P.m1v3=1;try{save()}catch(e){}}{const mv={materiales:['mvM','phtape',4],herramientas:['mvH','mmcard1',2],doblado:['mvD','swcard',2],seguridad:['mvS','neccard',1]}[id];if(mv&&!P[mv[0]]&&PG[id]&&PG[id].pages){if(P.seen&&P.seen[id]){const j=PG[id].pages.findIndex(p=>p.some(e=>e.id===mv[1]||(e.querySelector&&e.querySelector('#'+mv[1]))));if(j>=0)P.seen[id]=P.seen[id].map(x=>x>=j?x+mv[2]:x)}P[mv[0]]=1;try{save()}catch(e){}}}if(id==='cinta'&&!P.cs1){if(P.seen&&P.seen.cinta){P.seen.cinta=P.seen.cinta.map(x=>x>=5?x+1:x);try{save()}catch(e){}}P.cs1=1}if(id==='seguridad'&&!P.es1){if(P.seen&&P.seen.seguridad){P.seen.seguridad=P.seen.seguridad.map(x=>x>=9?x+1:x);try{save()}catch(e){}}P.es1=1}if(id==='materiales'&&!P.ms1){if(P.seen&&P.seen.materiales){P.seen.materiales=P.seen.materiales.map(x=>x>=6?x+2:x);try{save()}catch(e){}}P.ms1=1}if(id==='cinta'&&!P.tm1){if(P.seen&&P.seen.cinta){P.seen.cinta=P.seen.cinta.map(x=>x>=3?x+1:x);try{save()}catch(e){}}P.tm1=1}if(id==='centros'&&!P.nec2&&P.seen&&P.seen.centros){const a=P.seen.centros,b=a.map(x=>x>14?x+1:x);if(a.includes(14)&&!b.includes(15))b.push(15);P.seen.centros=b;P.nec2=1;try{save()}catch(e){}}if(id==='centros'&&!P.nec2)P.nec2=1;if(id==='centros'&&!P.mm1){if(P.seen&&P.seen.centros){P.seen.centros=P.seen.centros.map(x=>x>=17?x+1:x);try{save()}catch(e){}}P.mm1=1}return ((P.seen||{})[id])||[]}
 function lsnSeen(id,i){P.seen=P.seen||{};const s=P.seen[id]=P.seen[id]||[];if(s.includes(i))return;s.push(i);if(P.pend&&P.pend[id]&&allSeen(id)){delete P.pend[id];markDone(id)}save();try{hud()}catch(e){}}
 function lsnMin(id){const g=PG[id];if(!g)return 0;const w=g.pages[g.i].map(e=>e.innerText||'').join(' ').split(/\s+/).filter(Boolean).length;return Math.max(8,Math.min(45,Math.round(w/5)))}
 function lsnTry(id){const g=PG[id];if(!g||g.i==null)return;if(seenOf(id).includes(g.i))return true;const pg=g.pages[g.i];{const rs=pg.find(e=>e.classList&&e.classList.contains('resum'));if(rs){if(rs.dataset.fin){lsnSeen(id,g.i);return true}ownToast('Termina el repaso del módulo: los puntos, las 3 preguntas y tu compromiso.');return false}}if(pg.some(e=>e.querySelector&&(e.querySelector('.rcur')||e.classList.contains('rcur'))))return false;
@@ -8495,7 +8826,7 @@ function pgSet(id,i){const g=PG[id];if(!g)return;if(id==='doblado'&&i===6)setTim
   const last=g.i===n-1,k=modIdx(id),nx=MODS[k+1],nb=g.nav.querySelector('.pgn');
   g.nav.querySelector('.pgp').textContent=g.i===0?'‹ Lecciones':'‹ Anterior';
   const hasR=!!g.nav.parentElement.querySelector('.rcur');nb.textContent=!last?'Siguiente ›':(P.done[id]&&nx&&unlocked(nx[0])?'Siguiente módulo ›':(hasR&&!P.done[id]?'Sigue con los juegos ↑':'Terminar'));
-  g.nav.querySelector('.pgnote').textContent=last&&!P.done[id]?(hasR?'Para terminar este módulo tienes que pasar todos los juegos, en orden.':(id==='doblado'?'Para terminar este módulo, resuelve bien en «Verifica» los 4 dobleces básicos: 90°, back to back, offset y saddle de 3 puntos.':(id==='centros'||id==='instal'?'Aprueba el quiz (7 de 10) para abrir el siguiente módulo.':'Para abrir el siguiente módulo, aprueba el repaso o los juegos de este módulo.'))):'';
+  g.nav.querySelector('.pgnote').textContent=last&&!P.done[id]?(hasR?'Para terminar este módulo tienes que pasar todos los juegos, en orden.':(id==='doblado'?'Para terminar este módulo, resuelve bien en «Verifica» los 4 dobleces básicos: 90°, back to back, offset y saddle de 3 puntos.':(id==='centros'||id==='instal'||id==='seguridad'?'Aprueba el quiz (7 de 10) para abrir el siguiente módulo.':'Para abrir el siguiente módulo, aprueba el repaso o los juegos de este módulo.'))):'';
   {const rc=(g.pages[g.i]||[]).find(e=>e.classList&&e.classList.contains('resum'));const hide=!!(rc&&!rc.dataset.fin&&!seenOf(id).includes(g.i));nb.style.display=hide?'none':'';if(hide)g.nav.querySelector('.pgnote').textContent='🔒 Completa el repaso del módulo y aparecerá el botón para terminar.'}
   if(id==='cinta'){try{legend();if(T.target!=null)tapeDraw()}catch(e){}}}
 /* módulo 1: páginas seguidas, una parte por pantalla */
@@ -8506,8 +8837,8 @@ function pgSet(id,i){const g=PG[id];if(!g)return;if(id==='doblado'&&i===6)setTim
  if(g.i===0)g.nav.querySelector('.pgp').textContent=k?'‹ Anterior':'‹ Lecciones';
  if(k<n-1){const nb=g.nav.querySelector('.pgn');nb.textContent='Siguiente ›';nb.style.display=''}};
  const _ps=pgSet;let back=false;
- pgSet=function(id,i){const g=PG[id];const before=g&&g.i;const r=_ps.apply(this,arguments);if((id==='centros'||id==='instal')&&g){if(g.i!==before||g.m1last!==g.i){g.m1s=back?99:0;g.m1last=g.i}back=false;m1R(id)}return r};
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn,#v-centros .pgp,#v-instal .pgn,#v-instal .pgp');if(!b)return;const mid=b.closest('#v-instal')?'instal':'centros';const g=PG[mid];if(!g||g.shown==null)return;
+ pgSet=function(id,i){const g=PG[id];const before=g&&g.i;const r=_ps.apply(this,arguments);if((id==='centros'||id==='instal'||id==='seguridad')&&g){if(g.i!==before||g.m1last!==g.i){g.m1s=back?99:0;g.m1last=g.i}back=false;m1R(id)}return r};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn,#v-centros .pgp,#v-instal .pgn,#v-instal .pgp,#v-seguridad .pgn,#v-seguridad .pgp');if(!b)return;const mid=b.closest('#v-instal')?'instal':b.closest('#v-seguridad')?'seguridad':'centros';const g=PG[mid];if(!g||g.shown==null)return;
   const secs=(g.pages[g.i]||[]).filter(x=>x.classList&&x.classList.contains('m1sec'));const n=Math.max(1,secs.length),k=g.m1s||0;
   if(b.classList.contains('pgn')&&k<n-1){e.preventDefault();e.stopImmediatePropagation();g.m1s=k+1;m1R(mid);scrollTo({top:0})}
   else if(b.classList.contains('pgp')&&k>0){e.preventDefault();e.stopImmediatePropagation();g.m1s=k-1;m1R(mid);scrollTo({top:0})}
