@@ -2136,6 +2136,13 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
 .m1h{position:relative}.m1lina{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 4px!important;border-radius:999px!important;background:#0f172a!important;color:#facc15!important;border:2px solid #facc15!important;font:800 13px Montserrat,sans-serif}
 .m1lina img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fde68a}
 #linafab{touch-action:none}#linafab.lndrag{animation:none!important;transform:scale(1.1);opacity:.9}
+#m1lvsv,#m1fansv{width:100%;display:block;border-radius:12px;margin:8px 0}
+.m1lvhl{animation:m1lvp 1.1s ease-in-out infinite}@keyframes m1lvp{50%{opacity:.25}}
+.m1fanbl{transform-box:fill-box;transform-origin:center;animation:m1spin var(--d,1s) linear infinite}
+.m1fanbl.off{animation-play-state:paused}.m1fanbl.rev{animation-direction:reverse}
+@keyframes m1spin{to{transform:rotate(-360deg)}}
+#m1lvt,#m1fanb{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}#m1lvt button,#m1fanb button{font-size:14px!important;white-space:normal!important;min-height:44px}
+#m1lvc{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center}#m1lvc button{flex:0 0 42px!important;width:42px;height:42px}
 </style>
 </head>
 <body>
@@ -2410,28 +2417,44 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
     </div>
     <div class="warn" style="margin-top:10px">⚠️ Medir voltage en algo energizado lo hace el electricista calificado, con su EPP. Tú aprendes cómo funciona.</div>
   </div></div>
-  <div class="card m1blk"><h3>4 · Instalaciones</h3><p class="mut" style="margin:4px 0 0">Con todo lo que ya sabes: cómo se instalan una light, un switch y un receptacle, paso a paso.</p></div>
+  <div class="card m1blk"><h3>4 · Instalaciones</h3><p class="mut" style="margin:4px 0 0">Con todo lo que ya sabes: cómo se instalan una light, las lámparas, los ceiling fans, un switch y un receptacle, paso a paso.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>Cómo se instala una light</h3><div class="m1sb">
     <p>Así se instala una <b>light fixture</b> paso a paso. Toca cada número.</p>
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de una light</b></div>
       <div class="m1chips" id="m1fx"></div><div class="m1scard" id="m1fxt"></div></div>
     <div class="warn" style="margin-top:10px">⚠️ Como ayudante, tú preparas material y ayudas. Apagar, bloquear (LOTO) y comprobar que no hay energía lo hace el electricista calificado.</div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Cómo se instala un switch</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Light fixtures y ceiling fans</h3><div class="m1sb">
+    <p>Las <b>light fixtures</b> (lámparas) y los <b>ceiling fans</b> (ventiladores de techo) que más vas a instalar. Elige uno y toca cada número para ver dónde va cada pieza.</p>
+    <div class="m1board" id="m1lv"><div class="m1bh"><span class="m1led on"></span><b>Simulador · lámparas y ventiladores</b></div>
+      <div class="m1tabs" id="m1lvt"><button type="button" class="on" data-t="cl">Ceiling light</button><button type="button" data-t="rc">Recessed</button><button type="button" data-t="tr">Troffer 2x4</button><button type="button" data-t="fan">Ceiling fan</button></div>
+      <svg id="m1lvsv" viewBox="0 0 320 200" role="img" aria-label="Instalación de la lámpara o del ventilador"></svg>
+      <div class="m1chips" id="m1lvc"></div>
+      <div class="m1scard" id="m1lvx"></div>
+      <div id="m1fan" hidden>
+        <p class="m1mmh" style="margin-top:12px">🌀 <b>Pruébalo:</b> así se ve el ceiling fan desde abajo.</p>
+        <svg id="m1fansv" viewBox="0 0 320 190" role="img" aria-label="Ceiling fan visto desde abajo"></svg>
+        <div class="m1tabs m1sw" id="m1fanb"></div>
+        <p class="m1st" id="m1fant"></p>
+      </div>
+    </div>
+    <div class="warn" style="margin-top:10px">⚠️ Como ayudante, tú preparas, subes y sostienes las piezas. Las conexiones las hace o revisa el electricista, siempre con el circuit apagado y bloqueado (LOTO).</div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Cómo se instala un switch</h3><div class="m1sb">
     <p>El <b>single pole switch</b> prende y apaga una light desde un lugar. Toca cada número.</p>
     <div class="m1phs"><figure class="m1ph"><img src="fotos/nf-switch.jpg" alt="Single pole switch ya instalado, con su cover plate." loading="lazy" decoding="async"><figcaption>Single pole switch ya instalado, con su cover plate.</figcaption></figure></div>
 
     <div class="m1board"><div class="m1bh"><span class="m1led on"></span><b>Instalación de un switch</b></div>
       <div class="m1chips" id="m1swi"></div><div class="m1scard" id="m1swit"></div></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Práctica: conecta la light</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Práctica: conecta la light</h3><div class="m1sb">
     <p>Toca un wire de la <b>light</b> y luego el wire de la <b>box</b> donde va.</p>
     <div class="m1board" id="m1cn"><div class="m1bh"><span class="m1led" id="m1cnled"></span><b>Simulador · conecta la light</b></div>
       <svg id="m1cnsv" viewBox="0 0 320 180" role="img" aria-label="Wires de la light y de la box"></svg>
       <div class="m1cncols"><div><small>Light fixture</small><div id="m1cnl"></div></div><div><small>Box</small><div id="m1cnr"></div></div></div>
       <p class="m1st" id="m1cnt">Empieza por un wire de la light.</p></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>El receptacle y el switch</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>El receptacle y el switch</h3><div class="m1sb">
     <p>Así se conectan las dos piezas que más vas a ver: el <b>receptacle</b> (outlet) y el <b>single pole switch</b>.</p>
     <div class="m1phs"><figure class="m1ph"><img src="fotos/nf-recsw.jpg" alt="Receptacle y switch en su box, antes de poner la tapa." loading="lazy" decoding="async"><figcaption>Receptacle y switch en su box, antes de poner la tapa.</figcaption></figure></div>
     <div class="m1board" id="cxb"><div class="m1bh"><span class="m1led on"></span><b>Simulador · conexiones</b></div>
@@ -2441,7 +2464,7 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
       <p class="m1st" id="cxt"></p></div>
     <div class="items" id="conx" hidden></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Los receptacles que vas a ver</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Los receptacles que vas a ver</h3><div class="m1sb">
     <p>No todos los receptacles son iguales. Toca cada tipo.</p>
     <div class="m1board" id="m1rk"><div class="m1bh"><span class="m1led on"></span><b>Tipos de receptacle</b></div>
       <div class="m1pills" id="m1rkb"></div>
@@ -4134,6 +4157,93 @@ var M1AC=null,M1BT=null;function m1Beep(on,n){clearInterval(M1BT);if(!on)return;
 
 /* tocar el switch dibujado lo prende y lo apaga (usa el botón del simulador) */
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-m1sw]');if(!g)return;const bd=g.closest('.m1board');if(!bd)return;const c=[...bd.querySelectorAll('button')].filter(x=>!x.hidden&&/switch/i.test(x.textContent));const b=c.length>1?c.find(x=>!x.classList.contains('on')):c[0];if(b){e.stopPropagation();b.click()}},true);
+
+/* simulador: light fixtures y ceiling fans */
+(function(){const sv=$('#m1lvsv');if(!sv)return;
+ const wr=(d,c)=>`<path d="${d}" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+ const T=(x,y,t,a)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}>${t}</text>`;
+ const LB=b=>`<g font-family="Arial" font-size="10" font-weight="800" fill="#cbd5e1">${b}</g>`;
+ const JO='<rect width="320" height="200" rx="12" fill="#0b1220"/><rect x="0" y="0" width="320" height="60" fill="#1c1917"/><rect x="14" y="4" width="22" height="56" rx="2" fill="#b7791f"/><rect x="284" y="4" width="22" height="56" rx="2" fill="#b7791f"/><rect x="0" y="60" width="320" height="8" fill="#e5e7eb"/>';
+ const JL=LB(T(40,56,'JOIST')+T(6,82,'DRYWALL'));
+ const nut=(x,y,c)=>`<path d="M${x-5} ${y}h10l-2 10h-6z" fill="${c||'#f59e0b'}" stroke="#0f172a" stroke-width="1"/>`;
+ const glow=(on,d)=>on?`<path d="${d}" fill="#fde047" opacity=".13"/>`:'';
+ const D={
+  cl:{n:'Ceiling light',d:on=>JO+'<rect x="36" y="26" width="248" height="5" fill="#9ca3af"/>'+wr('M36 16H118Q136 16 144 36','#facc15')
+   +'<path d="M140 34h40l6 6v20h-52v-20z" fill="#94a3b8" stroke="#475569"/>'
+   +glow(on,'M110 120L40 200H280L210 120z')
+   +wr('M152 60C150 78 142 84 146 98','#111827')+wr('M160 60C160 80 166 86 162 98','#f8fafc')+wr('M168 60C174 76 182 82 178 98','#16a34a')
+   +nut(146,84)+nut(162,86,'#f8fafc')+nut(178,82,'#16a34a')
+   +'<rect x="124" y="68" width="72" height="5" rx="2" fill="#cbd5e1" stroke="#64748b"/>'
+   +`<rect x="110" y="98" width="100" height="6" rx="3" fill="#cbd5e1"/><path d="M104 104h112c0 20-26 32-56 32s-56-12-56-32z" fill="${on?'#fef9c3':'#e2e8f0'}" stroke="#94a3b8"/>`
+   +JL+LB(T(240,22,'BAR HANGER','middle')+T(196,50,'BOX')+T(202,74,'CROSSBAR')+T(196,92,'WIRE NUTS')+T(222,122,'LIGHT')+T(56,32,'CABLE'))
+   ,s:[[160,47,28,'La box','Una box redonda u octagonal, bien sujeta: a un <b>bar hanger</b> entre los joists o directo al joist. Aguanta lights de hasta <b>50 lb</b>; si pesa más, la fixture se sujeta aparte o la box debe estar marcada para ese peso.'],
+     [160,70,42,'Crossbar (mounting strap)','Viene con la light. Se atornilla a la box con los tornillos de la box y tiene un <b>tornillo verde</b> para el ground.'],
+     [162,88,30,'Wire nuts','<b>Ground primero</b> (verde con desnudo y al tornillo verde), luego <b>white con white</b> y al final <b>black con black</b> (o con el switch leg). Jala suave cada wire para probar.'],
+     [160,118,60,'Montar y probar','Dobla los wires con cuidado dentro de la box, atornilla la light al crossbar, pon los bulbs y el difusor. Quita lock y tag, prende el breaker y prueba con el switch.']]},
+  rc:{n:'Recessed light',d:on=>JO+'<path d="M40 60c10-14 24-14 34 0c10-14 24-14 34 0c6-8 14-10 22-6V60z" fill="#f9a8d4" opacity=".55"/>'
+   +'<rect x="36" y="40" width="248" height="4" fill="#9ca3af"/>'+wr('M284 18H238','#facc15')
+   +'<path d="M132 60V30q0-10 10-10h36q10 0 10 10V60z" fill="#cbd5e1" stroke="#64748b"/><text x="160" y="44" text-anchor="middle" font-family="Arial" font-size="12" font-weight="900" fill="#334155">IC</text>'
+   +'<rect x="198" y="10" width="40" height="24" rx="2" fill="#94a3b8" stroke="#475569"/><path d="M198 26H188" stroke="#6b7280" stroke-width="6"/><path d="M198 26H188" stroke="#9ca3af" stroke-width="6" stroke-dasharray="2 2"/>'
+   +glow(on,'M136 71L90 200H230L184 71z')+`<rect x="124" y="64" width="72" height="6" rx="2" fill="#f8fafc" stroke="#cbd5e1"/><rect x="138" y="68" width="44" height="4" rx="2" fill="${on?'#fef08a':'#e2e8f0'}"/>`
+   +JL+LB(T(218,48,'HANGER BARS','start').replace('x="218"','x="200"')+T(246,8,'J-BOX')+T(84,36,'INSULATION','middle')+T(150,16,'HOUSING','end')+T(206,84,'TRIM'))
+   ,s:[[100,42,26,'Hanger bars','En obra nueva (<b>new construction</b>) el <b>housing</b> se cuelga entre los joists con dos <b>hanger bars</b> que se clavan o atornillan a cada joist.'],
+     [218,22,24,'Junction box del housing','El cable (NM o MC) entra a la <b>J-box</b> del housing con su connector. Adentro: ground, white con white y black con black, con wire nuts.'],
+     [160,40,30,'IC-rated','Si el housing toca el <b>insulation</b>, tiene que ser <b>IC-rated</b> (marcado «IC»). Si no lo es, se deja la distancia que dice su etiqueta, porque se calienta.'],
+     [160,68,42,'Trim y LED','Se corta el drywall del tamaño exacto (hole saw o template), se conecta el LED module y se empuja el <b>trim</b>: sus springs o clips lo sujetan.'],
+     [160,120,50,'Remodel y canless','En techos ya cerrados se usa <b>remodel housing</b> (con clips que muerden el drywall) o una <b>wafer light</b>: LED delgado con su propia junction box pequeña, sin housing. Prende y prueba.']]},
+  tr:{n:'LED troffer 2x4',d:on=>'<rect width="320" height="200" rx="12" fill="#0b1220"/><rect x="0" y="0" width="320" height="58" fill="#111827"/><rect x="0" y="4" width="320" height="8" fill="#64748b"/>'
+   +'<path d="M90 40V12M230 40V12" stroke="#e2e8f0" stroke-width="1.4"/>'
+   +'<rect x="26" y="14" width="30" height="20" rx="2" fill="#94a3b8" stroke="#475569"/><path d="M56 26C110 6 170 14 200 32" fill="none" stroke="#9ca3af" stroke-width="6"/><path d="M56 26C110 6 170 14 200 32" fill="none" stroke="#6b7280" stroke-width="6" stroke-dasharray="2 3"/>'
+   +'<path d="M84 60V40h152v20z" fill="#e5e7eb" stroke="#94a3b8"/><rect x="196" y="32" width="30" height="8" fill="#cbd5e1" stroke="#94a3b8"/>'
+   +'<rect x="0" y="55" width="84" height="6" fill="#d6d3d1"/><rect x="236" y="55" width="84" height="6" fill="#d6d3d1"/><rect x="0" y="61" width="320" height="3" fill="#f8fafc"/>'
+   +`<rect x="84" y="57" width="152" height="5" fill="${on?'#fffbeb':'#f1f5f9'}"/>`+glow(on,'M84 64L40 200H280L236 64z')
+   +'<rect x="81" y="56" width="5" height="8" fill="#334155"/><rect x="234" y="56" width="5" height="8" fill="#334155"/>'
+   +LB(T(314,24,'ESTRUCTURA','end')+T(41,10,'J-BOX','middle')+T(130,10,'WHIP · MC','middle')+T(280,48,'SUPPORT WIRE','middle')+T(160,80,'LED TROFFER 2x4','middle')+T(6,80,'CEILING GRID')+T(211,30,'DRIVER','middle'))
+   ,s:[[41,24,22,'J-box arriba','La <b>J-box</b> va sujeta a la estructura, encima del ceiling grid. Nunca se apoya en el grid ni en los tiles.'],
+     [128,18,36,'Whip de MC','De la J-box al troffer va un <b>whip</b>: MC cable flexible de hasta <b>6 ft</b>. Así la fixture se puede mover o cambiar de lugar.'],
+     [160,60,82,'En el grid','El troffer 2x4 (o 2x2) entra en el hueco del <b>ceiling grid</b> en lugar de un tile y se sujeta al grid con sus <b>clips</b> o tornillos.'],
+     [230,26,22,'Support wires','Muchas obras y códigos locales piden <b>support wires</b> desde la fixture hasta la estructura (en esquinas opuestas o en las 4). Así no se cae si el grid se mueve.'],
+     [211,36,24,'Conexión 277 V','En obra comercial casi siempre es <b>277 V</b>: hot <b>brown, orange o yellow</b>, neutral <b>gray</b> y ground <b>green</b>. Los wires <b>purple y pink</b> (o gray) son del dimmer 0-10 V: no los confundas con el neutral. Luego se prueba.']]},
+  fan:{n:'Ceiling fan',d:on=>JO+'<rect x="36" y="30" width="248" height="6" fill="#9ca3af"/><path d="M60 30v6M80 30v6M240 30v6M260 30v6" stroke="#64748b"/>'+wr('M36 16H118Q136 16 144 38','#facc15')
+   +'<rect x="140" y="36" width="40" height="24" fill="#94a3b8" stroke="#475569"/>'
+   +'<path d="M128 68h64l-8 8h-48z" fill="#cbd5e1" stroke="#64748b"/><path d="M122 68h76l-12 20h-52z" fill="none" stroke="#a8a29e" stroke-dasharray="4 3"/>'
+   +wr('M163 112C186 100 186 80 170 64','#111827')+wr('M165 112C192 100 192 78 174 64','#2563eb')+wr('M167 112C198 100 196 76 178 64','#f8fafc')+wr('M169 112C204 100 200 74 182 64','#16a34a')
+   +'<rect x="157" y="82" width="6" height="34" fill="#78716c"/><circle cx="160" cy="82" r="7" fill="#57534e" stroke="#a8a29e"/>'
+   +glow(on,'M146 150L90 200H230L174 150z')
+   +'<path d="M136 122L36 128l2 7 98-3z" fill="#a16207" stroke="#78350f"/><path d="M184 122L284 128l-2 7-98-3z" fill="#a16207" stroke="#78350f"/>'
+   +'<rect x="132" y="112" width="56" height="24" rx="11" fill="#57534e" stroke="#a8a29e"/>'
+   +`<path d="M148 136h24l-4 10h-16z" fill="#e7e5e4"/><ellipse cx="160" cy="152" rx="14" ry="8" fill="${on?'#fef9c3':'#f5f5f4'}" stroke="#d6d3d1"/>`
+   +JL+LB(T(240,26,'FAN BRACE','middle')+T(186,50,'FAN BOX')+T(118,78,'BRACKET','end')+T(118,96,'CANOPY','end')+T(150,104,'DOWNROD','end')+T(206,104,'WIRES')+T(60,148,'BLADE')+T(192,126,'MOTOR')+T(182,160,'LIGHT KIT'))
+   ,s:[[160,48,26,'Fan box','El ceiling fan va <b>solo</b> en una box listed para fan: dice <b>«Acceptable for fan support»</b>. Aguanta hasta <b>70 lb</b>; si el fan pesa más de 35 lb, la box debe llevar marcado el peso. Una box normal de light <b>no sirve</b>.'],
+     [80,33,24,'Fan brace','Si no hay joist donde va el fan, se pone un <b>fan brace</b> entre dos joists: se gira hasta que muerde la madera. También sirve un bloque de madera 2x4 bien clavado.'],
+     [160,72,36,'Mounting bracket','Viene con el fan. Se atornilla a la fan box con los <b>tornillos de la box</b>, nunca solo al drywall.'],
+     [160,96,22,'Downrod y ball hanger','En el piso: pasa los wires por el <b>downrod</b>, pon el pin y el ball. Luego cuelga el ball en el bracket: el fan queda colgado mientras conectas.'],
+     [184,88,26,'Los wires','<b>Green</b> → ground. <b>White</b> → neutral. <b>Black</b> = motor y <b>blue</b> = light kit. Con un solo switch, black y blue van juntos al hot. Con dos switches (cable de 3 wires, 14/3 o 12/3): black con black y <b>blue con red</b>.'],
+     [160,128,124,'Blades y light kit','Se atornillan las blades y se aprietan todos los tornillos. Las blades deben quedar a <b>7 ft o más</b> del piso. Si el fan tambalea (wobble), se usa el <b>balancing kit</b>.'],
+     [160,152,30,'Probar','Prende el breaker y prueba las velocidades, la light y el <b>reverse</b>. Hazlo abajo en «Pruébalo».']]}};
+ let t='cl',i=0;
+ const draw=()=>{const X=D[t],st=X.s[i],last=i===X.s.length-1;
+  sv.innerHTML=X.d(last)+`<circle class="m1lvhl" cx="${st[0]}" cy="${st[1]}" r="${st[2]}" fill="#facc15" fill-opacity=".1" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"/>`;
+  $('#m1lvc').innerHTML=X.s.map((x,k)=>`<button type="button" class="${k===i?'on':''}">${k+1}</button>`).join('');
+  $('#m1lvx').innerHTML=`<b>${i+1} · ${st[3]}</b><p>${st[4]}</p>`;
+  $$('#m1lvt button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#m1fan').hidden=t!=='fan'};
+ $('#m1lvt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=b.dataset.t;i=0;draw()});
+ $('#m1lvc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i=[...$('#m1lvc').children].indexOf(b);draw()});
+ draw();
+ /* ceiling fan visto desde abajo */
+ const fs=$('#m1fansv');let pw=false,sp=0,lt=false,rv=false;const SPN=['OFF','HIGH','MED','LOW'],DUR=[0,.35,.7,1.4];
+ const fdraw=()=>{const run=pw&&sp>0,lon=pw&&lt;
+  fs.innerHTML='<rect width="320" height="190" rx="12" fill="#e7e5e4"/>'+(lon?'<circle cx="160" cy="95" r="95" fill="#fde047" opacity=".25"/>':'')
+   +`<g transform="translate(160 95)"><g class="m1fanbl${run?'':' off'}${rv?' rev':''}" style="--d:${DUR[sp]||1}s;opacity:${run&&sp===1?.8:1}"><circle r="88" fill="none"/>`
+   +[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><rect x="-12" y="-86" width="24" height="62" rx="10" fill="#92400e" stroke="#78350f"/><rect x="-4" y="-34" width="8" height="16" fill="#57534e"/></g>`).join('')
+   +`</g><circle r="24" fill="#57534e" stroke="#a8a29e" stroke-width="2"/><circle r="14" fill="${lon?'#fef9c3':'#f5f5f4'}" stroke="#d6d3d1"/></g>`
+   +`<g font-family="Arial" font-size="11" font-weight="800" fill="#44403c"><text x="10" y="18">${run?SPN[sp]+(rv?' · clockwise':' · counterclockwise'):'Detenido'}</text></g>`;
+  $('#m1fanb').innerHTML=`<button type="button" data-f="pw" class="${pw?'on':''}">Wall switch ${pw?'ON':'OFF'}</button><button type="button" data-f="sp">Pull chain: ${SPN[sp]}</button><button type="button" data-f="lt" class="${lt?'on':''}">Light ${lt?'ON':'OFF'}</button><button type="button" data-f="rv" class="${rv?'on':''}">Reverse</button>`;
+  $('#m1fant').innerHTML=!pw?'<b class="m1no">Wall switch OFF</b>: no llega energía al fan. Ni las blades ni la light funcionan.'
+   :(run?(rv?'<b class="m1ok">Clockwise</b> (como el reloj, mirando desde abajo): sube el aire y baja el calor que se junta en el techo. Se usa en <b>invierno</b>, en LOW.':'<b class="m1ok">Counterclockwise</b> (contra el reloj, mirando desde abajo): empuja el aire hacia abajo y refresca. Se usa en <b>verano</b>.')
+   :'Hay energía, pero el pull chain está en OFF. Jálalo: cada jalón cambia HIGH → MED → LOW → OFF.')+(pw&&lt?' La light kit está prendida.':'')};
+ $('#m1fanb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;if(f==='pw')pw=!pw;else if(f==='sp')sp=(sp+1)%4;else if(f==='lt')lt=!lt;else rv=!rv;fdraw()});
+ fdraw()})();
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
@@ -4209,7 +4319,11 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
    {q:'¿Qué breaker máximo protege un copper wire 12 AWG?',o:['20 A', '30 A', '50 A'],e:'14 AWG → 15 A, 12 AWG → 20 A, 10 AWG → 30 A.'},
    {q:'¿Qué hace un GFCI?',o:['Corta la energía si la corriente se escapa a tierra, para proteger a las personas', 'Sube el voltage del receptacle', 'Prende las lights solo'],e:'El GFCI se usa donde hay agua (baños, cocinas, exteriores) y se prueba con el botón TEST.'},
    {q:'Con dos three-way switches, ¿qué wires van entre los dos switches?',o:['Los 2 travelers', 'El neutral y el ground', 'Solo el ground'],e:'Entre los dos three-way van 2 travelers; el hot entra al common del primero.'},
-   {q:'¿Cuál es el primer paso para instalar una light?',o:['Apagar el breaker, ponerle lock y comprobar que no hay voltage', 'Conectar el black al white', 'Quitar el ground'],e:'Siempre primero: breaker OFF, lock y comprobar con el tester.'}];
+   {q:'¿Cuál es el primer paso para instalar una light?',o:['Apagar el breaker, ponerle lock y comprobar que no hay voltage', 'Conectar el black al white', 'Quitar el ground'],e:'Siempre primero: breaker OFF, lock y comprobar con el tester.'},
+   {q:'¿En qué box se puede colgar un ceiling fan?',o:['En una box listed para fan («Acceptable for fan support»)', 'En cualquier box redonda de light', 'Directo al drywall con tornillos'],e:'El fan vibra y pesa: solo va en una box listed para fan (hasta 70 lb).'},
+   {q:'En un ceiling fan, ¿qué controla el wire blue?',o:['La light kit', 'El motor', 'El ground'],e:'Black = motor, blue = light kit, white = neutral, green = ground.'},
+   {q:'Un recessed light va a tocar el insulation. ¿Cómo debe ser el housing?',o:['IC-rated', 'De plástico', 'De cualquier tipo'],e:'IC-rated = puede estar en contacto con el insulation sin peligro.'},
+   {q:'¿Qué largo máximo tiene el whip de MC que va a un LED troffer?',o:['6 ft', '20 ft', '1 ft'],e:'El whip de la fixture es de hasta 6 ft, para poder moverla en el grid.'}];
   let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
   const show=()=>{if(i>=qs.length){const pass=ok>=7;
       el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button>${pass?'<button id="m1fa">Repetir el quiz</button>':''}</div>`;
