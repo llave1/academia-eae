@@ -2263,6 +2263,9 @@ body.qzfull header.top,body.qzfull #eaeSalir{display:none!important}body.qzfull 
 body.qzfull .pgnote{display:none}body.qzfull .qzq{font-size:24px;margin:8px 0 16px}body.qzfull .qzop button{font-size:20px!important;min-height:76px!important}body.qzfull .qzop{gap:14px!important}body.qzfull .qzh{padding:16px}body.qzfull .pgnav button{min-height:62px;font-size:20px}
 .qzhelp{margin-top:16px}.qzhelp button{width:100%;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#1e1b4b,#0f172a)!important;color:#fff!important;border:2px solid #facc15!important;border-radius:16px!important;padding:10px 14px!important;min-height:70px;text-align:left}.qzhelp button[disabled]{opacity:.45}.qzhelp img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex:none}.qzhelp span{flex:1;display:flex;flex-direction:column}.qzhelp b{color:#fde047;font-size:18px}.qzhelp small{color:#cbd5e1;font-size:14px}.qzhelp small b{font-size:14px}.qzhelp em{font-style:normal;font-size:18px;flex:none}
 .qzop button.qzhint{border-color:#facc15!important;box-shadow:0 0 0 4px rgba(250,204,21,.5);animation:gdpl 1s ease-in-out infinite}.qzlina{background:#fef9c3;border:1px solid #fde047;border-radius:14px;padding:10px 12px;margin:10px 0 0;font-size:16px;color:#713f12}
+.pgn.qzhide{display:none!important}.qzconf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.qztro{font-size:72px;text-align:center;animation:qztr 1s cubic-bezier(.2,1.6,.4,1) both}@keyframes qztr{from{transform:scale(0) rotate(-30deg)}to{transform:none}}.kpi.qzwin{background:none!important;box-shadow:none!important;transform:none;font-size:56px!important;text-align:center;color:#16a34a;animation:qztr .8s .2s cubic-bezier(.2,1.6,.4,1) both}
+body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-size:17px!important;white-space:nowrap!important;min-height:62px}.kpi.qzwin{display:block!important;border:0!important;width:100%;text-align:center!important}
 </style>
 </head>
 <body>
@@ -4466,7 +4469,7 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   {q:'¿Qué trae un cable 12/2 con ground?',o:['Black, white y ground desnudo','Black, red y white','Solo dos wires negros'],e:'12/3 trae además un wire red.'}];
  let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
  const show=()=>{if(i>=qs.length){const pass=ok>=7,nx=MODS[modIdx('instal')+1];
-   el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste Instalaciones!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="insfr">${pass?'Ir al siguiente módulo ›':'Intentar otra vez'}</button>${pass?'<button id="insfa">Repetir el quiz</button>':''}</div>`;
+   try{qzWin(el,ok>=(typeof PASS!=="undefined"?PASS:7))}catch(_){}el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste Instalaciones!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="insfr">${pass?'Ir al siguiente módulo ›':'Intentar otra vez'}</button>${pass?'<button id="insfa">Repetir el quiz</button>':''}</div>`;
    if(pass){try{const g=PG.instal;if(g)g.pages.forEach((_,x)=>lsnSeen('instal',x))}catch(_){}try{addXP(0,'instal')}catch(_){}}
    $('#insfr').onclick=()=>{if(pass&&nx&&unlocked(nx[0]))location.hash=nx[0];else start()};const a=$('#insfa');if(a)a.onclick=start;return}
   const q=qs[i],o=shuf(q.o.map((t,k)=>({t,k})));
@@ -4618,6 +4621,7 @@ function eaeWav(kind){if(EAESND[kind])return EAESND[kind];const R=22050;let d;
  else if(kind==='err'){d=mk(.32);add(d,0,tone(.13,150,'sq',.22));add(d,.16,tone(.14,120,'sq',.22))}
  else if(kind==='ok'){d=mk(.4);add(d,0,tone(.14,880,'sine',.4,14));add(d,.12,tone(.25,1320,'sine',.4,10))}
  else if(kind==='twist'){d=mk(.36);for(let k=0;k<6;k++)add(d,k*.055,noise(.018,.7,260,1))}
+ else if(kind==='win'){d=mk(2.6);add(d,0,noise(.5,.9,5,1));add(d,0,thump(.25,90,.9));[523,659,784,1047].forEach((f,i)=>add(d,.12+i*.13,tone(.35,f,'sq',.22,5)));[1047,1319,1568,2093].forEach((f,i)=>add(d,.7+i*.02,tone(1.3,f,'sine',.18,2.2)));for(let k=0;k<14;k++)add(d,.9+k*.1,tone(.08,1800+((k*733)%1600),'sine',.12,30));add(d,1.0,noise(.6,.35,4,1))}
  else if(kind==='on'){d=mk(.9);add(d,0,noise(.03,.6,140,1));add(d,0,thump(.06,180,.4));add(d,.12,tone(.18,660,'sine',.3,8));add(d,.26,tone(.2,880,'sine',.3,8));add(d,.42,tone(.4,1320,'sine',.3,6))}
  else if(kind==='clamp'){d=mk(.7);add(d,0,noise(.04,.9,110,1));add(d,0,thump(.08,320,.5));add(d,.06,noise(.02,.5,200,1));const h=tone(.5,120,'sine',.12);for(let i=0;i<h.length;i++)h[i]*=Math.min(1,(i/R)/.1,(.5-i/R)/.15);add(d,.15,h);add(d,.18,tone(.09,1900,'sine',.25,30))}
  else if(kind==='reset'){d=mk(.2);add(d,0,noise(.03,.6,140,1));add(d,0,thump(.06,180,.4));add(d,.09,noise(.025,.45,160,1))}
@@ -4635,6 +4639,12 @@ var EAESNDA={};
 function eaeSnd(kind){try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='playback'}catch(e){}
  try{let a=EAESNDA[kind];if(!a){a=EAESNDA[kind]=new Audio(eaeWav(kind));a.setAttribute('playsinline','');a.preload='auto'}else{a.pause()}a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function eaeSndStop(kind){try{const a=EAESNDA[kind];if(a)a.pause()}catch(e){}}
+function qzWin(el,pass){try{eaeSnd(pass?'win':'err')}catch(_){}try{navigator.vibrate&&navigator.vibrate(pass?[80,60,80,60,200]:[120])}catch(_){}if(!pass)return;
+ const c=document.createElement('canvas');c.className='qzconf';document.body.appendChild(c);const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d'),C=['#facc15','#22c55e','#3b82f6','#ef4444','#f97316','#a855f7','#fff'];
+ const P=[];for(let b=0;b<3;b++){const cx=W*(.2+.3*b),cy=H*.45;for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=(6+Math.random()*14)*devicePixelRatio;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8*devicePixelRatio,r:(3+Math.random()*5)*devicePixelRatio,c:C[i%C.length],t:Math.random()*6,d:b*12})}}
+ let f=0;const run=()=>{f++;x.clearRect(0,0,W,H);let alive=0;P.forEach(p=>{if(f<p.d)return;p.vy+=.35*devicePixelRatio;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.t+=.2;if(p.y<H+20){alive++;x.save();x.translate(p.x,p.y);x.rotate(p.t);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()}});
+  if(f<20){x.fillStyle='rgba(253,224,71,'+(.35-f*.017)+')';x.fillRect(0,0,W,H)}if(alive&&f<260)requestAnimationFrame(run);else c.remove()};run();
+ setTimeout(()=>{const k=el.querySelector('.kpi');if(k){k.classList.add('qzwin');k.insertAdjacentHTML('beforebegin','<div class="qztro">🏆</div>')}},0)}
 function qzHelpAdd(el){setTimeout(()=>{const o=el.querySelector('.qzop');if(!o||el.querySelector('.qzhelp'))return;if(el._hl==null)el._hl=3;const w=document.createElement('div');w.className='qzhelp';
  const draw=()=>{const n=el._hl,ans=!!el.querySelector('.qzop button.ok,.qzop button.no');w.innerHTML=`<button type="button" ${n<=0||ans?'disabled':''}><img src="assets/lina/lina-poster.jpg" alt=""><span><b>Pide ayuda a Lina</b><small>${n>0?`Te quedan <b>${n}</b> ayuda${n===1?'':'s'} en este quiz`:'Ya usaste tus 3 ayudas'}</small></span><em>${'💡'.repeat(Math.max(n,0))}</em></button>`};draw();o.after(w);
  w.addEventListener('click',()=>{if(el._hl<=0||el.querySelector('.qzop button.ok,.qzop button.no'))return;const c=el.querySelector('.qzop button[data-k="0"]');if(!c)return;el._hl--;c.classList.add('qzhint');const t=c.textContent.trim();try{eaeSnd('ok')}catch(_){}
@@ -4978,7 +4988,7 @@ function cdnOpen(){let v=$('#cdnv');if(!v){v=document.createElement('div');v.id=
    {q:'¿Qué largo máximo tiene el whip de MC que va a un LED troffer?',o:['6 ft', '20 ft', '1 ft'],e:'El whip de la fixture es de hasta 6 ft, para poder moverla en el grid.'}];
   let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
   const show=()=>{if(i>=qs.length){const pass=ok>=7;
-      el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button>${pass?'<button id="m1fa">Repetir el quiz</button>':''}</div>`;
+      try{qzWin(el,ok>=(typeof PASS!=="undefined"?PASS:7))}catch(_){}el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button>${pass?'<button id="m1fa">Repetir el quiz</button>':''}</div>`;
       if(pass){try{const g=PG.centros;if(g)g.pages.forEach((_,x)=>lsnSeen('centros',x))}catch(_){}P.m1q=Math.max(P.m1q||0,ok);try{addXP(0,'centros')}catch(_){}}
       $('#m1fr').onclick=()=>{if(pass&&MODS[1]&&unlocked(MODS[1][0]))location.hash=MODS[1][0];else start()};const a=$('#m1fa');if(a)a.onclick=start;return}
     const q=qs[i],o=shuf(q.o.map((t,k)=>({t,k})));
@@ -5119,7 +5129,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  m.addEventListener('click',e=>{if(e.target.closest('.mmt')){open=!open;R()}else if(e.target.closest('a')){open=false;setTimeout(R,50)}});R();setInterval(R,1000)};setTimeout(mk,300)})();
 
 setInterval(gdLock,700);
-setInterval(()=>{let fq=false;for(const id of ['centros','instal']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q);if(q&&location.hash.slice(1).split('/')[0]===id)fq=true}document.body.classList.toggle('qzfull',fq)},300);
+setInterval(()=>{let fq=false;for(const id of ['centros','instal']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q);if(q&&location.hash.slice(1).split('/')[0]===id){fq=true;const fin=!!document.querySelector('#v-'+id+' #m1final .kpi,#v-'+id+' #insfinal .kpi');const nb=g.nav&&g.nav.querySelector('.pgn');if(nb)nb.classList.toggle('qzhide',!fin)}else{const nb=g.nav&&g.nav.querySelector('.pgn');if(nb)nb.classList.remove('qzhide')}}document.body.classList.toggle('qzfull',fq)},300);
 /* ---------- electricidad básica: diseño visual ---------- */
 const ECOL=['#f59e0b','#dc2626','#2563eb','#7c3aed','#ea580c','#0d9488','#16a34a','#0891b2','#db2777','#4f46e5','#0f172a'];
 const EICO={
@@ -7181,7 +7191,7 @@ const ENG=[
 function drawIngles(){const el=$('#engbox');el.innerHTML=ENG.map(([cat,col,ph])=>`<div class="card lesson" style="--c:${col}"><h3><span class="lnum">${ph.length}</span><span>${cat}</span></h3><div class="engl">${ph.map((p,i)=>`<button class="engp" data-say="${esc(p[0])}"><span class="ic">${SPK}</span><span><b>${esc(p[0])}</b><span class="es">${esc(p[1])}</span><span class="pr">Se dice: “${esc(p[2])}”</span></span></button>`).join('')}</div></div>`).join('');}
 $('#engbox').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){say(b.dataset.say);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900)}});
 function engGame(){const el=$('#enggame');const all=ENG.flatMap(c=>c[2]);const qs=shuf(all).slice(0,10);let i=0,ok=0;
-  const show=()=>{if(i>=qs.length){el.innerHTML=`<p class="kpi">${ok}/10</p><p>${ok>=8?'¡Excelente oído!':'Sigue practicando: escucha las frases de arriba.'}</p><button class="pri" id="engr">Otra vez</button>`;$('#engr').onclick=engGame;if(ok>=8&&once('eng'))addXP(10);return}
+  const show=()=>{if(i>=qs.length){try{qzWin(el,ok>=(typeof PASS!=="undefined"?PASS:7))}catch(_){}el.innerHTML=`<p class="kpi">${ok}/10</p><p>${ok>=8?'¡Excelente oído!':'Sigue practicando: escucha las frases de arriba.'}</p><button class="pri" id="engr">Otra vez</button>`;$('#engr').onclick=engGame;if(ok>=8&&once('eng'))addXP(10);return}
     const q=qs[i];const opts=shuf([q,...shuf(all.filter(x=>x!==q)).slice(0,3)]);
     el.innerHTML=`<p class="mut">Frase ${i+1} de 10 · aciertos ${ok}</p><button class="spk big" id="engplay">${SPK} Escuchar la frase</button><p><b>¿Qué significa?</b></p><div class="opts">${opts.map(o=>`<button data-r="${o===q?1:0}">${esc(o[1])}</button>`).join('')}</div><div class="fb"></div>`;
     $('#engplay').onclick=()=>say(q[0]);setTimeout(()=>say(q[0]),250);
