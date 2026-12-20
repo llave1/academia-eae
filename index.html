@@ -2308,6 +2308,8 @@ body:has(#v-inicio.on) #linafab{left:12px;right:auto}
 #wahdr{display:inline-flex;align-items:center;gap:6px;margin-left:auto;background:#22c55e!important;border-color:#22c55e!important;color:#fff!important;font-weight:800;font-size:15px;text-decoration:none}
 #wahdr svg{width:20px;height:20px;flex:none}#wahdr~.hmenu{margin-left:6px}
 body:has(#v-clases.on) #wahdr{display:none!important}
+#planbox{display:none!important}
+#rdbox{display:none!important}
 </style>
 </head>
 <body>
@@ -9805,14 +9807,13 @@ function drawPerfil(){const w=$('#pfwrap');if(!w)return;const lv=pfLevel(),bd=pf
    '<div class="mpcard"><h3>🏅 Mis insignias <em>'+got+'/'+bd.length+'</em></h3><div class="mpbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>'+
    '<a class="mpgo" href="#clases" id="mpcom"><span>👥</span><div><b>Comunidad</b><small>Conoce compañeros, haz preguntas y escribe mensajes</small></div><i>›</i></a>'+
    '<button type="button" class="mpgo" id="mpcdn"><span>📓</span><div><b>Mi cuaderno</b><small>'+(function(){try{const n=cdnList().length;return n?n+(n===1?' nota guardada':' notas guardadas')+' · escribe o dicta':'Tus notas del libro NEC y notas libres · escribe o dicta'}catch(e){return 'Tus notas'}})()+'</small></div><i>›</i></button>'+
-   '<a class="mpgo" href="#avance"><span>📊</span><div><b>Mi avance</b><small>Módulos, medallas y mi plan de estudio</small></div><i>›</i></a>'+
-   '<button type="button" class="mpgo" id="mplina"><span>✨</span><div><b>Hablar con Lina</b><small>Tu tutora te ayuda a repasar</small></div><i>›</i></button>';
+   '<a class="mpgo" href="#avance"><span>📊</span><div><b>Mi avance</b><small>Módulos y medallas</small></div><i>›</i></a>';
   w.querySelector('.mpnm').textContent=P.apodo||String(P.alias||'').split(' ')[0]||'Mi perfil';
   w.querySelector('.mpfr').textContent=P.frase?'«'+P.frase+'»':'';
   w.querySelector('.mpmeta').textContent=[P.meta?'🎯 '+P.meta:'',P.ciudad?'📍 '+P.ciudad:'',P.civil?'💍 '+civTxt(P.civil):''].filter(Boolean).join('   ');
   $('#mped').onclick=()=>avDlg(()=>drawPerfil());
   $('#mpcom').onclick=()=>{setTimeout(()=>{try{clTab('com')}catch(e){}},250)};
-  $('#mplina').onclick=()=>{try{lnOpen()}catch(e){}};$('#mpcdn').onclick=()=>cdnOpen()}
+  $('#mpcdn').onclick=()=>cdnOpen()}
 
 function pfCard(){try{if(!OWNER){const o=$('#pfcard');if(o)o.remove();return}const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
   const lv=pfLevel(),bd=pfBadges().filter(x=>x[3]),a=P.av;const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
