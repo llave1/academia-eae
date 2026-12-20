@@ -15,7 +15,7 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 
 | Archivo / carpeta | Qué es |
 |---|---|
-| `index.html` | Toda la academia: HTML, CSS y JavaScript en un solo archivo (9 módulos, simuladores, examen, certificado, Lina, Oficina, práctica libre). JavaScript puro, sin frameworks ni compilación. |
+| `index.html` | Página pública: solo bienvenida, registro y entrada. El curso lo entrega el servidor tras comprobar la sesión (ver «Curso protegido»). |
 | `claude-bridge.js` | Adaptador que reemplaza las funciones que antes daba Claude (`window.claude.use(...)`). Se carga **antes** del script principal de `index.html`. |
 | `audio/` | Voces en mp3 (lecciones, repasos `rs/`, bienvenida, Lina) y `audio/alejandro.json` (audio en base64). |
 | `fotos/` | Imágenes de herramientas, materiales, portada, logo y Lina. |
@@ -33,6 +33,17 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 Orden al entrar un alumno nuevo: registro → "Instala la academia" (una vez, `instSheet`) → video de bienvenida → plan → módulos (afirmación una vez por módulo).
 
 El código del Worker de Cloudflare **no** está en este repositorio público.
+
+
+## Curso protegido (20-12-2026) — LEER ANTES DE EDITAR
+
+- **`index.html` de este repositorio ya NO contiene el curso.** Es solo la página pública: bienvenida, registro y entrada (con `claude-bridge.js`) y un cargador.
+- **El curso completo** (todo lo que antes era `index.html`) vive en la carpeta privada `C:\Users\famil\capcut-cli\cloudflare\academia-eae-api\app.html` y va empaquetado dentro del Worker. Se entrega con `GET /api/app` **solo con sesión válida** (alumno activo o instructor); sin sesión responde 401. Lleva `ETag` (el teléfono reutiliza su copia si no cambió).
+- **Para cambiar el curso:** editar `app.html` en la carpeta privada → `npx wrangler deploy` en esa carpeta. No se sube a GitHub. Para probar en local, copiar `app.html` como `index.html` del servidor de pruebas.
+- El cargador guarda el curso en el teléfono (Cache Storage `eae-curso`) para el modo sin señal; al cerrar sesión o si el servidor responde 401 (alumno desactivado o eliminado) se borra la copia y vuelve la bienvenida.
+- Al terminar la entrada, `claude-bridge.js` recarga la página (`window.EAE_SHELL`) para que el cargador pida el curso.
+- **Nunca** vuelvas a poner el contenido del curso en este repositorio público. Fotos, audios y `admin/` siguen públicos (no tienen datos de alumnos).
+- Las versiones anteriores del curso siguen en el historial de git de este repositorio; borrarlas es una decisión aparte de Jesús.
 
 ## Cómo funciona `claude-bridge.js`
 

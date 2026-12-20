@@ -181,7 +181,7 @@
     '#eaeGate .egkeep{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:14px 0 4px;color:#e2e8f0}#eaeGate .egkeep input{width:22px;height:22px;accent-color:#16a34a;margin:0}#eaeGate .egpaste{width:100%;margin-top:8px}#eaeGate #egInst{display:none!important}.eaeTmp{margin-top:8px;padding:10px;border-radius:10px;background:#fef9c3;color:#0f172a}.eaeTmp b{display:block;font-size:24px;letter-spacing:2px;margin:4px 0}.eaeTmp .row{display:flex;gap:8px;flex-wrap:wrap}.eaeTmp a,.eaeTmp button{padding:8px 12px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}';
   function injectCss() { if (document.getElementById('eaeBridgeCss')) return; var s = document.createElement('style'); s.id = 'eaeBridgeCss'; s.textContent = CSS + CSS2; (document.head || document.documentElement).appendChild(s); }
   function gate() { return document.getElementById('eaeGate'); }
-  function closeGate() { var g = gate(); if (g) g.remove(); document.documentElement.style.overflow = ''; addSalir(); }
+  function closeGate() { if (window.EAE_SHELL && session) { location.reload(); return; } var g = gate(); if (g) g.remove(); document.documentElement.style.overflow = ''; addSalir(); }
   function openGate(inner) {
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
