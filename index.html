@@ -2150,6 +2150,7 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
 .m1flk{animation:m1flk 1.6s steps(1) infinite}@keyframes m1flk{0%{opacity:1}18%{opacity:.25}24%{opacity:1}52%{opacity:.45}58%{opacity:1}}
 .m1heat{animation:m1heat 1.4s ease-in-out infinite}@keyframes m1heat{50%{transform:translateY(-4px);opacity:.4}}
 #m1dgsv{width:100%;display:block;border-radius:12px;margin:8px 0}
+.m1jig circle{animation:m1jig .18s linear infinite alternate}@keyframes m1jig{to{transform:translate(1px,-1px)}}
 </style>
 </head>
 <body>
@@ -2216,7 +2217,7 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
     <div class="m1board" id="m1el"><div class="m1bh"><span class="m1led" id="m1ell"></span><b>Simulador · electrones en el wire</b></div>
       <div class="m1pills" id="m1elm"></div>
       <div class="m1tabs"><button type="button" id="m1els">Conectar a la fuente</button></div>
-      <svg id="m1elsv" viewBox="0 0 320 130" role="img" aria-label="Electrones dentro de un material"></svg>
+      <svg id="m1elsv" viewBox="0 0 320 210" role="img" aria-label="Electrones dentro de un material"></svg>
       <p class="m1st" id="m1elt"></p>
     </div>
     <div id="m1cond" hidden></div>
@@ -3819,13 +3820,28 @@ const DGS=(()=>{const B='<rect width="300" height="110" fill="#0b1220"/>',F='fon
  $('#m1ld').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a)});act('r')})();
 (function(){const sv=$('#m1elsv');if(!sv)return;let m=0,on=false;
  const M=[['Copper','#d97706',1,'El <b>copper</b> (cobre) tiene electrones libres: se mueven con facilidad. Por eso los wires son de copper.'],['Aluminum','#cbd5e1',1,'El <b>aluminum</b> también conduce. Se usa en wires grandes (feeders) porque es más liviano y barato.'],['Insulation (plástico)','#1d4ed8',0,'El plástico del wire es un <b>insulator</b> (aislante): sus electrones no se mueven. Por eso cubre el copper y te protege.'],['Tu cuerpo','#fca5a5',1,'<b>Tu cuerpo conduce.</b> Si tocas un hot, la corriente pasa por ti. Por eso nunca se toca un wire sin comprobar.']];
- const draw=()=>{const x=M[m],mov=on&&x[2];let e='';for(let i=0;i<14;i++){const cx=10+i*22,cy=50+((i*37)%30);e+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#fef9c3"${mov?` class="m1elm" style="animation-delay:-${(i*.17).toFixed(2)}s"`:''}/>`}
-  sv.innerHTML=m1Bg().replace('height="200"','height="130"')+`<rect x="6" y="32" width="308" height="66" rx="33" fill="${x[1]}" opacity=".9"/><g class="${mov?'m1elg':''}">${e}</g>`
-   +`<text x="160" y="120" text-anchor="middle" font-size="10" font-weight="800" fill="#94a3b8" font-family="Arial">${mov?'LOS ELECTRONES SE MUEVEN → HAY CORRIENTE':on?'LOS ELECTRONES NO SE MUEVEN → NO HAY CORRIENTE':'SIN FUENTE: LOS ELECTRONES ESTÁN QUIETOS'}</text>`;
+ const draw=()=>{const x=M[m],mov=on&&x[2],body=m===3,lit=mov;
+  const SM=[['#fbbf24','#b45309','#78350f'],['#f1f5f9','#9ca3af','#4b5563'],['#3b82f6','#1d4ed8','#1e3a8a'],['#f5d0b5','#e0a98a','#b7795b']][m];
+  let e='';for(let r=0;r<3;r++)for(let i=0;i<9;i++){const cx=82+i*22+(r%2)*11,cy=90+r*10;e+=`<circle cx="${cx}" cy="${cy}" r="3.6" fill="${body&&mov?'#fecaca':'#fef9c3'}" stroke="#0f172a" stroke-width=".6"${mov?' class="m1elm"':''}/>`}
+  const strands=m<2?Array.from({length:19},(_,i)=>`<path d="M${96+i*8} 80l14 40" stroke="${SM[2]}" stroke-opacity=".35" stroke-width="1.5"/>`).join(''):'';
+  const sample=body
+   ?`<rect x="100" y="80" width="140" height="40" rx="20" fill="url(#m1elG)" stroke="${SM[2]}"/>`+[0,1,2,3].map(i=>`<rect x="${150+i*20}" y="${60-(i===1||i===2?4:0)}" width="15" height="36" rx="7.5" fill="url(#m1elG)" stroke="${SM[2]}"/>`).join('')+`<path d="M104 92c-8-12-4-24 10-24h18" fill="none" stroke="${SM[2]}" stroke-width="12" stroke-linecap="round"/><path d="M104 92c-8-12-4-24 10-24h18" fill="none" stroke="${SM[0]}" stroke-width="10" stroke-linecap="round"/>`
+   :`<rect x="100" y="80" width="140" height="40" rx="6" fill="url(#m1elG)" stroke="${SM[2]}"/>${strands}<rect x="104" y="83" width="132" height="6" rx="3" fill="#fff" opacity=".25"/>`;
+  const clip=(x,c,d)=>`<path d="M${x} ${d>0?94:94}l${d*14} 6-${d*14} 6z" fill="${c}" stroke="#0f172a"/><rect x="${d>0?x-12:x}" y="92" width="12" height="16" rx="3" fill="${c}" stroke="#0f172a"/>`;
+  sv.innerHTML='<rect width="320" height="210" rx="14" fill="#0b1220"/>'
+   +`<defs><linearGradient id="m1elG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SM[0]}"/><stop offset=".55" stop-color="${SM[1]}"/><stop offset="1" stop-color="${SM[2]}"/></linearGradient><clipPath id="m1elC"><rect x="100" y="80" width="140" height="40" rx="${body?20:6}"/></clipPath></defs>`
+   +m1Wire('M40 78V40H84V100M256 100V40H288V78M288 122V176H220M180 176H40V142',lit)
+   +(lit?'<path class="m1flow" d="M40 142V176H288V122M288 78V40H256V100M84 100V40H40V78" fill="none" stroke="#fff7d6" stroke-width="2.5" stroke-dasharray="3 14"/>':'')
+   +(body&&mov?'<rect x="92" y="50" width="156" height="78" rx="20" fill="#ef4444" opacity=".22"/>':'')
+   +sample+`<g clip-path="url(#m1elC)"><g class="${mov?'m1elg':on?'m1jig':''}">${e}</g></g>`+clip(96,'#dc2626',1)+clip(244,'#334155',-1)
+   +'<rect x="22" y="78" width="36" height="64" rx="5" fill="#111827" stroke="#475569" stroke-width="2"/><rect x="22" y="78" width="36" height="20" rx="5" fill="#facc15"/><rect x="33" y="72" width="14" height="6" rx="1" fill="#94a3b8"/><text x="40" y="93" text-anchor="middle" font-size="14" font-weight="900" fill="#111827" font-family="Arial">+</text><text x="40" y="124" text-anchor="middle" font-size="11" font-weight="900" fill="#e5e7eb" font-family="Arial">9 V</text>'
+   +m1Bulb(288,100,lit)+m1Sw(180,220,176,on).replace('data-m1sw="1"','data-m1el="1" style="cursor:pointer"')
+   +`<g font-family="Arial" font-size="10" font-weight="800" fill="#94a3b8"><text x="170" y="142" text-anchor="middle" fill="#cbd5e1">${['COPPER (de cerca)','ALUMINUM (de cerca)','INSULATION (PVC)','TU CUERPO'][m]}</text><text x="62" y="160">BATTERY</text><text x="262" y="138">LIGHT</text><text x="150" y="200" text-anchor="end">SWITCH</text>`
+   +`<text x="160" y="20" text-anchor="middle" fill="${mov?(body?'#f87171':'#4ade80'):'#94a3b8'}">${mov?(body?'⚠ ¡LA CORRIENTE PASA POR TU MANO!':'LOS ELECTRONES SE MUEVEN → HAY CORRIENTE'):on?'NO SE MUEVEN → NO HAY CORRIENTE':'SWITCH OFF: LOS ELECTRONES ESTÁN QUIETOS'}</text></g>`;
   $('#m1elm').innerHTML=M.map((y,i)=>`<button type="button" data-m="${i}" class="${i===m?'on':''}">${y[0]}</button>`).join('');
-  const b=$('#m1els');b.textContent=on?'Desconectar la fuente':'Conectar a la fuente';b.classList.toggle('on',on);$('#m1ell').classList.toggle('on',mov);
+  const b=$('#m1els');b.textContent=on?'Switch ON · toca para apagar':'Switch OFF · toca para prender';b.classList.toggle('on',on);$('#m1ell').classList.toggle('on',mov);
   $('#m1elt').innerHTML=(x[2]?'<b class="m1ok">Conductor.</b> ':'<b class="m1no">Aislante.</b> ')+x[3]};
- $('#m1el').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!=null)m=+b.dataset.m;else on=!on;draw()});draw()})();
+ $('#m1el').addEventListener('click',e=>{if(e.target.closest('[data-m1el]')){on=!on;draw();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.m!=null)m=+b.dataset.m;else on=!on;draw()});draw()})();
 (function(){const sv=$('#m1acsv');if(!sv)return;let m='ac';
  const T={ac:'<b>AC · corriente alterna</b><p>Cambia de dirección <b>60 veces por segundo</b> (60 Hz). Los electrones van y vienen. Es la que llega del utility: receptacles, lights, motores y casi todo lo que instalas.</p>',dc:'<b>DC · corriente directa</b><p>Siempre va en <b>la misma dirección</b>. Viene de batteries, de los paneles solares y de las batteries de un UPS. El cargador de tu teléfono convierte AC en DC.</p>'};
  const draw=()=>{const ac=m==='ac';let g='<rect width="320" height="200" rx="14" fill="#0b1220"/><rect x="12" y="12" width="296" height="120" rx="8" fill="#052e16" stroke="#166534"/>';
