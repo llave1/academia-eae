@@ -4494,16 +4494,25 @@ function m1Pen(x,y,rot,live,led){led=led!==false;const blk='<animate attributeNa
   <text x="0" y="-80" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff" font-family="Arial">ON</text>
   <g stroke="#8d5524" stroke-width="1.2"><ellipse cx="-15" cy="-58" rx="9" ry="20" fill="#c68642"/>${[-70,-61,-52,-43].map(v=>`<rect x="-14" y="${v}" width="27" height="8.5" rx="4.2" fill="#d4915a"/>`).join('')}<ellipse cx="-4" cy="-78" rx="5" ry="9" fill="#d4915a" transform="rotate(-20 -4 -78)"/></g></g>`}
 
+
+/* iPhone en modo silencio: un audio mudo en bucle hace que la voz (speechSynthesis) suene como «media» */
+var EAEMUTE={a:null};
+function eaeUnmute(){try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='playback'}catch(e){}
+ try{let a=EAEMUTE.a;if(!a){const n=8000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+  a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.setAttribute('playsinline','');a.preload='auto';EAEMUTE.a=a}
+  const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function eaeUnmuteStop(){try{EAEMUTE.a&&EAEMUTE.a.pause()}catch(e){}}
 /* voz para leer textos largos (libro NEC): frase por frase, suena aunque el iPhone esté en silencio */
 var EAETTS={tok:0};
-function eaeTTSStop(){EAETTS.tok++;clearInterval(EAETTS.ka);try{speechSynthesis.cancel()}catch(e){}}
+function eaeTTSStop(){EAETTS.tok++;clearInterval(EAETTS.ka);try{speechSynthesis.cancel()}catch(e){}eaeUnmuteStop()}
 function eaeTTS(text,onEnd,onStart){eaeTTSStop();const tok=EAETTS.tok,ss=window.speechSynthesis;if(!ss){onEnd&&onEnd(false);return}
- try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ eaeUnmute();
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const parts=[];String(text).replace(/\s+/g,' ').split(/(?<=[.:;!?])\s+/).forEach(p=>{p=p.trim();if(!p)return;while(p.length>220){let c=p.lastIndexOf(',',220);if(c<80)c=p.lastIndexOf(' ',220);parts.push(p.slice(0,c+1));p=p.slice(c+1).trim()}if(p)parts.push(p)});
  let k=0,started=false,useV=!ios;
  const pick=()=>{try{if(typeof lnPickVoice==='function')return lnPickVoice()}catch(e){}const v=ss.getVoices();return v.find(x=>/^es[-_](US|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null};
- const fin=ok=>{if(tok!==EAETTS.tok)return;EAETTS.tok++;clearInterval(EAETTS.ka);onEnd&&onEnd(ok)};
+ const fin=ok=>{if(tok!==EAETTS.tok)return;EAETTS.tok++;clearInterval(EAETTS.ka);eaeUnmuteStop();onEnd&&onEnd(ok)};
  const next=()=>{if(tok!==EAETTS.tok)return;if(k>=parts.length){fin(true);return}const u=new SpeechSynthesisUtterance(parts[k]);EAETTS.u=u;
   const v=useV?pick():null;u.lang=v?v.lang:(ios?'es-MX':'es-US');if(v)u.voice=v;u.rate=ios?1:.98;u.pitch=1;
   u.onstart=()=>{if(!started){started=true;onStart&&onStart()}};u.onend=()=>{k++;setTimeout(next,60)};u.onerror=e=>{if(e&&e.error==='interrupted'||e&&e.error==='canceled')return;k++;setTimeout(next,60)};
@@ -8651,10 +8660,10 @@ async function lnXclips(){const l=LINA.xcl||[];LINA.xcl=[];for(const c of l){if(
 function lnClip(n){if(!LINA.listening)lnReleaseStream();try{if(navigator.audioSession&&!LINA.listening)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}if(!LINA.voz)return res();const a=new Audio('audio/lina/'+n+'.mp3?v=4');LINA.clip=a;
   if(n==='hola')LINA.greet=true;
   let dn=0;const f=()=>{if(dn)return;dn=1;LINA.greet=false;lnTalk(false);res()};a.onended=f;a.onerror=f;a.onpause=()=>setTimeout(()=>{if(dn||a.ended||!a.paused)return;if(!a._stop&&!a._re&&LINA.clip===a&&!$('#linabox').hidden){a._re=1;a.play().catch(f)}else f()},300);setTimeout(f,n==='busco'?6000:12000);lnTalk(true,LNT[n]||'');a.play().catch(f)}catch(e){LINA.greet=false;res()}})}
-function lnStopVoice(){LINA.greet=false;try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}}catch(e){}try{LINA.T&&LINA.T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lnTalk(false)}
+function lnStopVoice(){LINA.greet=false;eaeUnmuteStop();try{if(LINA.clip){LINA.clip._stop=1;LINA.clip.pause()}}catch(e){}try{LINA.T&&LINA.T.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}lnTalk(false)}
 function lnSay(t){if(!LINA.listening)lnReleaseStream();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}return new Promise(res=>{t=String(t).replace(/https?:\S+/g,'').slice(0,1900);if(!LINA.voz||!t.trim())return res();let done=false;const f=()=>{if(done)return;done=true;lnTalk(false);res()};lnTalk(true,t);
   if(LINA.T){LINA.T.speak(t,{language:'es'}).then(f,e=>{if(e&&e.code==='viewer_stopped')f();else lnSS(t,f)})}else lnSS(t,f)})}
-function lnSS(t,f){try{const ss=speechSynthesis;let started=false,tries=0,fin=false;const end=()=>{if(fin)return;fin=true;f()};
+function lnSS(t,f){try{const ss=speechSynthesis;let started=false,tries=0,fin=false;if(!LINA.listening)eaeUnmute();const end=()=>{if(fin)return;fin=true;eaeUnmuteStop();f()};
   /* iPhone: voz del sistema por idioma (las voces «premium» elegidas a mano suelen no estar descargadas y quedan mudas). */
   const go=useVoice=>{if(fin)return;const u=new SpeechSynthesisUtterance(t);LINA.utt=u;const g=useVoice?lnPickVoice():null;u.lang=g?g.lang:(LN_IOS?'es-MX':'es-US');if(g)u.voice=g;u.rate=1.0;u.pitch=1.03;
     u.onstart=()=>{started=true};
@@ -8671,7 +8680,7 @@ function lnConvUI(){const b=$('#linabox');if(LINA.listening&&!LINA.wasListening)
   if(st)st.textContent=LINA.greet?'👋 Lina te saluda… en un momento te escucho':LINA.talking?'Respondiendo en voz alta…':LINA.listening?(LINA.vad?(LINA.vad.tickTxt||'🔴 Grabando audio… toca ⏹️ para enviar'):'🎙️ Te escucho… habla ahora'):LINA.busy?'⚡ Pensando tu respuesta…':LINA.conv?'En línea · Toca 🎤 para hablar':'Tu tutora de electricidad y obra';
   lnAvatarState()}
 
-function lnOpen(){try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}let tip1=false;try{tip1=LN_IOS&&!localStorage.getItem('eae_mictip')}catch(e){}try{if(LN_IOS&&!LINA.kb&&!tip1&&!LINA.askOpen)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4800;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
+function lnOpen(){try{eaeUnmute();setTimeout(()=>{if(!(window.speechSynthesis&&speechSynthesis.speaking))eaeUnmuteStop()},400)}catch(e){}try{if(!LINA.ssOk&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u);LINA.ssOk=true}}catch(e){}try{lnVidUnlock()}catch(e){}let tip1=false;try{tip1=LN_IOS&&!localStorage.getItem('eae_mictip')}catch(e){}try{if(LN_IOS&&!LINA.kb&&!tip1&&!LINA.askOpen)lnPrimeMic()}catch(e){}document.body.classList.add('lina-open');LINA.greetUntil=Date.now()+4800;LINA.byeUntil=0;$('#linabox').hidden=false;$('#linafab').hidden=true;try{PVOZ.stop()}catch(e){}lnBlinkLoop();
   LINA.xcl=LINA.xcl||[];if(!LINA.greeted){LINA.greeted=true;const nm=P.apodo||String(P.alias||'').split(' ')[0];const hh=new Date().getHours();const sal=hh<12?'¡Buenos días':hh<19?'¡Buenas tardes':'¡Buenas noches';
     let last=0;try{last=+localStorage.getItem('eae_lnlast')||0;localStorage.setItem('eae_lnlast',Date.now())}catch(e){}const away=last&&Date.now()-last>3*864e5;
     const xs=[];try{const cg=localStorage.getItem('eae_lncongr');if(cg){localStorage.removeItem('eae_lncongr');xs.push('¡Felicidades, cariño! Terminaste '+cg+'. Estoy muy orgullosa de ti 🎉');LINA.xcl.push('felicidades')}}catch(e){}try{const sk=streak();if(sk>=3){xs.push('¡Llevas '+sk+' días seguidos estudiando! 🔥 Así me gusta, cariño. Sigue así.');LINA.xcl.push('racha')}}catch(e){}if(away){xs.push('¡Qué alegría verte otra vez! Te extrañaba, cariño 💛');LINA.xcl.push('extrane')}
@@ -8730,7 +8739,7 @@ function lnUnlockAC(){try{const AC=window.AudioContext||window.webkitAudioContex
   try{const b=LN_AC.createBuffer(1,1,22050),s=LN_AC.createBufferSource();s.buffer=b;s.connect(LN_AC.destination);s.start(0)}catch(e){}
   return LN_AC}catch(e){return null}}
 /* Antes de abrir el micrófono: callar la voz de Lina (en iOS, si la sesión de audio está reproduciendo, el micrófono puede fallar o quedar mudo). */
-function lnQuietForMic(){try{speechSynthesis.cancel()}catch(e){}try{if(LINA.clip)LINA.clip.pause()}catch(e){}
+function lnQuietForMic(){try{speechSynthesis.cancel()}catch(e){}eaeUnmuteStop();try{if(LINA.clip)LINA.clip.pause()}catch(e){}
   try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='play-and-record'}catch(e){}}
 function lnStreamLive(s){try{return !!s&&s.getAudioTracks().some(t=>t.readyState==='live')}catch(e){return !!(s&&s.active)}}
 function lnPrimeMic(){
