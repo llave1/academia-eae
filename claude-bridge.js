@@ -214,7 +214,7 @@
     var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><p>Crea tu cuenta. Te enviaremos un <b>código a tu correo</b> para confirmarlo.</p>' +
       '<label for="egName">Nombre completo <small class="egmut">(sale en tu certificado)</small></label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez">' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egTel">Teléfono (con WhatsApp)</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
+      '<label for="egTel">Número de teléfono</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
       '<label for="egRef">¿Cómo nos conociste?</label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
       '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
@@ -231,7 +231,7 @@
       errEl.textContent = '';
       if (name.length < 3 || name.indexOf(' ') < 0) { errEl.textContent = 'Escribe tu nombre completo (nombre y apellido).'; return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
-      if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu teléfono con WhatsApp (ej.: 704 555 1234).'; return; }
+      if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu número de teléfono (ej.: 704 555 1234).'; return; }
       if (!refSel) { errEl.textContent = 'Escoge cómo nos conociste.'; return; }
       if (refSel === 'Otro' && refMore.length < 2) { errEl.textContent = 'Cuéntanos cómo nos conociste.'; return; }
       btn.disabled = true; btn.textContent = 'Enviando el código a tu correo…';
