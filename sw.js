@@ -1,7 +1,7 @@
 /* Academia EAE: app instalable y modo sin señal.
    Páginas y código: primero internet (siempre la versión nueva), si no hay señal usa la copia guardada.
    Fotos, audios y fuentes: se guardan la primera vez que se usan y luego cargan al instante. */
-const V = 'eae-v4';
+const V = 'eae-v5';
 const BASE = ['./', 'index.html', 'claude-bridge.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', e => {
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin) return; // el servidor de la academia y Google Fonts van directo
   const fresco = r.mode === 'navigate' || /\.(html|js|json)$/.test(u.pathname) || u.pathname.endsWith('/');
   if (fresco) {
-    e.respondWith(fetch(r).then(res => {
+    e.respondWith(fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
       if (res.ok) { const c = res.clone(); caches.open(V).then(k => k.put(r, c)); }
       return res;
     }).catch(() => caches.match(r).then(m => m || caches.match('index.html'))));
