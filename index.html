@@ -2254,6 +2254,12 @@ a.lnlink{display:inline-block;margin:4px 0;padding:6px 10px;border-radius:10px;b
 .pgtop.qzoff,.qzh3{display:none!important}
 body.qzfull header.top,body.qzfull #eaeSalir{display:none!important}body.qzfull main{padding-top:env(safe-area-inset-top,0px)!important}body.qzfull .qzq{font-size:22px}body.qzfull .qzop button{font-size:18px!important;min-height:64px}body.qzfull .qzh{padding:14px}
 .opts.qzop{display:flex!important;flex-direction:column!important;gap:10px!important}.opts.qzop button{width:100%!important;min-height:58px}
+.sygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.sygrid button{background:#f8fafc!important;border:2px solid #334155!important;border-radius:12px!important;padding:4px!important;min-height:64px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#0f172a!important;font-size:10px!important;font-weight:800}.sygrid button.on{border-color:#facc15!important;box-shadow:0 0 0 3px rgba(250,204,21,.45)}.sygrid svg{width:40px;height:40px}
+#m1sysv{width:100%;display:block;border-radius:12px;margin:6px 0}
+.glo{margin-top:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px}.glo summary{font-weight:900;font-size:16px;cursor:pointer}.glo summary span{color:#64748b;font-weight:600;font-size:13px}.glo dl{margin:8px 0 0}.glo .gli{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid #e2e8f0}.glo .gli b{min-width:118px;color:#0f172a}.glo .gli span{flex:1;color:#334155;font-size:15px}.glo .gli button{flex:none;width:36px;height:36px;border-radius:50%!important;padding:0!important;background:#0f172a!important;color:#facc15!important;border:0!important}
+.gdhint{margin:8px 0 6px;padding:8px 12px;border-radius:12px;background:#fef9c3;border:1px dashed #ca8a04;color:#713f12;font-weight:800;font-size:14px}.gdhint.ok{background:#dcfce7;border:1px solid #22c55e;color:#14532d}
+.m1map{margin:0 0 10px;background:#0f172a;color:#e2e8f0;border-radius:16px;overflow:hidden}.m1map>button{width:100%;display:flex;align-items:center;gap:10px;background:none!important;border:0!important;color:#fff!important;padding:11px 14px!important;text-align:left;font-weight:800;min-height:48px}.m1map>button i{font-style:normal;flex:1}.m1map .mmb{flex:none;width:90px;height:8px;border-radius:4px;background:#334155;overflow:hidden}.m1map .mmb u{display:block;height:100%;background:#22c55e}
+.m1mapd{padding:0 12px 12px}.m1mapd a{display:flex;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid #1e293b;color:#e2e8f0;text-decoration:none;font-size:14px}.m1mapd a b{flex:1}.m1mapd a span{display:flex;gap:3px}.m1mapd a span i{width:11px;height:11px;border-radius:50%;background:#334155}.m1mapd a span i.ok{background:#22c55e}.m1mapd a em{font-style:normal;color:#94a3b8;font-size:12px;min-width:34px;text-align:right}body.qzfull .m1map{display:none}
 </style>
 </head>
 <body>
@@ -2583,6 +2589,14 @@ body.qzfull header.top,body.qzfull #eaeSalir{display:none!important}body.qzfull 
       <svg id="m1rksv" viewBox="0 0 320 200" role="img" aria-label="Receptacle"></svg>
       <div class="m1scard" id="m1rkt"></div></div>
   </div></div>
+   <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Símbolos de los planos</h3><div class="m1sb">
+    <p>En la obra todo se instala según los <b>planos</b> (drawings o prints). Cada pieza tiene su símbolo. Toca cada símbolo para ver qué es.</p>
+    <div class="m1board" id="m1sy"><div class="m1bh"><span class="m1led on"></span><b>Simulador · símbolos del plano</b></div>
+      <div class="sygrid" id="m1syg"></div>
+      <svg id="m1sysv" viewBox="0 0 320 190" role="img" aria-label="Plano de ejemplo"></svg>
+      <div class="m1scard" id="m1syt"></div>
+    </div>
+   </div></div>
   <div class="card m1blk"><h3>5 · Práctica: encuentra la falla</h3><p class="mut" style="margin:4px 0 0">Piensa como electricista: mira el síntoma y encuentra la causa.</p></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">1</span>¿Por qué no prende?</h3><div class="m1sb">
     <p>Tres pasos: mira, prueba y resuelve sin pistas.</p>
@@ -2606,6 +2620,7 @@ body.qzfull header.top,body.qzfull #eaeSalir{display:none!important}body.qzfull 
     <h4>Los wires</h4><ul class="boll"><li><b>Hot</b> trae la energía · <b>neutral</b> regresa · <b>ground</b> protege · el <b>breaker</b> corta si pasa demasiada corriente.</li><li><i class="cb n"></i><i class="cb r"></i><i class="cb a"></i> 120/208 V: negro, rojo y azul · 277/480 V: café, naranja y amarillo.</li><li><i class="cb w"></i> Neutral blanco o gris · ground verde o desnudo.</li></ul>
     <h4>Voltajes y conexiones</h4><ul class="boll"><li>120 V receptacles · 208 V equipo · 277 V lights comerciales · 480 V motores y equipo grande.</li><li>Wire: 14 AWG → 15 A · 12 AWG → 20 A · 10 AWG → 30 A. Número más pequeño = wire más grueso.</li><li>Multímetro: volts, ohms y, con la pinza, amps.</li></ul>
     <h4>Instalaciones</h4><ul class="boll"><li>Light: white con white, black con el switch leg, ground con ground.</li><li>Switch: corta el hot. Receptacle: negro al dorado, blanco al plateado, ground al verde.</li></ul>
+    <details class="glo" id="m1glo"><summary>📚 Glosario inglés–español <span>(opcional)</span></summary><div id="m1glol"></div></details>
   </div></div>
   <p class="m1rsb" style="text-align:center;margin:14px 0"><a href="#centros/4">Volver a practicar la simulación</a></p>
   <div class="card m1blk qzcard" id="m1finalc"><h3 class="qzh3">7 · Quiz final</h3><div id="m1final"></div></div>
@@ -5046,10 +5061,56 @@ function gdQuiet(){try{speechSynthesis.cancel()}catch(e){}try{eaeTTSStop()}catch
  bd.addEventListener('click',e=>{if(e.target.closest('button,[data-a],[data-d],svg')&&!GDP[id]){GDP[id]=Date.now();gdSave();gdLock();if(!run)idle()}},false);
  bd.addEventListener('click',e=>{if(!run||k<0||k>=G.steps.length)return;const s=G.steps[k],t=$(s.tg),b=e.target.closest('button,[data-a],#m1bkbr');if(!b||!t||b===t||t.contains(b))return;setTimeout(()=>{if(run&&G.steps[k]===s){try{if(s.ok())return}catch(_){}gdSay('Ese no, cariño. Toca el que está brillando.')}},120)},true);
  idle()})})();
-function gdPending(){const v=[...document.querySelectorAll('#v-centros .gdw')].filter(x=>x.offsetParent&&!GDP[x.dataset.gd]);return v[0]||null}
+function gdPending(){const v=[...document.querySelectorAll('#v-centros .gdw,#v-centros .gdhint')].filter(x=>x.offsetParent&&!GDP[x.dataset.gd]);return v[0]||null}
 function gdLock(){const nb=document.querySelector('#v-centros .pgn');if(!nb)return;const p=!OWNER&&gdPending();nb.classList.toggle('pglk',!!p);if(p&&!nb.textContent.startsWith('🔒'))nb.textContent='🔒 '+nb.textContent;if(!p&&nb.textContent.startsWith('🔒 '))nb.textContent=nb.textContent.slice(3)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn');if(!b||OWNER)return;const p=gdPending();if(!p)return;e.preventDefault();e.stopImmediatePropagation();try{eaeSnd('err')}catch(_){}
  const n=document.querySelector('#v-centros .pgnote');if(n)n.textContent='🔒 Primero toca los botones del simulador para practicar.';p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.remove('gdshk');void p.offsetWidth;p.classList.add('gdshk')},true);
+/* candado en todos los simuladores: basta tocar un botón */
+(function(){const bs=[...document.querySelectorAll('#v-centros .m1board[id],#v-centros #m1why')].filter(b=>!GD[b.id]&&!b.parentElement.closest('.m1board')&&b.querySelector('button,svg,[data-a]'));
+ bs.forEach(b=>{const id=b.id,h=document.createElement('div');h.className='gdhint';h.dataset.gd=id;const upd=()=>{const d=!!GDP[id];h.classList.toggle('ok',d);h.textContent=d?'✔ Ya practicaste aquí':'👆 Toca los botones del simulador para practicar. Así se abre «Siguiente».'};upd();b.before(h);
+  b.addEventListener('click',e=>{if(GDP[id])return;if(e.target.closest('button,svg,[data-a],[data-d],[data-k]')){GDP[id]=Date.now();gdSave();upd();try{gdLock()}catch(_){}}})})})();
+/* símbolos de los planos */
+(function(){if(!$('#m1syg'))return;const K='stroke="#0f172a" stroke-width="2.2" fill="none"',T=(t,y,z)=>`<text x="20" y="${y||27}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="${z||18}" fill="#0f172a">${t}</text>`;
+ const SY=[
+ ['dup','Duplex receptacle',`<circle cx="20" cy="20" r="9" ${K}/><path d="M16 6V34M24 6V34" ${K}/>`,'El receptacle normal de dos tomas. A veces lleva un número o letras al lado: <b>20A</b>, <b>WP</b> (weatherproof, para afuera) o la altura.'],
+ ['gfi','GFCI receptacle',`<circle cx="20" cy="17" r="8" ${K}/><path d="M16 5V29M24 5V29" ${K}/>${T('GFI',38,9)}`,'Receptacle con protección GFCI. Va en baños, cocinas, exteriores y cerca de agua. A veces el plano solo dice <b>GFCI</b> o <b>GFI</b> al lado.'],
+ ['quad','Fourplex (4 tomas)',`<circle cx="20" cy="20" r="9" ${K}/><path d="M15 6V34M20 6V34M25 6V34" ${K}/>`,'Dos receptacles juntos en una box de 2 gangs (cuatro tomas). Se usa mucho en oficinas y escritorios.'],
+ ['s','Single pole switch',T('S'),'La letra <b>S</b> es un switch de un polo: prende y apaga desde un solo lugar. La línea curva punteada que sale de él llega a las lights que controla.'],
+ ['s3','Three-way switch',T('S<tspan font-size="11" dy="4">3</tspan>'),'<b>S3</b> = three-way. Siempre van de dos en dos para controlar una light desde dos lugares (escaleras, pasillos).'],
+ ['sd','Dimmer',T('S<tspan font-size="11" dy="4">D</tspan>'),'<b>SD</b> = switch dimmer: sube y baja la luz. Si dice <b>OS</b> es un occupancy sensor (prende solo al entrar alguien).'],
+ ['lt','Ceiling light',`<circle cx="20" cy="20" r="9" ${K}/><path d="M20 5v5M20 30v5M5 20h5M30 20h5" ${K}/>`,'Una light en el techo. En comercial casi siempre lleva una <b>letra</b> (A, B, C…): esa letra es el <b>fixture type</b> y se busca en la tabla de fixtures (fixture schedule).'],
+ ['tr','LED troffer 2x4',`<rect x="5" y="12" width="30" height="16" ${K}/><path d="M5 28L35 12" ${K}/>`,'El rectángulo es una light de ceiling grid (troffer 2x4 o 2x2). La mitad sombreada o la raya indica que es de <b>emergencia</b> o con batería si así lo dice la leyenda.'],
+ ['wl','Wall light',`<path d="M8 6V34" stroke="#0f172a" stroke-width="3"/><path d="M8 11a9 9 0 0 1 0 18" ${K}/>`,'Light montada en la pared (wall sconce o wall pack afuera). El medio círculo pegado a la pared lo indica.'],
+ ['fan','Ceiling fan',`<circle cx="20" cy="20" r="4" ${K}/><path d="M20 16C18 8 22 5 24 6M24 22C31 25 32 30 30 32M16 22C10 28 6 26 6 24" ${K}/>`,'Ceiling fan. La box para el fan tiene que ser <b>listed para fan</b> (hasta 70 lb).'],
+ ['pn','Panel',`<rect x="6" y="10" width="28" height="20" ${K}/><path d="M6 30L34 10V30Z" fill="#0f172a"/>`,'El rectángulo medio relleno es un <b>panelboard</b>. Al lado va su nombre: <b>LP-1</b>, <b>RP-2</b>. En el plano también verás su tabla de circuits (panel schedule).'],
+ ['j','Junction box',`<circle cx="20" cy="20" r="9" ${K}/>${T('J',25,13)}`,'<b>J</b> = junction box: una box solo para empalmes (splices), sin switch ni receptacle. Siempre con tapa y accesible.'],
+ ['hr','Home run',`<path d="M4 30L32 12" ${K}/><path d="M26 10l7 1-3 7" ${K}/><path d="M13 20l4 6M18 17l4 6" ${K}/>`,'La flecha es el <b>home run</b>: el circuit va de aquí al panel. El texto dice a dónde: <b>LP-1-12</b> = panel LP-1, circuit 12. Las rayitas son los wires (cuántos hots, neutral y ground).'],
+ ['sl','Switch leg (control)',`<path d="M6 32C10 12 28 8 34 8" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`,'La línea curva y punteada une el switch con las lights que controla. No es un wire exacto: solo dice «este switch prende estas lights».']];
+ const PL=()=>{let g='<rect width="320" height="190" rx="10" fill="#f8fafc"/><path d="M20 20H300V170H20Z" fill="none" stroke="#0f172a" stroke-width="5"/><path d="M60 170h40" stroke="#f8fafc" stroke-width="7"/><path d="M60 170a40 40 0 0 1 40 -40" fill="none" stroke="#94a3b8" stroke-width="1.5"/>'
+  +'<rect x="250" y="20" width="50" height="34" fill="#e2e8f0" stroke="#64748b"/><text x="275" y="41" text-anchor="middle" font-family="Arial" font-size="8" font-weight="800" fill="#475569">SINK</text>';
+  const at=(k,x,y,inner)=>`<g data-s="${k}" transform="translate(${x-20} ${y-20})">${inner}</g>`,sy=k=>SY.find(z=>z[0]===k)[2];
+  g+=at('dup',20,100,sy('dup').replace('M16 6V34M24 6V34','M16 6V34M24 6V34'))+at('dup',160,20,sy('dup'))+at('quad',300,120,sy('quad'))+at('gfi',232,36,sy('gfi'));
+  g+=at('s',112,152,sy('s'))+at('s3',36,48,sy('s3'));
+  g+='<path d="M112 140C120 110 130 100 120 78" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4 3" fill="none" data-s="sl"/>';
+  g+=at('lt',120,70,sy('lt'))+'<text x="134" y="62" font-family="Arial" font-size="9" font-weight="900" fill="#0f172a">A</text>'+at('fan',200,100,sy('fan'))+at('tr',240,140,sy('tr'))+at('wl',300,70,sy('wl').replace('M8 6V34','M32 6V34').replace('M8 11a9 9 0 0 1 0 18','M32 11a9 9 0 0 0 0 18'));
+  g+=at('pn',70,40,sy('pn'))+'<text x="70" y="64" text-anchor="middle" font-family="Arial" font-size="8" font-weight="900" fill="#0f172a">LP-1</text>'+at('j',170,140,sy('j'))+at('hr',190,160,sy('hr'))+'<text x="206" y="182" font-family="Arial" font-size="8" font-weight="900" fill="#b91c1c">LP-1-5</text>';
+  return g};
+ let cur='dup';const draw=()=>{$('#m1syg').innerHTML=SY.map(z=>`<button type="button" data-y="${z[0]}" class="${z[0]===cur?'on':''}"><svg viewBox="0 0 40 40">${z[2]}</svg>${z[1].split(' (')[0]}</button>`).join('');
+  $('#m1sysv').innerHTML=PL();$$('#m1sysv [data-s]').forEach(e=>{if(e.dataset.s===cur){const b=e.getBBox();e.insertAdjacentHTML('beforebegin',`<circle cx="${(e.transform.baseVal.length?e.transform.baseVal[0].matrix.e:0)+b.x+b.width/2}" cy="${(e.transform.baseVal.length?e.transform.baseVal[0].matrix.f:0)+b.y+b.height/2}" r="${Math.max(b.width,b.height)/2+6}" fill="#facc15" opacity=".55"><animate attributeName="opacity" values=".55;.2;.55" dur="1.2s" repeatCount="indefinite"/></circle>`)}});
+  const z=SY.find(z=>z[0]===cur);$('#m1syt').innerHTML=`<b>${z[1]}</b><p>${z[3]}</p><p class="mut" style="font-size:13px">En el plano de ejemplo, el símbolo brilla en amarillo. Ojo: cada proyecto trae su <b>leyenda</b> (legend) con sus propios símbolos; léela siempre primero.</p>`};
+ $('#m1syg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.y;try{eaeSnd('tick')}catch(_){}draw()});draw()})();
+/* glosario inglés–español (opcional) */
+(function(){const el=$('#m1glol');if(!el)return;const G=[['Wire','cable conductor (alambre)'],['Copper','cobre'],['Insulation','forro o aislante del wire'],['Voltage','voltaje: el empuje de la electricidad'],['Current / Amps','corriente: cuánta electricidad pasa'],['Resistance','resistencia: lo que frena'],['Power / Watts','potencia: el trabajo que se hace'],['Circuit','circuito: camino completo de ida y vuelta'],['Breaker','interruptor que protege el circuit'],['Panel','tablero donde se reparten los circuits'],['Trip','cuando el breaker se dispara'],['Overload','sobrecarga'],['Short circuit','corto circuito'],['Ground fault','falla a tierra'],['Hot','fase: wire con energía'],['Neutral','neutro: regreso de la corriente'],['Ground','tierra: protección contra fallas'],['Switch','apagador'],['Switch leg','wire que va del switch a la light'],['Receptacle / Outlet','contacto o enchufe'],['Light fixture','lámpara'],['Junction box','caja de empalmes'],['Wire nut','capuchón para unir wires'],['Wire stripper','pelacables'],['Pen tester','detector de voltaje sin contacto'],['Multimeter','multímetro'],['Clamp meter','pinza amperimétrica'],['Lockout / Tagout','candado y tarjeta de bloqueo'],['Home run','circuit que va directo al panel'],['Drawings / Prints','planos'],['Foreman','jefe de cuadrilla'],['Apprentice','aprendiz']];
+ el.innerHTML=G.map((g,i)=>`<div class="gli"><b>${g[0]}</b><span>${g[1]}</span><button type="button" data-g="${i}" aria-label="Escuchar en inglés">🔊</button></div>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;try{eaeUnmute()}catch(_){}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(G[+b.dataset.g][0].replace(' / ',', '));u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}})})();
+/* mapa de avance del módulo 1 */
+(function(){const mk=()=>{const g=PG.centros;if(!g||!g.top){setTimeout(mk,600);return}const m=document.createElement('div');m.className='m1map';g.top.after(m);let open=false;
+ const R=()=>{if(!m.offsetParent&&!open){}const L=g.pages.map((p,i)=>{const ids=[];p.forEach(e=>{if(e.querySelectorAll)e.querySelectorAll('.gdw,.gdhint').forEach(x=>ids.push(x.dataset.gd))});return {i,t:g.title(p),ids}}).filter(x=>x.ids.length);
+  const tot=L.reduce((a,x)=>a+x.ids.length,0),dn=L.reduce((a,x)=>a+x.ids.filter(id=>GDP[id]).length,0);
+  const h=`<button type="button" class="mmt">🗺️<i>Tu avance · <b>${dn} de ${tot}</b> prácticas</i><span class="mmb"><u style="width:${tot?Math.round(dn/tot*100):0}%"></u></span>${open?'▴':'▾'}</button>`+(open?`<div class="m1mapd">${L.map(x=>{const d=x.ids.filter(id=>GDP[id]).length;return `<a href="#centros/${x.i}"><b>${x.i+1}. ${x.t}</b><span>${x.ids.map(id=>`<i class="${GDP[id]?'ok':''}"></i>`).join('')}</span><em>${d}/${x.ids.length}</em></a>`}).join('')}</div>`:'');
+  if(m.dataset.h!==h){m.dataset.h=h;m.innerHTML=h}};
+ m.addEventListener('click',e=>{if(e.target.closest('.mmt')){open=!open;R()}else if(e.target.closest('a')){open=false;setTimeout(R,50)}});R();setInterval(R,1000)};setTimeout(mk,300)})();
+
 setInterval(gdLock,700);
 setInterval(()=>{let fq=false;for(const id of ['centros','instal']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q);if(q&&location.hash.slice(1).split('/')[0]===id)fq=true}document.body.classList.toggle('qzfull',fq)},300);
 /* ---------- electricidad básica: diseño visual ---------- */
@@ -7608,7 +7669,7 @@ async function sendRem(x){const id=x.r.id;try{const mcp=window.claude&&window.cl
 $('#remlist').addEventListener('click',async e=>{const b=e.target.closest('[data-rem]');if(!b||REMING)return;const x=remRows().find(t=>t.r.id===b.dataset.rem);if(!x)return;REMING=true;drawRem();await sendRem(x);REMING=false;$('#remst').textContent=REMFAIL[x.r.id]?'No se pudo enviar.':'Recordatorio enviado a '+x.email+'.';drawRem()});
 $('#remall').addEventListener('click',async()=>{if(REMING)return;const todo=remRows().filter(x=>x.email&&!remRecent(x));if(!todo.length)return;REMING=true;drawRem();$('#remst').textContent=`Enviando ${todo.length} recordatorio(s)…`;for(const x of todo)await sendRem(x);REMING=false;const bad=todo.filter(x=>REMFAIL[x.r.id]).length;$('#remst').textContent=bad?`${todo.length-bad} enviado(s), ${bad} con problema.`:`Listo: ${todo.length} recordatorio(s) enviado(s).`;drawRem()});
 /* ---------- tiempo de cada módulo y plan de estudio ---------- */
-const MMIN={centros:110,instal:40,seguridad:60,cinta:45,herramientas:75,materiales:60,videos:120,doblado:130,examen:40,certificado:5};
+const MMIN={centros:150,instal:40,seguridad:60,cinta:45,herramientas:75,materiales:60,videos:120,doblado:130,examen:40,certificado:5};
 const fmtMin=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:`${m} min`;
 const leftMin=()=>MODS.reduce((a,m)=>a+(P.done[m[0]]?0:MMIN[m[0]]),0);
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -8118,7 +8179,7 @@ function afirmShow(key){key=key||'afirma';const X=key==='afirma'?{l:AFL,o:AFOFF}
   d.querySelector('.afre').onclick=play;go.onclick=()=>{if(key==='afirma')P.afirm=Date.now();else P.afm[key]=Date.now();try{save()}catch(e){}try{CHAEL.pause()}catch(e){}d.classList.add('out');document.body.classList.remove('afopen');setTimeout(()=>d.remove(),400)};
   setTimeout(play,400);setTimeout(()=>{go.disabled=false},12000)}
 const AFMOD={seguridad:'af1',cinta:'af2',herramientas:'af3',materiales:'af4',videos:'af5',doblado:'af6',examen:'af7'};
-addEventListener('hashchange',()=>{const m=(location.hash||'').slice(1).split('/')[0];if(!(P.bv||LSX.get('bienv')))return;if(['centros','seguridad','cinta','herramientas','materiales','videos','doblado','examen'].includes(m)){if(!P.afirm)setTimeout(()=>afirmShow('afirma'),300);else if(AFMOD[m]&&!(P.afm||{})[AFMOD[m]])setTimeout(()=>afirmShow(AFMOD[m]),300)}});
+addEventListener('hashchange',()=>{const m=(location.hash||'').slice(1).split('/')[0];if(!(P.bv||LSX.get('bienv')))return;if(false&&['centros','seguridad','cinta','herramientas','materiales','videos','doblado','examen'].includes(m)){if(!P.afirm)setTimeout(()=>afirmShow('afirma'),300);else if(AFMOD[m]&&!(P.afm||{})[AFMOD[m]])setTimeout(()=>afirmShow(AFMOD[m]),300)}});
 /* resumen final de cada módulo (obligatorio) */
 var RSJ={"centros": ["¿Por qué el electricista nunca se pierde?", "¡Porque siempre sigue la corriente! ⚡", "Chispa de Oro", "⚡"], "seguridad": ["¿Qué le dijo el casco a la cabeza?", "¡Tranquila, yo te cubro! ⛑️", "Guardián de la Obra", "🦺"], "cinta": ["¿Por qué la cinta métrica es tan buena amiga?", "¡Porque siempre está a tu medida! 📏", "Ojo de Águila", "📏"], "herramientas": ["¿Por qué el desarmador fue al psicólogo?", "¡Porque tenía muchos tornillos sueltos! 🪛", "Maestro del Cinturón", "🧰"], "materiales": ["¿Qué le dijo el tornillo a la tuerca?", "¡Contigo me siento bien apretadito! 🔩", "Rey del Almacén", "📦"], "videos": ["¿Cuál es la película favorita del electricista?", "¡Volver al Futuro… por los 1.21 gigawatts! ⚡🎬", "Cinéfilo de la Obra", "🎬"], "doblado": ["¿Por qué el tubo nunca se enoja?", "¡Porque sabe doblarse sin romperse! 💪", "Maestro del Doblez", "🏆"]};
 function rsDing(f){try{const A=window.__rsac||(window.__rsac=new (window.AudioContext||window.webkitAudioContext)());const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f||880;g.gain.setValueAtTime(.12,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.35);o.connect(g);g.connect(A.destination);o.start();o.stop(A.currentTime+.36)}catch(e){}}
