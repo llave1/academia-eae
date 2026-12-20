@@ -2288,6 +2288,12 @@ body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-si
 .m1vx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.m1vx b{color:#fde047;font-size:16px}.m1vt{font-size:13px;color:#cbd5e1}.m1vp{height:6px;background:#334155;border-radius:9px;overflow:hidden}.m1vp i{display:block;height:100%;width:0;background:#facc15}
 .m1voz.on{box-shadow:0 0 0 4px rgba(250,204,21,.35)}
 #v-centros .pghead .lsn{display:none!important}
+.m1layo{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c2d12,#1c1917);border:2px solid #fb923c;border-radius:16px;padding:8px 10px;margin:10px 0 8px;cursor:pointer;color:#fff}
+.m1layo .lyb{width:46px;height:46px;min-height:0!important;border-radius:50%!important;background:#fb923c!important;color:#1c1917!important;border:0!important;font-size:18px!important;font-weight:900;flex:none;padding:0!important}
+.m1layo .lyav{font-size:30px;line-height:1;flex:none}.m1layo .lyx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.m1layo .lyx b{color:#fdba74;font-size:16px}.m1layo .lyx span{font-size:13px;color:#e7e5e4}
+.m1layo .lyp{height:6px;background:#44403c;border-radius:9px;overflow:hidden}.m1layo .lyp i{display:block;height:100%;width:0;background:#fb923c}
+.m1layo .lym{width:40px;height:40px;min-height:0!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;border:0!important;font-size:18px!important;flex:none;padding:0!important}
+.m1layo.on{box-shadow:0 0 0 4px rgba(251,146,60,.35)}
 </style>
 </head>
 <body>
@@ -4699,6 +4705,35 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
 /* Lina en cada parte del módulo 1 */
 (function(){$$('#v-centros .m1sec').forEach(sec=>{const h=sec.querySelector('.m1h');if(!h||h.querySelector('.m1lina'))return;const b=document.createElement('button');b.type='button';b.className='m1lina';b.innerHTML='<img src="fotos/lina_cara.webp" alt="">Lina';b.setAttribute('aria-label','Repasa esta parte con Lina');h.appendChild(b);
 
+  b.addEventListener('click',e=>{e.stopPropagation();const tl=(h.childNodes[1]&&h.childNodes[1].textContent||h.textContent).trim();
+   if(!LINA.S){try{toast('Lina no está disponible ahora. Intenta en un momento.')}catch(_){}return}
+   const txt=(sec.querySelector('.m1sb')||sec).innerText.replace(/\s+/g,' ').slice(0,1800);
+   LINA.ctx='PARTE QUE ESTÁ VIENDO: Módulo 1 «Electricidad básica», parte «'+tl+'». Contenido: '+txt+'. Haz un repaso corto y claro de esta parte con un ejemplo de la obra y al final pregúntale si quiere que le hagas 2 preguntas.';
+   if($('#linabox').hidden){LINA.askOpen=true;LINA.greeted2=true;lnOpen();LINA.askOpen=false;LINA.conv=false;try{lnMicStop()}catch(_){}lnConvUI()}
+   setTimeout(()=>lnAsk('Repasa conmigo «'+tl+'»'),350)})})})();
+/* Jesus (voz venezolana) explica cada simulacion del modulo 1 */
+(function(){const IDS=['m1el','m1vr','m1oh','m1pw','m1sp','m1cr','m1pn','m1bk','m1fl','m1aw','m1ac','m1hn','m1pt','m1ld','m1mm','m1lv','m1cn','cxb','m1rk','m1sy','m1why','m1diag','dcvbd'];
+ const A=new Audio();A.preload='none';let cur=null,unl=false;const done=new Set();
+ const muted=()=>localStorage.getItem('eaeLayoOff')==='1';
+ const unlock=()=>{if(unl)return;unl=true;try{A.src='audio/m1layo/m1el.mp3';A.muted=true;const p=A.play();if(p)p.then(()=>{A.pause();A.muted=false;A.currentTime=0}).catch(()=>{A.muted=false})}catch(e){A.muted=false}};
+ addEventListener('touchend',unlock,{once:true,capture:true});addEventListener('click',unlock,{once:true,capture:true});
+ const ui=()=>document.querySelectorAll('.m1layo').forEach(w=>{const on=w===cur&&!A.paused;w.classList.toggle('on',on);w.querySelector('.lyb').textContent=on?'❚❚':'▶';w.querySelector('.lym').textContent=muted()?'🔇':'🔊';const d=A.duration||0;w.querySelector('.lyp i').style.width=(w===cur&&d?A.currentTime/d*100:0)+'%'});
+ A.ontimeupdate=ui;A.onplay=ui;A.onpause=ui;A.onended=ui;
+ const play=(w,id)=>{try{window.m1VozStop&&m1VozStop()}catch(_){}try{speechSynthesis.cancel()}catch(_){}cur=w;A.muted=false;A.src='audio/m1layo/'+id+'.mp3';A.play().catch(()=>{});done.add(id);ui()};
+ window.m1LayoStop=()=>{try{A.pause()}catch(e){}};
+ const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=e.target,id=w.dataset.ly;if(done.has(id)||muted()||!unl)return;if(!A.paused&&cur)return;play(w,id)}),{threshold:.6}):null;
+ IDS.forEach(id=>{const b=document.getElementById(id);if(!b||b.parentNode.querySelector('.m1layo[data-ly="'+id+'"]'))return;
+  const w=document.createElement('div');w.className='m1layo';w.dataset.ly=id;
+  w.innerHTML='<button type="button" class="lyb" aria-label="Escuchar a Jesús">▶</button><span class="lyav">👷🏽‍♂️</span><div class="lyx"><b>Jesús te explica</b><span>Cómo hacer esta práctica, paso a paso</span><div class="lyp"><i></i></div></div><button type="button" class="lym" aria-label="Silenciar a Jesús">🔊</button>';
+  b.before(w);
+  w.onclick=e=>{if(e.target.closest('.lym')){const off=!muted();localStorage.setItem('eaeLayoOff',off?'1':'0');if(off&&cur)A.pause();ui();return}
+   if(cur===w&&!A.paused){A.pause();return}if(cur===w&&A.src&&A.currentTime>0&&!A.ended){A.play().catch(()=>{});return}play(w,id)};
+  io&&io.observe(w)});
+ const stop=()=>{if(!A.paused)A.pause()};addEventListener('hashchange',stop);
+ document.addEventListener('click',e=>{if(e.target.closest('.pgnav button'))stop()},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.m1voz'))stop()},true);
+})();
+
 /* Voz grabada de Lina por parte del modulo 1 */
 (function(){const A=new Audio();A.preload='none';let cur=null;
  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -4711,17 +4746,11 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
   h.after(w);
   w.onclick=e=>{const bar=e.target.closest('.m1vp');if(bar&&cur===w&&A.duration){const r=bar.getBoundingClientRect();A.currentTime=A.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));return}
    if(cur===w){A.paused?A.play().catch(()=>{}):A.pause();return}
-   try{speechSynthesis.cancel()}catch(_){}
+   try{speechSynthesis.cancel()}catch(_){}try{window.m1LayoStop&&m1LayoStop()}catch(_){}
    cur=w;A.src='audio/m1lina/p'+String(k).padStart(2,'0')+'.mp3';A.play().catch(()=>{});ui()}});
  addEventListener('hashchange',()=>{if(!A.paused)A.pause()});
  document.addEventListener('click',e=>{if(e.target.closest('.pgnav button')&&!A.paused)A.pause()},true);
 })();
-  b.addEventListener('click',e=>{e.stopPropagation();const tl=(h.childNodes[1]&&h.childNodes[1].textContent||h.textContent).trim();
-   if(!LINA.S){try{toast('Lina no está disponible ahora. Intenta en un momento.')}catch(_){}return}
-   const txt=(sec.querySelector('.m1sb')||sec).innerText.replace(/\s+/g,' ').slice(0,1800);
-   LINA.ctx='PARTE QUE ESTÁ VIENDO: Módulo 1 «Electricidad básica», parte «'+tl+'». Contenido: '+txt+'. Haz un repaso corto y claro de esta parte con un ejemplo de la obra y al final pregúntale si quiere que le hagas 2 preguntas.';
-   if($('#linabox').hidden){LINA.askOpen=true;LINA.greeted2=true;lnOpen();LINA.askOpen=false;LINA.conv=false;try{lnMicStop()}catch(_){}lnConvUI()}
-   setTimeout(()=>lnAsk('Repasa conmigo «'+tl+'»'),350)})})})();
 /* botón flotante de Lina: se puede arrastrar */
 (function(){const f=$('#linafab');if(!f)return;let sx=0,sy=0,ox=0,oy=0,drag=false,down=false,skip=false;
  const put=(x,y)=>{const w=f.offsetWidth||66,h=f.offsetHeight||66;x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(70,Math.min(innerHeight-h-6,y));f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto';return[x,y]};
