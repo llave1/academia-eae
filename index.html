@@ -2396,6 +2396,37 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
 .m2tbw{overflow-x:auto;margin:12px 0}.m2tb{width:100%;border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden;font-size:15px;border:2px solid #0f172a}
 .m2tb th{background:#0f172a;color:#facc15;padding:9px 8px;text-align:left;font-weight:900}.m2tb td{padding:9px 8px;border-top:1px solid #e2e8f0;vertical-align:top}.m2tb td:first-child{font-weight:800;color:#475569;background:#f8fafc}.m2tb tr:nth-child(even) td:not(:first-child){background:#fefce8}
 @media (prefers-reduced-motion:reduce){.m2flk,.m2smk,.m2shk,.m2shine,.m2beat,.m2spk{animation:none}}
+
+/* Pantalla de entrada grande */
+#eaeGate:has(.egwel){align-items:stretch}
+#eaeGate .eg:has(.egwel){display:flex;flex-direction:column;justify-content:space-evenly;min-height:calc(100dvh - 48px);max-width:520px;margin-top:0;padding:26px 20px}
+#eaeGate .eg:has(.egwel) .eglogo{flex-direction:column;text-align:center;gap:14px;margin:0}
+#eaeGate .eg:has(.egwel) .eglogo img{width:118px;height:118px;border-radius:28px;box-shadow:0 0 0 6px rgba(250,204,21,.18),0 0 50px rgba(250,204,21,.45);animation:egglow 2.4s ease-in-out infinite}
+#eaeGate .eg:has(.egwel) .eglogo h2{font-size:clamp(28px,8vw,38px);line-height:1.08;margin:0}
+#eaeGate .eg:has(.egwel) .egbig{font-size:clamp(36px,11vw,50px)!important;margin:4px 0 10px!important}
+#eaeGate .eg:has(.egwel) .egwel p{font-size:clamp(18px,5.2vw,22px);line-height:1.45}
+#eaeGate .eg:has(.egwel) .egwel .pri,#eaeGate .eg:has(.egwel) .egwel .sec{min-height:72px!important;font-size:clamp(19px,5.6vw,23px)!important;border-radius:18px;margin-top:16px!important}
+@keyframes egglow{50%{box-shadow:0 0 0 10px rgba(250,204,21,.10),0 0 70px rgba(250,204,21,.6)}}
+/* Bienvenida en pantalla completa */
+#dlg.welfull{max-height:100dvh;height:100dvh;border-radius:0;background:#0f172a;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 0 max(10px,env(safe-area-inset-bottom))}
+#dlg.welfull[open]{display:flex}
+#dlg.welfull h3{color:#facc15;text-align:center;font-size:30px;margin:0 0 12px!important}
+#dlg.welfull .welbox{margin:0;border-radius:0}
+#dlg.welfull .welbub{font-size:17px}
+#dlg.welfull .welprog{margin:14px 16px 10px;height:10px;background:#334155}
+#dlg.welfull .row{padding:0 16px}
+/* Guia de instalacion */
+.inst .itabs.i3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.inst .itabs.i3 button{font-size:15px;line-height:1.15;padding:6px 4px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.inst .itabs.i3 small{font-size:11px;font-weight:700;opacity:.85}
+#dlg.welfull .dlgfoot button{color:#fff;background:#1e293b;border-color:#475569}
+.inst .idet{background:#dcfce7;color:#14532d;border-radius:12px;padding:8px 10px;font-size:15px;margin:8px 0 0;text-align:center}
+.inst .iwho{font-size:14px;color:#475569;margin:8px 0 0;text-align:center}
+.inst .ipic{display:block;width:100%;max-width:420px;height:auto;margin:8px auto 10px}
+.inst .ipic .ring{animation:iring 1.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes iring{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.5)}}
+.inst .ione{display:block;width:100%;min-height:62px;font-size:20px;margin:6px 0 10px}
+.inst li.help{background:#fef9c3}
+.inst li.help:before{content:"?"}
 </style>
 </head>
 <body>
@@ -8901,9 +8932,9 @@ function welTrack(src,cues,off,live){return new Promise(res=>{if(!WELA)WELA=new 
   a.onended=()=>{while(k+1<cues.length){k++;welShow(off+k)}fin(true)};a.onerror=()=>fin(false);a.muted=false;a.src=src;try{a.currentTime=0}catch(e){}
   iv=setInterval(()=>{if(!live()){try{a.pause()}catch(e){}return fin(true)}const t=a.currentTime;if(t>0)started=true;while(k+1<cues.length&&t>=cues[k+1]){k++;welShow(off+k)}},70);
   const pr=a.play();if(pr&&pr.catch)pr.catch(()=>fin(false));setTimeout(()=>{if(!started&&a.paused)fin(false)},4500)})}
-async function playWelcome(){const my=++WELID;const live=()=>my===WELID&&$('#welsvg');
+async function playWelcome(){const my=++WELID;const live=()=>my===WELID&&$('#welsvg');$('#dlg').classList.add('welfull');
   dlg(`<h3 style="margin:0 0 10px">Bienvenida</h3><div class="welbox"><svg id="welsvg" viewBox="0 0 360 300" role="img" aria-label="Tu instructor te da la bienvenida en una obra">${welScene()}</svg><div class="welfx" id="welfx" aria-hidden="true"></div><div class="welbub hide" id="welbub" aria-live="polite"></div></div><div class="welprog"><i id="welpb"></i></div><div class="row" style="justify-content:center;gap:8px"><button class="pri" id="welgo" hidden style="min-width:220px;min-height:52px">¡Empezar el curso!</button><button id="welskip" ${LSX.get('bienv')?'':'hidden'} style="min-height:44px">Saltar ⏭</button></div>`);welFxInit();
-  if(welMust()){WELLOCK=true;const f=$('#dlgx');f&&f.parentElement.remove()}$('#dlg').addEventListener('close',()=>{WELLOCK=false;WELID++;welGest(false);try{WELA&&WELA.pause()}catch(e){}PVOZ.stop()},{once:true});
+  if(welMust()){WELLOCK=true;const f=$('#dlgx');f&&f.parentElement.remove()}$('#dlg').addEventListener('close',()=>{$('#dlg').classList.remove('welfull');WELLOCK=false;WELID++;welGest(false);try{WELA&&WELA.pause()}catch(e){}PVOZ.stop()},{once:true});
   $('#welgo').onclick=()=>{$('#dlg').close();const nx=()=>{if(!P.plan&&!OWNER){planWiz(true);return}const c=curMod();location.hash=c?c[0]:'centros'};if(!OWNER&&!P.avAsk&&!P.av){setTimeout(()=>avDlg(nx),250);return}if(!P.plan&&!OWNER){setTimeout(nx,250);return}nx()};$('#welskip').onclick=()=>$('#welgo').onclick();
   welPose('wave');$('#welman').classList.add('entra');welGest(true);await wait(1500);welGest(false);welPose('wave');
   const S=[['audio/bienvenida3/a.mp3',WELCA,0],['audio/bienvenida3/lina.mp3',[0],17],['audio/bienvenida3/b.mp3',WELCB,18]];
@@ -8925,15 +8956,7 @@ var INSTEV=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IN
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 function instStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 function instMust(){return !OWNER&&!instStandalone()&&!LSX.get('inst')}
-function instSheet(next){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const pasos=ios?`<ol class="instol"><li>Toca <b>Compartir</b> (el cuadro con la flecha ↑) abajo (o en los <b>···</b> de Safari).</li><li>Baja y toca <b>“Agregar a pantalla de inicio”</b>.</li><li>Toca <b>Agregar</b>. Te queda el ícono ⚡ <b>Academia EAE</b> como una app.</li></ol>`
-   :INSTEV?`<p>Toca el botón y acepta. Te queda el ícono ⚡ <b>Academia EAE</b> en tu pantalla, como una app.</p>`
-   :`<ol class="instol"><li>Abre el menú <b>⋮</b> del navegador.</li><li>Toca <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.</li><li>Te queda el ícono ⚡ <b>Academia EAE</b> como una app.</li></ol>`;
-  dlg(`<div class="onb instsh"><img src="icono-192.png" alt="" class="instimg" loading="lazy" decoding="async"><h3>Instala la academia en tu teléfono</h3><p>Así entras con un toque, en pantalla completa, y puedes repasar aunque haya poca señal en la obra.</p>${pasos}<div class="instbtns">${INSTEV?'<button class="pri" id="instgo" style="min-width:220px;min-height:52px">📲 Instalar la app</button>':''}<button class="${INSTEV?'':'pri'}" id="instok" style="min-width:220px;min-height:48px">${INSTEV?'Ahora no':'Listo, seguir'}</button></div></div>`);
-  $('#dlgx').parentElement.remove();
-  const done=()=>{LSX.set('inst','1');$('#dlg').close();setTimeout(next,300)};
-  $('#instok').onclick=done;
-  if($('#instgo'))$('#instgo').onclick=async()=>{try{INSTEV.prompt();await INSTEV.userChoice}catch(e){}INSTEV=null;done()}}
+function instSheet(next){instOpen(next)}
 /* bienvenida la primera vez */
 const ONB=[
   ['Bienvenido a la academia','Aquí aprendes lo básico antes de llegar a la obra, desde tu teléfono y a tu ritmo. Todo en español, con las palabras en inglés que vas a oír en el trabajo.','<rect x="10" y="10" width="100" height="100" rx="26" fill="#facc15"/><path d="M66 22 38 66h18l-6 32 32-46H62z" fill="#0f172a"/>'],
@@ -9392,20 +9415,35 @@ function instIOS(){const u=navigator.userAgent||'';return /iPhone|iPad|iPod/i.te
 function instSolo(){try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches}catch(e){return false}}
 function instGate(){if(OWNER||!OWNERCHK||!regOK()||NEEDNAME||NEEDPLAZO||LSX.get('inst')||/^#(panel|verificar)/.test(location.hash))return;
   if(instSolo()){LSX.set('inst','solo');return}if(!instMovil())return;if($('#dlg').open)return;instShow()}
-function instPasos(d){const ios=d==='ios';
-  const wa=ios?`<li class="wa"><b>¿La abriste desde WhatsApp?</b> Primero ábrela en <b>Safari</b>: toca el botón de abajo. Si no funciona, toca <span class="ib">⋯</span> o la brújula <span class="ib">🧭</span> abajo a la derecha y elige <b>"Abrir en Safari"</b>.<div class="irow"><a href="x-safari-${APPURL}" target="_blank" rel="noopener">🧭 Abrir en Safari</a><button class="sec" data-icopy>📋 Copiar enlace</button></div></li>`
-                :`<li class="wa"><b>¿La abriste desde WhatsApp?</b> Primero ábrela en <b>Chrome</b>: toca el botón de abajo. Si no funciona, toca <span class="ib">⋮</span> arriba a la derecha y elige <b>"Abrir en Chrome"</b>.<div class="irow"><a href="intent://${APPURL.replace('https://','')}#Intent;scheme=https;package=com.android.chrome;end" target="_blank" rel="noopener">🌐 Abrir en Chrome</a><button class="sec" data-icopy>📋 Copiar enlace</button></div></li>`;
-  const st=ios?[`En Safari, toca el botón <b>Compartir</b> <span class="ib">⬆️</span> (abajo). En iPhone nuevos está dentro de <span class="ib">⋯</span>.`,`Baja y toca <b>"Agregar a inicio"</b> <span class="ib">➕</span>.`,`Escribe el nombre <b>Academia EAE</b> y toca <b>"Agregar"</b>.`,`¡Listo! Desde hoy abre el curso con el ícono nuevo de tu pantalla de inicio.`]
-              :[`En Chrome, toca los tres puntitos <span class="ib">⋮</span> (arriba a la derecha).`,`Toca <b>"Agregar a la pantalla principal"</b> o <b>"Instalar app"</b> <span class="ib">➕</span>.`,`Escribe el nombre <b>Academia EAE</b> y toca <b>"Agregar"</b> (si pregunta, toca <b>"Agregar automáticamente"</b>).`,`¡Listo! Desde hoy abre el curso con el ícono nuevo de tu pantalla de inicio.`];
-  return wa+st.map(x=>`<li>${x}</li>`).join('')}
-function instShow(){INSTDEV=INSTDEV||(instIOS()?'ios':'and');NEEDINST=true;
-  dlg(`<div class="inst"><h3>📲 Instala la academia en tu teléfono</h3><p>Así la tendrás como una aplicación, con su ícono en la pantalla de inicio. Es un paso obligatorio y toma 1 minuto.</p><div class="itabs"><button data-idev="ios" class="${INSTDEV==='ios'?'on':''}">📱 iPhone</button><button data-idev="and" class="${INSTDEV==='and'?'on':''}">🤖 Android</button></div><ol>${instPasos(INSTDEV)}</ol><p class="fb" id="instcp" style="display:none"></p><div class="row" style="justify-content:center;margin-top:10px"><button class="pri" id="instok" style="min-width:220px;min-height:52px">✅ Ya la instalé, empezar</button></div><p class="ilim">Si ya estás abriendo la academia desde el ícono, solo toca "Ya la instalé".</p></div>`);
+function instDetect(){const u=navigator.userAgent||'';if(instIOS())return /CriOS|FxiOS|EdgiOS|OPiOS/.test(u)?'ioc':'ios';return 'and'}
+function instPic(d){const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#facc15" stroke-width="4"/><circle class="ring" cx="${x}" cy="${y}" r="15" fill="none" stroke="#facc15" stroke-width="3"/>`;
+  const share=(x,y)=>`<g transform="translate(${x} ${y})" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-6-1v8h12v-8"/><path d="M0 3v-12M-4-5l4-4 4 4"/></g>`;
+  let p1;
+  if(d==='ioc')p1=`<rect x="6" y="40" width="148" height="34" rx="17" fill="#374151"/><circle cx="22" cy="57" r="7" fill="none" stroke="#9ca3af" stroke-width="2"/><text x="34" y="61" fill="#e5e7eb" font-size="10" font-weight="700">…trico.com</text><path d="M114 49v15l5-4 5 4V49z" fill="none" stroke="#fff" stroke-width="2"/>${share(139,58)}${ring(139,56)}<text x="80" y="104" text-anchor="middle" fill="#facc15" font-size="13" font-weight="900">ARRIBA ↑</text><text x="80" y="122" text-anchor="middle" fill="#fff" font-size="11">junto a la dirección</text>`;
+  else if(d==='ios')p1=`<rect x="0" y="92" width="160" height="40" fill="#374151"/><text x="16" y="118" fill="#93c5fd" font-size="22" font-weight="700">‹</text><text x="44" y="118" fill="#6b7280" font-size="22" font-weight="700">›</text>${share(80,113)}${ring(80,111)}<path d="M106 104h14v14h-14z" fill="none" stroke="#93c5fd" stroke-width="2"/><text x="132" y="117" fill="#93c5fd" font-size="16" font-weight="900">···</text><text x="80" y="40" text-anchor="middle" fill="#facc15" font-size="13" font-weight="900">ABAJO ↓</text><text x="80" y="58" text-anchor="middle" fill="#fff" font-size="10.5">Si no lo ves, toca ··· primero</text>`;
+  else p1=`<rect x="6" y="40" width="120" height="32" rx="16" fill="#374151"/><text x="20" y="60" fill="#e5e7eb" font-size="10.5" font-weight="700">🔒 academia.el…</text><g fill="#fff"><circle cx="150" cy="49" r="2.2"/><circle cx="150" cy="56" r="2.2"/><circle cx="150" cy="63" r="2.2"/></g>${ring(150,56)}<text x="80" y="104" text-anchor="middle" fill="#facc15" font-size="13" font-weight="900">ARRIBA ↗</text><text x="80" y="122" text-anchor="middle" fill="#fff" font-size="11">los tres puntitos ⋮</text>`;
+  const it=d==='and'?['Nueva pestaña','Instalar app','Configuración']:['Copiar','Agregar a pantalla de inicio','Agregar a favoritos'];
+  const p2=`<rect x="6" y="18" width="148" height="114" rx="12" fill="#fff"/>${it.map((t,i)=>{const y=28+i*34,on=i===1;return `<rect x="12" y="${y}" width="136" height="28" rx="7" fill="${on?'#fde047':'#f1f5f9'}" ${on?'stroke="#ca8a04" stroke-width="2"':''}/><text x="20" y="${y+18}" fill="#0f172a" font-size="${on?(t.length>20?8.1:10):10.5}" font-weight="${on?900:600}">${on?'+ ':''}${t}</text>`}).join('')}`;
+  return `<svg class="ipic" viewBox="0 0 340 150" role="img" aria-label="Dónde tocar"><rect width="340" height="150" rx="16" fill="#111827"/><g transform="translate(8 6)"><text x="0" y="14" fill="#facc15" font-size="12" font-weight="900">PASO 1</text>${p1}</g><text x="170" y="84" text-anchor="middle" fill="#facc15" font-size="22" font-weight="900">›</text><g transform="translate(178 6)"><text x="0" y="14" fill="#facc15" font-size="12" font-weight="900">PASO 2</text>${p2}</g></svg>`}
+function instPasos(d){
+  const st=d==='ios'?[`Toca el botón <b>Compartir</b> <span class="ib">⬆️</span> en la barra de <b>abajo</b>. Si no lo ves, toca <span class="ib">···</span> y luego <b>Compartir</b>.`,`Desliza hacia abajo y toca <b>"Agregar a pantalla de inicio"</b> <span class="ib">➕</span>.`,`Toca <b>"Agregar"</b> (arriba a la derecha).`,`¡Listo! Abre el curso desde el ícono ⚡ <b>Academia EAE</b> de tu pantalla.`]
+    :d==='ioc'?[`Toca el botón <b>Compartir</b> <span class="ib">⬆️</span> <b>arriba</b>, a la derecha de la dirección (al lado del marcador 🔖).`,`Desliza hacia abajo y toca <b>"Agregar a pantalla de inicio"</b> <span class="ib">➕</span>. Si no aparece, toca <b>"Más"</b> o <b>"Editar acciones"</b> al final de la lista.`,`Toca <b>"Agregar"</b>.`,`¡Listo! Abre el curso desde el ícono ⚡ <b>Academia EAE</b> de tu pantalla.`]
+    :[`Toca los tres puntitos <span class="ib">⋮</span> arriba a la derecha de Chrome.`,`Toca <b>"Instalar app"</b> o <b>"Agregar a la pantalla principal"</b> <span class="ib">➕</span>.`,`Toca <b>"Instalar"</b> o <b>"Agregar"</b> (si pregunta, <b>"Agregar automáticamente"</b>).`,`¡Listo! Abre el curso desde el ícono ⚡ <b>Academia EAE</b> de tu pantalla.`];
+  const help=d==='and'?`<li class="help"><b>¿No te aparece esa opción?</b> Ábrela en <b>Chrome</b> (no dentro de WhatsApp, Gmail o Facebook).<div class="irow"><a href="intent://${APPURL.replace('https://','')}#Intent;scheme=https;package=com.android.chrome;end" target="_blank" rel="noopener">🌐 Abrir en Chrome</a><button class="sec" data-icopy>📋 Copiar enlace</button></div></li>`
+    :`<li class="help"><b>¿No te aparece esa opción?</b> Ábrela en <b>Safari</b>, que siempre la tiene (no dentro de WhatsApp, Gmail o Facebook).<div class="irow"><a href="x-safari-${APPURL}" target="_blank" rel="noopener">🧭 Abrir en Safari</a><button class="sec" data-icopy>📋 Copiar enlace</button></div></li>`;
+  return st.map(x=>`<li>${x}</li>`).join('')+help}
+function instOpen(next){const auto=instDetect();INSTDEV=INSTDEV||auto;const d=INSTDEV;NEEDINST=!next;
+  const nom={ios:'un iPhone con Safari',ioc:'un iPhone con Chrome',and:'un teléfono Android'};
+  dlg(`<div class="inst"><h3>📲 Instala la academia en tu teléfono</h3><p>Así entras con un toque, en pantalla completa, como una app. Toma 1 minuto.</p><p class="idet">✅ Vemos que usas <b>${nom[auto]}</b>. Te mostramos los pasos para ese teléfono.</p><div class="itabs i3"><button data-idev="ios" class="${d==='ios'?'on':''}">🍎 iPhone<br><small>Safari</small></button><button data-idev="ioc" class="${d==='ioc'?'on':''}">🍎 iPhone<br><small>Chrome</small></button><button data-idev="and" class="${d==='and'?'on':''}">🤖 Android<br><small>Samsung, Motorola…</small></button></div>${instPic(d)}${d==='and'&&INSTEV?'<button class="pri ione" id="instgo">📲 Instalar con un toque</button><p class="iwho">O hazlo a mano:</p>':''}<ol>${instPasos(d)}</ol><p class="iwho">¿No sabes cuál tienes? Si atrás tiene una <b>manzana 🍎</b>, es iPhone. Si es Samsung, Motorola, LG u otra marca, es Android.</p><p class="fb" id="instcp" style="display:none"></p><div class="row" style="justify-content:center;margin-top:10px"><button class="pri" id="instok" style="min-width:240px;min-height:56px">✅ Ya la instalé, seguir</button></div></div>`);
   $('#dlgx').style.display='none';
-  $('#dlgin').querySelectorAll('[data-idev]').forEach(b=>b.onclick=()=>{INSTDEV=b.dataset.idev;instShow()});
+  $('#dlgin').querySelectorAll('[data-idev]').forEach(b=>b.onclick=()=>{INSTDEV=b.dataset.idev;instOpen(next)});
   $('#dlgin').querySelectorAll('[data-icopy]').forEach(b=>b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(APPURL);ok=true}catch(e){}
     if(!ok){try{const t=document.createElement('textarea');t.value=APPURL;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
-    const m=$('#instcp');m.style.display='block';m.className='fb '+(ok?'ok':'');m.innerHTML=ok?`Enlace copiado ✅ Abre <b>${INSTDEV==='ios'?'Safari':'Chrome'}</b>, pégalo arriba en la barra de direcciones y sigue los pasos.`:`Copia este enlace y pégalo en ${INSTDEV==='ios'?'Safari':'Chrome'}:<br><b style="user-select:all;word-break:break-all">${APPURL}</b>`});
-  $('#instok').onclick=()=>{LSX.set('inst',String(Date.now()));NEEDINST=false;$('#dlg').close()}}
+    const br=INSTDEV==='and'?'Chrome':'Safari',m=$('#instcp');m.style.display='block';m.className='fb '+(ok?'ok':'');m.innerHTML=ok?`Enlace copiado ✅ Abre <b>${br}</b>, pégalo arriba en la barra de direcciones y sigue los pasos.`:`Copia este enlace y pégalo en ${br}:<br><b style="user-select:all;word-break:break-all">${APPURL}</b>`});
+  const done=()=>{LSX.set('inst',String(Date.now()));NEEDINST=false;$('#dlg').close();if(next)setTimeout(next,300)};
+  $('#instok').onclick=done;
+  if($('#instgo'))$('#instgo').onclick=async()=>{try{INSTEV.prompt();await INSTEV.userChoice}catch(e){}INSTEV=null;done()}}
+function instShow(){instOpen(null)}window.instOpen=instOpen;
 $('#dlg').addEventListener('close',()=>{if(NEEDINST&&!LSX.get('inst'))setTimeout(instShow,0);else setTimeout(instGate,400)});
 setInterval(()=>{try{instGate()}catch(e){}},2000);
 
