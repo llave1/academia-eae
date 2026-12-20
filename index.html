@@ -2190,7 +2190,7 @@ main:has(.view.on .pgnav){padding-bottom:0!important}
 .view.on .wrap:has(.pgnav){padding-bottom:8px!important}
 .pgnav{margin-bottom:0!important}
 
-#m1bkr.m1rst{background:#dc2626!important;color:#fff!important;border-color:#fca5a5!important;animation:m1rp 1.1s ease-in-out infinite}@keyframes m1rp{50%{box-shadow:0 0 0 6px rgba(239,68,68,.35)}}
+#m1bkr.m1rst,#m1mmg.m1rst{background:#dc2626!important;color:#fff!important;border-color:#fca5a5!important;animation:m1rp 1.1s ease-in-out infinite}@keyframes m1rp{50%{box-shadow:0 0 0 6px rgba(239,68,68,.35)}}
 
 #m1bkr{padding-left:14px!important;padding-right:14px!important}
 </style>
@@ -2460,8 +2460,9 @@ main:has(.view.on .pgnav){padding-bottom:0!important}
   <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>El multímetro: cómo se mide</h3><div class="m1sb">
     <p>Con el <b>multímetro</b> (multimeter) se mide lo que no se ve: <b>volts</b>, <b>ohms</b> y, con la pinza (clamp meter), <b>amps</b>. Elige qué medir y dónde.</p>
     <div class="m1board" id="m1mm"><div class="m1bh"><span class="m1led on"></span><b>Simulador · multímetro de pinza</b></div>
-      <p class="m1mmh">👉 <b>Toca la perilla</b> para cambiar lo que mides. En <b>A~</b>, toca el <b>gatillo</b> para abrir la pinza.</p>
+      <p class="m1mmh">👉 <b>Toca la perilla</b> para cambiar lo que mides. En <b>A~</b>, hunde el <b>gatillo</b>: la pinza se abre y metes el wire.</p>
       <svg id="m1mmsv" viewBox="0 0 320 330" role="img" aria-label="Multímetro de pinza"></svg>
+      <div class="m1tabs"><button type="button" id="m1mmg" hidden>🔘 Hundir el gatillo</button></div>
       <div class="m1pills" id="m1mmp"></div>
       <div class="m1scard" id="m1mmt"></div>
     </div>
@@ -4312,10 +4313,11 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   2:[['Receptacle','rc',[0,1],'0.0','V DC','Marca 0: el receptacle es AC. Gira la perilla a V~. La posición V⎓ se usa en controles de DC (por ejemplo 24 V) y en paneles solares.']],
   3:[['Wire bueno','wire',0,'0.2','Ω','Casi 0 ohms y suena el beep: hay continuidad. El wire está bien.'],['Wire roto','wire',1,'OL','Ω','OL (open line): no hay camino. El wire está cortado o suelto.'],
    ['Switch en ON','sw',1,'0.1','Ω','Switch cerrado: hay continuidad y suena el beep.'],['Switch en OFF','sw',0,'OL','Ω','Switch abierto: OL, no hay camino.'],['Fuse quemado','fuse',1,'OL','Ω','Un fuse quemado marca OL: ya no deja pasar la corriente.']],
-  4:[['Un solo wire (hot del heater)','cl',1,'12.5','A AC','La pinza abraza solo el hot: marca la corriente del space heater.'],['Todo el cable (hot + neutral)','cl',2,'0.0','A AC','Marca 0: el hot y el neutral se cancelan. Siempre se abraza un solo wire.'],['Pinza abierta','cl',0,'0.0','A AC','Con la pinza abierta no mide. Toca el gatillo para cerrarla sobre el wire.']]};
+  4:[['Heater en HIGH · solo el hot','cl',1,'12.5','A AC','La pinza abraza solo el hot (black): marca los amps del space heater en HIGH, unos 12.5 A.'],['Heater en LOW · solo el hot','cl',1,'6.3','A AC','En LOW el heater pide menos: unos 6.3 A. El número baja.'],['Todo el cable (hot + neutral)','cl',2,'0.0','A AC','Marca 0: la corriente del hot va y la del neutral regresa, y se cancelan. Siempre se abraza un solo wire.']]};
+ const IDLE=14,IN=58;let wy=IDLE,ph=0,rv='0.0',ti=null,ai=null;
  const cx=88;
  const draw=()=>{const L=TG[m]||[],x=L[t]||null;let val='',unit='';
-  if(m===4){const need=x?x[2]:0;val=jaw===1&&x&&need?x[3]:'0.0';unit='A AC'}else if(x){val=x[3];unit=x[4]}
+  if(m===4){val=ph===2&&x&&x[2]===1?rv:'0.0';unit='A AC'}else if(x){val=x[3];unit=x[4]}
   beep=m===3&&x&&val!=='OL';
   let g='<rect width="320" height="330" rx="14" fill="#0b1220"/>';
   // objetivo a la derecha
@@ -4325,15 +4327,19 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
    if(k==='wire')g+=`<path d="M216 190H284" stroke="#111827" stroke-width="11"/><path d="M200 190H300" stroke="#d97706" stroke-width="5" stroke-linecap="round"/><path d="M216 190H284" stroke="#111827" stroke-width="11"/><rect x="216" y="186" width="68" height="3" fill="#fff" opacity=".15"/>${x[2]?'<path d="M244 178L256 202" stroke="#0b1220" stroke-width="8"/>':''}<text x="250" y="216" text-anchor="middle" font-size="9" font-weight="900" fill="#cbd5e1" font-family="Arial">COPPER WIRE</text>`;
    if(k==='sw')g+=`<rect x="220" y="130" width="54" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="240" y="${x[2]?146:176}" width="14" height="30" rx="3" fill="#e2e8f0" stroke="#64748b"/><text x="247" y="${x[2]?142:212}" text-anchor="middle" font-size="9" font-weight="900" fill="#475569" font-family="Arial">${x[2]?'ON':'OFF'}</text><circle cx="214" cy="160" r="4" fill="#b45309"/><circle cx="214" cy="196" r="4" fill="#b45309"/>`;
    if(k==='fuse')g+=`<rect x="214" y="178" width="72" height="24" rx="4" fill="#e0f2fe" fill-opacity=".45" stroke="#e2e8f0" stroke-width="1.5"/><rect x="216" y="181" width="68" height="5" rx="2" fill="#fff" opacity=".35"/><rect x="200" y="176" width="16" height="28" rx="3" fill="#d1d5db" stroke="#6b7280"/><rect x="284" y="176" width="16" height="28" rx="3" fill="#d1d5db" stroke="#6b7280"/><path d="M216 190H244M256 190H284" stroke="#9ca3af" stroke-width="2"/><path d="M244 190l4-5M256 190l-4 5" stroke="#78350f" stroke-width="2"/><circle cx="250" cy="190" r="6" fill="#111827" opacity=".55"/><text x="250" y="218" text-anchor="middle" font-size="9" font-weight="900" fill="#cbd5e1" font-family="Arial">FUSE 15 A</text>`;
-   if(k==='cl'){g+=`<path d="M0 ${x[2]&&jaw?52:150}H320" stroke="#94a3b8" stroke-width="12"/><path d="M0 ${x[2]&&jaw?52:150}H320" stroke="#111827" stroke-width="8"/>`;if(x[2]===2)g+=`<path d="M0 ${jaw?62:162}H320" stroke="#f8fafc" stroke-width="9"/>`;g+=`<text x="300" y="${x[2]&&jaw?40:138}" text-anchor="end" font-size="8" font-weight="900" fill="#cbd5e1" font-family="Arial">${x[2]===2?'HOT + NEUTRAL':'HOT'}</text>`}}
+   if(k==='cl'){const F='font-family="Arial" font-weight="900"',hi=t===0,two=x[2]===2,fl=`<path d="M0 ${wy}H250V196" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="3 9"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="${hi?.5:1}s" repeatCount="indefinite"/></path>`;
+    g+=`<rect x="196" y="196" width="112" height="112" rx="12" fill="#e5e7eb" stroke="#64748b" stroke-width="2"/><rect x="206" y="206" width="92" height="64" rx="5" fill="#1f2937"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${212+i*14}" y="211" width="7" height="54" rx="3.5" fill="#f97316" opacity="${hi?1:.55}"><animate attributeName="opacity" values="${hi?'1;.75;1':'.55;.4;.55'}" dur="1.3s" repeatCount="indefinite"/></rect>`).join('')+`<circle cx="220" cy="288" r="8" fill="#334155"/><path d="M220 288l${hi?5:-5} -5" stroke="#facc15" stroke-width="2.5"/><text x="234" y="286" ${F} font-size="8" fill="#334155">${hi?'HIGH':'LOW'}</text><text x="252" y="300" text-anchor="middle" ${F} font-size="7.5" fill="#475569">SPACE HEATER</text>`;
+    if(two)g+=`<path d="M0 ${wy}H256V196" fill="none" stroke="#a16207" stroke-width="15" stroke-linejoin="round"/><path d="M0 ${wy}H256V196" fill="none" stroke="#facc15" stroke-width="12" stroke-linejoin="round"/><text x="180" y="${wy+4}" ${F} font-size="7.5" fill="#713f12">CABLE 12/2</text>`;
+    else g+=`<path d="M0 6H264V196" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linejoin="round"/><path d="M0 6H264V196" fill="none" stroke="#f8fafc" stroke-width="6" stroke-linejoin="round"/><path d="M0 ${wy}H250V196" fill="none" stroke="#94a3b8" stroke-width="10" stroke-linejoin="round"/><path d="M0 ${wy}H250V196" fill="none" stroke="#1f2937" stroke-width="7" stroke-linejoin="round"/>${fl}<text x="272" y="110" ${F} font-size="8" fill="#e5e7eb">NEUTRAL</text><text x="244" y="140" text-anchor="end" ${F} font-size="8" fill="#e5e7eb">HOT</text>`;
+    g+=`<text x="${two?60:200}" y="${two?wy+22:wy+18}" ${two?'':'text-anchor="end"'} ${F} font-size="8" fill="#94a3b8">${ph===2?'✔ DENTRO DE LA PINZA':'← del panel'}</text>`}}
   // pinza (jaw)
-  const op=m===4&&jaw===0?-38:0;
+  const op=m===4&&ph===1?-40:0;
   g+=`<g><path d="M${cx-44} 64A44 44 0 0 1 ${cx} 20V36A28 28 0 0 0 ${cx-28} 64z" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>`
    +`<g transform="rotate(${op} ${cx+40} 80)"><path d="M${cx} 20A44 44 0 0 1 ${cx+44} 64V80H${cx+28}V64A28 28 0 0 0 ${cx} 36z" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/></g>`
    +`<path d="M${cx-44} 64V82H${cx-28}V64" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/></g>`;
   // cuerpo
   g+=`<rect x="20" y="76" width="136" height="244" rx="22" fill="#374151" stroke="#111827" stroke-width="2"/><rect x="28" y="84" width="120" height="228" rx="16" fill="#f97316"/><rect x="36" y="94" width="104" height="210" rx="12" fill="#1f2937"/>`;
-  g+=`<g data-jaw="1" style="cursor:pointer"><rect x="6" y="92" width="18" height="46" rx="7" fill="${m===4?'#facc15':'#4b5563'}" stroke="#111827" stroke-width="1.5"/><text x="15" y="152" text-anchor="middle" font-size="6" font-weight="900" fill="#cbd5e1" font-family="Arial">GATILLO</text></g>`;
+  g+=`<g data-jaw="1" style="cursor:pointer">${m===4&&ph===0?'<rect x="1" y="87" width="28" height="56" rx="10" fill="none" stroke="#facc15" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></rect>':''}<rect x="${m===4&&ph===1?12:6}" y="92" width="18" height="46" rx="7" fill="${m===4?'#facc15':'#4b5563'}" stroke="#111827" stroke-width="1.5"/><text x="15" y="152" text-anchor="middle" font-size="6" font-weight="900" fill="#cbd5e1" font-family="Arial">GATILLO</text></g>`;
   // pantalla
   g+=`<rect x="44" y="102" width="88" height="48" rx="6" fill="#b5c4a8" stroke="#0f172a" stroke-width="2"/>`;
   if(m)g+=`<text x="128" y="134" text-anchor="end" font-size="24" font-weight="900" fill="#111827" font-family="monospace">${val}</text><text x="128" y="146" text-anchor="end" font-size="8" font-weight="900" fill="#111827" font-family="Arial">${unit}</text>${beep?'<text x="50" y="114" font-size="9" font-weight="900" fill="#111827" font-family="Arial">•)))</text>':''}`;
@@ -4350,12 +4356,21 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
    if(k==='sw'){R=[214,160];K=[214,196]}
    g+=`<path d="M110 292C150 320 ${R[0]-30} ${R[1]+90} ${R[0]} ${R[1]+46}" stroke="#dc2626" stroke-width="3" fill="none"/><path d="M66 292C120 336 ${K[0]+20} ${K[1]+100} ${K[0]} ${K[1]+46}" stroke="#9ca3af" stroke-width="5" fill="none"/><path d="M66 292C120 336 ${K[0]+20} ${K[1]+100} ${K[0]} ${K[1]+46}" stroke="#111827" stroke-width="3" fill="none"/>`+[[R,'#dc2626'],[K,'#111827']].map(([p,c])=>`<path d="M${p[0]} ${p[1]}V${p[1]+12}" stroke="#d1d5db" stroke-width="3" stroke-linecap="round"/><rect x="${p[0]-5}" y="${p[1]+12}" width="10" height="5" rx="2" fill="${c}" stroke="#9ca3af"/><rect x="${p[0]-4}" y="${p[1]+17}" width="8" height="30" rx="3" fill="${c}" stroke="#4b5563"/>`).join('')}
   sv.innerHTML=g;
+  {const gb=$('#m1mmg');gb.hidden=m!==4;gb.textContent=ph===2?'🔘 Hundir el gatillo y sacar el wire':'🔘 Hundir el gatillo';gb.classList.toggle('m1rst',ph===0)}
   $('#m1mmp').innerHTML=L.map((y,i)=>`<button type="button" data-t="${i}" class="${i===t?'on':''}">${esc(y[0])}</button>`).join('');
   $('#m1mmt').innerHTML=m===0?'<b>OFF</b><p>Apagado. Gira la perilla a lo que quieres medir: V~ (voltage AC), V⎓ (voltage DC), Ω (resistance y continuidad) o A~ (amps con la pinza).</p>'
-   :m===4&&jaw===0&&x&&x[2]?'<b>Abre la pinza</b><p>Toca el <b>gatillo</b> (a la izquierda) para abrir la pinza y cerrarla sobre el wire.</p>'
+   :m===4&&ph!==2?'<b>Hunde el gatillo</b><p>Toca <b>🔘 Hundir el gatillo</b>: la pinza se abre, metes el wire y se cierra. Luego mira cómo se mueve el número.</p>'
    :`<b>${POS[m][0]} · ${val} ${unit}</b><p>${x?x[5]:''}</p>`};
- sv.addEventListener('click',e=>{const p=e.target.closest('[data-pos]');if(p){m=+p.dataset.pos;t=0;jaw=0;draw();return}if(e.target.closest('[data-jaw]')&&m===4){jaw=jaw?0:1;draw()}});
- $('#m1mmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t;if(m===4&&TG[4][t][2]===0)jaw=0;draw()}});draw()})();
+ const stop=()=>{clearInterval(ti);clearInterval(ai);ai=null;ph=0;wy=IDLE;rv='0.0'};
+ const read=()=>{clearInterval(ti);const x=TG[4][t],v=x[2]===1?parseFloat(x[3]):0;let c=0;rv='0.0';if(!v)return;
+  ti=setInterval(()=>{if(ph!==2||m!==4){clearInterval(ti);return}c=Math.min(c+v/5,v);rv=(c>=v?v+(Math.random()-.5)*.4:c).toFixed(1);draw()},230)};
+ const press=()=>{if(m!==4||ai)return;clearInterval(ti);const into=ph!==2;ph=1;rv='0.0';draw();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
+  const a=wy,b=into?IN:IDLE,t0=performance.now()+260;
+  ai=setInterval(()=>{const p=Math.max(0,Math.min((performance.now()-t0)/650,1)),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;wy=a+(b-a)*q;draw();
+   if(p>=1){clearInterval(ai);setTimeout(()=>{ai=null;ph=into?2:0;draw();if(ph===2)read()},260)}},30)};
+ sv.addEventListener('click',e=>{const p=e.target.closest('[data-pos]');if(p){m=+p.dataset.pos;t=0;stop();draw();return}if(e.target.closest('[data-jaw]'))press()});
+ $('#m1mmg').addEventListener('click',press);
+ $('#m1mmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t;if(m===4){if(ai)return;const was=ph===2;if(TG[4][t][2]===2||!was){stop()}draw();if(was&&TG[4][t][2]===1){ph=2;wy=IN;read();draw()}}else draw()}});draw()})();
 
 /* pitido del pen tester (Web Audio; en iPhone suena aunque esté en silencio si el sistema lo permite) */
 var M1AC=null,M1BT=null;function m1Beep(on,n){clearInterval(M1BT);if(!on)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
