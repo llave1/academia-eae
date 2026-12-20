@@ -2267,6 +2267,7 @@ body.qzfull .pgnote{display:none}body.qzfull .qzq{font-size:24px;margin:8px 0 16
 .qztro{font-size:72px;text-align:center;animation:qztr 1s cubic-bezier(.2,1.6,.4,1) both}@keyframes qztr{from{transform:scale(0) rotate(-30deg)}to{transform:none}}.kpi.qzwin{background:none!important;box-shadow:none!important;transform:none;font-size:56px!important;text-align:center;color:#16a34a;animation:qztr .8s .2s cubic-bezier(.2,1.6,.4,1) both}
 body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-size:17px!important;white-space:nowrap!important;min-height:62px}.kpi.qzwin{display:block!important;border:0!important;width:100%;text-align:center!important}
 .pgp.qzhide{display:none!important}.kpi.qzwin~.row button.pri{width:100%;min-height:64px;font-size:20px}
+#m1final>button.pri,#insfinal>button.pri{display:block;margin:14px 0 0 auto!important;width:68%;min-height:66px;font-size:21px!important;border-radius:16px!important}
 </style>
 </head>
 <body>
@@ -4973,20 +4974,20 @@ function cdnOpen(){let v=$('#cdnv');if(!v){v=document.createElement('div');v.id=
    {q:'¿Con qué se miden los amps sin cortar el wire?',o:['Con la pinza (clamp meter) en un solo wire','Con los cables del multímetro en el receptacle','Con el tester de voltage'],e:'La pinza abraza un solo wire; si abraza todo el cable marca 0.'},
    {q:'¿Qué es la electricidad?',o:['El movimiento de electrones por un camino', 'El calor que sale de un wire', 'El aire que pasa por un conduit'],e:'La electricidad es el movimiento de electrones por un camino, casi siempre un copper wire.'},
    {q:'Pasas el pen tester por un receptacle y suena con luz roja. ¿Qué significa?',o:['Hay voltage: no se toca', 'El receptacle está apagado', 'El pen tester está dañado'],e:'Pitido y luz roja = el pen tester detecta voltage. No se toca.'},
-   {q:'El pen tester no suena junto a un wire dentro de un conduit de metal. ¿Qué haces?',o:['No confío en eso: compruebo con el voltage tester de dos puntas o el multímetro', 'Lo toco porque está muerto', 'Le cambio el color al wire'],e:'El metal del conduit no deja que el pen tester detecte el voltage. Hay que confirmar con un tester de contacto.'},
+   {q:'¿Qué herramienta pita cuando hay voltage cerca de un wire?',o:['El pen tester','El wire stripper','El martillo'],e:'El pen tester pita y prende una luz roja cuando detecta voltage.'},
    {q:'¿En qué orden se hace la prueba vivo–muerto–vivo?',o:['Probar en algo vivo, probar el circuit apagado y volver a probar en algo vivo', 'Probar solo el circuit apagado', 'Apagar el breaker y tocar el wire'],e:'Así sabes que el tester funcionaba antes y después: si no suena en el circuit, de verdad está muerto.'},
    {q:'¿Para qué sirve la luz verde del pen tester?',o:['Dice que el pen tester está encendido', 'Dice que hay voltage', 'Dice que el breaker está ON'],e:'La luz verde solo indica que está prendido; la punta roja y el pitido indican voltage.'},
-   {q:'El multímetro marca OL al medir un wire en ohms. ¿Qué significa?',o:['No hay camino: el wire está cortado o suelto', 'El wire está perfecto', 'Hay 120 V'],e:'OL (open line) = el camino está abierto. Un wire bueno marca casi 0 ohms y suena el beep de continuidad.'},
+   {q:'¿Para qué sirve el forro de plástico (insulation) del wire?',o:['Para que la corriente no se salga y no te dé toque','Para que pase más corriente','Solo para dar color'],e:'El insulation no deja pasar la electricidad: te protege a ti.'},
    {q:'Para medir el voltage de un receptacle, ¿a dónde giras la perilla del multímetro?',o:['V~ (voltage AC)', 'Ω (ohms)', 'V⎓ (voltage DC)'],e:'Los receptacles tienen corriente alterna (AC): se mide en V~.'},
    {q:'Ley de Ohm: con 120 volts y 10 ohms de resistance, ¿cuántos amps pasan?',o:['12 amps', '130 amps', '1,200 amps'],e:'Amps = volts ÷ ohms → 120 ÷ 10 = 12 A.'},
    {q:'¿Qué breaker máximo protege un copper wire 12 AWG?',o:['20 A', '30 A', '50 A'],e:'14 AWG → 15 A, 12 AWG → 20 A, 10 AWG → 30 A.'},
    {q:'¿Qué hace un GFCI?',o:['Corta la energía si la corriente se escapa a tierra, para proteger a las personas', 'Sube el voltage del receptacle', 'Prende las lights solo'],e:'El GFCI se usa donde hay agua (baños, cocinas, exteriores) y se prueba con el botón TEST.'},
    {q:'Con dos three-way switches, ¿qué wires van entre los dos switches?',o:['Los 2 travelers', 'El neutral y el ground', 'Solo el ground'],e:'Entre los dos three-way van 2 travelers; el hot entra al common del primero.'},
    {q:'¿Cuál es el primer paso para instalar una light?',o:['Apagar el breaker, ponerle lock y comprobar que no hay voltage', 'Conectar el black al white', 'Quitar el ground'],e:'Siempre primero: breaker OFF, lock y comprobar con el tester.'},
-   {q:'¿En qué box se puede colgar un ceiling fan?',o:['En una box listed para fan («Acceptable for fan support»)', 'En cualquier box redonda de light', 'Directo al drywall con tornillos'],e:'El fan vibra y pesa: solo va en una box listed para fan (hasta 70 lb).'},
-   {q:'En un ceiling fan, ¿qué controla el wire blue?',o:['La light kit', 'El motor', 'El ground'],e:'Black = motor, blue = light kit, white = neutral, green = ground.'},
-   {q:'Un recessed light va a tocar el insulation. ¿Cómo debe ser el housing?',o:['IC-rated', 'De plástico', 'De cualquier tipo'],e:'IC-rated = puede estar en contacto con el insulation sin peligro.'},
-   {q:'¿Qué largo máximo tiene el whip de MC que va a un LED troffer?',o:['6 ft', '20 ft', '1 ft'],e:'El whip de la fixture es de hasta 6 ft, para poder moverla en el grid.'}];
+   {q:'¿En qué box se cuelga un ceiling fan?',o:['En una box para fan','En cualquier box','Pegado al drywall'],e:'El fan pesa y vibra: va en una box hecha para fan.'},
+   {q:'¿Para qué sirve el wire nut?',o:['Para unir wires y cubrir el copper','Para cortar el wire','Para medir el voltage'],e:'El wire nut une los wires y tapa el copper pelado.'},
+   {q:'¿Qué se le pone al breaker para que nadie lo prenda mientras trabajas?',o:['Un lock y un tag','Un wire nut','Cinta de color'],e:'Lockout/tagout: tu candado y tu tarjeta en el breaker.'},
+   {q:'¿Dónde llega la energía y se reparte en circuits?',o:['En el panel','En el switch','En la light'],e:'El panel tiene un breaker para cada circuit.'}];
   let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
   const show=()=>{if(i>=qs.length){const pass=ok>=7;
       try{qzWin(el,ok>=(typeof PASS!=="undefined"?PASS:7))}catch(_){}el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button></div>`;
