@@ -3505,7 +3505,7 @@ function m1Circ(o){const on=!!o.on,pan=o.src==='pan',bon=o.bon!==false,F='font-f
   const wr=(d,c)=>`<path d="${d}" fill="none" stroke="#0f172a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`+(on?`<path d="${d}" fill="none" stroke="#fde047" stroke-width="2.2" stroke-dasharray="3 9" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".7s" repeatCount="indefinite"/></path>`:'');
   let g=m1Bg()+wr(H1,'#1f2937')+wr(H2,'#1f2937')+wr(N,'#f1f5f9');
   /* panel con breakers */
-  g+=`<rect x="12" y="62" width="58" height="86" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><rect x="18" y="68" width="46" height="74" rx="2" fill="#374151"/>`+[0,1,2,3].map(i=>{const me=i===0,y=72+i*17;return `<rect x="21" y="${y}" width="18" height="13" rx="1.5" fill="#111827"/><rect x="43" y="${y}" width="18" height="13" rx="1.5" fill="#111827"/><rect x="${me&&!bon?23:31}" y="${y+3}" width="7" height="7" fill="${me?(bon?'#facc15':'#f87171'):'#d1d5db'}"/><rect x="53" y="${y+3}" width="7" height="7" fill="#d1d5db"/>`}).join('')+`<text x="41" y="160" text-anchor="middle" font-size="9.5" fill="#cbd5e1" ${F}>PANEL 120 V</text>`;
+  g+=`<rect x="12" y="62" width="58" height="86" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><rect x="18" y="68" width="46" height="74" rx="2" fill="#374151"/>`+[0,1,2,3].map(i=>{const me=i===0,y=72+i*17;return `<rect x="21" y="${y}" width="18" height="13" rx="1.5" fill="#111827"/><rect x="43" y="${y}" width="18" height="13" rx="1.5" fill="#111827"/><rect x="${me&&!bon?23:31}" y="${y+3}" width="7" height="7" fill="${me?(bon?'#facc15':'#f87171'):'#d1d5db'}"/><rect x="53" y="${y+3}" width="7" height="7" fill="#d1d5db"/>`}).join('')+`<text x="44" y="188" text-anchor="middle" font-size="9.5" fill="#cbd5e1" ${F}>PANEL 120 V</text>`;
   /* lampholder de porcelana y foco */
   const glow=on?'<circle cx="290" cy="66" r="44" fill="#fde047" opacity=".14"/><circle cx="290" cy="66" r="28" fill="#fde047" opacity=".25"/>':'';
   g+=glow+`<path d="M281 86c0-6-9-10-9-21a18 18 0 0 1 36 0c0 11-9 15-9 21z" fill="${on?'#fef08a':'#334155'}" stroke="${on?'#fef9c3':'#94a3b8'}" stroke-width="2"/><path d="M285 84V72l3-4 2 3 2-3 3 4v12" fill="none" stroke="${on?'#b45309':'#64748b'}" stroke-width="1.5"/><rect x="281" y="86" width="18" height="9" rx="2" fill="#cbd5e1" stroke="#64748b"/><rect x="266" y="94" width="48" height="16" rx="5" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="273" cy="100" r="3" fill="#d4a017"/><circle cx="307" cy="100" r="3" fill="#e5e7eb" stroke="#9ca3af"/>`;
@@ -3521,18 +3521,21 @@ function m1SP(par,rm,sw,pan){sw=sw!==false;const on=par?[sw&&!rm[0],sw&&!rm[1]]:
   for(let x=20;x<320;x+=60)g+=`<rect x="${x}" y="4" width="10" height="46" fill="#7c4a1e" opacity=".75"/>`;
   g+=`<rect x="0" y="50" width="320" height="6" fill="#e5e7eb"/><rect x="0" y="180" width="320" height="20" rx="0" fill="#78350f"/><path d="M0 180H320" stroke="#a16207" stroke-width="2"/>${[40,100,160,220,280].map(x=>`<path d="M${x} 181V200" stroke="#5b2a0c"/>`).join('')}`;
   /* luz en el cuarto */
-  [150,250].forEach((x,i)=>{if(on[i])g+=`<path d="M${x-12} 66L${x-60} 180H${x+60}L${x+12} 66z" fill="url(#m1spc)"/>`});
+  const dim=!par;[150,250].forEach((x,i)=>{if(on[i])g+=`<path d="M${x-12} 66L${x-60} 180H${x+60}L${x+12} 66z" fill="url(#m1spc)" opacity="${dim?.35:1}"/>`});
   /* panel en la pared */
   g+=`<rect x="10" y="72" width="44" height="78" rx="3" fill="#9ca3af" stroke="#4b5563"/><rect x="15" y="77" width="34" height="68" rx="2" fill="#374151"/>${[0,1,2,3].map(i=>`<rect x="18" y="${81+i*15}" width="12" height="11" rx="1" fill="#111827"/><rect x="34" y="${81+i*15}" width="12" height="11" rx="1" fill="#111827"/><rect x="${i===0?40:24}" y="${83+i*15}" width="5" height="7" fill="${i===0?'#facc15':'#d1d5db'}"/>`).join('')}<text x="32" y="164" text-anchor="middle" font-size="9" fill="#cbd5e1" ${F}>PANEL</text><text x="32" y="175" text-anchor="middle" font-size="9" fill="#facc15" ${F}>120 V</text>`;
   /* wires en el techo: hot negro al switch, switch leg a las lights, neutral blanco */
-  g+=wr('M28 72V22H86V94',HOT,any)+wr('M98 94V30H'+(par?'244V58':'144V58'),HOT,any);
-  if(par)g+=wr('M144 30V58',HOT,on[0])+wr('M38 72V12H256V58',NEU,any,.7)+wr('M156 12V58',NEU,on[0]);
-  else g+=wr('M156 58V40H244V58',HOT,any)+wr('M38 72V12H256V58',NEU,any);
-  g+=`<g font-size="9" ${F}><text x="60" y="19" fill="#cbd5e1">HOT</text><text x="200" y="9" fill="#f8fafc">NEUTRAL</text></g>`;
+  g+=wr('M28 72V22H86V94',HOT,any);
+  if(par){g+=wr('M98 94V30H244V58',HOT,any)+wr('M144 30V58',HOT,on[0])+wr('M38 72V12H256V58',NEU,any)+wr('M156 12V58',NEU,on[0]);
+    g+=`<g font-size="9" ${F}><text x="60" y="19" fill="#cbd5e1">HOT</text><text x="200" y="9" fill="#f8fafc">NEUTRAL</text></g>`;
+    g+=`<g ${F} font-size="9"><circle cx="150" cy="44" r="7" fill="#16a34a"/><text x="150" y="47" text-anchor="middle" fill="#fff">1</text><circle cx="250" cy="44" r="7" fill="#16a34a"/><text x="250" y="47" text-anchor="middle" fill="#fff">2</text></g>`}
+  else{g+=wr('M98 94V30H140V58',HOT,any)+wr('M160 58V36H240V58',HOT,any,1.2)+wr('M260 58V12H38V72',NEU,any);
+    g+=`<g font-size="9" ${F}><text x="60" y="19" fill="#cbd5e1">HOT</text><text x="200" y="31" text-anchor="middle" fill="#fca5a5">PUENTE</text><text x="200" y="9" fill="#f8fafc">NEUTRAL</text></g>`}
+  g+=`<g ${F}><rect x="112" y="146" width="202" height="26" rx="13" fill="#0f172a" opacity=".85" stroke="${par?'#22c55e':'#f87171'}" stroke-width="2"/><text x="213" y="163" text-anchor="middle" font-size="10" fill="${par?'#86efac':'#fca5a5'}">${par?'PARALELO · 2 caminos · brillan bien':'SERIE · 1 camino · brillan menos'}</text></g>`;
   /* lámparas de techo */
   [150,250].forEach((x,i)=>{const lit=on[i];g+=`<g data-spl="${i}" style="cursor:pointer"><rect x="${x-22}" y="40" width="44" height="40" fill="transparent"/><rect x="${x-16}" y="54" width="32" height="6" rx="2" fill="#d1d5db" stroke="#6b7280"/>`;
    if(rm[i])g+=`<rect x="${x-6}" y="60" width="12" height="9" rx="2" fill="#1f2937" stroke="#9ca3af"/><path d="M${x-5} 63h10M${x-5} 66h10" stroke="#9ca3af"/><text x="${x}" y="84" text-anchor="middle" font-size="8.5" fill="#f87171" ${F}>SIN FOCO</text>`;
-   else g+=`${lit?`<ellipse cx="${x}" cy="66" rx="26" ry="14" fill="#fde047" opacity=".3"/>`:''}<path d="M${x-15} 60h30a15 13 0 0 1 -30 0z" fill="${lit?'#fefce8':'#e5e7eb'}" stroke="${lit?'#fde047':'#9ca3af'}" stroke-width="1.5" opacity="${lit?1:.85}"/><circle cx="${x}" cy="74" r="2.5" fill="#9ca3af"/>`;
+   else g+=`${lit?`<ellipse cx="${x}" cy="66" rx="26" ry="14" fill="${dim?'#fb923c':'#fde047'}" opacity="${dim?.18:.3}"/>`:''}<path d="M${x-15} 60h30a15 13 0 0 1 -30 0z" fill="${lit?(dim?'#fed7aa':'#fefce8'):'#e5e7eb'}" stroke="${lit?(dim?'#fb923c':'#fde047'):'#9ca3af'}" stroke-width="1.5" opacity="${lit?1:.85}"/><circle cx="${x}" cy="74" r="2.5" fill="#9ca3af"/>`;
    g+=`<text x="${x}" y="${rm[i]?96:94}" text-anchor="middle" font-size="10" fill="${lit?'#fef08a':'#cbd5e1'}" ${F}>LIGHT ${i+1}</text></g>`});
   /* switch real en la pared */
   g+=m1Sw(80,104,112,sw)+`<text x="92" y="146" text-anchor="middle" font-size="9" fill="#cbd5e1" ${F}>SWITCH</text>`;
