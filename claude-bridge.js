@@ -182,6 +182,10 @@
   function injectCss() { if (document.getElementById('eaeBridgeCss')) return; var s = document.createElement('style'); s.id = 'eaeBridgeCss'; s.textContent = CSS + CSS2; (document.head || document.documentElement).appendChild(s); }
   function gate() { return document.getElementById('eaeGate'); }
   function closeGate() { if (window.EAE_SHELL && session) { location.reload(); return; } var g = gate(); if (g) g.remove(); document.documentElement.style.overflow = ''; addSalir(); }
+  /* Cuadros de código: al pegar, busca los números dentro de todo lo que se copió del correo */
+  function digitsOf(t, n) { t = String(t || ''); if (n === 6) { var m = t.match(/(?:^|\D)(\d{6})(?!\d)/) || t.replace(/\s+/g, '').match(/(\d{6})/); if (m) return m[1]; } var d = t.replace(/\D/g, ''); return n === 4 ? d.slice(-4) : d.slice(0, n); }
+  document.addEventListener('paste', function (e) { var i = e.target; if (!i || !i.matches || !i.matches('#eaeGate input[data-n]')) return; var t = ''; try { t = (e.clipboardData || window.clipboardData).getData('text'); } catch (x) {} if (!t) return; e.preventDefault(); i.value = digitsOf(t, +i.dataset.n); i.dispatchEvent(new Event('input', { bubbles: true })); }, true);
+  document.addEventListener('input', function (e) { var i = e.target; if (!i || !i.matches || !i.matches('#eaeGate input[data-n]')) return; var n = +i.dataset.n, v = i.value; if (/\D/.test(v) || v.length > n) { var c = digitsOf(v, n); if (c !== v) i.value = c; } }, true);
   function openGate(inner) {
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
@@ -260,7 +264,7 @@
   function codeForm() {
     var g = openGate(tabs('code') + '<p><b>Cuentas antiguas:</b> escribe tu correo y el <b>código de 6 números</b> que recibiste al registrarte.</p>' +
       '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egCodeIn">Tu código (6 números)</label><input id="egCodeIn" class="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••">' +
+      '<label for="egCodeIn">Tu código (6 números)</label><input id="egCodeIn" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Entrar</button>' +
       '<p class="egmut" style="margin-top:10px">Después de entrar vas a crear tu contraseña, y ya no necesitarás el código.</p><div class="egfoot"><button class="lnk" id="egBackL" type="button">‹ Volver a entrar con contraseña</button></div>' +
@@ -301,7 +305,7 @@
     lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: Date.now() });
     var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') +
       '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un código de 6 números a <b>' + esc(email) + '</b>. Escríbelo aquí:</p>' +
-      '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••">' +
+      '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
       '<button class="sec egpaste" id="egPaste" type="button">📋 Pegar código</button>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Confirmar</button>' +
@@ -321,7 +325,7 @@
       passwordScreen(j.ticket, purpose, name);
     };
     btn.onclick = go; wireEnter(g, go); inp.addEventListener('input', function () { if (inp.value.replace(/\D/g, '').length === 6) go(); });
-    g.querySelector('#egPaste').onclick = async function () { try { var t = await navigator.clipboard.readText(); var c = String(t || '').replace(/\D/g, '').slice(0, 6); if (c.length === 6) { inp.value = c; go(); } else errEl.textContent = 'No encontré un código de 6 números. Cópialo del correo e intenta otra vez.'; } catch (e) { errEl.textContent = 'Mantén presionado el cuadro de arriba y toca «Pegar».'; inp.focus(); } };
+    g.querySelector('#egPaste').onclick = async function () { try { var t = await navigator.clipboard.readText(); var c = digitsOf(t, 6); if (c.length === 6) { inp.value = c; go(); } else errEl.textContent = 'No encontré un código de 6 números. Cópialo del correo e intenta otra vez.'; } catch (e) { errEl.textContent = 'Mantén presionado el cuadro de arriba y toca «Pegar».'; inp.focus(); } };
     if (autoCode) { inp.value = autoCode; setTimeout(go, 300); }
     g.querySelector('#egBack').onclick = reg ? newStudentForm : function () { loginForm(email); };
     setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 80);
@@ -390,7 +394,7 @@
   function forgotForm(pre) {
     var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Para confirmar que eres tú:</p>' +
       '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••">' +
+      '<label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="4" placeholder="••••">' +
       '<div class="egnote">Si los datos coinciden, te enviamos un <b>código a tu correo</b>. Con él creas tu contraseña nueva.</div>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Enviar código</button>' +
       '<div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver a entrar</button></div>');
