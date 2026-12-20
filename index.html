@@ -2312,6 +2312,12 @@ body:has(#v-clases.on) #wahdr{display:none!important}
 #rdbox{display:none!important}
 #v-avance #pfcard,#v-avance .lvlsm{display:none!important}
 .mppl{border:2px solid #facc15!important;background:linear-gradient(135deg,#3b2f06,#1e293b)!important}.mppl b{color:#facc15}
+.ebdg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}.ebdg.off{filter:grayscale(1) brightness(.55);opacity:.45}
+.mpbd div{grid-template-columns:46px 1fr!important;filter:none!important;opacity:1!important}.mpbd div:not(.on) b,.mpbd div:not(.on) small{opacity:.55}.mpbd span{width:46px}
+.cinsg>div>div{grid-template-columns:42px 1fr!important}.cinsg span{width:42px}
+.med .ebdg{width:50px;margin:0 auto 2px}
+.cmini2{display:block}.cmini2 .ebdg{width:100%}.cmini2.new .ebdg{filter:drop-shadow(0 0 8px var(--mc))}
+.m1map{display:none!important}
 </style>
 </head>
 <body>
@@ -3441,12 +3447,14 @@ function markDone(mod){if(!mod)return;if(!P.done[mod]&&!OWNER&&PG&&PG[mod]&&PG[m
   if(!OWNER)setTimeout(()=>celebDlg(k),400)}}
 
 const MDCOL=['#38bdf8','#f87171','#facc15','#fb923c','#a78bfa','#f472b6','#4ade80','#22d3ee','#fde047'];
-function medalHtml(k,big){const c=MDCOL[k%MDCOL.length];return`<div class="cmed${big?' big':''}" style="--mc:${c}"><div class="crays"></div><svg class="cmsvg" viewBox="0 0 140 170" aria-hidden="true">
+var BDGN=0;
+function badgeSVG(k,on,cls){const c=MDCOL[k%MDCOL.length],u='bg'+(++BDGN);return`<svg class="${cls||'ebdg'}${on?'':' off'}" viewBox="0 0 140 170" aria-hidden="true">
  <path d="M44 2h22l14 50H58z" fill="${c}"/><path d="M96 2H74L60 52h22z" fill="#0f172a"/><path d="M50 2h6l14 50h-6zM84 2h6L76 52h-6z" fill="#fff" opacity=".55"/>
- <circle cx="70" cy="108" r="56" fill="#b45309"/><circle cx="70" cy="106" r="56" fill="url(#mg${k})"/><circle cx="70" cy="106" r="45" fill="#0b1222" stroke="#fde68a" stroke-width="3"/>
+ <circle cx="70" cy="108" r="56" fill="#b45309"/><circle cx="70" cy="106" r="56" fill="url(#${u})"/><circle cx="70" cy="106" r="45" fill="#0b1222" stroke="#fde68a" stroke-width="3"/>
  <svg x="44" y="80" width="52" height="52" viewBox="0 0 52 52">${MODS[k][3]}</svg>
  <path d="M70 46l3 7 7 .6-5.4 4.6 1.7 7L70 61.4 63.7 65.2l1.7-7L60 53.6l7-.6z" fill="#fff"/>
- <defs><linearGradient id="mg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs></svg>
+ <defs><linearGradient id="${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs></svg>`}
+function medalHtml(k,big){const c=MDCOL[k%MDCOL.length];return`<div class="cmed${big?' big':''}" style="--mc:${c}"><div class="crays"></div>${badgeSVG(k,1,'cmsvg')}
  <span class="cshine"></span><i class="csp s1">✦</i><i class="csp s2">✦</i><i class="csp s3">✦</i></div>`}
 function fanfare(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A(),t0=a.currentTime+.05;
  const N=[[523.25,0,.14],[659.25,.14,.14],[783.99,.28,.14],[1046.5,.42,.5],[783.99,.62,.12],[1046.5,.74,.9]];
@@ -3457,7 +3465,7 @@ function celebDlg(k){const nx=MODS[k+1],n=MODS.filter(m=>P.done[m[0]]).length,al
   dlg(`<div class="celeb">${medalHtml(k,1)}<div class="cbadge">${(function(){try{const b=pfBadges()[k];return b[0]+' Insignia ganada: '+esc(b[1])}catch(e){return '🏅 Insignia ganada'}})()}</div>
   <p class="ckick">Módulo ${k+1} de ${MODS.length} · completado</p><h3>${all?'¡Terminaste todos los módulos!':'¡Medalla de '+esc(MODS[k][1])+'!'}</h3>
   <p>${all?'Lo lograste. Tu certificado ya está listo: puedes verlo y descargarlo.':`Terminaste <b>${esc(MODS[k][1])}</b>. Buen trabajo.`}</p>
-  <div class="cmrow" aria-label="Tu colección de medallas">${MODS.map((m,i)=>`<span class="cmini${P.done[m[0]]?' on':''}${i===k?' new':''}" style="--mc:${MDCOL[i%MDCOL.length]}">${P.done[m[0]]?`<svg viewBox="0 0 52 52">${m[3]}</svg>`:i+1}</span>`).join('')}</div><div class="cprog"><span>Llevas <b>${n} de ${MODS.length}</b> insignias</span><div class="lvl"><i style="width:${pct}%"></i></div></div>
+  <div class="cmrow" aria-label="Tu colección de medallas">${MODS.map((m,i)=>`<span class="cmini2${i===k?' new':''}" style="--mc:${MDCOL[i%MDCOL.length]}">${badgeSVG(i,!!P.done[m[0]])}</span>`).join('')}</div><div class="cprog"><span>Llevas <b>${n} de ${MODS.length}</b> insignias</span><div class="lvl"><i style="width:${pct}%"></i></div></div>
   ${nx&&!all?`<a class="btn pri cgo" href="#${nx[0]}" onclick="document.getElementById('dlg').close()">Seguir con ${esc(nx[1])} ›</a>`:all?`<a class="btn pri cgo" href="#certificado" onclick="document.getElementById('dlg').close()">Ver mi certificado ›</a>`:''}<a class="btn cav" href="#avance" onclick="document.getElementById('dlg').close()">Ver mi avance y medallas</a></div>`);
   $('#dlgx').textContent='Más tarde'}
 
@@ -7208,7 +7216,7 @@ function medalOf(id){if(!P.done[id])return null;if(id==='doblado'){const n=Objec
 const MEDC={oro:['#f59e0b','#fde68a','Oro'],plata:['#94a3b8','#e2e8f0','Plata'],bronce:['#b45309','#fdba74','Bronce']};
 function medalSVG(t){const[c,l]=MEDC[t];return`<path d="M-6 6-10 22-3 18 2 24 4 8M6 6 10 22 3 18-2 24-4 8" fill="#1e3a8a"/><circle r="11" fill="${c}" stroke="${l}" stroke-width="2"/><path d="M0-6 2 -1 7-1 3 2 5 7 0 4-5 7-3 2-7-1-2-1z" fill="${l}"/>`}
 function drawMedals(){const el=$('#medals');if(!el)return;const got=MODS.filter(m=>medalOf(m[0]));
-  el.innerHTML=`<div class="medrow">${MODS.map(m=>{const t=medalOf(m[0]);return`<div class="med ${t?'':'off'}" title="${esc(m[1])}"><svg viewBox="-14 -14 28 40" aria-hidden="true">${t?medalSVG(t):'<circle r="11" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>'}</svg><span>${esc(RSHORT[MODS.indexOf(m)])}</span><small>${t?MEDC[t][2]:'—'}</small></div>`}).join('')}</div><p class="mut" style="margin:6px 0 0">${got.length} de ${MODS.length} medallas. Oro: 90 % o más en el examen del módulo; plata: 80 %; bronce: aprobado. Puedes repetir los exámenes para subir tu medalla.</p>`}
+  el.innerHTML=`<div class="medrow">${MODS.map(m=>{const t=medalOf(m[0]);return`<div class="med ${t?'':'off'}" title="${esc(m[1])}">${badgeSVG(MODS.indexOf(m),!!t)}<span>${esc(RSHORT[MODS.indexOf(m)])}</span><small>${t?MEDC[t][2]:'—'}</small></div>`}).join('')}</div><p class="mut" style="margin:6px 0 0">${got.length} de ${MODS.length} insignias. Calificación: oro 90 % o más en el examen del módulo; plata: 80 %; bronce: aprobado. Puedes repetir los exámenes para subir tu medalla.</p>`}
 
 /* ---------- celebración ---------- */
 function chime(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const a=new A();[523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+i*.12);g.gain.linearRampToValueAtTime(.18,a.currentTime+i*.12+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.12+.5);o.connect(g).connect(a.destination);o.start(a.currentTime+i*.12);o.stop(a.currentTime+i*.12+.55)});setTimeout(()=>a.close(),1500)}catch(e){}}
@@ -9745,7 +9753,7 @@ function cBadgeInfo(){const m={};try{pfBadges().forEach(x=>{m[x[0]]=[x[1],x[2]]}
 function cLvChip(p,sh){const lv=(p&&p.lv)||'bronce';const L={oro:['🥇','Oro'],plata:['🥈','Plata'],bronce:['🥉','Bronce']}[lv]||['🥉','Bronce'];const n=p&&p.rol!=='instructor'&&p.ins?p.ins.length:0;
   return '<span class="clv clv-'+lv+'">'+L[0]+' '+(p&&p.rol==='instructor'?(sh?'Instructor':'Instructor de la academia'):(sh?'':'Nivel ')+L[1]+(n?' · '+n+(sh?' 🏅':(n===1?' insignia':' insignias')):''))+'</span>'}
 function cInsGrid(p){if(!p||!p.ins||!p.ins.length)return '';const m=cBadgeInfo();
-  return '<div class="cinsg"><h4>🏅 Insignias</h4><div>'+p.ins.map(e=>{const i=m[e]||['Insignia',''];return '<div><span>'+cEsc(e)+'</span><b>'+cEsc(i[0])+'</b>'+(i[1]?'<small>'+cEsc(i[1])+'</small>':'')+'</div>'}).join('')+'</div></div>'}
+  return '<div class="cinsg"><h4>🏅 Insignias</h4><div>'+p.ins.map(e=>{const i=m[e]||['Insignia',''];const bi=pfBadges().findIndex(x=>x[0]===e);return '<div><span>'+(bi>=0?badgeSVG(bi,1):cEsc(e))+'</span><b>'+cEsc(i[0])+'</b>'+(i[1]?'<small>'+cEsc(i[1])+'</small>':'')+'</div>'}).join('')+'</div></div>'}
 function comPerfil(p){if(!p)return;const d=document.createElement('div');d.className='cmodal';
   d.innerHTML='<div class="cmc"><button type="button" class="cx">✕ Cerrar</button><div class="cmban"></div>'+cAv(p,96)+'<h3>'+cName(p)+'</h3>'+(p.frase?'<p class="cfr">«'+cEsc(p.frase)+'»</p>':'')+cLvChip(p)+'<div class="cpdat">'+(p.meta?'<div><small>Meta</small><b>'+cEsc(p.meta)+'</b></div>':'')+(p.ciudad?'<div><small>Ciudad</small><b>'+cEsc(p.ciudad)+'</b></div>':'')+(civTxt(p.civil)?'<div><small>Estado civil</small><b>'+cEsc(civTxt(p.civil))+'</b></div>':'')+'</div>'+cInsGrid(p)+
    '<div class="cmb"><button type="button" class="cbtn" id="cpw">💬 Escribir</button></div><div class="cmb2"><button type="button" class="clink" id="cpb">🚫 Bloquear</button><button type="button" class="clink" id="cpr">🚩 Reportar</button></div></div>';
@@ -9807,7 +9815,7 @@ function drawPerfil(){const w=$('#pfwrap');if(!w)return;const lv=pfLevel(),bd=pf
    '<div class="mpst"><div><b>'+pct+'%</b><small>del curso</small></div><div><b>'+n+'/'+MODS.length+'</b><small>módulos</small></div><div><b>🔥 '+sk+'</b><small>días seguidos</small></div><div><b>'+dias+'</b><small>días en la academia</small></div></div>'+
    (function(){const pl=P.plan;if(!pl)return '<button type="button" class="mpgo mppl" id="mppl"><span>🗓️</span><div><b>Crea tu plan de estudio</b><small>Dime cuánto tiempo tienes y te digo cuándo terminas</small></div><i>›</i></button>';
      const d=(pl.days||[1,2,3,4,5]).map(x=>PDN[x]).join(' · ');return '<button type="button" class="mpgo mppl on" id="mppl"><span>🗓️</span><div><b>Mi plan: '+(pl.mpd||20)+' min al día</b><small>'+d+' · toca para cambiarlo</small></div><i>›</i></button>'})()+
-   '<div class="mpcard"><h3>🏅 Mis insignias <em>'+got+'/'+bd.length+'</em></h3><div class="mpbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>'+
+   '<div class="mpcard"><h3>🏅 Mis insignias <em>'+got+'/'+bd.length+'</em></h3><div class="mpbd">'+bd.map((x,i)=>'<div class="'+(x[3]?'on':'')+'"><span>'+badgeSVG(i,x[3])+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>'+
    '<button type="button" class="mpgo" id="mpcdn"><span>📓</span><div><b>Mi cuaderno</b><small>'+(function(){try{const n=cdnList().length;return n?n+(n===1?' nota guardada':' notas guardadas')+' · escribe o dicta':'Tus notas del libro NEC y notas libres · escribe o dicta'}catch(e){return 'Tus notas'}})()+'</small></div><i>›</i></button>';
   w.querySelector('.mpnm').textContent=P.apodo||String(P.alias||'').split(' ')[0]||'Mi perfil';
   w.querySelector('.mpfr').textContent=P.frase?'«'+P.frase+'»':'';
