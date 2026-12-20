@@ -2251,6 +2251,7 @@ a.lnlink{display:inline-block;margin:4px 0;padding:6px 10px;border-radius:10px;b
 .pgn.pglk{background:#cbd5e1!important;color:#475569!important;border-color:#94a3b8!important}.gdshk{animation:gdsh .45s}@keyframes gdsh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .m1x{background:linear-gradient(180deg,#fffbeb,#fff);border:1px solid #fde68a;border-left:5px solid #facc15;border-radius:16px;padding:12px 14px;margin:6px 0 14px;color:#1f2937}.m1x p{margin:6px 0;line-height:1.55;font-size:16px}.m1xh{font-weight:900;font-size:15px;color:#92400e;letter-spacing:.3px}
 .m1xr{display:grid;gap:8px;margin-top:10px}.m1xr>div{border-radius:12px;padding:9px 11px}.m1xr b{font-size:14px}.m1xr p{font-size:15px;margin:3px 0 0}.m1xo{background:#eff6ff;border:1px solid #bfdbfe}.m1xo b{color:#1d4ed8}.m1xe{background:#fef2f2;border:1px solid #fecaca}.m1xe b{color:#b91c1c}
+.pgtop.qzoff,.qzh3{display:none!important}
 </style>
 </head>
 <body>
@@ -2605,7 +2606,7 @@ a.lnlink{display:inline-block;margin:4px 0;padding:6px 10px;border-radius:10px;b
     <h4>Instalaciones</h4><ul class="boll"><li>Light: white con white, black con el switch leg, ground con ground.</li><li>Switch: corta el hot. Receptacle: negro al dorado, blanco al plateado, ground al verde.</li></ul>
   </div></div>
   <p class="m1rsb" style="text-align:center;margin:14px 0"><a href="#centros/4">Volver a practicar la simulación</a></p>
-  <div class="card m1blk" id="m1finalc"><h3>7 · Quiz final</h3><p class="qzin">10 preguntas. Contesta bien <b>7</b> para aprobar.</p><div id="m1final"></div></div>
+  <div class="card m1blk qzcard" id="m1finalc"><h3 class="qzh3">7 · Quiz final</h3><div id="m1final"></div></div>
 </div></div>
 <div hidden id="m1old" aria-hidden="true"><div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Tu lugar de trabajo: data centers</h3><div class="m1sb">
@@ -5048,6 +5049,7 @@ function gdLock(){const nb=document.querySelector('#v-centros .pgn');if(!nb)retu
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn');if(!b||OWNER)return;const p=gdPending();if(!p)return;e.preventDefault();e.stopImmediatePropagation();try{eaeSnd('err')}catch(_){}
  const n=document.querySelector('#v-centros .pgnote');if(n)n.textContent='🔒 Primero toca los botones del simulador para practicar.';p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.remove('gdshk');void p.offsetWidth;p.classList.add('gdshk')},true);
 setInterval(gdLock,700);
+setInterval(()=>{for(const id of ['centros','instal']){const g=PG[id];if(!g||!g.top)continue;let q=false;try{q=/Quiz/i.test(g.title(g.pages[g.i]))||/Quiz final/i.test((g.top.querySelector('.pghead span')||{}).textContent||'')}catch(_){}g.top.classList.toggle('qzoff',q)}},300);
 /* ---------- electricidad básica: diseño visual ---------- */
 const ECOL=['#f59e0b','#dc2626','#2563eb','#7c3aed','#ea580c','#0d9488','#16a34a','#0891b2','#db2777','#4f46e5','#0f172a'];
 const EICO={
