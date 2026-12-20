@@ -50,6 +50,8 @@ h3{font-size:13px;margin:18px 2px 8px;text-transform:uppercase;letter-spacing:.0
 .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:15px}
 .st .n{flex:1;min-width:0}.st .n b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st .n small{color:#64748b;font-size:12px}
 .bar{height:6px;background:#e2e8f0;border-radius:9px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:#22c55e;border-radius:9px}
+.strow{position:relative;margin-bottom:8px}.strow .st{padding-right:46px;margin-bottom:0}.stm{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:0;background:#f1f5f9;font-size:20px;font-weight:900;color:#334155;line-height:1}
+.shb{position:fixed;inset:0;background:#0f172a99;z-index:99;display:flex;align-items:flex-end;justify-content:center}.sh{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}.sh small{color:#64748b;margin-top:-6px}.sh button{border:0;background:#f1f5f9;border-radius:12px;padding:14px;font-size:16px;font-weight:700;text-align:left}.sh .del{color:#b91c1c;background:#fef2f2}
 .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
 .tg{background:#dcfce7;color:#166534}.tr{background:#fee2e2;color:#991b1b}.ta{background:#fef3c7;color:#92400e}.tx{background:#e2e8f0;color:#475569}.tb{background:#dbeafe;color:#1e40af}
 .fh{text-align:center;padding:4px 0}.fh .av{width:76px;height:76px;font-size:28px;margin:0 auto 6px}.fh b{font-size:19px;display:block}.fh small{color:#64748b;word-break:break-all}
@@ -207,8 +209,17 @@ function vInicio(){
 function alert(c,ic,t,s,to,btn){return '<button class="card al" data-go="'+to+'"><span class="ic '+c+'">'+ic+'</span><p><b>'+esc(t)+'</b><br>'+esc(s)+'</p><span class="go">'+btn+' ›</span></button>'}
 function row(s){var st=status(s),n=doneN(s),c=curMod(s),l=lastSeen(s);
   var sub=n>=MODS.length?'🎓 Curso terminado':(s.has_pw||n?'Módulo '+Math.min(c+1,MODS.length)+' · '+ago(l):'Registrado '+ago(+s.created_at));
-  return '<button class="st" data-uid="'+esc(s.uid)+'"><span class="av" style="background:'+(s.active?col(s):'#94a3b8')+'">'+esc(ini(s.name))+'</span><span class="n"><b>'+esc(s.name||s.email)+'</b><small>'+esc(sub)+'</small><span class="bar"><i style="width:'+Math.round(n/MODS.length*100)+'%'+(s.active?'':';background:#94a3b8')+'"></i></span></span><span class="tag '+st[1]+'">'+st[0]+'</span></button>'}
-function bindRows(){document.querySelectorAll('.st[data-uid]').forEach(function(b){b.onclick=function(){go('ficha',encodeURIComponent(b.dataset.uid))}})}
+  return '<div class="strow"><button class="st" data-uid="'+esc(s.uid)+'"><span class="av" style="background:'+(s.active?col(s):'#94a3b8')+'">'+esc(ini(s.name))+'</span><span class="n"><b>'+esc(s.name||s.email)+'</b><small>'+esc(sub)+'</small><span class="bar"><i style="width:'+Math.round(n/MODS.length*100)+'%'+(s.active?'':';background:#94a3b8')+'"></i></span></span><span class="tag '+st[1]+'">'+st[0]+'</span></button><button class="stm" data-m="'+esc(s.uid)+'" aria-label="Opciones">⋯</button></div>'}
+function bindRows(){document.querySelectorAll('.st[data-uid]').forEach(function(b){b.onclick=function(){go('ficha',encodeURIComponent(b.dataset.uid))}});document.querySelectorAll('.stm[data-m]').forEach(function(b){b.onclick=function(e){e.stopPropagation();stMenu(b.dataset.m)}})}
+function stMenu(uid){var s=stu(uid);if(!s)return;var o=document.createElement('div');o.className='shb';
+  o.innerHTML='<div class="sh"><b>'+esc(s.name||s.email)+'</b><small>'+esc(s.email)+'</small><button data-a="v">👤 Ver ficha</button><button data-a="a">'+(s.active?'🚫 Desactivar acceso':'✅ Reactivar acceso')+'</button><button data-a="d" class="del">🗑 Eliminar alumno</button><button data-a="x">Cancelar</button></div>';
+  document.body.appendChild(o);o.onclick=async function(e){var a=e.target.closest('button[data-a]');if(e.target===o||a&&a.dataset.a==='x'){o.remove();return}if(!a)return;var k=a.dataset.a;
+    if(k==='v'){o.remove();go('ficha',encodeURIComponent(uid));return}
+    if(k==='a'){var to=!s.active;if(!to&&!confirm('¿Quitarle el acceso a '+s.name+'?'))return;a.disabled=true;try{var j=await api('/api/instructor/student-active',{method:'POST',body:{email:s.email,active:to?1:0}});if(!j.ok){toast(j.error||'No se pudo cambiar.');a.disabled=false;return}}catch(er){toast('Sin conexión');a.disabled=false;return}s.active=to?1:0;o.remove();toast(to?'Acceso devuelto ✅':'Acceso quitado');route();return}
+    if(k==='d'){await delStu(s);o.remove()}}}
+async function delStu(s){if(!confirm('¿Eliminar a '+(s.name||s.email)+' para siempre?\n\nSe borran su cuenta, su avance y sus mensajes. No se puede deshacer.'))return false;
+  var j;try{j=await api('/api/instructor/student-delete',{method:'POST',body:{email:s.email}})}catch(e){toast('Sin conexión');return false}
+  if(!j.ok){toast(j.error||'No se pudo eliminar.');return false}D.st=D.st.filter(function(x){return x.email!==s.email});toast('Alumno eliminado');if(V==='ficha')go('alumnos');else route();return true}
 
 function vAlumnos(){
   var act=D.st.filter(function(s){return s.active}).length;
@@ -256,7 +267,7 @@ function vFicha(uid){
    '<h3>Acciones</h3><div class="btns"><button class="btn by" id="ftmp">🔑 Contraseña temporal</button>'+(wa?'<a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp</a>':'<button class="btn bl" disabled>Sin teléfono</button>')+
    '<button class="btn bl" id="fmsg">✉️ Mensaje en la app</button><button class="btn bl" id="fedit">✏️ Corregir datos</button>'+
    (p.cert?'<a class="btn bd" href="../#panel" style="grid-column:1/-1">🎓 Abrir su certificado en la Oficina</a>':'')+
-   (s.active?'<button class="btn br" id="fact" style="grid-column:1/-1">🚫 Quitar acceso</button>':'<button class="btn bg" id="fact" style="grid-column:1/-1">✅ Devolver el acceso</button>')+'</div><div id="tmpout"></div>';
+   (s.active?'<button class="btn br" id="fact" style="grid-column:1/-1">🚫 Quitar acceso</button>':'<button class="btn bg" id="fact" style="grid-column:1/-1">✅ Devolver el acceso</button>')+'<button class="btn bd" id="fdel" style="grid-column:1/-1;color:#b91c1c">🗑 Eliminar alumno</button></div><div id="tmpout"></div>';
   $('#fmsg').onclick=function(){go('chat',encodeURIComponent(uid))};
   $('#fedit').onclick=function(){
     $('#tmpout').innerHTML='<div class="card" style="margin-top:10px"><b>Corregir datos</b><p class="mut" style="margin:4px 0 10px">El nombre es el que sale en su certificado.</p><label class="lb" for="en">Nombre completo</label><input class="in" id="en" maxlength="60" value="'+esc(s.name)+'"><label class="lb" for="ep">Teléfono</label><input class="in" id="ep" type="tel" maxlength="25" value="'+esc(s.phone||'')+'"><label class="lb" for="ee">Correo (con el que entra)</label><input class="in" id="ee" type="email" autocapitalize="off" value="'+esc(s.email)+'"><div class="btns"><button class="btn bl" id="ecx">Cancelar</button><button class="btn by" id="eok">Guardar</button></div></div>';
@@ -277,6 +288,7 @@ function vFicha(uid){
     $('#tcp').onclick=async function(){try{await navigator.clipboard.writeText(msg);this.textContent='✅ Copiado'}catch(e){this.textContent='Cópiala a mano'}};
     s.has_pw=0;try{$('#tmpout').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
   };
+  $('#fdel').onclick=function(){delStu(s)};
   $('#fact').onclick=async function(){var to=!s.active;
     if(!to&&!confirm('¿Quitarle el acceso a '+s.name+'? No podrá entrar a la academia hasta que se lo devuelvas. Su avance se guarda.'))return;
     this.disabled=true;try{var j=await api('/api/instructor/student-active',{method:'POST',body:{email:s.email,active:to?1:0}});if(!j.ok){toast(j.error||'No se pudo cambiar.');this.disabled=false;return}}catch(e){toast('Sin conexión');this.disabled=false;return}
