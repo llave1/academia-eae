@@ -2353,6 +2353,24 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
 #m2gra{flex-direction:column}#m2gra button{width:100%;text-align:left!important;justify-content:flex-start!important;display:flex;align-items:center;padding:10px 14px;font-size:16px;background:#1e293b;color:#f8fafc;margin:2px 0}
 body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowrap!important;min-height:62px}
 
+
+.m2sway{animation:m2sway 3.2s ease-in-out infinite}@keyframes m2sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.m2wob{animation:m2wob .16s ease-in-out 5}@keyframes m2wob{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+#m2f4 .m2two button.m2bad{background:#7f1d1d;color:#fecaca}#m2f4 .m2two button.m2good{background:#14532d;color:#bbf7d0}
+#v-seguridad #ppe,#v-seguridad #obra{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#v-seguridad #ppe .item img,#v-seguridad #obra .item img,#v-seguridad #ppe .item svg,#v-seguridad #obra .item svg{max-height:96px;object-fit:contain}
+#v-seguridad #ppe .item,#v-seguridad #obra .item{padding:8px}
+
+.m2card3d{position:relative;perspective:900px;border-radius:14px;overflow:hidden}
+.m2card3d #m2ossv{display:block;width:100%;transform-origin:50% 50%;animation:m2tilt 7s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+@keyframes m2tilt{0%,100%{transform:rotateX(7deg) rotateY(-9deg)}50%{transform:rotateX(3deg) rotateY(9deg)}}
+.m2card3d .m2glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 45%,rgba(255,255,255,.05) 55%,transparent 70%);background-size:250% 100%;animation:m2glare 7s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes m2glare{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+#m2ossv text{paint-order:stroke}
+#m2f4 .m1tabs button{white-space:normal;min-width:22%;font-size:13px;padding-left:6px;padding-right:6px}
+#m2f4 .m1meter b{font-size:11px;overflow-wrap:normal;letter-spacing:-.3px}
+#m2f4 .m2two button.m2bad{background:#7f1d1d!important;color:#fecaca!important;border-color:#b91c1c!important}#m2f4 .m2two button.m2good{background:#14532d!important;color:#bbf7d0!important;border-color:#16a34a!important}
+@media (prefers-reduced-motion:reduce){.m2card3d #m2ossv,.m2card3d .m2glare{animation:none}}
 /* módulo 2 v2: simuladores realistas */
 .m2pop{transform-box:fill-box;transform-origin:center;animation:m2pop .55s cubic-bezier(.3,1.7,.5,1) both}@keyframes m2pop{0%{transform:scale(0);opacity:0}100%{transform:none;opacity:1}}
 .m2flk{transform-box:fill-box;transform-origin:50% 100%;animation:m2flk .32s ease-in-out infinite alternate}@keyframes m2flk{0%{transform:scale(1,1) skewX(0)}100%{transform:scale(.9,1.12) skewX(5deg)}}
@@ -2840,11 +2858,14 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
     <p>Así se ven. Toca cada tarjeta y dale vuelta para ver el reverso. Los números amarillos explican cada parte.</p>
     <div class="m1board" id="m2os"><div class="m1bh"><span class="m1led on"></span><b>Simulador · así es tu tarjeta OSHA</b></div>
       <div class="m1tabs" id="m2osk"></div>
-      <svg id="m2ossv" viewBox="0 0 320 210" role="img" aria-label="Tarjeta OSHA de ejemplo"></svg>
+      <div class="m2card3d"><svg id="m2ossv" viewBox="0 0 320 210" role="img" aria-label="Tarjeta OSHA de ejemplo"></svg><i class="m2glare"></i></div>
       <div class="m1tabs" id="m2osf"><button type="button" data-f="0" class="on">👁️ Frente</button><button type="button" data-f="1">🔄 Reverso</button></div>
       <div class="m1meter"><div><small>Horas</small><b id="m2os1">10</b></div><div><small>Para</small><b id="m2os2">Trabajador</b></div><div><small>Mínimo</small><b id="m2os3">2 días</b></div></div>
       <div class="m1scard" id="m2ost"></div>
     </div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>OSHA 10 y OSHA 30: las diferencias</h3><div class="m1sb">
+    <p>Compara las dos tarjetas. Si vas empezando, la tuya es la <b>OSHA 10</b>.</p>
     <div class="m2tbw"><table class="m2tb"><tr><th></th><th>OSHA 10</th><th>OSHA 30</th></tr>
       <tr><td>Horas</td><td><b>10</b></td><td><b>30</b></td></tr>
       <tr><td>Para quién</td><td>Ayudantes y trabajadores</td><td>Foremen y supervisores</td></tr>
@@ -2852,6 +2873,9 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
       <tr><td>Qué aprendes</td><td>Los 4 peligros, EPP, escaleras, electricidad y tus derechos</td><td>Lo mismo y más: cómo planear el trabajo seguro y dirigir al equipo</td></tr>
       <tr><td>¿Vence?</td><td colspan="2">La tarjeta federal no vence, pero algunas empresas, ciudades y estados piden repetirla (por ejemplo, cada 5 años).</td></tr></table></div>
     <ul class="pts"><li>Por reglas de OSHA, el curso no puede pasar de <b>7.5 horas por día</b>: por eso el OSHA 10 dura mínimo 2 días.</li><li>Si lo haces en línea, al terminar puedes imprimir un <b>certificado temporal</b>; la tarjeta de plástico te llega por correo.</li><li>La tarjeta trae un <b>código QR</b> o un número para que la empresa compruebe que es real. Cuidado con las tarjetas falsas: sácala solo con un entrenador o una escuela <b>autorizada por OSHA</b>.</li><li>Puedes tomar el curso <b>en español</b>.</li></ul>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Saca tu OSHA 10 en línea</h3><div class="m1sb">
+    <p>Puedes hacer el curso desde tu teléfono o computadora, en español, a tu ritmo.</p>
     <div class="card dark" style="border:0;margin-top:12px">
       <h3 style="color:var(--y)">Saca tu OSHA 10 en línea</h3>
       <p>360training es un proveedor en línea de los cursos OSHA 10 y OSHA 30 de construcción, con opción en español. Busca <b>“OSHA 10-Hour Construction”</b> (o la versión en español).</p>
@@ -2859,7 +2883,7 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
       <p class="mut" style="color:#94a3b8;margin-top:10px">Revisa el precio, el idioma y los requisitos antes de pagar. Esta academia no emite tarjetas OSHA.</p>
     </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">2</span>Tus derechos en la obra</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Tus derechos en la obra</h3><div class="m1sb">
     <p>OSHA protege a <b>todos los trabajadores</b>, sin importar su estatus migratorio. Toca cada situación y mira qué dice la ley.</p>
     <div class="m1board" id="m2rt"><div class="m1bh"><span class="m1led on"></span><b>Simulador · ¿puedo hacerlo?</b></div>
       <div class="m1pills" id="m2rtk"></div>
@@ -2867,13 +2891,22 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
       <div class="m1scard" id="m2rtt"></div>
     </div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Los 4 peligros principales (Focus Four)</h3><div class="m1sb">
-    <p>Casi todas las muertes en construcción vienen de <b>4 peligros</b>. OSHA los llama <b>Focus Four</b>. Toca cada uno.</p>
-    <div class="items" id="focus4"></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Los 4 peligros principales (Focus Four)</h3><div class="m1sb">
+    <p>Casi todas las muertes en construcción vienen de <b>4 peligros</b>. OSHA los llama <b>Focus Four</b>. Escoge uno y mira qué pasa sin protección y con protección.</p>
+    <div class="m1board" id="m2f4"><div class="m1bh"><span class="m1led" id="m2f4l"></span><b>Simulador · los 4 peligros que más matan</b></div>
+      <div class="m1tabs" id="m2f4k"></div>
+      <svg id="m2f4sv" viewBox="0 0 320 220" role="img" aria-label="Peligro en la obra"></svg>
+      <div class="m1meter"><div><small>Peligro</small><b id="m2f41">Caídas</b></div><div><small>En inglés</small><b id="m2f42">Falls</b></div><div><small>Muertes</small><b id="m2f43">36 %</b></div></div>
+      <div class="m1tabs m2two"><button type="button" class="m2bad" id="m2f4a">▶ Sin protección</button><button type="button" class="m2good" id="m2f4b">▶ Con protección</button></div>
+      <div class="m1scard" id="m2f4t"></div>
+    </div>
+    <div id="focus4" hidden></div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Juego: encuentra los peligros</h3><div class="m1sb">
-    <p>Ahora pon a prueba tu ojo de seguridad. Primero adivina qué peligro es; luego busca los 5 errores en la obra.</p>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">6</span>Juego: ¿qué peligro es?</h3><div class="m1sb">
+    <p>Pon a prueba tu ojo de seguridad: lee cada situación y escoge cuál de los 4 peligros es.</p>
     <div id="hazgame"></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">7</span>Encuentra los 5 peligros en la obra</h3><div class="m1sb">
     <div class="hzbox"><h4>🔎 Encuentra los 5 peligros en la obra</h4><p class="mut">Mira la escena y toca cada cosa que esté mal. Encuéntralas todas.</p><div id="hzscene"></div></div>
   </div></div>
 
@@ -2892,7 +2925,11 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
     <p>Toca lo que te pones para un día normal en la obra. Luego pulsa revisar.</p>
     <div class="items" id="ppe"></div>
     <div class="row" style="margin-top:10px"><button class="pri" id="ppecheck">Revisar</button></div>
-    <div class="fb" id="ppefb"></div><div class="ppecl" id="ppecl"><h4>✅ Checklist rápido de EPP <small>(PPE)</small> antes de entrar a la obra</h4><p class="mut">Toca cada elemento cuando lo tengas puesto.</p><div class="ppeitems"><button type="button" class="ppei" data-ppe="0" aria-pressed="false"><span class="ppeck">☐</span><span><b>Hard hat</b> · casco</span></button><button type="button" class="ppei" data-ppe="1" aria-pressed="false"><span class="ppeck">☐</span><span><b>Safety glasses</b> · lentes de seguridad</span></button><button type="button" class="ppei" data-ppe="2" aria-pressed="false"><span class="ppeck">☐</span><span><b>High-vis vest</b> · chaleco reflectivo</span></button><button type="button" class="ppei" data-ppe="3" aria-pressed="false"><span class="ppeck">☐</span><span><b>EH-rated boots</b> · botas dieléctricas</span></button><button type="button" class="ppei" data-ppe="4" aria-pressed="false"><span class="ppeck">☐</span><span><b>Cut-resistant gloves</b> · guantes anticorte</span></button><button type="button" class="ppei" data-ppe="5" aria-pressed="false"><span class="ppeck">☐</span><span><b>Personal LOTO lock &amp; tag</b> · candado y tarjeta personal</span></button></div><p class="ppest" id="ppeclst" role="status">0 de 6 listos</p></div>
+    <div class="fb" id="ppefb"></div>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Checklist antes de entrar a la obra</h3><div class="m1sb">
+    <p>Cada mañana, antes de entrar, revisa que traes todo puesto.</p>
+    <div class="ppecl" id="ppecl"><h4>✅ Checklist rápido de EPP <small>(PPE)</small> antes de entrar a la obra</h4><p class="mut">Toca cada elemento cuando lo tengas puesto.</p><div class="ppeitems"><button type="button" class="ppei" data-ppe="0" aria-pressed="false"><span class="ppeck">☐</span><span><b>Hard hat</b> · casco</span></button><button type="button" class="ppei" data-ppe="1" aria-pressed="false"><span class="ppeck">☐</span><span><b>Safety glasses</b> · lentes de seguridad</span></button><button type="button" class="ppei" data-ppe="2" aria-pressed="false"><span class="ppeck">☐</span><span><b>High-vis vest</b> · chaleco reflectivo</span></button><button type="button" class="ppei" data-ppe="3" aria-pressed="false"><span class="ppeck">☐</span><span><b>EH-rated boots</b> · botas dieléctricas</span></button><button type="button" class="ppei" data-ppe="4" aria-pressed="false"><span class="ppeck">☐</span><span><b>Cut-resistant gloves</b> · guantes anticorte</span></button><button type="button" class="ppei" data-ppe="5" aria-pressed="false"><span class="ppeck">☐</span><span><b>Personal LOTO lock &amp; tag</b> · candado y tarjeta personal</span></button></div><p class="ppest" id="ppeclst" role="status">0 de 6 listos</p></div>
     <p class="mut" style="margin-top:10px">En la obra, nada de sandalias, audífonos de música, cadenas ni anillos: se pueden atorar en una máquina o conducir electricidad.</p>
   </div></div>
 
@@ -2956,10 +2993,19 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
   </div></div>
   <div class="m1sec"><h3 class="m1h"><span class="m1n">3</span>Bloqueo y etiquetado (lockout/tagout)</h3><div class="m1sb">
     <p>Antes de trabajar en un circuito se <b>apaga</b>, se <b>bloquea</b> con tu candado, se <b>etiqueta</b> y se <b>prueba</b>. Practica los pasos en orden.</p>
-    <div class="lotogrid"><div class="svgbox2"><svg id="lotosvg" viewBox="0 0 420 300" role="img" aria-label="Panel eléctrico con breakers, candado y probador"></svg></div><div id="lotoq"></div></div><div class="ldl" id="ldl"><h4>⚡ Regla «Vivo–Muerto–Vivo» <small>(Live–Dead–Live)</small></h4><p class="mut">Después de bloquear y etiquetar, siempre se prueba así:</p><ol class="ldlsteps"><li><b>Vivo (Live):</b> prueba tu <i>voltage tester</i> o multímetro en una fuente viva conocida, para confirmar que el medidor funciona.</li><li><b>Muerto (Dead):</b> mide el circuito bloqueado: debe marcar <b>0 V</b>.</li><li><b>Vivo (Live):</b> vuelve a probar el medidor en la misma fuente viva conocida, para asegurar que no falló mientras medías.</li></ol><p class="ldlnote">Un ayudante nunca trabaja en equipo energizado: esto lo hace personal calificado.</p></div>
+    <div class="lotogrid"><div class="svgbox2"><svg id="lotosvg" viewBox="0 0 420 300" role="img" aria-label="Panel eléctrico con breakers, candado y probador"></svg></div><div id="lotoq"></div></div><p class="mut">Ahora practica la prueba del probador en la siguiente parte.</p>
+  </div></div>
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Prueba Vivo–Muerto–Vivo</h3><div class="m1sb">
+    <p>Después de bloquear, nunca confíes en que el circuito está apagado: <b>pruébalo</b>. Se hace en 3 pasos con tu pen tester.</p>
+    <div class="m1board" id="m2vm"><div class="m1bh"><span class="m1led" id="m2vml"></span><b>Simulador · prueba Vivo–Muerto–Vivo</b></div>
+      <svg id="m2vmsv" viewBox="0 0 320 200" role="img" aria-label="Pen tester y dos receptacles"></svg>
+      <div class="m1tabs" id="m2vmk"><button type="button" data-s="0">1 · Vivo</button><button type="button" data-s="1">2 · Muerto</button><button type="button" data-s="2">3 · Vivo</button></div>
+      <p class="m1st" id="m2vmst"></p>
+    </div>
+    <div class="ldl" id="ldl"><h4>⚡ Regla «Vivo–Muerto–Vivo» <small>(Live–Dead–Live)</small></h4><p class="mut">Después de bloquear y etiquetar, siempre se prueba así:</p><ol class="ldlsteps"><li><b>Vivo (Live):</b> prueba tu <i>voltage tester</i> o multímetro en una fuente viva conocida, para confirmar que el medidor funciona.</li><li><b>Muerto (Dead):</b> mide el circuito bloqueado: debe marcar <b>0 V</b>.</li><li><b>Vivo (Live):</b> vuelve a probar el medidor en la misma fuente viva conocida, para asegurar que no falló mientras medías.</li></ol><p class="ldlnote">Un ayudante nunca trabaja en equipo energizado: esto lo hace personal calificado.</p></div>
     <div class="warnx">🔒 Nunca quites un candado o una etiqueta que no pusiste tú.</div>
   </div></div>
-  <div class="m1sec"><h3 class="m1h"><span class="m1n">4</span>Extensiones y herramientas eléctricas</h3><div class="m1sb">
+  <div class="m1sec"><h3 class="m1h"><span class="m1n">5</span>Extensiones y herramientas eléctricas</h3><div class="m1sb">
     <p>Antes de usar una <b>extension cord</b> o una herramienta, revísala. Una extensión dañada es una de las causas más comunes de toques en la obra. Toca cada extensión: ¿se usa o se saca de servicio?</p>
     <div class="m1board" id="m2ec"><div class="m1bh"><span class="m1led on"></span><b>Simulador · inspección de la extensión</b></div>
       <div class="m1pills" id="m2eck"></div>
@@ -4959,7 +5005,7 @@ function m2Man(x,y,s,o){o=o||{};const sk='#c68642',sh=o.shirt||'#475569',nw=o.nw
 /* 1.1 tarjetas OSHA (ejemplo realista, frente y reverso) */
 (function(){const sv=$('#m2ossv');if(!sv)return;let k=0,f=0;
  const C=[{n:'10',col:'#1d4ed8',dk:'#1e3a8a',para:'Trabajador',dias:'2 días',tx:'<b>OSHA 10 · Construction.</b> Es la tarjeta del ayudante y del trabajador de entrada. Con ella demuestras que conoces los peligros principales de la obra y tus derechos.'},
-  {n:'30',col:'#b91c1c',dk:'#7f1d1d',para:'Supervisor',dias:'4 días',tx:'<b>OSHA 30 · Construction.</b> Es para foremen, supervisores y líderes. Es más completa: además de los peligros, enseña a planear el trabajo seguro y a cuidar a todo el equipo.'}];
+  {n:'30',col:'#1e40af',dk:'#172554',para:'Supervisor',dias:'4 días',tx:'<b>OSHA 30 · Construction.</b> Es para foremen, supervisores y líderes. Es más completa: además de los peligros, enseña a planear el trabajo seguro y a cuidar a todo el equipo. Se ve casi igual que la de 10: cambia el número grande <b>30-HOUR</b>.'}];
  const qr=(x,y,sz)=>{let r=`<rect x="${x-3}" y="${y-3}" width="${sz+6}" height="${sz+6}" fill="#fff"/>`;const n=21,c=sz/n;let sd=97;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const fin=(a,b)=>a<7&&b<7;const inF=fin(i,j)||fin(n-1-i,j)||fin(i,n-1-j);if(inF)continue;if(rnd()>.52)r+=`<rect x="${(x+i*c).toFixed(1)}" y="${(y+j*c).toFixed(1)}" width="${c.toFixed(2)}" height="${c.toFixed(2)}" fill="#0f172a"/>`}
   [[0,0],[n-7,0],[0,n-7]].forEach(([i,j])=>{r+=`<rect x="${x+i*c}" y="${y+j*c}" width="${7*c}" height="${7*c}" fill="#0f172a"/><rect x="${x+(i+1)*c}" y="${y+(j+1)*c}" width="${5*c}" height="${5*c}" fill="#fff"/><rect x="${x+(i+2)*c}" y="${y+(j+2)*c}" width="${3*c}" height="${3*c}" fill="#0f172a"/>`});return r};
@@ -4986,11 +5032,11 @@ function m2Man(x,y,s,o){o=o||{};const sk='#c68642',sh=o.shirt||'#475569',nw=o.nw
    <path d="M14 156h120" stroke="#0f172a"/><text x="14" y="166" font-size="6.5" fill="#64748b" font-family="Arial">Firma del estudiante</text>
    <text x="138" y="120" text-anchor="middle" font-size="40" fill="${c.col}" opacity=".1" transform="rotate(-16 138 120)" ${M2F}>MUESTRA</text>
    ${mk(196,36,5)}${mk(14,68,6)}${mk(130,158,7)}`}
-  g+='</g>';sv.innerHTML=g;
+  g+=`<rect width="276" height="172" rx="12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/><rect x="1.5" y="1.5" width="273" height="169" rx="11" fill="none" stroke="#0f172a" stroke-opacity=".18"/><path d="M0 12a12 12 0 0 1 12-12h252a12 12 0 0 1 12 12v40C190 70 90 30 0 64z" fill="#fff" opacity=".13"/></g>`;sv.innerHTML=g;
   $('#m2osk').innerHTML=C.map((x,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">Tarjeta OSHA ${x.n}</button>`).join('');
   $('#m2osf').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.f===f));
   $('#m2os1').textContent=c.n;$('#m2os2').textContent=c.para;$('#m2os3').textContent=c.dias;
-  $('#m2ost').innerHTML=`<p>${c.tx}</p>`+(f?'<p><b>Reverso:</b> 5 el código QR para comprobar que la tarjeta es real · 6 el entrenador autorizado y las fechas del curso · 7 aquí firmas tú.</p>':'<p><b>Frente:</b> 1 tu nombre · 2 las horas del curso ('+c.n+') · 3 el entrenador y la fecha · 4 el sello con el número de la tarjeta.</p>')+'<p class="mut">Este es un ejemplo para que conozcas la tarjeta; la verdadera la da un entrenador autorizado por OSHA.</p>'};
+  $('#m2ost').innerHTML=`<p>${c.tx}</p>`+(f?'<p><b>Reverso:</b> 5 el código QR para comprobar que la tarjeta es real · 6 el entrenador autorizado y las fechas del curso · 7 aquí firmas tú.</p>':'<p><b>Frente:</b> 1 tu nombre · 2 las horas del curso ('+c.n+') · 3 el entrenador y la fecha · 4 el sello con el número de la tarjeta.</p>')+'<p>🎨 <b>Color:</b> las tarjetas de <b>Construction</b> son <b>azules</b>; las de <b>General Industry</b> (fábricas, bodegas) son <b>verdes</b>. Como electricista en obra, la tuya es la azul.</p><p class="mut">Es una muestra para que la conozcas; la verdadera es de plástico y la da un entrenador autorizado por OSHA.</p>'};
  const flip=()=>{sv.classList.remove('m2flipping');void sv.getBoundingClientRect();sv.classList.add('m2flipping');m2Snd('flip');setTimeout(draw,210)};
  $('#m2osk').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.k!==k){k=+b.dataset.k;f=0;flip()}});
  $('#m2osf').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.f!==f){f=+b.dataset.f;flip()}});draw()})();
@@ -5241,11 +5287,85 @@ function m2Man(x,y,s,o){o=o||{};const sk='#c68642',sh=o.shirt||'#475569',nw=o.nw
   const x=Q[i],j=+b.dataset.j,r=j===x[2];if(r)ok++;m2Snd(r?'ok':'err');b.classList.add(r?'ok':'no');$('#m2gra').dataset.lock=1;
   $('#m2grst').innerHTML=(r?'✅ ':'❌ ')+x[3];setTimeout(()=>{delete $('#m2gra').dataset.lock;i++;draw()},2600)});draw()})();
 /* sonidos para los juegos antiguos del módulo 2 */
-(function(){const sec=$('#v-seguridad');if(!sec)return;const SEL='#hazgame,#ppe,#ppecheck,#ppecl,#obra,#esccard,#emtmv,#lotoq,#focus4';
+(function(){const sec=$('#v-seguridad');if(!sec)return;const SEL='#hazgame,#ppe,#ppecheck,#ppecl,#obra,#emtmv,#lotoq';
  sec.addEventListener('click',e=>{const b=e.target.closest('button,.item');if(!b)return;const box=b.closest(SEL);if(!box)return;const root=b.closest('.m1sb')||box;
   const snap=[...root.querySelectorAll('.fb,.emq,#lotoq,#escfb,.ok,.no,.sel')].map(x=>x.className+'|'+(x.textContent||'').length).join(',');
   setTimeout(()=>{const fbs=[...root.querySelectorAll('.fb.ok,.fb.no,.ok,.no')];const now=[...root.querySelectorAll('.fb,.emq,#lotoq,#escfb,.ok,.no,.sel')].map(x=>x.className+'|'+(x.textContent||'').length).join(',');
    if(now!==snap){const t=(root.textContent||'');const last=fbs[fbs.length-1];if(last&&/\bno\b/.test(last.className))m2Snd('err');else if(last&&/\bok\b/.test(last.className))m2Snd('ok');else m2Snd(box.id==='ppe'||box.id==='ppecl'?'snap':'tick')}else m2Snd('tick')},90)},true)})();
+
+/* escalera realista reutilizable: f = fiberglass amarilla, a = aluminio */
+function m2Ladder(bx,by,tx,ty,mat){const dx=tx-bx,dy=ty-by,Lp=Math.hypot(dx,dy),ux=dx/Lp,uy=dy/Lp,px=-uy*7,py=ux*7,al=mat==='a';let g='';
+ const c1=al?'#4b5563':'#713f12',c2=al?'#d1d5db':'#facc15',c3=al?'#ffffff':'#fef9c3';
+ const rail=sx=>`<path d="M${bx+px*sx} ${by+py*sx}L${tx+px*sx} ${ty+py*sx}" stroke="${c1}" stroke-width="5" stroke-linecap="round"/><path d="M${bx+px*sx} ${by+py*sx}L${tx+px*sx} ${ty+py*sx}" stroke="${c2}" stroke-width="3.2" stroke-linecap="round"/><path d="M${bx+px*sx-.8} ${by+py*sx}L${tx+px*sx-.8} ${ty+py*sx}" stroke="${c3}" stroke-width=".9" opacity=".8"/>`;
+ for(let d=10;d<Lp-4;d+=10){const x=bx+ux*d,y=by+uy*d;g+=`<path d="M${x-px} ${y-py}L${x+px} ${y+py}" stroke="#4b5563" stroke-width="3.4"/><path d="M${x-px} ${y-py-.6}L${x+px} ${y+py-.6}" stroke="#e5e7eb" stroke-width="1.4"/>`}
+ return rail(-1)+g+rail(1)+`<rect x="${bx-px-4}" y="${by-3}" width="8" height="4" rx="1" fill="#111827"/><rect x="${bx+px-4}" y="${by-3}" width="8" height="4" rx="1" fill="#111827"/>`}
+/* 1 · Focus Four animado: sin protección / con protección */
+(function(){const sv=$('#m2f4sv');if(!sv)return;let k=0,an=null;const gy=206;
+ const F=[['🪜','Caídas','Falls','36 %','Escaleras, andamios, plataformas, techos y huecos en el piso.','Baranda (guardrail), arnés a 6 pies o más, tapar y marcar los huecos, y escalera con la regla 4 a 1.'],
+  ['🔨','Golpes','Struck-by','10 %','Herramientas que caen, material suelto, vehículos y montacargas.','Casco siempre, toe boards en los andamios, amarrar las herramientas en alturas, no pararte bajo cargas y usar chaleco reflectivo.'],
+  ['⚡','Electricidad','Electrocution','9 %','Cables energizados, extensiones dañadas y líneas eléctricas aéreas.','LOTO, GFCI en toda extensión, revisar los cables, 10 pies de las líneas aéreas y nunca trabajar con corriente.'],
+  ['🪤','Atrapado','Caught-in','2 %','Zanjas sin protección, máquinas sin guarda y quedar entre equipo pesado y una pared.','Shoring o trench box en zanjas de 5 pies o más, guardas en las máquinas y nunca meterte entre equipo y pared.']];
+ const sky=`<rect width="320" height="220" rx="14" fill="url(#m2sky)"/>`,gnd=`<rect y="${gy}" width="320" height="14" fill="url(#m2dirt)"/>`;
+ const star=(x,y)=>`<g filter="url(#m2glow)"><path d="M${x-14} ${y}l8-7 4 7 6-11 3 11 9-5-5 9" fill="#facc15" stroke="#dc2626" stroke-width="1.5"/></g>`;
+ const P={hat:1,ve:1,gl:1,gv:1,bo:1};
+ const scene=(m,t,S)=>{let g=sky;
+  if(k===0){g+=gnd+`<rect x="0" y="90" width="172" height="10" fill="#78716c"/><rect x="0" y="100" width="172" height="106" fill="#57534e" opacity=".55"/><path d="M22 100V206M150 100V206" stroke="#78716c" stroke-width="10"/><path d="M22 90V20M150 90V20" stroke="#78716c" stroke-width="8"/><rect x="0" y="16" width="172" height="8" fill="#78716c"/>`;
+   if(m)g+=`<path d="M168 90V48M168 69H120M168 48H120M124 90V48" stroke="#facc15" stroke-width="4"/><path d="M168 90V48" stroke="#854d0e" stroke-width="1.2"/>`;
+   let x,y=90,rot=0;const tw=Math.min(1,t/.4);x=100+(m?52:66)*tw;
+   if(!m&&t>.4){const u=(t-.4)/.6;x=166+22*u;y=90+(gy-90)*u*u;rot=90*u}
+   g+=m2Man(x,y,.62,Object.assign({},P,{rot,face:!m&&t>.4?'pain':'',al:[[22,-90],[30,-78]],ar:[[30,-92],[34,-80]],extra:'<rect x="16" y="-96" width="26" height="22" rx="2" fill="#a16207" stroke="#78350f"/><path d="M16 -85h26" stroke="#78350f"/>'}));
+   if(!m&&t>=1)g+=star(x,gy-4)}
+  if(k===1){g+=gnd;const py=56;g+=`<path d="M120 ${py}V${gy}M236 ${py}V${gy}M120 ${py+50}H236M120 ${py+100}H236" stroke="#2563eb" stroke-width="5"/><path d="M120 ${py+50}L236 ${py+100}M236 ${py+50}L120 ${py+100}" stroke="#2563eb" stroke-width="2"/><rect x="112" y="${py-6}" width="132" height="8" fill="url(#m2wood)"/>`;
+   if(m)g+=`<rect x="236" y="${py-18}" width="8" height="14" fill="#facc15" stroke="#854d0e"/>`+m2Tag(250,py-22,'TOE BOARD','#4ade80');
+   let hx,hy,hr=0;if(t<.25||m){const u=Math.min(1,t/.25);hx=200+(m?32:40)*u;hy=py-8}else if(t<.55){const u=(t-.25)/.3;hx=240+6*u;hy=py-8+(gy-112*.7-(py-8))*u*u;hr=400*u}else{const u=(t-.55)/.45;hx=246+20*u;hy=gy-112*.7-20*Math.sin(u*Math.PI)+u*80;hr=400+200*u}
+   const hit=!m&&t>=.55;
+   g+=m2Man(244,gy,.7,Object.assign({},P,{hat:m?1:0,face:hit?'pain':'',rot:hit?Math.min(1,(t-.55)/.3)*-8:0}));
+   g+=`<g transform="translate(${hx} ${hy}) rotate(${hr})"><rect x="-2" y="-14" width="4" height="22" rx="2" fill="#a16207"/><rect x="-9" y="-16" width="18" height="7" rx="2" fill="#4b5563"/></g>`;
+   if(hit&&t<.8)g+=star(244,gy-112*.7)}
+  if(k===2){g+=gnd+`<rect x="14" y="120" width="10" height="86" fill="url(#m2wood)"/><g transform="translate(26 130)"><rect width="22" height="34" rx="3" fill="#f5f5f4" stroke="#a8a29e"/>`+(m?`<rect x="4" y="10" width="14" height="4" rx="1" fill="#1f2937"/><rect x="4" y="16" width="14" height="4" rx="1" fill="${S.trip?'#dc2626':'#1f2937'}"/><text x="11" y="31" text-anchor="middle" font-size="5" fill="#334155" ${M2F}>GFCI</text>`:`<circle cx="11" cy="12" r="5" fill="#e7e5e4"/><circle cx="11" cy="25" r="5" fill="#e7e5e4"/>`)+`</g><ellipse cx="210" cy="${gy+2}" rx="52" ry="8" fill="url(#m2water)"/>`;
+   g+=`<path d="M40 160C60 200 120 206 160 204S240 204 300 200" stroke="#431407" stroke-width="7" fill="none"/><path d="M40 160C60 200 120 206 160 204S240 204 300 200" stroke="#ea580c" stroke-width="5" fill="none" opacity="${S.trip?.5:1}"/><path d="M200 204h12" stroke="#d97706" stroke-width="3"/>`;
+   const x=290-82*Math.min(1,t/.5),z=t>.5&&!m;
+   g+=`<g class="${z?'m2shk':''}">`+m2Man(x,gy,.72,Object.assign({},P,{bo:0,face:z?'pain':''}))+`</g>`;
+   if(t>.5&&(!m||t<.6)){let p='M206 204';for(let i=1;i<7;i++)p+=`L${206-i*2+(i%2?6:-6)} ${204-i*10}`;g+=`<g filter="url(#m2glow)"><path d="${p}" stroke="#e0f2fe" stroke-width="2.6" fill="none"/></g>`}
+   if(m&&S.trip)g+=m2Tag(14,118,'GFCI · DISPARADO','#4ade80')}
+  if(k===3){const top=120;g=sky+`<rect y="${top}" width="320" height="${220-top}" fill="#78350f"/><rect y="${top}" width="320" height="6" fill="#4d7c0f"/><path d="M0 150Q80 146 160 152T320 148M0 180Q90 176 170 184T320 178" stroke="#92400e" stroke-width="3" fill="none"/><path d="M224 ${top}q30-34 70 0z" fill="#a16207"/><rect x="120" y="${top}" width="84" height="${gy-top+14}" fill="#1c1917"/>`;
+   g+=m2Man(162,gy+10,.56,Object.assign({},P,{face:!m&&t>.55?'pain':'',ar:[[22,-104],[20,-122]]}));
+   if(m)g+=`<rect x="124" y="${top-4}" width="6" height="${gy-top+18}" fill="url(#m2steel)" stroke="#334155"/><rect x="194" y="${top-4}" width="6" height="${gy-top+18}" fill="url(#m2steel)" stroke="#334155"/><path d="M130 ${top+20}H194M130 ${top+60}H194" stroke="#facc15" stroke-width="4"/>`+m2Tag(162,top-10,'TRENCH BOX','#4ade80','middle');
+   const u=Math.max(0,Math.min(1,(t-.2)/.4)),sl=m?Math.min(u,.06)*84:u*58;
+   g+=`<path d="M120 ${top+6}L${120+sl} ${top+20+u*30}L${120+sl*.9} ${gy+14}L120 ${gy+14}z" fill="#92400e" stroke="#78350f"/>`;
+   if(!m&&t>.25)for(let i=0;i<6;i++)g+=`<circle cx="${128+i*8+sl*.6}" cy="${top+10+((t*200+i*17)%60)}" r="3" fill="#a16207"/>`}
+  const done=t>=1;g+=m2Tag(14,22,done?(m?'✔ CON PROTECCIÓN: A SALVO':'✖ SIN PROTECCIÓN: '+F[k][1].toUpperCase()):F[k][0]+' '+F[k][1].toUpperCase()+' · '+F[k][2],done?(m?'#4ade80':'#f87171'):'#facc15');
+  return g};
+ const draw=()=>{if(an){cancelAnimationFrame(an);an=null}const f=F[k];$('#m2f4k').innerHTML=F.map((x,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${x[0]} ${x[1]}</button>`).join('');
+  $('#m2f41').textContent=f[1];$('#m2f42').textContent=f[2];$('#m2f43').textContent=f[3];sv.innerHTML=scene(0,0,{});$('#m2f4l').classList.remove('on');
+  $('#m2f4t').innerHTML=`<b>${f[0]} ${f[1]} (${f[2]}) · ${f[3]} de las muertes</b><p>${f[4]}</p><p class="mut">Toca <b>Sin protección</b> y luego <b>Con protección</b> para ver la diferencia.</p>`};
+ const run=m=>{if(an)cancelAnimationFrame(an);const t0=performance.now(),D=2400,S={},ev={};
+  const step=now=>{const t=Math.min(1,(now-t0)/D);
+   if(k===0){if(!m&&t>.4&&!ev.a){ev.a=1;m2Snd('fall')}if(m&&t>.4&&!ev.a){ev.a=1;m2Snd('snap')}}
+   if(k===1){if(t>.25&&!ev.a){ev.a=1;m2Snd(m?'snap':'creak')}if(!m&&t>.55&&!ev.b){ev.b=1;m2Snd('thud')}}
+   if(k===2&&t>.5&&!ev.a){ev.a=1;if(m){m2Snd('trip');S.trip=1}else m2Snd('zap')}if(k===2&&m&&t>.5)S.trip=1;
+   if(k===3){if(t>.2&&!ev.a){ev.a=1;m2Snd('creak')}if(t>.55&&!ev.b){ev.b=1;m2Snd(m?'snap':'thud')}}
+   sv.innerHTML=scene(m,t,S);
+   if(t<1)an=requestAnimationFrame(step);else{an=null;setTimeout(()=>m2Snd(m?'ok':'err'),200);$('#m2f4l').classList.toggle('on',!!m);
+    $('#m2f4t').innerHTML=`<b>${m?'✅ Así se evita':'❌ Esto pasa sin protección'}</b><p>${m?F[k][5]:F[k][4]+' Es el '+F[k][3]+' de las muertes en construcción.'}</p>`}};
+  an=requestAnimationFrame(step)};
+ $('#m2f4k').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('tick');draw()}});
+ $('#m2f4a').addEventListener('click',()=>run(0));$('#m2f4b').addEventListener('click',()=>run(1));draw()})();
+/* Vivo–Muerto–Vivo con el pen tester */
+(function(){const sv=$('#m2vmsv');if(!sv)return;let done=[0,0,0],cur=-1,an=null;
+ const T=[[78,112,'Vivo conocido'],[242,112,'Circuito 12 (bloqueado)'],[78,112,'Vivo conocido']];
+ const pen=(x,y,live,on)=>`<g transform="translate(${x} ${y}) rotate(-28)"><rect x="-6" y="0" width="12" height="16" rx="4" fill="${live?'#fecaca':'#f1f5f9'}" opacity=".95" stroke="#94a3b8"/>${live?`<circle cx="0" cy="6" r="9" fill="#ef4444" opacity=".55" filter="url(#m2glow)"/>`:''}<rect x="-7" y="15" width="14" height="58" rx="5" fill="#facc15" stroke="#854d0e"/><rect x="-7" y="44" width="14" height="29" rx="5" fill="#1f2937"/><circle cx="0" cy="24" r="3" fill="${live?'#ef4444':on?'#22c55e':'#334155'}" stroke="#111827"/><rect x="-3" y="73" width="6" height="8" rx="2" fill="#111827"/></g>`+(live?`<g stroke="#f87171" stroke-width="2" fill="none" opacity=".9"><path d="M${x+14} ${y-4}q8 8 0 16"/><path d="M${x+20} ${y-8}q12 12 0 24"/></g>`:'');
+ const outlet=(x,y,lab,col,locked)=>`<g transform="translate(${x-17} ${y-26})"><rect width="34" height="52" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="11" width="2" height="7" fill="#44403c"/><rect x="19" y="11" width="2" height="7" fill="#44403c"/><circle cx="17" cy="37" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="33" width="2" height="7" fill="#44403c"/><rect x="19" y="33" width="2" height="7" fill="#44403c"/></g>`+m2Tag(x,y-40,lab,col,'middle')+(locked?`<g transform="translate(${x-46} ${y-22})"><path d="M4 8v-4a6 6 0 0 1 12 0v4" stroke="#9ca3af" stroke-width="2.6" fill="none"/><rect x="0" y="7" width="20" height="16" rx="3" fill="url(#m2red)"/><rect x="-2" y="26" width="24" height="26" rx="2" fill="#fff" stroke="#dc2626"/><rect x="-2" y="26" width="24" height="8" fill="#dc2626"/><text x="10" y="32.5" text-anchor="middle" font-size="5" fill="#fff" ${M2F}>DANGER</text></g>`:'');
+ const scene=(px,py,live)=>`<rect width="320" height="200" rx="14" fill="url(#m2wall)"/><rect y="176" width="320" height="24" fill="url(#m2floor)"/>`+outlet(78,92,'VIVO','#4ade80')+outlet(242,92,'CIRCUITO 12','#fca5a5',1)+pen(px,py,live,1)+`<g transform="translate(118 150)"><rect width="84" height="30" rx="6" fill="#020617" stroke="#334155"/><text x="42" y="20" text-anchor="middle" font-size="12" fill="${live?'#f87171':'#4ade80'}" ${M2F}>${live?'🔊 BEEP':'— sin sonido —'}</text></g>`;
+ const draw=(st)=>{$('#m2vmk').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.textContent=(done[i]?'✔ ':'')+['1 · Vivo','2 · Muerto','3 · Vivo'][i]})};
+ const go=s=>{const need=done.indexOf(0);if(s!==need){m2Snd('err');$('#m2vmst').innerHTML=need<0?'Ya terminaste. Toca otra vez el paso 1 para repetir.':'Primero haz el paso <b>'+(need+1)+'</b>. El orden importa: Vivo → Muerto → Vivo.';if(need<0){done=[0,0,0];cur=-1;draw();sv.innerHTML=scene(160,140,0)}return}
+  cur=s;draw();const [tx,ty]=T[s],t0=performance.now(),x0=160,y0=140;if(an)cancelAnimationFrame(an);m2Snd('tick');
+  const step=now=>{const u=Math.min(1,(now-t0)/900),e=1-Math.pow(1-u,3),live=u>=1&&s!==1;sv.innerHTML=scene(x0+(tx+6-x0)*e,y0+(ty-8-y0)*e,live);
+   if(u<1)an=requestAnimationFrame(step);else{an=null;done[s]=1;draw();if(s===1){m2Snd('ok');$('#m2vmst').innerHTML='<b>2 · Muerto:</b> en el circuito bloqueado el pen tester <b>no suena</b>: no hay voltage. Pero todavía falta un paso…'}else{try{m1Beep(1)}catch(_){m2Snd('beep')}setTimeout(()=>{try{eaeSndStop('beep')}catch(_){}},1200);$('#m2vmst').innerHTML=s===0?'<b>1 · Vivo:</b> en algo que <b>sabes</b> que tiene corriente, el pen tester pita y prende rojo: <b>funciona</b>.':'<b>3 · Vivo:</b> vuelve a pitar en el vivo conocido: el pen tester <b>no se descompuso</b>. ✅ Ahora sí puedes confiar en que el circuito 12 está muerto.';if(s===2){$('#m2vml').classList.add('on');setTimeout(()=>m2Snd('win'),1300)}}}};
+  an=requestAnimationFrame(step)};
+ $('#m2vmk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});sv.innerHTML=scene(160,140,0);draw();$('#m2vmst').innerHTML='Toca los pasos en orden: <b>1 · Vivo</b>, <b>2 · Muerto</b> y <b>3 · Vivo</b>.'})();
+/* sonidos del panel LOTO */
+(function(){const s=$('#lotosvg');if(!s)return;s.addEventListener('click',()=>{setTimeout(()=>{const f=$('#lotoq .fb');if(f&&/\bok\b/.test(f.className))m2Snd('ok');else if(f&&/\bno\b/.test(f.className))m2Snd('err')},60)})})();
 
 /* Quiz final módulo 2 */
 (function(){const el=$('#m2final');if(!el)return;
@@ -6507,16 +6627,16 @@ const HZS=[['hole','Hueco en el piso sin tapa ni baranda','Caída. Todo hueco se
  ['ppe','Trabajador sin casco ni chaleco','Sin EPP. Casco, lentes, chaleco y botas siempre en la obra.',214,150,30]];
 function hzDraw(){const el=$('#hzscene');if(!el)return;const found=new Set();
   const svg=`<svg class="hzsvg" viewBox="0 0 360 240" role="img" aria-label="Escena de una obra con peligros escondidos">
-   <rect width="360" height="240" fill="#e0f2fe"/><rect y="168" width="360" height="72" fill="#cbd5e1"/><rect y="166" width="360" height="4" fill="#94a3b8"/>
-   <rect x="6" y="40" width="90" height="128" fill="#f1f5f9" stroke="#94a3b8"/><path d="M6 72h90M6 104h90M6 136h90M36 40v128M66 40v128" stroke="#cbd5e1"/>
-   <path d="M232 10h112M332 10v20" stroke="#f59e0b" stroke-width="6"/><path d="M332 10 344 160" stroke="#f59e0b" stroke-width="5"/><path d="M262 10v40" stroke="#334155" stroke-width="2"/>
-   <rect x="240" y="50" width="44" height="22" rx="3" fill="#64748b" stroke="#0f172a" stroke-width="2"/><path d="M242 61h40" stroke="#94a3b8" stroke-width="2"/>
-   <g transform="translate(250 96)"><circle cx="10" cy="0" r="7" fill="#fde68a"/><path d="M3-6h14v-4H3z" fill="#facc15"/><rect x="3" y="7" width="14" height="24" rx="3" fill="#84cc16"/><path d="M5 31v22M15 31v22" stroke="#1e3a8a" stroke-width="5"/></g>
-   <path d="M128 168 146 70M172 168 154 70" stroke="#ca8a04" stroke-width="5"/><path d="M134 140h32M138 116h24M142 92h18" stroke="#ca8a04" stroke-width="4"/><rect x="142" y="64" width="20" height="8" fill="#a16207"/>
-   <g transform="translate(142 18)"><circle cx="10" cy="6" r="7" fill="#fde68a"/><path d="M3 0h14v-4H3z" fill="#facc15"/><rect x="3" y="13" width="14" height="22" rx="3" fill="#84cc16"/><path d="M6 35v12M14 35v12" stroke="#1e3a8a" stroke-width="5"/></g>
-   <ellipse cx="74" cy="198" rx="34" ry="12" fill="#0f172a"/><ellipse cx="74" cy="196" rx="30" ry="9" fill="#1e293b"/>
-   <g transform="translate(204 118)"><circle cx="10" cy="6" r="7" fill="#a16207"/><rect x="3" y="13" width="14" height="24" rx="3" fill="#ef4444"/><path d="M6 37v14M14 37v14" stroke="#1e3a8a" stroke-width="5"/><path d="M17 20l12-6" stroke="#a16207" stroke-width="4"/></g>
-   <ellipse cx="292" cy="210" rx="40" ry="10" fill="#60a5fa" opacity=".8"/><path d="M240 196c20 6 30 18 52 14s34-4 56-2" stroke="#f97316" stroke-width="4" fill="none"/><path d="M286 202l6-10 2 8 6-8" stroke="#facc15" stroke-width="3" fill="none"/>
+   <rect width="360" height="240" fill="url(#m2sky)"/><rect y="168" width="360" height="72" fill="url(#m2dirt)"/><rect y="166" width="360" height="4" fill="#a8a29e"/>
+   <path d="M10 168V32M92 168V32" stroke="#64748b" stroke-width="7"/><path d="M10 168V32M92 168V32" stroke="#94a3b8" stroke-width="2"/><path d="M4 32H98M4 100H98" stroke="#475569" stroke-width="6"/><rect x="14" y="104" width="74" height="60" fill="#cbd5e1" opacity=".35"/>
+   <path d="M338 168V6M348 168V6" stroke="#ca8a04" stroke-width="3"/>${Array.from({length:16},(_,i)=>`<path d="M338 ${168-i*10}L348 ${158-i*10}" stroke="#eab308" stroke-width="1.6"/>`).join('')}<path d="M226 8H352M226 16H352" stroke="#eab308" stroke-width="3"/>${Array.from({length:12},(_,i)=>`<path d="M${228+i*10} 16L${238+i*10} 8" stroke="#ca8a04" stroke-width="1.4"/>`).join('')}<rect x="254" y="16" width="16" height="6" fill="#334155"/>
+   <g class="m2sway" style="transform-origin:262px 22px"><path d="M262 22V50" stroke="#1f2937" stroke-width="1.6"/><path d="M262 50l-16 8h32z" fill="#475569"/><path d="M262 50L240 58M262 50L284 58" stroke="#1f2937"/><rect x="236" y="58" width="52" height="6" fill="url(#m2steel)" stroke="#334155" stroke-width=".6"/><rect x="236" y="64" width="52" height="6" fill="url(#m2steel)" stroke="#334155" stroke-width=".6"/><rect x="236" y="70" width="52" height="6" fill="url(#m2steel)" stroke="#334155" stroke-width=".6"/></g>
+   ${m2Man(262,150,.4,{hat:1,ve:1,gl:1,gv:1,bo:1})}
+   <path d="M130 168L148 70M170 168L152 70" stroke="#713f12" stroke-width="5"/><path d="M130 168L148 70M170 168L152 70" stroke="#facc15" stroke-width="3.2"/><path d="M134 146h32M138 122h24M142 98h16" stroke="#4b5563" stroke-width="3"/><path d="M136 160l28 -60" stroke="#9ca3af" stroke-width="1.5"/><rect x="140" y="64" width="24" height="7" rx="2" fill="#1f2937"/>
+   ${m2Man(152,65,.36,{hat:1,ve:1,gl:1,gv:1,bo:1,ar:[[24,-108],[30,-128]]})}
+   <ellipse cx="74" cy="198" rx="36" ry="13" fill="#57534e"/><ellipse cx="74" cy="198" rx="31" ry="10" fill="#0c0a09"/><path d="M48 196q26 -10 52 0" stroke="#292524" stroke-width="2" fill="none"/>
+   ${m2Man(214,170,.42,{shirt:'#ef4444',bo:0})}
+   <ellipse cx="292" cy="210" rx="44" ry="11" fill="url(#m2water)"/><path d="M236 196c20 6 30 18 52 14s34-4 56-2" stroke="#431407" stroke-width="6" fill="none"/><path d="M236 196c20 6 30 18 52 14s34-4 56-2" stroke="#ea580c" stroke-width="4" fill="none"/><path d="M284 209h8" stroke="#d97706" stroke-width="3"/><g class="m2spk" filter="url(#m2glow)"><path d="M286 204l6-10 2 8 6-8" stroke="#facc15" stroke-width="2.5" fill="none"/></g>
    ${HZS.map(h=>`<circle class="hzhit" data-h="${h[0]}" cx="${h[3]}" cy="${h[4]}" r="${h[5]}"/>`).join('')}</svg>`;
   el.innerHTML=`<div class="hzhud"><span>Peligros: <b id="hzn">0</b> / ${HZS.length}</span><span class="hzbar"><i id="hzbar"></i></span></div>${svg}<div class="fb" id="hzfb"></div><ul class="hzlist" id="hzlist"></ul>`;
   el.querySelector('svg').onclick=e=>{const c=e.target.closest('.hzhit');const fb=$('#hzfb');
@@ -7904,16 +8024,23 @@ const LOTO=[
  {q:'Marcó 0 V. ¿Qué falta?',o:['Volver a probar el probador en el circuito con corriente.','Nada, ya puedo trabajar.','Prender el breaker un momento para confirmar.'],e:'Paso 3: si el probador se descompuso a la mitad, el 0 V no vale. Por eso se vuelve a probar.',st:'t3'},
  {q:'Terminaste el trabajo. ¿Quién quita el candado y la etiqueta?',o:['Solo yo, la persona que los puso, después de avisar.','Cualquier compañero que tenga la llave.','El primero que necesite la luz.'],e:'Solo quien puso el candado lo quita. Nunca quites el candado de otra persona.',st:'done'}];
 let LS={i:0,st:{},err:0};
-function lotoSVG(){const s=LS.st;let g=`<rect width="420" height="300" rx="12" fill="#e2e8f0"/><rect x="20" y="20" width="200" height="262" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="3"/><rect x="34" y="34" width="172" height="234" rx="4" fill="#cbd5e1"/><text x="120" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#0f172a">PANEL L1 · 120/208 V</text><rect x="116" y="60" width="8" height="200" fill="#64748b"/>`;
-  for(let k=0;k<12;k++){const n=k+1,col=k%2,row=k>>1,x=col?128:44,y=64+row*32,on=!(n===12&&s.off);const hl=n===12&&s.id;
-    g+=`<g data-br="${n}" style="cursor:pointer"><rect x="${x}" y="${y}" width="68" height="26" rx="3" fill="${hl?'#fef08a':'#f8fafc'}" stroke="${hl?'#ca8a04':'#475569'}" stroke-width="${hl?3:1.2}"/><rect x="${col?x+4:x+44}" y="${y+6}" width="20" height="14" rx="2" fill="#0f172a"/><rect x="${col?x+(on?4:14):x+(on?54:44)}" y="${y+8}" width="10" height="10" rx="1" fill="${on?'#16a34a':'#dc2626'}"/><text x="${col?x+44:x+20}" y="${y+17}" text-anchor="middle" font-family="Arial" font-weight="700" font-size="11" fill="#0f172a">${n}</text></g>`}
-  g+=`<rect x="236" y="20" width="168" height="120" rx="8" fill="#fff" stroke="#94a3b8"/><text x="248" y="40" font-family="Arial" font-weight="700" font-size="12" fill="#0f172a">Directorio del panel</text>`+['1 Recep. oficina 101','3 Recep. oficina 102','6 Aire acond.','9 Luces pasillo','12 Luces cuarto 104'].map((t,k)=>`<text x="248" y="${60+k*16}" font-family="Arial" font-size="11" fill="${k===4&&s.id?'#b45309':'#334155'}" font-weight="${k===4&&s.id?700:400}">${t}</text>`).join('');
-  if(s.lock)g+=`<g transform="translate(196 222)"><path d="M6 0a10 10 0 0 1 20 0v10" stroke="#475569" stroke-width="5" fill="none"/><rect x="0" y="8" width="32" height="28" rx="4" fill="#dc2626"/><circle cx="16" cy="21" r="3.5" fill="#0f172a"/></g>`;
-  if(s.tag)g+=`<g transform="translate(232 214)"><path d="M0 18 10 4h44v40H10z" fill="#fef08a" stroke="#dc2626" stroke-width="3"/><text x="32" y="22" text-anchor="middle" font-family="Arial Black,Arial" font-size="10" fill="#dc2626">DANGER</text><text x="32" y="36" text-anchor="middle" font-family="Arial" font-size="7" fill="#0f172a">DO NOT OPERATE</text></g>`;
-  const rd=s.t3?'120 V':s.t2?'0 V':s.t1?'120 V':'—';const tc=s.t2&&!s.t3?'#16a34a':s.t1?'#dc2626':'#64748b';
-  g+=`<g transform="translate(316 156)"><rect width="84" height="126" rx="14" fill="#facc15" stroke="#0f172a" stroke-width="3"/><rect x="10" y="12" width="64" height="34" rx="4" fill="#0f172a"/><text x="42" y="36" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="17" fill="${s.t1?'#4ade80':'#334155'}">${rd}</text><circle cx="42" cy="70" r="12" fill="${tc}"/><text x="42" y="108" text-anchor="middle" font-family="Arial" font-weight="700" font-size="10" fill="#0f172a">PROBADOR</text></g>`;
-  if(s.t1||s.t2||s.t3)g+=`<text x="236" y="166" font-family="Arial" font-size="11" fill="#334155">${s.t3?'Circuito vivo otra vez: 120 V ✓':s.t2?'Circuito 12: 0 V ✓':'Circuito vivo: 120 V ✓'}</text>`;
-  $('#lotosvg').innerHTML=g}
+function lotoSVG(){const s=LS.st,pv=LS._pv||{},nw=k=>s[k]&&!pv[k];let g=`<rect width="420" height="300" rx="12" fill="url(#m2wall)"/><rect y="282" width="420" height="18" fill="url(#m2floor)"/>`;
+  g+=`<rect x="14" y="10" width="212" height="276" rx="8" fill="url(#m2steel)" stroke="#334155" stroke-width="3"/><rect x="30" y="26" width="180" height="244" rx="4" fill="#d1d5db" stroke="#94a3b8"/><rect x="66" y="30" width="108" height="16" rx="3" fill="#111827"/><text x="120" y="42" text-anchor="middle" font-family="Arial" font-weight="900" font-size="10" fill="#f8fafc">PANEL L1 · 120/208 V</text><rect x="115" y="56" width="10" height="204" fill="#b45309"/><rect x="117" y="56" width="3" height="204" fill="#fcd34d" opacity=".7"/>`;
+  for(let k=0;k<12;k++){const n=k+1,col=k%2,row=k>>1,x=col?128:44,y=60+row*33,on=!(n===12&&s.off);const hl=n===12&&s.id;
+    g+=`<g data-br="${n}" style="cursor:pointer"><rect x="${x}" y="${y}" width="68" height="27" rx="3" fill="${hl?'#fef08a':'#f8fafc'}" stroke="${hl?'#ca8a04':'#64748b'}" stroke-width="${hl?3:1.2}"/><rect x="${col?x+4:x+40}" y="${y+5}" width="24" height="17" rx="2" fill="#1f2937"/><rect x="${col?x+(on?16:5):x+(on?52:41)}" y="${y+7}" width="11" height="13" rx="2" fill="${on?'#111827':'#111827'}" stroke="#6b7280"/><rect x="${col?x+(on?18:7):x+(on?54:43)}" y="${y+9}" width="7" height="3" fill="${on?'#9ca3af':'#dc2626'}"/><text x="${col?x+48:x+18}" y="${y+18}" text-anchor="middle" font-family="Arial" font-weight="900" font-size="11" fill="#0f172a">${n}</text><text x="${col?x+48:x+18}" y="${y+25}" text-anchor="middle" font-family="Arial" font-size="5.5" fill="#64748b">20A</text></g>`}
+  g+=`<g transform="rotate(1.5 320 80)"><rect x="236" y="16" width="170" height="124" rx="3" fill="#fffbeb" stroke="#d6d3d1"/><rect x="300" y="10" width="40" height="12" fill="#fde68a" opacity=".8"/><text x="248" y="36" font-family="Arial" font-weight="900" font-size="12" fill="#0f172a">Directorio del panel</text>`+['1 Recep. oficina 101','3 Recep. oficina 102','6 Aire acond.','9 Luces pasillo','12 Luces cuarto 104'].map((t,k)=>`<text x="248" y="${56+k*16}" font-family="Arial" font-size="11" fill="${k===4&&s.id?'#b45309':'#334155'}" font-weight="${k===4&&s.id?900:400}">${t}</text>`).join('')+`</g>`;
+  if(s.lock)g+=`<g class="${nw('lock')?'m2pop':''}"><rect x="186" y="226" width="16" height="12" rx="2" fill="#dc2626" stroke="#7f1d1d"/><g transform="translate(196 236)"><path d="M6 2a10 10 0 0 1 20 0v12" stroke="#cbd5e1" stroke-width="5" fill="none"/><path d="M6 2a10 10 0 0 1 20 0v12" stroke="#64748b" stroke-width="1.5" fill="none"/><rect x="0" y="10" width="32" height="28" rx="5" fill="url(#m2red)" stroke="#7f1d1d"/><circle cx="16" cy="22" r="3.5" fill="#0f172a"/><rect x="15" y="24" width="2" height="7" fill="#0f172a"/><text x="16" y="36" text-anchor="middle" font-family="Arial" font-weight="900" font-size="5" fill="#fff">TU CANDADO</text></g></g>`;
+  if(s.tag)g+=`<g class="${nw('tag')?'m2pop':''}"><path d="M226 262q8 6 18 2" stroke="#94a3b8" stroke-width="1.5" fill="none"/><g transform="translate(244 236) rotate(-6)"><rect width="62" height="58" rx="4" fill="#fff" stroke="#7f1d1d" stroke-width="1.5"/><rect width="62" height="16" rx="4" fill="#dc2626"/><circle cx="8" cy="8" r="3" fill="#fff" stroke="#7f1d1d"/><text x="35" y="12" text-anchor="middle" font-family="Arial Black,Arial" font-size="9" fill="#fff">DANGER</text><text x="31" y="28" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7" fill="#0f172a">DO NOT OPERATE</text><text x="6" y="40" font-family="Arial" font-size="6" fill="#334155">Nombre: Tú</text><text x="6" y="50" font-family="Arial" font-size="6" fill="#334155">Fecha: hoy · Luz 104</text></g></g>`;
+  const rd=s.t3?'120.4 V':s.t2?'0.0 V':s.t1?'120.4 V':'—';const live=(s.t1&&!s.t2)||s.t3;const tc=s.t2&&!s.t3?'#16a34a':s.t1?'#dc2626':'#64748b';
+  g+=`<g transform="translate(330 150)"><rect width="76" height="118" rx="12" fill="#facc15" stroke="#0f172a" stroke-width="3"/><rect x="5" y="5" width="66" height="108" rx="9" fill="none" stroke="#a16207" stroke-width="2"/><rect x="10" y="12" width="56" height="28" rx="3" fill="#a3b18a"/><text x="38" y="32" text-anchor="middle" font-family="Courier New,monospace" font-weight="900" font-size="14" fill="${s.t1?'#0f172a':'#6b7280'}">${rd}</text><circle cx="38" cy="66" r="16" fill="#1f2937"/><path d="M38 66l-8 -10" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><text x="16" y="56" font-family="Arial" font-size="6" fill="#0f172a">V~</text><circle cx="22" cy="102" r="5" fill="#111827"/><circle cx="54" cy="102" r="5" fill="#dc2626"/></g>`;
+  if(s.t1||s.t2||s.t3){const tx=live?268:190,ty=live?210:254;g+=`<path d="M352 252C340 290 ${tx-20} 290 ${tx} ${ty}" stroke="#111827" stroke-width="3" fill="none"/><path d="M384 252C380 296 ${tx} 296 ${tx+10} ${ty}" stroke="#dc2626" stroke-width="3" fill="none"/>`;
+   if(live)g+=`<g transform="translate(250 168)"><rect width="34" height="50" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/><circle cx="17" cy="35" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/></g>`+m2Tag(267,162,'VIVO CONOCIDO','#4ade80','middle');
+   else g+=m2Tag(190,222,'CIRCUITO 12','#fca5a5','middle');
+   g+=`<circle cx="368" cy="138" r="7" fill="${tc}" filter="url(#m2glow)"/>`}
+  if(s.done)g+=m2Tag(236,160,'✔ BLOQUEO COMPLETO','#4ade80');
+  $('#lotosvg').innerHTML=g;
+  if(nw('off'))m2Snd('trip');else if(nw('lock'))m2Snd('snap');else if(nw('tag'))m2Snd('flip');else if(nw('t1')||nw('t3')){try{m1Beep(1);setTimeout(()=>eaeSndStop('beep'),900)}catch(_){}}else if(nw('id'))m2Snd('reset');
+  LS._pv=Object.assign({},s)}
 function lotoShow(){const el=$('#lotoq');lotoSVG();if(LS.i>=LOTO.length){el.innerHTML=`<div class="fb ok" style="display:block"><b>¡Bloqueo completo y correcto!</b> ${LS.err?`Tuviste ${LS.err} error(es); repásalo otra vez.`:'Sin errores.'} Recuerda: como ayudante normalmente lo hace un electricista calificado; tú debes conocer los pasos y <b>nunca quitar un candado ajeno</b>.</div><button id="lotor">Practicar otra vez</button>`;$('#lotor').onclick=()=>{LS={i:0,st:{},err:0};lotoShow()};if(!LS.err&&once('loto'))addXP(15);return}
   const q=LOTO[LS.i];el.innerHTML=`<p class="mut">Paso ${LS.i+1} de ${LOTO.length}</p><p><b>${q.q}</b></p>${q.tap?'':`<div class="opts">${shuf(q.o.map((t,k)=>({t,k}))).map(x=>`<button data-k="${x.k}">${x.t}</button>`).join('')}</div>`}<div class="fb"></div>`;
   if(!q.tap)el.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||el.dataset.l==='1')return;const r=b.dataset.k==='0';const f=el.querySelector('.fb');
@@ -8743,26 +8870,32 @@ function sxFb(el,t,ok){el.className='fb '+(ok===true?'ok':ok===false?'bad':'');e
   sxFb($('#bclfb'),t&&t.dataset.z==='web'?'Ahí es el alma de la viga: el B-Clean no agarra ahí. Busca el <b>ala de abajo</b>.':'Toca el <b>ala de abajo</b> de la viga (la barra de abajo).',false)});
  $('#bclnew').onclick=()=>{B.st=0;B.t=0;step()};step()}}
 {const sv=$('#escsvg');if(sv){const E={st:0,mat:null,chk:[],d:5,e:0,ok:false};const N=['Revísala','Ángulo 4 a 1','3 pies arriba','Sube seguro'];const W=300,G=210,TOP=60,PF=12.5;
- const draw=()=>{const bx=W-E.d*PF,ty=TOP-E.e*PF;let h=`<rect width="360" height="230" fill="#e0f2fe"/><rect x="0" y="${G}" width="360" height="20" fill="#a8a29e"/><rect x="${W}" y="${TOP}" width="60" height="${G-TOP}" fill="#d6d3d1" stroke="#78716c"/><rect x="${W}" y="${TOP-6}" width="60" height="6" fill="#78716c"/><text x="${W+6}" y="${TOP+16}" font-size="10" fill="#44403c">techo /</text><text x="${W+6}" y="${TOP+28}" font-size="10" fill="#44403c">azotea</text>`;
-  if(E.st>=1){const col=E.mat==='fibra'?'#f59e0b':'#94a3b8';const dx=6;h+=`<path d="M${bx-dx} ${G}L${W-dx} ${ty}M${bx+dx} ${G}L${W+dx-8} ${ty}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;const n=Math.floor((G-ty)/PF);for(let k=1;k<n;k++){const t=k/n,x1=bx-dx+(W-dx-(bx-dx))*t,x2=bx+dx+(W+dx-8-(bx+dx))*t,y=G+(ty-G)*t;h+=`<path d="M${x1} ${y}L${x2} ${y}" stroke="${col}" stroke-width="2.4"/>`}
-   if(E.st>=1&&E.st<=2){h+=`<path d="M${bx} ${G+8}H${W}" stroke="#0f172a"/><text x="${(bx+W)/2}" y="${G+18}" text-anchor="middle" font-size="11" font-weight="800">${E.d} pies</text><text x="${W-20}" y="${(TOP+G)/2}" text-anchor="end" font-size="11" font-weight="800" fill="#0f172a">12 pies</text>`}
-   if(E.st>=3){h+=`<path d="M${W-26} ${TOP}V${ty}" stroke="#16a34a" stroke-width="1.5"/><text x="${W-30}" y="${(TOP+ty)/2+4}" text-anchor="end" font-size="11" font-weight="800" fill="#16a34a">${E.e} pies</text>`}
-   if(E.st>=4){const t=.45,x=bx+(W-bx)*t,y=G+(ty-G)*t;h+=`<g transform="translate(${x-6} ${y+10}) scale(.42) translate(0 -215)">${sxMan(0,[-26,128],[22,118])}</g>`}}
+ const draw=()=>{const bx=W-E.d*PF,ty=TOP-E.e*PF,P={hat:1,ve:1,gl:1,gv:1,bo:1};let h=`<rect width="360" height="230" fill="url(#m2sky)"/><circle cx="40" cy="34" r="15" fill="#fef08a" opacity=".9"/><rect x="0" y="${G}" width="360" height="20" fill="url(#m2grass)"/><rect y="${G}" width="360" height="3" fill="#65a30d"/><rect x="${W}" y="${TOP}" width="60" height="${G-TOP}" fill="url(#m2brick)"/><rect x="${W}" y="${TOP}" width="5" height="${G-TOP}" fill="#000" opacity=".25"/><path d="M${W-6} ${TOP}H360V${TOP-8}H${W-2}z" fill="#57534e"/><rect x="${W+18}" y="${TOP+44}" width="28" height="36" fill="#bae6fd" stroke="#e7e5e4" stroke-width="3"/>`;
+  if(E.st===0){h+=m2Ladder(70,G,96,G-120,'a')+m2Ladder(150,G,176,G-120,'f')+m2Tag(84,G-128,'ALUMINUM','#e2e8f0','middle')+m2Tag(164,G-128,'FIBERGLASS','#facc15','middle')+m2Man(236,G,.62,P)}
+  if(E.st>=1){h+=`<g class="${E.wob?'m2wob':''}" style="transform-origin:${bx}px ${G}px">`+m2Ladder(bx,G,W-4,ty,E.mat==='fibra'?'f':'a')+`</g>`;
+   if(E.st>=1&&E.st<=2){h+=`<path d="M${bx} ${G+10}H${W}" stroke="#fff" stroke-width="2"/>`+m2Tag((bx+W)/2,G+16,E.d+' pies','#facc15','middle')+m2Tag(W-14,(TOP+G)/2,'12 pies','#fff','end')}
+   if(E.st>=3)h+=m2Tag(W-16,(TOP+ty)/2+4,E.e+' pies','#4ade80','end');
+   if(E.st<4)h+=m2Man(bx-38,G,.6,P);
+   if(E.st===4){const t=E.cf||.1,x=bx+(W-4-bx)*t,y=G+(ty-G)*t;h+=m2Man(x+2,y+4,.44,Object.assign({},P,{al:[[-24,-104],[-18,-122]],ar:[[24,-104],[18,-122]]}))}
+   if(E.st>=5)h+=m2Man(W+32,TOP,.44,Object.assign({},P,{ar:[[24,-110],[22,-134]]}))+m2Tag(14,22,'✔ ¡ARRIBA Y SEGURO!','#4ade80')}
   sv.innerHTML=h;sxSteps($('#escsteps'),N,Math.min(E.st,4))};
- const ctl=html=>{$('#escctl').innerHTML=html};const fb=(t,o)=>sxFb($('#escfb'),t,o);
+ const climb=done=>{let last=-1;const t0=performance.now();const st=now=>{const u=Math.min(1,(now-t0)/2400);E.cf=.1+.9*u;const r=Math.floor(u*12);if(r!==last){last=r;m2Snd('tick')}draw();if(u<1)requestAnimationFrame(st);else done()};requestAnimationFrame(st)};
+ const wob=()=>{E.wob=1;draw();m2Snd('creak');setTimeout(()=>{E.wob=0;draw()},850)};
+ const ctl=html=>{$('#escctl').innerHTML=html};const fb=(t,o)=>{sxFb($('#escfb'),t,o);if(t)m2Snd(o?'ok':'err')};
  const step=()=>{draw();
   if(E.st===0){ctl(`<p class="sxq">1. ¿Cuál escalera usas? <b>Trabajas cerca de electricidad.</b></p><div class="opts"><button type="button" data-m="alu">Aluminum ladder (aluminio, brillosa)</button><button type="button" data-m="fibra">Fiberglass ladder (fibra de vidrio, amarilla o naranja)</button></div>`);
-   $$('#escctl button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='alu'){fb('¡Cuidado! El aluminio <b>conduce la electricidad</b>. Cerca de lo eléctrico se usa <b>fiberglass ladder</b>.',false);return}E.mat='fibra';
+   $$('#escctl button').forEach(b=>b.onclick=()=>{if(b.dataset.m==='alu'){setTimeout(()=>m2Snd('zap'),350);fb('¡Cuidado! El aluminio <b>conduce la electricidad</b>. Cerca de lo eléctrico se usa <b>fiberglass ladder</b>.',false);return}E.mat='fibra';
     ctl(`<p class="sxq">Bien. Ahora revísala: toca las 3 cosas que debes checar.</p><div class="opts sxchk"><button type="button" data-k="1">Peldaños y rieles sin daño</button><button type="button" data-k="1">Patas antiderrapantes bien</button><button type="button" data-k="0">Que combine con mi casco 😎</button><button type="button" data-k="1">Sin lodo, grasa ni pintura fresca</button></div>`);fb('Fiberglass ladder ✔. Revisa la escalera antes de subir.',true);
-    $$('#escctl .sxchk button').forEach(c=>c.onclick=()=>{if(c.dataset.k==='0'){fb('Jaja, la moda puede esperar. Eso no se revisa. 😄',false);return}c.classList.add('on');c.disabled=true;if($$('#escctl .sxchk button.on').length===3){E.st=1;fb('✔ Escalera revisada. Si algo está roto, se marca “NO USAR” y se avisa.',true);setTimeout(step,900)}})})}
+    $$('#escctl .sxchk button').forEach(c=>c.onclick=()=>{if(c.dataset.k==='0'){fb('Jaja, la moda puede esperar. Eso no se revisa. 😄',false);return}c.classList.add('on');c.disabled=true;m2Snd('snap');if($$('#escctl .sxchk button.on').length===3){E.st=1;fb('✔ Escalera revisada. Si algo está roto, se marca “NO USAR” y se avisa.',true);setTimeout(step,900)}})})}
   if(E.st===1){ctl(`<p class="sxq">2. La pared mide <b>12 pies</b> hasta el techo. Mueve la base: regla <b>4 a 1</b> (1 pie de separación por cada 4 de altura).</p><input type="range" id="escd" min="1" max="6" step=".5" value="${E.d}" style="width:100%"><div class="row"><button type="button" class="pri" id="escok">Así la dejo</button></div>`);
-   $('#escd').oninput=e=>{E.d=+e.target.value;draw()};$('#escok').onclick=()=>{if(E.d===3){E.st=2;fb('✔ ¡Perfecto! 12 ÷ 4 = <b>3 pies</b> de separación.',true);setTimeout(step,900);return}fb(E.d<3?'Muy parada: te puedes ir <b>de espaldas</b>. Sepárala más.':'Muy acostada: la base se <b>resbala</b>. Acércala a la pared.',false)}}
+   $('#escd').oninput=e=>{E.d=+e.target.value;m2Snd('tick');draw()};$('#escok').onclick=()=>{if(E.d===3){E.st=2;fb('✔ ¡Perfecto! 12 ÷ 4 = <b>3 pies</b> de separación.',true);setTimeout(step,900);return}wob();fb(E.d<3?'Muy parada: te puedes ir <b>de espaldas</b>. Sepárala más.':'Muy acostada: la base se <b>resbala</b>. Acércala a la pared.',false)}}
   if(E.st===2){ctl(`<p class="sxq">3. Vas a subir al techo. ¿Cuánto debe <b>sobresalir</b> la escalera arriba del borde?</p><div class="opts"><button type="button" data-e="0">Nada, justo al borde</button><button type="button" data-e="1">1 pie</button><button type="button" data-e="3">3 pies</button></div>`);
    $$('#escctl button').forEach(b=>b.onclick=()=>{E.e=+b.dataset.e;draw();if(E.e===3){E.st=3;fb('✔ ¡Eso! <b>3 pies</b> arriba del borde, para agarrarte al subir y bajar. Y amárrala arriba si puedes.',true);setTimeout(()=>{E.st=4;step()},1100);return}fb('No alcanza para agarrarte al pasar al techo. Deben ser <b>3 pies</b>.',false)})}
-  if(E.st===4){ctl(`<p class="sxq">4. ¿Cómo subes?</p><div class="opts"><button type="button" data-o="1">Con 3 puntos de apoyo: dos manos y un pie (o dos pies y una mano), la herramienta en el cinturón</button><button type="button" data-o="0">Con la herramienta en una mano y rapidito</button><button type="button" data-o="2">Me paro en el último escalón para alcanzar más</button></div>`);
-   $$('#escctl button').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='1'){E.st=5;draw();ctl('');fb('✔ ¡Subiste seguro! Fiberglass ladder, revisada, 4 a 1, 3 pies arriba y 3 puntos de apoyo. Así se regresa a casa completo. 💛',true);try{rsDing(1100)}catch(e){};return}
+  if(E.st===4){E.cf=.1;draw();ctl(`<p class="sxq">4. ¿Cómo subes?</p><div class="opts"><button type="button" data-o="1">Con 3 puntos de apoyo: dos manos y un pie (o dos pies y una mano), la herramienta en el cinturón</button><button type="button" data-o="0">Con la herramienta en una mano y rapidito</button><button type="button" data-o="2">Me paro en el último escalón para alcanzar más</button></div>`);
+   $$('#escctl button').forEach(b=>b.onclick=()=>{const o=b.dataset.o;if(o==='1'){ctl('');climb(()=>{E.st=5;draw();m2Snd('win');sxFb($('#escfb'),'✔ ¡Subiste seguro! Fiberglass ladder, revisada, 4 a 1, 3 pies arriba y 3 puntos de apoyo. Así se regresa a casa completo. 💛',true)});return}
+    wob();
     fb(o==='0'?'Con la herramienta en la mano solo tienes 2 puntos de apoyo. Súbela en el cinturón o con una cuerda.':'¡Nunca en los últimos escalones! Pierdes el equilibrio. Si no alcanzas, usa una escalera más grande.',false)})}};
- $('#escnew').onclick=()=>{Object.assign(E,{st:0,mat:null,d:5,e:0});fb('');step()};step()}}
+ $('#escnew').onclick=()=>{Object.assign(E,{st:0,mat:null,d:5,e:0,cf:.1});fb('');step()};step()}}
 /* simulación: sumar y restar medidas en pulgadas con la calculadora */
 {const card=$('#cscard');if(card){card.querySelector('.csman').innerHTML=sxMan(0,null,[56,108]);
  const fr=k=>{if(!k)return'';let n=k,d=16;while(n%2===0&&d>1){n/=2;d/=2}return n+'/'+d};
