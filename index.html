@@ -2153,6 +2153,27 @@ body.vnec footer.eaef,body.vnec .eaef{display:none!important}
 .m1jig circle{animation:m1jig .18s linear infinite alternate}@keyframes m1jig{to{transform:translate(1px,-1px)}}
 .m1chips{flex-wrap:wrap;justify-content:center;overflow:visible!important}
 .m1smk{animation:m1smk 2.4s ease-out infinite}@keyframes m1smk{from{transform:translateY(0);opacity:.7}to{transform:translateY(-14px);opacity:0}}
+
+.bknote textarea{min-height:150px!important;font-size:17px!important;line-height:28px!important;padding-top:4px!important}
+.bkntb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.bkntb button,.cdnb{border:0!important;border-radius:12px!important;padding:10px 14px!important;font:800 14px Montserrat,sans-serif!important;background:#0f172a!important;color:#facc15!important;min-height:44px}
+.bkntb button.rec,.cdnb.rec{background:#dc2626!important;color:#fff!important;animation:cdnp 1.2s infinite}
+@keyframes cdnp{50%{box-shadow:0 0 0 8px rgba(220,38,38,.25)}}
+.bkntb small{font:700 12px Montserrat,sans-serif;color:var(--mu)}
+#cdnv{position:fixed;inset:0;z-index:9000;background:#f8fafc;overflow:auto;-webkit-overflow-scrolling:touch}
+#cdnv .cdnh{position:sticky;top:0;background:#0f172a;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;display:flex;align-items:center;gap:10px;z-index:2}
+#cdnv .cdnh h2{flex:1;margin:0;font:900 20px Montserrat,sans-serif;color:#facc15}
+#cdnv .cdnh button{background:#facc15!important;color:#0f172a!important;border:0!important;border-radius:12px!important;padding:10px 14px!important;font:900 15px Montserrat,sans-serif}
+#cdnv .cdnw{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+#cdnv .cdnnew{background:#fff;border:2px solid #facc15;border-radius:16px;padding:12px;box-shadow:0 6px 18px rgba(15,23,42,.08)}
+#cdnv textarea{width:100%;min-height:110px;border:1px solid #e2e8f0;border-radius:12px;padding:4px 12px;font:17px/28px Montserrat,sans-serif;resize:vertical;background:repeating-linear-gradient(#fff 0 27px,#eef2f7 27px 28px)}
+#cdnv .cdnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#cdnv .cdnq{width:100%;margin:14px 0 6px;padding:12px 14px;border-radius:12px;border:1px solid #cbd5e1;font:16px Montserrat,sans-serif}
+#cdnv .cdni{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin-top:10px}
+#cdnv .cdni header{display:flex;justify-content:space-between;gap:8px;font:800 12px Montserrat,sans-serif;color:#b45309;margin-bottom:6px}
+#cdnv .cdni header small{color:#64748b;font-weight:700}
+#cdnv .cdni .cdnx{background:#fee2e2!important;color:#b91c1c!important}
+#cdnv .cdnempty{text-align:center;color:#64748b;font:600 15px Montserrat,sans-serif;padding:30px 10px}
 </style>
 </head>
 <body>
@@ -4066,7 +4087,7 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   ${a[3].map((x,j)=>`<div class="bks"><h4>${esc(x[0])}</h4><p data-b="s${j}">${x[1]}</p></div>`).join('')}
   ${NECX.get(k)}
   ${a[4]?`<div class="bkobra"><b>En la obra</b><p data-b="o">${a[4]}</p></div>`:''}
-  <div class="bknote"><label for="bknt">✍️ Mis notas</label><textarea id="bknt" placeholder="Escribe aquí lo que quieras recordar de este artículo…">${esc(S.nt[k]||'')}</textarea></div>`};
+  <div class="bknote"><label for="bknt">✍️ Mis notas</label><textarea id="bknt" placeholder="Escribe o toca 🎤 Dictar y habla: lo que quieras recordar de este artículo…">${esc(S.nt[k]||'')}</textarea><div class="bkntb"><button type="button" data-act="dict">🎤 Dictar</button><button type="button" data-act="cdn">📓 Mi cuaderno</button><small id="bkntst">${S.nt[k]?'✓ Guardada en tu cuaderno':''}</small></div></div>`};
  function wrapHl(el,t,c,id){const W=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];let full='',n;while(n=W.nextNode()){ns.push([n,full.length,n.data.length]);full+=n.data}
   const a=full.indexOf(t);if(a<0)return;const b=a+t.length;
   ns.forEach(([n,o,len])=>{const st=Math.max(a,o),en=Math.min(b,o+len);if(st>=en)return;let m=n;if(st>o)m=m.splitText(st-o);if(en<o+len)m.splitText(en-st);const mk=document.createElement('mark');mk.className='bkhl-'+c;mk.dataset.h=id;m.parentNode.insertBefore(mk,m);mk.appendChild(m)})}
@@ -4089,9 +4110,11 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
  pg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(idxOf(g.dataset.go),1);return}
   if(e.target.closest('[data-act="bm"]')){const k=keyOf(cur);S.bm=S.bm.includes(k)?S.bm.filter(x=>x!==k):[...S.bm,k];save();const r=pg.querySelector('.bkrib');r.classList.toggle('on');r.setAttribute('aria-pressed',S.bm.includes(k));return}
   const ac=e.target.closest('[data-act]');if(ac&&ac.dataset.act==='tts'){necTTS(ac);return}
+  if(ac&&ac.dataset.act==='dict'){const ta=$('#bknt');if(ta)cdnDictate(ta,ac);return}
+  if(ac&&ac.dataset.act==='cdn'){cdnOpen();return}
   if(ac&&ac.dataset.act==='lina'){const a=artOf(keyOf(cur));necTTS(null);try{lnOpen();setTimeout(()=>{try{lnAsk('Explícame con un ejemplo de la obra el artículo '+a[0]+' del NEC ('+a[1]+').')}catch(_){}},700)}catch(_){}return}
   const mk=e.target.closest('mark[data-h]');if(mk){const r=mk.getBoundingClientRect();showHb(r,mk.dataset.h)}});
- let nt;pg.addEventListener('input',e=>{if(e.target.id!=='bknt')return;clearTimeout(nt);const k=keyOf(cur),v=e.target.value;nt=setTimeout(()=>{if(v.trim())S.nt[k]=v;else delete S.nt[k];save()},400)});
+ let nt;pg.addEventListener('input',e=>{if(e.target.id!=='bknt')return;clearTimeout(nt);const k=keyOf(cur),v=e.target.value;nt=setTimeout(()=>{if(v.trim()){S.nt[k]=v;S.ntt=S.ntt||{};S.ntt[k]=Date.now()}else delete S.nt[k];save();const st=$('#bkntst');if(st)st.textContent=v.trim()?'✓ Guardada en tu cuaderno':''},400)});
  // resaltar
  let sel=null,stt;const COLS=[['y','#fde68a','Amarillo'],['g','#bbf7d0','Verde'],['p','#fbcfe8','Rosa'],['b','#bfdbfe','Azul']];
  function hideHb(){hb.hidden=true;delete hb.dataset.h}
@@ -4119,8 +4142,10 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   $$('.bkbar button').forEach(x=>x.classList.toggle('on',x===b&&!open));if(open){pn.hidden=true;return}pn.dataset.p=k;pn.innerHTML=panels[k]();pn.hidden=false;
   if(k==='bus'){const q=$('#bkq');q.focus();q.oninput=()=>{const r=necFind(q.value,30);$('#bkqr').innerHTML=q.value.trim()?(r.length?r.map(x=>`<button type="button" class="bkli" data-go="${esc(x.articulo)}"><span>${esc(x.articulo)}</span><div>${esc(x.titulo)}<em>${esc(x.resumen.slice(0,110))}…</em></div></button>`).join(''):'<p>No encontré nada. Prueba con otra palabra.</p>'):''}}});
  pn.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(idxOf(g.dataset.go),1);return}
-  const t=e.target.closest('[data-th]');if(t){S.th=t.dataset.th;save();theme();pn.innerHTML=panels.aa();return}
+  const t=e.target.closest('button[data-th]');if(t&&pn.contains(t)){S.th=t.dataset.th;save();theme();pn.innerHTML=panels.aa();return}
   const f=e.target.closest('[data-fs]');if(f){S.fs=Math.max(14,Math.min(24,S.fs+ +f.dataset.fs));save();theme();$('#bkfsv').textContent=S.fs}});
+ window.necNotes=()=>({nt:S.nt,ts:S.ntt||{}});window.necSetNote=(k,v)=>{if(v&&v.trim()){S.nt[k]=v;S.ntt=S.ntt||{};S.ntt[k]=Date.now()}else delete S.nt[k];save()};
+ window.necGoArt=k=>{const i=idxOf(k);if(i<0)return;location.hash='#nec';setTimeout(()=>{try{go(i,1)}catch(e){}},250)};
  theme();render()})();
 /* módulo Instalaciones: portada e índice */
 (function(){const sec=$('#v-instal');if(!sec)return;const cards=[...sec.querySelectorAll('.wrap > .card.m1blk')];const idx=[];
@@ -4435,6 +4460,41 @@ function eaeTTS(text,onEnd,onStart){eaeTTSStop();const tok=EAETTS.tok,ss=window.
   setTimeout(()=>{if(tok===EAETTS.tok&&!started&&!ss.speaking)fin(false)},2600)},1800);
  /* Chrome corta la voz a los 15 s: mantenerla viva */
  if(!ios)EAETTS.ka=setInterval(()=>{if(tok!==EAETTS.tok){clearInterval(EAETTS.ka);return}try{if(ss.speaking){ss.pause();ss.resume()}}catch(e){}},10000)}
+
+/* cuaderno de notas + dictado por voz */
+var CDNREC=null;
+function cdnDictate(ta,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(CDNREC){try{CDNREC.stop()}catch(e){}return}
+ if(!SR){alert('Tu navegador no permite dictar. En iPhone usa el micrófono 🎤 del teclado para dictar.');ta.focus();return}
+ try{speechSynthesis.cancel()}catch(e){}try{eaeTTSStop()}catch(e){}try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+ const r=new SR();CDNREC=r;r.lang='es-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=1;
+ const base=ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value;let fin='';const lab=btn.textContent;btn.classList.add('rec');btn.textContent='⏹ Escuchando… toca para parar';
+ const put=t=>{ta.value=base+t;ta.dispatchEvent(new Event('input',{bubbles:true}))};
+ r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=x.trim()+' ';else tmp+=x}
+  let t=(fin+tmp).replace(/\s+/g,' ');t=t.replace(/(^|[.!?]\s+)([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase());put(t)};
+ const end=()=>{CDNREC=null;btn.classList.remove('rec');btn.textContent=lab;try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
+  let v=ta.value.trim();if(v&&!/[.!?]$/.test(v)){ta.value=v+'.';ta.dispatchEvent(new Event('input',{bubbles:true}))}};
+ r.onend=end;r.onerror=e=>{if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed'))alert('Permite el micrófono para dictar. En iPhone: Ajustes › Safari › Micrófono › Permitir.');end()};
+ try{r.start()}catch(e){end()}}
+function cdnList(){P.cdn=Array.isArray(P.cdn)?P.cdn:[];const L=P.cdn.map(n=>({...n,src:'free'}));
+ try{const b=window.necNotes&&window.necNotes();if(b)Object.keys(b.nt).forEach(k=>L.push({id:'nec:'+k,ref:k,t:b.nt[k],ts:b.ts[k]||0,src:'nec'}))}catch(e){}
+ return L.sort((a,b)=>(b.ts||0)-(a.ts||0))}
+function cdnSave(id,v){if(id.startsWith('nec:')){window.necSetNote&&window.necSetNote(id.slice(4),v);return}
+ const n=(P.cdn||[]).find(x=>x.id===id);if(!n)return;if(v.trim()){n.t=v;n.ts=Date.now()}else P.cdn=P.cdn.filter(x=>x.id!==id);save()}
+function cdnOpen(){let v=$('#cdnv');if(!v){v=document.createElement('div');v.id='cdnv';document.body.appendChild(v)}v.hidden=false;document.body.style.overflow='hidden';
+ v.innerHTML='<div class="cdnh"><h2>📓 Mi cuaderno</h2><button type="button" id="cdnc">Cerrar ✕</button></div><div class="cdnw"><div class="cdnnew"><b style="font:900 15px Montserrat,sans-serif">✍️ Nueva nota</b><textarea id="cdnt" placeholder="Escribe o toca 🎤 Dictar y habla…"></textarea><div class="cdnrow"><button type="button" class="cdnb" id="cdnd">🎤 Dictar</button><button type="button" class="cdnb" id="cdns">💾 Guardar nota</button></div></div><input class="cdnq" id="cdnq" type="search" placeholder="🔍 Buscar en mis notas"><div id="cdnl"></div></div>';
+ const draw=()=>{const q=($('#cdnq').value||'').toLowerCase().trim();const L=cdnList().filter(n=>!q||(n.t+' '+(n.ref||'')).toLowerCase().includes(q));
+  $('#cdnl').innerHTML=L.length?L.map(n=>`<div class="cdni" data-id="${esc(n.id)}"><header><span>${n.src==='nec'?'📖 NEC · Artículo '+esc(n.ref):'✍️ Nota libre'}</span><small>${n.ts?new Date(n.ts).toLocaleDateString('es-US',{day:'numeric',month:'short',year:'numeric'}):''}</small></header><textarea>${esc(n.t)}</textarea><div class="cdnrow"><button type="button" class="cdnb" data-c="dict">🎤 Dictar</button>${n.src==='nec'?'<button type="button" class="cdnb" data-c="go">📖 Ir al artículo</button>':''}<button type="button" class="cdnb cdnx" data-c="del">🗑 Borrar</button></div></div>`).join(''):'<div class="cdnempty">'+(q?'No encontré notas con esa palabra.':'Todavía no tienes notas. Escribe o dicta tu primera nota arriba, o al final de cada artículo del libro NEC.')+'</div>'};
+ draw();
+ $('#cdnc').onclick=()=>{try{CDNREC&&CDNREC.stop()}catch(e){}v.hidden=true;document.body.style.overflow='';try{drawPerfil()}catch(e){}};
+ $('#cdnd').onclick=e=>cdnDictate($('#cdnt'),e.currentTarget);
+ $('#cdns').onclick=()=>{const t=$('#cdnt').value.trim();if(!t){$('#cdnt').focus();return}try{CDNREC&&CDNREC.stop()}catch(e){}P.cdn=Array.isArray(P.cdn)?P.cdn:[];P.cdn.push({id:'n'+Date.now(),t,ts:Date.now()});save();$('#cdnt').value='';draw()};
+ $('#cdnq').oninput=draw;
+ let tm;$('#cdnl').addEventListener('input',e=>{const c=e.target.closest('.cdni');if(!c||e.target.tagName!=='TEXTAREA')return;clearTimeout(tm);tm=setTimeout(()=>cdnSave(c.dataset.id,e.target.value),400)});
+ $('#cdnl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.closest('.cdni'),id=c.dataset.id;
+  if(b.dataset.c==='dict')cdnDictate(c.querySelector('textarea'),b);
+  if(b.dataset.c==='go'){$('#cdnc').click();window.necGoArt&&window.necGoArt(id.slice(4))}
+  if(b.dataset.c==='del'&&confirm('¿Borrar esta nota? No se puede recuperar.')){cdnSave(id,'');draw()}})}
 /* pestañas de colores */
 (function(){const t=$('#wtabs');if(!t)return;t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#wtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#colreal .wpan').forEach(p=>p.hidden=p.dataset.t!==b.dataset.t)})})();
 /* tablero de conexiones: switch y receptacle */
@@ -9064,6 +9124,7 @@ function drawPerfil(){const w=$('#pfwrap');if(!w)return;const lv=pfLevel(),bd=pf
    '<div class="mpst"><div><b>'+pct+'%</b><small>del curso</small></div><div><b>'+n+'/'+MODS.length+'</b><small>módulos</small></div><div><b>🔥 '+sk+'</b><small>días seguidos</small></div><div><b>'+dias+'</b><small>días en la academia</small></div></div>'+
    '<div class="mpcard"><h3>🏅 Mis insignias <em>'+got+'/'+bd.length+'</em></h3><div class="mpbd">'+bd.map(x=>'<div class="'+(x[3]?'on':'')+'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>'+
    '<a class="mpgo" href="#clases" id="mpcom"><span>👥</span><div><b>Comunidad</b><small>Conoce compañeros, haz preguntas y escribe mensajes</small></div><i>›</i></a>'+
+   '<button type="button" class="mpgo" id="mpcdn"><span>📓</span><div><b>Mi cuaderno</b><small>'+(function(){try{const n=cdnList().length;return n?n+(n===1?' nota guardada':' notas guardadas')+' · escribe o dicta':'Tus notas del libro NEC y notas libres · escribe o dicta'}catch(e){return 'Tus notas'}})()+'</small></div><i>›</i></button>'+
    '<a class="mpgo" href="#avance"><span>📊</span><div><b>Mi avance</b><small>Módulos, medallas y mi plan de estudio</small></div><i>›</i></a>'+
    '<button type="button" class="mpgo" id="mplina"><span>✨</span><div><b>Hablar con Lina</b><small>Tu tutora te ayuda a repasar</small></div><i>›</i></button>';
   w.querySelector('.mpnm').textContent=P.apodo||String(P.alias||'').split(' ')[0]||'Mi perfil';
@@ -9071,7 +9132,7 @@ function drawPerfil(){const w=$('#pfwrap');if(!w)return;const lv=pfLevel(),bd=pf
   w.querySelector('.mpmeta').textContent=[P.meta?'🎯 '+P.meta:'',P.ciudad?'📍 '+P.ciudad:'',P.civil?'💍 '+civTxt(P.civil):''].filter(Boolean).join('   ');
   $('#mped').onclick=()=>avDlg(()=>drawPerfil());
   $('#mpcom').onclick=()=>{setTimeout(()=>{try{clTab('com')}catch(e){}},250)};
-  $('#mplina').onclick=()=>{try{lnOpen()}catch(e){}}}
+  $('#mplina').onclick=()=>{try{lnOpen()}catch(e){}};$('#mpcdn').onclick=()=>cdnOpen()}
 
 function pfCard(){try{if(!OWNER){const o=$('#pfcard');if(o)o.remove();return}const w=$('#avwrap');if(!w)return;let c=$('#pfcard');if(!c){c=document.createElement('div');c.id='pfcard';c.className='pfcard';const h=w.querySelector('h2');(h||w).after(c)}
   const lv=pfLevel(),bd=pfBadges().filter(x=>x[3]),a=P.av;const img=a?(a.t==='img'?'<img src="'+a.d+'" alt="">':'<span>'+a.e+'</span>'):'<span>👤</span>';
