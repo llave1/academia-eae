@@ -3705,7 +3705,7 @@ m1Chips('m1swi','m1swit',[
 /* simuladores: vivo-muerto-vivo, electrones, AC/DC, hot-neutral-ground */
 (function(){const sv=$('#m1ldsv');if(!sv)return;let bon=true,at=null,seq=[],ac=null,bt=null;
  const ST=['1 · Vivo','2 · Muerto','3 · Vivo'];
- const beep=on=>{clearInterval(bt);if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let n=0;const one=()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=2900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13);if(++n>=8)clearInterval(bt)};one();bt=setInterval(one,190)}catch(e){}try{navigator.vibrate&&navigator.vibrate([90,60,90,60,90])}catch(e){}};
+ const beep=on=>{m1Beep(on);return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();let n=0;const one=()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.value=2900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13);if(++n>=8)clearInterval(bt)};one();bt=setInterval(one,190)}catch(e){}try{navigator.vibrate&&navigator.vibrate([90,60,90,60,90])}catch(e){}};
  const rec=(x,lab,a)=>`<g data-a="${a}" style="cursor:pointer"><rect x="${x-32}" y="110" width="64" height="88" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><rect x="${x-11}" y="124" width="5" height="15" rx="1" fill="#334155"/><rect x="${x+6}" y="122" width="5" height="17" rx="1" fill="#334155"/><path d="M${x-5} 152a5 5 0 0 1 10 0v4h-10z" fill="#334155"/><rect x="${x-11}" y="166" width="5" height="15" rx="1" fill="#334155"/><rect x="${x+6}" y="164" width="5" height="17" rx="1" fill="#334155"/><circle cx="${x}" cy="160" r="2" fill="#94a3b8"/><text x="${x}" y="216" text-anchor="middle" font-size="10" font-weight="800" fill="#94a3b8" font-family="Arial">${lab}</text></g>`;
  const pen=(x,y,rot,live)=>`<g transform="translate(${x} ${y}) rotate(${rot})">${live?'<circle cx="0" cy="-8" r="18" fill="#ef4444" opacity=".3"/><path d="M14 -26a22 22 0 0 1 0 22M20 -32a30 30 0 0 1 0 34M-14 -26a22 22 0 0 0 0 22M-20 -32a30 30 0 0 0 0 34" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round"/>':''}
   <path d="M-7 -26H7L4 -2Q0 3 -4 -2z" fill="${live?'#ef4444':'#e2e8f0'}" stroke="${live?'#fecaca':'#94a3b8'}" stroke-width="1.5"/>
@@ -4093,6 +4093,12 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
    :`<b>${POS[m][0]} · ${val} ${unit}</b><p>${x?x[5]:''}</p>`};
  sv.addEventListener('click',e=>{const p=e.target.closest('[data-pos]');if(p){m=+p.dataset.pos;t=0;jaw=0;draw();return}if(e.target.closest('[data-jaw]')&&m===4){jaw=jaw?0:1;draw()}});
  $('#m1mmp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){t=+b.dataset.t;if(m===4&&TG[4][t][2]===0)jaw=0;draw()}});draw()})();
+
+/* pitido del pen tester (Web Audio; en iPhone suena aunque esté en silencio si el sistema lo permite) */
+var M1AC=null,M1BT=null;function m1Beep(on,n){clearInterval(M1BT);if(!on)return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{M1AC=M1AC||new(window.AudioContext||window.webkitAudioContext)();if(M1AC.state==='suspended')M1AC.resume();let k=0;n=n||8;
+  const one=()=>{const o=M1AC.createOscillator(),g=M1AC.createGain(),t=M1AC.currentTime;o.type='square';o.frequency.value=2900;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g).connect(M1AC.destination);o.start(t);o.stop(t+.13);if(++k>=n)clearInterval(M1BT)};one();M1BT=setInterval(one,190)}catch(e){}
+ try{navigator.vibrate&&navigator.vibrate([90,60,90,60,90])}catch(e){}}
 /* simulador: pen tester */
 (function(){const sv=$('#m1ptsv');if(!sv)return;let k=0;
  const T=[['Receptacle con energía',1,'¡Suena y prende rojo! Hay voltage. No se toca.'],['Wire con breaker OFF',0,'No suena: no detecta voltage. Aun así, confírmalo con el voltage tester de dos puntas.'],['Cable dentro de conduit de metal',0,'¡Cuidado! No suena, pero el wire SÍ tiene energía: el metal del conduit no deja que el pen tester la detecte.'],['Pen tester con la batería baja',0,'No suena aunque hay energía: la batería está baja. Por eso siempre se prueba primero en algo vivo.'],['Wire vivo (prueba del tester)',1,'Suena: el pen tester funciona. Ahora sí puedes probar el circuit.']];
@@ -4106,7 +4112,7 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   sv.innerHTML=g;$('#m1ptl').classList.toggle('on',!!on);
   $('#m1ptk').innerHTML=T.map((y,i)=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${y[0]}</button>`).join('');
   $('#m1ptt').innerHTML=`<p>${x[2]}</p>`};
- $('#m1ptk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw()}});draw()})();
+ $('#m1ptk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;draw();m1Beep(!!T[k][1])}});draw()})();
 
 /* Lina en cada parte del módulo 1 */
 (function(){$$('#v-centros .m1sec').forEach(sec=>{const h=sec.querySelector('.m1h');if(!h||h.querySelector('.m1lina'))return;const b=document.createElement('button');b.type='button';b.className='m1lina';b.innerHTML='<img src="fotos/lina_cara.webp" alt="">Lina';b.setAttribute('aria-label','Repasa esta parte con Lina');h.appendChild(b);
@@ -4146,10 +4152,17 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
     +'<circle cx="284" cy="86" r="7" fill="#d4a017" stroke="#0f172a" stroke-width="1.5"/><circle cx="198" cy="86" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/><circle cx="240" cy="150" r="7" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/>'
     +'<g font-family="Arial" font-size="10" font-weight="800" fill="#94a3b8"><text x="240" y="32" text-anchor="middle">RECEPTACLE</text><text x="300" y="112" text-anchor="end">BRASS</text><text x="184" y="80" text-anchor="end">SILVER</text></g>'}};
  let s1=0,s2=0;
- const TW=()=>{const on=s1===s2,tr=['M150 48H200','M150 72H200'];const g=(d,c,act)=>m1Wire(d,on&&act,c);
-  return PAN+g('M56 49H92V60H108','#0f172a',1)+g(tr[0],'#dc2626',s1===0)+g(tr[1],'#0f172a',s1===1)+g('M234 60H272V131','#0f172a',1)+m1Wire('M66 168H272',on,'#f1f5f9')
-   +[[100,150,s1,'1'],[192,242,s2,'2']].map(([x1,x2,st,n])=>{const L=n==='1';const cx=L?x1+8:x2-8,tx=L?x2:x1;return `<rect x="${x1}" y="34" width="${x2-x1}" height="52" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="${cx}" cy="60" r="5" fill="#334155"/><circle cx="${tx}" cy="48" r="5" fill="#d4a017"/><circle cx="${tx}" cy="72" r="5" fill="#d4a017"/><path d="M${cx} 60L${tx} ${st?72:48}" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><text x="${(x1+x2)/2}" y="28" text-anchor="middle" font-size="10" font-weight="800" fill="#94a3b8" font-family="Arial">3-WAY ${n}</text>`}).join('')
+ const TW=()=>{const on=s1===s2,tr=['M144 48H198','M144 72H198'];const g=(d,c,act)=>m1Wire(d,on&&act,c);
+  return m1Sw(0,0,-200,true).match(/<defs>.*?<\/defs>/)[0]+PAN+g('M56 49H92V60H106','#0f172a',1)+g(tr[0],'#dc2626',s1===0)+g(tr[1],'#0f172a',s1===1)+g('M236 60H272V131','#0f172a',1)+m1Wire('M66 168H272',on,'#f1f5f9')
+   +[[100,150,s1,'1'],[192,242,s2,'2']].map(([x1,x2,st,n])=>{const L=n==='1',m=(x1+x2)/2,W=34,H=56,X=m-W/2,Y=32,cx=L?X-2:X+W+2,tx=L?X+W+2:X-2,lw=W*.36,lh=H*.3;
+   return `<g data-cxt="${n}" style="cursor:pointer"><rect x="${X-8}" y="${Y-6}" width="${W+16}" height="${H+12}" fill="transparent"/><rect x="${X+1.5}" y="${Y+2.5}" width="${W}" height="${H}" rx="4" fill="#000" opacity=".35"/><rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="4" fill="url(#m1swg)" stroke="#cbd5e1"/>
+   <circle cx="${m}" cy="${Y+5}" r="2.4" fill="#eef2f6" stroke="#94a3b8" stroke-width=".8"/><circle cx="${m}" cy="${Y+H-5}" r="2.4" fill="#eef2f6" stroke="#94a3b8" stroke-width=".8"/>
+   <rect x="${m-W*.2}" y="${60-H*.22}" width="${W*.4}" height="${H*.44}" rx="2" fill="#c7cdd4" stroke="#9aa3ad" stroke-width=".8"/>
+   <rect x="${m-lw/2}" y="${st?59:60-lh-1}" width="${lw}" height="${lh+2}" rx="${lw*.35}" fill="url(#m1swl)" stroke="#94a3b8" stroke-width=".8"/>
+   <circle cx="${cx}" cy="60" r="5" fill="#1f2937" stroke="#94a3b8"/><circle cx="${tx}" cy="48" r="5" fill="#d4a017"/><circle cx="${tx}" cy="72" r="5" fill="#d4a017"/></g>
+   <text x="${m}" y="26" text-anchor="middle" font-size="10" font-weight="800" fill="#94a3b8" font-family="Arial">3-WAY ${n}</text>`}).join('')
    +m1Bulb(272,150,on)+'<g font-family="Arial" font-size="10" font-weight="800" fill="#94a3b8"><text x="171" y="104" text-anchor="middle">TRAVELERS</text><text x="244" y="154" text-anchor="end">LIGHT</text><text x="120" y="186">NEUTRAL</text></g>'};
+ sv.addEventListener('click',e=>{const g=e.target.closest('[data-cxt]');if(!g)return;const b=$(`#cxw [data-t="${g.dataset.cxt}"]`);if(b)b.click()});
  const draw=()=>{$$('#cxsc button').forEach(b=>b.classList.toggle('on',b.dataset.s===sc));
   if(sc==='tw'){const on=s1===s2;sv.innerHTML='<rect width="320" height="200" rx="14" fill="#0b1220"/>'+TW();
    $('#cxw').innerHTML=`<button type="button" data-t="1">Switch 1: ${s1?'abajo':'arriba'}</button><button type="button" data-t="2">Switch 2: ${s2?'abajo':'arriba'}</button>`;
@@ -4184,7 +4197,19 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
    {q:'El hot toca el metal de una box. ¿Cómo se llama esa falla?',o:['Ground fault','Overload','Voltage drop'],e:'La corriente se va por el ground y el breaker o el GFCI corta.'},
    {q:'¿Qué hace el breaker?',o:['Se apaga solo si pasa demasiada corriente','Sube el voltage','Lleva la corriente de regreso'],e:'El breaker protege el wire.'},
    {q:'¿Cuál wire es más grueso?',o:['10 AWG','12 AWG','14 AWG'],e:'En AWG, mientras más pequeño el número, más grueso el wire.'},
-   {q:'¿Con qué se miden los amps sin cortar el wire?',o:['Con la pinza (clamp meter) en un solo wire','Con los cables del multímetro en el receptacle','Con el tester de voltage'],e:'La pinza abraza un solo wire; si abraza todo el cable marca 0.'}];
+   {q:'¿Con qué se miden los amps sin cortar el wire?',o:['Con la pinza (clamp meter) en un solo wire','Con los cables del multímetro en el receptacle','Con el tester de voltage'],e:'La pinza abraza un solo wire; si abraza todo el cable marca 0.'},
+   {q:'¿Qué es la electricidad?',o:['El movimiento de electrones por un camino', 'El calor que sale de un wire', 'El aire que pasa por un conduit'],e:'La electricidad es el movimiento de electrones por un camino, casi siempre un copper wire.'},
+   {q:'Pasas el pen tester por un receptacle y suena con luz roja. ¿Qué significa?',o:['Hay voltage: no se toca', 'El receptacle está apagado', 'El pen tester está dañado'],e:'Pitido y luz roja = el pen tester detecta voltage. No se toca.'},
+   {q:'El pen tester no suena junto a un wire dentro de un conduit de metal. ¿Qué haces?',o:['No confío en eso: compruebo con el voltage tester de dos puntas o el multímetro', 'Lo toco porque está muerto', 'Le cambio el color al wire'],e:'El metal del conduit no deja que el pen tester detecte el voltage. Hay que confirmar con un tester de contacto.'},
+   {q:'¿En qué orden se hace la prueba vivo–muerto–vivo?',o:['Probar en algo vivo, probar el circuit apagado y volver a probar en algo vivo', 'Probar solo el circuit apagado', 'Apagar el breaker y tocar el wire'],e:'Así sabes que el tester funcionaba antes y después: si no suena en el circuit, de verdad está muerto.'},
+   {q:'¿Para qué sirve la luz verde del pen tester?',o:['Dice que el pen tester está encendido', 'Dice que hay voltage', 'Dice que el breaker está ON'],e:'La luz verde solo indica que está prendido; la punta roja y el pitido indican voltage.'},
+   {q:'El multímetro marca OL al medir un wire en ohms. ¿Qué significa?',o:['No hay camino: el wire está cortado o suelto', 'El wire está perfecto', 'Hay 120 V'],e:'OL (open line) = el camino está abierto. Un wire bueno marca casi 0 ohms y suena el beep de continuidad.'},
+   {q:'Para medir el voltage de un receptacle, ¿a dónde giras la perilla del multímetro?',o:['V~ (voltage AC)', 'Ω (ohms)', 'V⎓ (voltage DC)'],e:'Los receptacles tienen corriente alterna (AC): se mide en V~.'},
+   {q:'Ley de Ohm: con 120 volts y 10 ohms de resistance, ¿cuántos amps pasan?',o:['12 amps', '130 amps', '1,200 amps'],e:'Amps = volts ÷ ohms → 120 ÷ 10 = 12 A.'},
+   {q:'¿Qué breaker máximo protege un copper wire 12 AWG?',o:['20 A', '30 A', '50 A'],e:'14 AWG → 15 A, 12 AWG → 20 A, 10 AWG → 30 A.'},
+   {q:'¿Qué hace un GFCI?',o:['Corta la energía si la corriente se escapa a tierra, para proteger a las personas', 'Sube el voltage del receptacle', 'Prende las lights solo'],e:'El GFCI se usa donde hay agua (baños, cocinas, exteriores) y se prueba con el botón TEST.'},
+   {q:'Con dos three-way switches, ¿qué wires van entre los dos switches?',o:['Los 2 travelers', 'El neutral y el ground', 'Solo el ground'],e:'Entre los dos three-way van 2 travelers; el hot entra al common del primero.'},
+   {q:'¿Cuál es el primer paso para instalar una light?',o:['Apagar el breaker, ponerle lock y comprobar que no hay voltage', 'Conectar el black al white', 'Quitar el ground'],e:'Siempre primero: breaker OFF, lock y comprobar con el tester.'}];
   let qs,i,ok;const start=()=>{qs=shuf(BANK.slice()).slice(0,10);i=0;ok=0;show()};
   const show=()=>{if(i>=qs.length){const pass=ok>=7;
       el.innerHTML=`<p class="kpi">${ok}/10</p><p>${pass?'<b class="m1ok">¡Aprobaste el módulo 1!</b> Se abrió el siguiente módulo.':'Necesitas 7 de 10. Repasa lo que fallaste y vuelve a intentarlo: no pierdes nada.'}</p><div class="row m1big"><button class="pri" id="m1fr">${pass?'Ir al módulo 2 ›':'Intentar otra vez'}</button>${pass?'<button id="m1fa">Repetir el quiz</button>':''}</div>`;
