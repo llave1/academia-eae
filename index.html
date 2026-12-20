@@ -3778,23 +3778,28 @@ m1Chips('m1fx','m1fxt',[
  const R=[['blk','Switch leg · black','#111827'],['wht','Neutral · white','#f8fafc'],['grn','Ground · bare','#b45309']];let ord=shuf([0,1,2]),sel=null,done={},last=-1;
  const y=i=>40+i*50;
  const draw=()=>{const OL='#0f172a',lw=(d,c)=>`<path d="${d}" fill="none" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
-  let g='<rect width="320" height="180" rx="14" fill="#0b1220"/>'
-   +'<circle cx="40" cy="90" r="36" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><circle cx="40" cy="90" r="22" fill="#cbd5e1"/><rect x="8" y="86" width="64" height="8" rx="3" fill="#94a3b8"/><circle cx="14" cy="90" r="3" fill="#475569"/><circle cx="66" cy="90" r="3" fill="#475569"/>'
-   +'<path d="M280 180V146" stroke="#a16207" stroke-width="14"/><path d="M280 180V146" stroke="#facc15" stroke-width="11"/><rect x="246" y="34" width="68" height="112" rx="6" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><rect x="254" y="42" width="52" height="96" rx="4" fill="#6b7280"/><circle cx="252" cy="40" r="3" fill="#d1d5db"/><circle cx="308" cy="140" r="3" fill="#d1d5db"/><circle cx="280" cy="40" r="7" fill="none" stroke="#4b5563" stroke-width="2"/>'
-   +'<g font-family="Arial" font-size="10" font-weight="800" fill="#94a3b8" text-anchor="middle"><text x="40" y="146">LIGHT</text><text x="40" y="158" font-size="8">(atrás del canopy)</text><text x="280" y="24">BOX</text></g>';
-  L.forEach((w,i)=>{const yy=y(i);g+=lw(`M44 ${90+(i-1)*6}C70 ${90+(i-1)*6} 76 ${yy} 96 ${yy}`,w[2])+(sel===i?`<circle cx="98" cy="${yy}" r="11" fill="none" stroke="#facc15" stroke-width="3"/>`:'')});
-  ord.forEach((ri,k)=>{const w=R[ri],yy=y(k),by=90+(k-1)*16;g+=lw(`M224 ${yy}C246 ${yy} 252 ${by} 276 ${by}`,w[2])});
+  const all0=Object.keys(done).length===3;
+  let g='<rect width="320" height="180" rx="14" fill="#0b1220"/><defs><linearGradient id="m1cnb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="'+(all0?'#fde68a':'#cbd5e1')+'"/></linearGradient><linearGradient id="m1cng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047" stop-opacity=".5"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></linearGradient></defs>'
+   +'<rect width="320" height="12" fill="#e7e5e4"/><rect y="10" width="320" height="3" fill="#a8a29e"/>'
+   +(all0?'<path d="M8 120L0 150V180H96L68 120z" fill="url(#m1cng)"/><circle cx="38" cy="104" r="40" fill="#fde047" opacity=".16"/>':'')
+   +'<g transform="translate(-14 0)"><rect x="16" y="58" width="72" height="9" rx="4" fill="#d1d5db" stroke="#6b7280"/><circle cx="24" cy="62.5" r="2.2" fill="#6b7280"/><circle cx="80" cy="62.5" r="2.2" fill="#6b7280"/>'
+   +'<rect x="44" y="67" width="16" height="10" fill="#9ca3af"/><path d="M20 78h64c0 24-14 40-32 40s-32-16-32-40z" fill="url(#m1cnb)" stroke="#94a3b8" stroke-width="1.5"/><path d="M28 84c2 12 8 22 16 26" fill="none" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/><rect x="16" y="74" width="72" height="5" rx="2.5" fill="#e5e7eb" stroke="#94a3b8"/></g>'
+   +'<path d="M280 180V150" stroke="#a16207" stroke-width="15"/><path d="M280 180V150" stroke="#facc15" stroke-width="12"/><text x="280" y="172" text-anchor="middle" font-family="Arial" font-size="6" font-weight="900" fill="#713f12" transform="rotate(-90 280 172)">NM 14/2</text>'
+   +'<path d="M262 34h36l14 14v86l-14 14h-36l-14-14V48z" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><path d="M266 42h28l10 10v78l-10 10h-28l-10-10V52z" fill="#6b7280"/><circle cx="268" cy="44" r="3" fill="#d1d5db" stroke="#374151"/><circle cx="292" cy="140" r="3" fill="#d1d5db" stroke="#374151"/><rect x="270" y="140" width="20" height="9" rx="2" fill="#4b5563"/><circle cx="296" cy="90" r="4" fill="#16a34a" stroke="#14532d"/>'
+   +'<g font-family="Arial" font-size="10" font-weight="800" fill="#94a3b8" text-anchor="middle"><text x="40" y="160">LIGHT FIXTURE</text><text x="40" y="171" font-size="8">(wires del canopy)</text><text x="280" y="28">CEILING BOX</text></g>';
+  L.forEach((w,i)=>{const yy=y(i),x0=32+i*6,ln=74+i*6;g+=lw(i===0?`M${x0} 58V46Q${x0} 40 ${x0+6} 40H92`:`M${x0} 58V${48-i*3}Q${x0} ${42-i*3} ${x0+6} ${42-i*3}H${ln-6}Q${ln} ${42-i*3} ${ln} ${48-i*3}V${yy-6}Q${ln} ${yy} ${ln+6} ${yy}H92`,w[2])+`<path d="M92 ${yy}H100" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>`+(sel===i?`<circle cx="98" cy="${yy}" r="11" fill="none" stroke="#facc15" stroke-width="3"/>`:'')});
+  ord.forEach((ri,k)=>{const w=R[ri],yy=y(k),by=90+(k-1)*16;g+=lw(`M228 ${yy}C246 ${yy} 252 ${by} 276 ${by}`,w[2])+`<path d="M220 ${yy}H228" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>`});
   Object.keys(done).forEach(li=>{const k=ord.indexOf(+li),y1=y(+li),y2=y(k),c=L[li][2],my=(y1+y2)/2;g+=lw(`M96 ${y1}C160 ${y1} 160 ${y2} 224 ${y2}`,c)
-   +`<g transform="translate(160 ${my})"><g class="${+li===last?'m1tw':''}"><path d="M-13 -10L13 -6V6L-13 10Z" fill="${li==2?'#16a34a':'#f59e0b'}" stroke="#0f172a" stroke-width="1.5"/><path d="M-6 -8.5V8.5M0 -7.5V7.5M6 -6.5V6.5" stroke="#0f172a" stroke-opacity=".35" stroke-width="1.5"/></g></g>`});
-  const all=Object.keys(done).length===3;g+=all?'<circle cx="40" cy="90" r="38" fill="#fde047" opacity=".18"/>':'';sv.innerHTML=g;$('#m1cnled').classList.toggle('on',all);
+   +`<g transform="translate(160 ${my})"><g class="${+li===last?'m1tw':''}"><path d="M-16 -11L12 -6Q18 0 12 6L-16 11Z" fill="${li==2?'#22c55e':li==1?'#facc15':'#f97316'}" stroke="#0f172a" stroke-width="1.5"/><path d="M-16 -11V11" stroke="#0f172a" stroke-width="3"/><path d="M-9 -9.5V9.5M-3 -8.5V8.5M3 -7.5V7.5M8 -6.5V6.5" stroke="#000" stroke-opacity=".3" stroke-width="1.3"/><path d="M-12 -8L9 -4.5" stroke="#fff" stroke-opacity=".4" stroke-width="1.6"/></g></g>`});
+  const all=all0;sv.innerHTML=g;$('#m1cnled').classList.toggle('on',all);
   $('#m1cnl').innerHTML=L.map((w,i)=>`<button type="button" data-l="${i}" class="${sel===i?'on':''}${done[i]?' ok':''}" ${done[i]?'disabled':''}>${w[1]}</button>`).join('');
   $('#m1cnr').innerHTML=ord.map(ri=>`<button type="button" data-r="${ri}" ${Object.values(done).includes(ri)?'disabled class="ok"':''}>${R[ri][1]}</button>`).join('');
   if(all)$('#m1cnt').innerHTML='<b class="m1ok">¡Light conectada!</b> Ground con ground, white con neutral y black con el switch leg. Ahora el electricista prende el breaker y prueba el switch.<br><button type="button" id="m1cnre" style="margin-top:8px">Practicar otra vez</button>'};
  $('#m1cn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='m1cnre'){ord=shuf([0,1,2]);sel=null;done={};last=-1;$('#m1cnt').textContent='Empieza por un wire de la light.';draw();return}
-  if(b.dataset.l!=null){sel=+b.dataset.l;$('#m1cnt').textContent='Ahora toca dónde va en la box.';draw();return}
+  if(b.dataset.l!=null){sel=+b.dataset.l;eaeSnd('tick');$('#m1cnt').textContent='Ahora toca dónde va en la box.';draw();return}
   if(b.dataset.r!=null){if(sel==null){$('#m1cnt').textContent='Primero toca un wire de la light.';return}const ri=+b.dataset.r;
-   if(ri===sel){done[sel]=ri;last=sel;sel=null;$('#m1cnt').innerHTML='<b class="m1ok">¡Bien!</b> Sigue con el próximo wire.'}else{$('#m1cnt').innerHTML='<b class="m1no">No va ahí.</b> '+(sel===0?'El black de la light va con el switch leg.':sel===1?'El white de la light va con el neutral.':'El green va con el ground.')}draw()}});draw()})();
+   if(ri===sel){done[sel]=ri;last=sel;sel=null;$('#m1cnt').innerHTML='<b class="m1ok">¡Bien!</b> Sigue con el próximo wire.';if(Object.keys(done).length===3)setTimeout(()=>eaeSnd('on'),380);eaeSnd('twist')}else{eaeSnd('err');try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}$('#m1cnt').innerHTML='<b class="m1no">No va ahí.</b> '+(sel===0?'El black de la light va con el switch leg.':sel===1?'El white de la light va con el neutral.':'El green va con el ground.')}draw()}});draw()})();
 
 /* switch, receptacles y diagnóstico */
 m1Chips('m1swi','m1swit',[
@@ -4527,6 +4532,10 @@ function eaeWav(kind){if(EAESND[kind])return EAESND[kind];const R=22050;let d;
  if(kind==='beep'){d=mk(1.6);for(let k=0;k<8;k++)add(d,k*.19,tone(.12,2900,'sq',.35))}
  else if(kind==='cont'){d=tone(.6,2700,'sine',.5)}
  else if(kind==='tick'){d=tone(.03,1800,'sq',.25,120)}
+ else if(kind==='err'){d=mk(.32);add(d,0,tone(.13,150,'sq',.22));add(d,.16,tone(.14,120,'sq',.22))}
+ else if(kind==='ok'){d=mk(.4);add(d,0,tone(.14,880,'sine',.4,14));add(d,.12,tone(.25,1320,'sine',.4,10))}
+ else if(kind==='twist'){d=mk(.36);for(let k=0;k<6;k++)add(d,k*.055,noise(.018,.7,260,1))}
+ else if(kind==='on'){d=mk(.9);add(d,0,noise(.03,.6,140,1));add(d,0,thump(.06,180,.4));add(d,.12,tone(.18,660,'sine',.3,8));add(d,.26,tone(.2,880,'sine',.3,8));add(d,.42,tone(.4,1320,'sine',.3,6))}
  else if(kind==='clamp'){d=mk(.7);add(d,0,noise(.04,.9,110,1));add(d,0,thump(.08,320,.5));add(d,.06,noise(.02,.5,200,1));const h=tone(.5,120,'sine',.12);for(let i=0;i<h.length;i++)h[i]*=Math.min(1,(i/R)/.1,(.5-i/R)/.15);add(d,.15,h);add(d,.18,tone(.09,1900,'sine',.25,30))}
  else if(kind==='reset'){d=mk(.2);add(d,0,noise(.03,.6,140,1));add(d,0,thump(.06,180,.4));add(d,.09,noise(.025,.45,160,1))}
  else if(kind==='hum'){d=mk(2.2);const a=tone(2.2,60,'saw',.28),b=tone(2.2,120,'sine',.2);for(let i=0;i<d.length;i++){const t=i/R;d[i]=(a[i]+b[i])*Math.min(1,t/.3,(2.2-t)/.3)}}
@@ -4594,7 +4603,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
  const JO='<rect width="320" height="200" rx="12" fill="#0b1220"/><rect x="0" y="0" width="320" height="60" fill="#1c1917"/><rect x="14" y="4" width="22" height="56" rx="2" fill="#b7791f"/><rect x="284" y="4" width="22" height="56" rx="2" fill="#b7791f"/><rect x="0" y="60" width="320" height="8" fill="#e5e7eb"/>';
  const JL=LB(T(40,56,'JOIST')+T(6,82,'DRYWALL'));
  const nut=(x,y,c)=>`<path d="M${x-5} ${y}h10l-2 10h-6z" fill="${c||'#f59e0b'}" stroke="#0f172a" stroke-width="1"/>`;
- const glow=(on,d)=>on?`<path d="${d}" fill="#fde047" opacity=".13"/>`:'';
+ const glow=(on,d)=>on?`<defs><linearGradient id="m1lvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047" stop-opacity=".55"/><stop offset="1" stop-color="#fde047" stop-opacity="0"/></linearGradient></defs><path d="${d}" fill="url(#m1lvg)"/>`:'';
  const D={
   cl:{n:'Ceiling light',d:on=>JO+'<rect x="36" y="26" width="248" height="5" fill="#9ca3af"/>'+wr('M36 16H118Q136 16 144 36','#facc15')
    +'<path d="M140 34h40l6 6v20h-52v-20z" fill="#94a3b8" stroke="#475569"/>'
@@ -4602,7 +4611,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
    +wr('M152 60C150 78 142 84 146 98','#111827')+wr('M160 60C160 80 166 86 162 98','#f8fafc')+wr('M168 60C174 76 182 82 178 98','#16a34a')
    +nut(146,84)+nut(162,86,'#f8fafc')+nut(178,82,'#16a34a')
    +'<rect x="124" y="68" width="72" height="5" rx="2" fill="#cbd5e1" stroke="#64748b"/>'
-   +`<rect x="110" y="98" width="100" height="6" rx="3" fill="#cbd5e1"/><path d="M104 104h112c0 20-26 32-56 32s-56-12-56-32z" fill="${on?'#fef9c3':'#e2e8f0'}" stroke="#94a3b8"/>`
+   +`${on?'<ellipse cx="160" cy="116" rx="70" ry="30" fill="#fde047" opacity=".18"/>':''}<rect x="110" y="98" width="100" height="6" rx="3" fill="#cbd5e1" stroke="#94a3b8"/><path d="M104 104h112c0 20-26 32-56 32s-56-12-56-32z" fill="${on?'#fef9c3':'#e2e8f0'}" stroke="#94a3b8"/><path d="M116 108c4 10 14 18 28 22" fill="none" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`
    +JL+LB(T(240,22,'BAR HANGER','middle')+T(196,50,'BOX')+T(202,74,'CROSSBAR')+T(196,92,'WIRE NUTS')+T(222,122,'LIGHT')+T(56,32,'CABLE'))
    ,s:[[160,47,28,'La box','Una box redonda u octagonal, bien sujeta: a un <b>bar hanger</b> entre los joists o directo al joist. Aguanta lights de hasta <b>50 lb</b>; si pesa más, la fixture se sujeta aparte o la box debe estar marcada para ese peso.'],
      [160,70,42,'Crossbar (mounting strap)','Viene con la light. Se atornilla a la box con los tornillos de la box y tiene un <b>tornillo verde</b> para el ground.'],
@@ -4654,12 +4663,12 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
      [160,152,30,'Probar','Prende el breaker y prueba las velocidades, la light y el <b>reverse</b>. Hazlo abajo en «Pruébalo».']]}};
  let t='cl',i=0;
  const draw=()=>{const X=D[t],st=X.s[i],last=i===X.s.length-1;
-  sv.innerHTML=X.d(last)+`<circle class="m1lvhl" cx="${st[0]}" cy="${st[1]}" r="${st[2]}" fill="#facc15" fill-opacity=".1" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"/>`;
+  sv.innerHTML=X.d(last)+(last?'':`<circle class="m1lvhl" cx="${st[0]}" cy="${st[1]}" r="${st[2]}" fill="#facc15" fill-opacity=".1" stroke="#facc15" stroke-width="3" stroke-dasharray="6 4"/>`);
   $('#m1lvc').innerHTML=X.s.map((x,k)=>`<button type="button" class="${k===i?'on':''}">${k+1}</button>`).join('');
   $('#m1lvx').innerHTML=`<b>${i+1} · ${st[3]}</b><p>${st[4]}</p>`;
   $$('#m1lvt button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#m1fan').hidden=t!=='fan'};
  $('#m1lvt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=b.dataset.t;i=0;draw()});
- $('#m1lvc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i=[...$('#m1lvc').children].indexOf(b);draw()});
+ $('#m1lvc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;i=[...$('#m1lvc').children].indexOf(b);draw();try{eaeSnd(i===D[t].s.length-1?'on':'tick')}catch(_){}});
  draw();
  /* ceiling fan visto desde abajo */
  const fs=$('#m1fansv');let pw=false,sp=0,lt=false,rv=false;const SPN=['OFF','HIGH','MED','LOW'],DUR=[0,.35,.7,1.4];
@@ -4794,8 +4803,12 @@ function cdnOpen(){let v=$('#cdnv');if(!v){v=document.createElement('div');v.id=
  const T={sw:{b:[['hot','Hot'],['leg','Switch leg'],['neu','Neutral'],['gnd','Ground']],
    t:{hot:'<b>Hot (black)</b>: sale del breaker y entra al switch. Trátalo siempre como energizado.',leg:'<b>Switch leg</b>: sale del switch y lleva el hot a la light cuando el switch está ON. El <b>single pole switch</b> corta solo el hot.',neu:'<b>Neutral (white)</b>: va directo del panel a la light. Nunca pasa por el switch. Los neutrals se unen con un wire nut o un Wago. El código (NEC 404.2(C)) pide dejar un neutral en la box del switch.',gnd:'<b>Ground (green o bare)</b>: une el panel, las boxes, el switch y la light. Solo lleva corriente si hay una falla.'},
    d:()=>PAN+W('M56 49H142','#0f172a','hot')+W('M186 49H262V74','#dc2626','leg')+W('M66 138H262V110','#f8fafc','neu')+W('M66 162H296V92H282','#22c55e','gnd')
-    +m1Sw(142,186,49,true).replace('data-m1sw="1"','')+m1Bulb(262,92,true)
-    +'<g font-family="Arial" font-size="11" font-weight="800" fill="#94a3b8"><text x="164" y="14" text-anchor="middle">SWITCH</text><text x="236" y="96" text-anchor="end">LIGHT</text></g>'},
+    +m1Sw(142,186,49,true).replace('data-m1sw="1"','')
+    +'<circle cx="262" cy="92" r="44" fill="#fde047" opacity=".1"/><circle cx="262" cy="92" r="31" fill="#fde047" opacity=".16"/>'
+    +'<path d="M250 68h24l12 12v24l-12 12h-24l-12-12V80z" fill="#9ca3af" stroke="#4b5563" stroke-width="1.5"/><circle cx="262" cy="92" r="20" fill="#f5f5f4" stroke="#a8a29e" stroke-width="1.5"/><circle cx="262" cy="92" r="15" fill="#e7e5e4"/>'
+    +'<circle cx="262" cy="74" r="4" fill="#d4a017" stroke="#78350f"/><path d="M260 74h4" stroke="#78350f"/><circle cx="262" cy="110" r="4" fill="#e5e7eb" stroke="#6b7280"/><path d="M260 110h4" stroke="#6b7280"/><circle cx="282" cy="92" r="3.6" fill="#16a34a" stroke="#14532d"/>'
+    +'<circle cx="262" cy="92" r="11" fill="#fef9c3" stroke="#fde68a" stroke-width="2"/><circle cx="262" cy="92" r="5" fill="#fff"/><circle cx="262" cy="92" r="11" fill="none" stroke="#a8a29e" stroke-width="1" stroke-dasharray="2 2"/>'
+    +'<g font-family="Arial" font-size="11" font-weight="800" fill="#94a3b8"><text x="164" y="14" text-anchor="middle">SWITCH</text><text x="234" y="96" text-anchor="end">LIGHT</text></g><g font-family="Arial" font-size="7" font-weight="800"><text x="270" y="72" fill="#d4a017">BRASS</text><text x="270" y="121" fill="#cbd5e1">SILVER</text><text x="288" y="88" fill="#4ade80">G</text><text x="234" y="107" text-anchor="end" fill="#94a3b8" font-size="6.5">LAMPHOLDER</text></g>'},
   rc:{b:[['hot','Hot'],['neu','Neutral'],['gnd','Ground']],
    t:{hot:'<b>Hot (black)</b> va al tornillo <b>dorado (brass)</b>. Es la ranura corta del receptacle.',neu:'<b>Neutral (white)</b> va al tornillo <b>plateado (silver)</b>. Recuerda: «white to silver». Es la ranura larga.',gnd:'<b>Ground (green o bare)</b> va al tornillo <b>verde</b>. Conecta el agujero redondo del receptacle.'},
    d:()=>PAN+W('M56 49H300V86H284','#0f172a','hot')+W('M66 112H184V86H198','#f8fafc','neu')+W('M66 162H240V150','#22c55e','gnd')
@@ -4821,7 +4834,7 @@ function cdnOpen(){let v=$('#cdnv');if(!v){v=document.createElement('div');v.id=
   const sw=(n,cx,cy,st,L)=>{const X=cx-15,Y=cy-24;return `<g data-cxt="${n}" style="cursor:pointer"><rect x="${X-10}" y="${Y-6}" width="50" height="60" fill="transparent"/><rect x="${X+2}" y="${Y+2}" width="30" height="48" rx="4" fill="#000" opacity=".35"/><rect x="${X}" y="${Y}" width="30" height="48" rx="4" fill="#f8fafc" stroke="#cbd5e1"/><circle cx="${cx}" cy="${Y+5}" r="2" fill="#e5e7eb" stroke="#94a3b8"/><circle cx="${cx}" cy="${Y+43}" r="2" fill="#e5e7eb" stroke="#94a3b8"/><rect x="${cx-6}" y="${cy-10}" width="12" height="20" rx="2" fill="#d1d5db" stroke="#9ca3af"/><rect x="${cx-4}" y="${st?cy-1:cy-11}" width="8" height="12" rx="3" fill="#fff" stroke="#94a3b8"/>`
    +`<circle cx="${L?cx-19:cx+19}" cy="${cy}" r="4.5" fill="#111827" stroke="#94a3b8"/><circle cx="${L?cx+19:cx-19}" cy="${cy-12}" r="4.5" fill="#d4a017"/><circle cx="${L?cx+19:cx-19}" cy="${cy+12}" r="4.5" fill="#d4a017"/></g>`};
   g+=sw('1',60,140,s1,1)+sw('2',262,92,s2,0);
-  g+=`<g font-size="9" ${F}><text x="60" y="178" text-anchor="middle" fill="#f8fafc">3-WAY 1</text><text x="262" y="62" text-anchor="middle" fill="#f8fafc">3-WAY 2</text><text x="200" y="74" text-anchor="middle" fill="#fca5a5">TRAVELERS</text><text x="8" y="160" fill="#cbd5e1" font-size="7">COMMON</text><text x="316" y="112" text-anchor="end" fill="#cbd5e1" font-size="7">COMMON</text><text x="84" y="12" fill="#f8fafc" font-size="8">NEUTRAL</text><text x="236" y="15" fill="#cbd5e1" font-size="8">SWITCH LEG</text><text x="120" y="44" text-anchor="end" fill="${on?'#fef08a':'#94a3b8'}">LIGHT</text></g>`;
+  g+=`<g font-size="9" ${F}><text x="60" y="178" text-anchor="middle" fill="#f8fafc">3-WAY 1</text><text x="262" y="62" text-anchor="middle" fill="#f8fafc">3-WAY 2</text><text x="200" y="74" text-anchor="middle" fill="#fca5a5">TRAVELERS</text><text x="8" y="160" fill="#cbd5e1" font-size="7">COMMON</text><text x="316" y="112" text-anchor="end" fill="#cbd5e1" font-size="7">COMMON</text><rect x="80" y="2" width="48" height="13" rx="6.5" fill="#0b1220" opacity=".85"/><text x="104" y="12" text-anchor="middle" fill="#f8fafc" font-size="8">NEUTRAL</text><text x="236" y="15" fill="#cbd5e1" font-size="8">SWITCH LEG</text><text x="120" y="44" text-anchor="end" fill="${on?'#fef08a':'#94a3b8'}">LIGHT</text></g>`;
   return g};
  sv.addEventListener('click',e=>{const g=e.target.closest('[data-cxt]');if(!g)return;const b=$(`#cxw [data-t="${g.dataset.cxt}"]`);if(b)b.click()});
  const draw=()=>{$$('#cxsc button').forEach(b=>b.classList.toggle('on',b.dataset.s===sc));
