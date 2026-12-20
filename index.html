@@ -2122,6 +2122,7 @@ mark.bkhl-y{background:#fde68a;color:#111827}mark.bkhl-g{background:#bbf7d0;colo
 .bkhlbar span{color:#e2e8f0;font:700 12px Montserrat,sans-serif}
 .kosim{margin-top:12px;background:#0b1220;border-radius:16px;padding:12px;color:#e2e8f0}.kosim h4{margin:0 0 4px;color:#facc15;font:800 15px Montserrat,sans-serif}.kosim p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .kosim svg{display:block;width:100%;height:auto;margin-top:8px}.kosim .kog{cursor:pointer}.kosim button.kor{background:#facc15!important;color:#0f172a!important;border:0!important;padding:0 16px!important;margin-top:8px;min-height:42px;border-radius:12px!important;font:800 14px Montserrat,sans-serif}
+body.vnec footer.eaef,body.vnec .eaef{display:none!important}
 </style>
 </head>
 <body>
@@ -6815,7 +6816,7 @@ function route(){let v=location.hash.slice(1);let vcode='',sub=null;{const m=v.m
   if(v==='panel'&&!OWNER&&!READY){PENDR=true;v='inicio'}
   {const pb=document.getElementById('panelbtn');if(pb)pb.hidden=!OWNER}
   if(v==='doblado'&&typeof AV!=='undefined'&&AVON)AV.load();
-  {const hb=document.getElementById('hback');if(hb){const inner=v!=='inicio';hb.hidden=!inner;document.body.classList.toggle('inner',inner);hb.href='#'+(sub!=null&&PG[v]?v:'inicio');hb.setAttribute('aria-label',sub!=null&&PG[v]?'Atrás: volver a las lecciones':'Atrás: volver al inicio')}}
+  {const hb=document.getElementById('hback');if(hb){const inner=v!=='inicio';hb.hidden=!inner;document.body.classList.toggle('inner',inner);document.body.classList.toggle('vnec',v==='nec');hb.href='#'+(sub!=null&&PG[v]?v:'inicio');hb.setAttribute('aria-label',sub!=null&&PG[v]?'Atrás: volver a las lecciones':'Atrás: volver al inicio')}}
   if(v==='panel'){if(OWNER){$('#panelin').hidden=false;startTeam();ofShow()}else{$('#panelin').hidden=true;dlg('<h3>Solo para el encargado</h3><p>Esta página la ve solo quien creó la academia.</p>');history.replaceState(null,'','#inicio');v='inicio'}}
   if(OWNER&&modIdx(v)>0&&stuLocked(v)){OWNNOTE=OWNNOTE||{};if(!OWNNOTE[v]){OWNNOTE[v]=1;ownToast('Vista de instructor: tú puedes abrir todo. Un alumno ve este módulo bloqueado hasta terminar el anterior.')}}
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));tutorBox(v);$('#wafab').hidden=v==='panel';instBar(v);window.scrollTo(0,0);
