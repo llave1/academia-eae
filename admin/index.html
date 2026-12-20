@@ -85,6 +85,12 @@ label.lb{display:block;font-size:13px;font-weight:700;margin:4px 0 4px;color:#33
 .mut{color:#64748b;font-size:13px;line-height:1.45}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:20;box-shadow:0 6px 20px #0004}
 .empty{text-align:center;color:#64748b;padding:30px 10px;font-size:14px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart i{display:block;width:100%;background:#facc15;border-radius:5px 5px 2px 2px;min-height:2px}.chart i.z{background:#e2e8f0}
+.chart b{font-size:10px;color:#0f172a;margin-bottom:2px}.chart small{font-size:9px;color:#94a3b8;margin-top:3px}
+.hb{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.hb span{width:118px;flex:none;color:#334155;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb div{flex:1;background:#f1f5f9;border-radius:6px;height:16px;overflow:hidden}.hb div i{display:block;height:100%;background:#22c55e;border-radius:6px}.hb b{width:22px;text-align:right}
 .inst{background:#0f172a;color:#e2e8f0}.inst p{color:#cbd5e1}
 </style>
 </head><body>
@@ -185,11 +191,17 @@ function vInicio(){
   if(sinpw.length)al+=alert('a','🔑',sinpw.length+(sinpw.length===1?' alumno sin contraseña':' alumnos sin contraseña'),'Aún no han creado su contraseña nueva.','alumnos?f=sinpw','Ver');
   if(dorm.length)al+=alert('r','😴',dorm.length+(dorm.length===1?' alumno sin entrar':' alumnos sin entrar')+' hace 7 días','Mándales un mensaje para animarlos.','alumnos?f=dorm','Ver');
   if(!al)al='<div class="card mut">✅ Todo en orden. No hay nada pendiente.</div>';
+  if(pushState()==='off')al='<button class="card al" id="pcard"><span class="ic a">🔔</span><p><b>Activa los avisos</b><br>Entérate al momento de registros y mensajes.</p><span class="go">Activar ›</span></button>'+al;
+  var days=[],t0=new Date();t0.setHours(0,0,0,0);for(var i=13;i>=0;i--){var a=t0.getTime()-i*DAY,b=a+DAY;days.push({d:new Date(a),n:D.st.filter(function(s){var c=+s.created_at||0;return c>=a&&c<b}).length,e:D.st.filter(function(s){var l=lastSeen(s);return l>=a&&l<b}).length})}
+  var mx=Math.max.apply(null,days.map(function(x){return x.n}).concat([1]));
+  var chart='<div class="card"><div style="font-size:13px;font-weight:800">Registros por día · últimos 14 días</div><div class="chart">'+days.map(function(x){return '<div>'+(x.n?'<b>'+x.n+'</b>':'')+'<i class="'+(x.n?'':'z')+'" style="height:'+Math.round(x.n/mx*80)+'%"></i><small>'+x.d.getDate()+'</small></div>'}).join('')+'</div></div>';
+  var byM=MODS.map(function(m,i){return act.filter(function(s){return curMod(s)===i}).length});var fin=act.filter(function(s){return curMod(s)>=MODS.length}).length,mm=Math.max.apply(null,byM.concat([fin,1]));
+  chart+='<div class="card"><div style="font-size:13px;font-weight:800;margin-bottom:4px">¿En qué módulo va cada alumno?</div>'+MODS.map(function(m,i){return '<div class="hb"><span>'+(i+1)+' · '+esc(m[1])+'</span><div><i style="width:'+Math.round(byM[i]/mm*100)+'%"></i></div><b>'+byM[i]+'</b></div>'}).join('')+(fin?'<div class="hb"><span>🎓 Terminaron</span><div><i style="width:'+Math.round(fin/mm*100)+'%"></i></div><b>'+fin+'</b></div>':'')+'</div>';
   var m=D.mail,mail=m?'<div class="card"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>'+m.sent+' de '+m.limit+' correos enviados hoy</span><span style="color:#16a34a">Gratis ✓</span></div><div class="meter"><i style="width:'+Math.min(100,m.sent)+'%"></i></div><div class="mut">Códigos de registro y de contraseña.</div></div>':'';
   var rec=D.st.slice().sort(function(a,b){return lastSeen(b)-lastSeen(a)}).slice(0,4).map(row).join('');
   $('#main').innerHTML='<div class="kpis"><div class="k y"><b>'+act.length+'</b><span>Alumnos activos</span></div><div class="k"><b>+'+nue.length+'</b><span>Nuevos esta semana</span></div><div class="k"><b>'+hoyN.length+'</b><span>Entraron hoy</span></div><div class="k"><b>'+cert.length+'</b><span>Terminaron el curso</span></div></div>'+
-    '<h3>Necesitan tu atención</h3>'+al+(mail?'<h3>Correos de hoy</h3>'+mail:'')+'<h3>Actividad reciente</h3>'+(rec||'<p class="empty">Todavía no hay alumnos.</p>');
-  bindRows();
+    '<h3>Necesitan tu atención</h3>'+al+'<h3>Cómo va la academia</h3>'+chart+(mail?'<h3>Correos de hoy</h3>'+mail:'')+'<h3>Actividad reciente</h3>'+(rec||'<p class="empty">Todavía no hay alumnos.</p>');
+  bindRows();var pc=$('#pcard');if(pc)pc.onclick=function(){pushOn()};
   document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go.split('?f=');if(g[1])FIL=g[1];go(g[0])}});
 }
 function alert(c,ic,t,s,to,btn){return '<button class="card al" data-go="'+to+'"><span class="ic '+c+'">'+ic+'</span><p><b>'+esc(t)+'</b><br>'+esc(s)+'</p><span class="go">'+btn+' ›</span></button>'}
@@ -202,7 +214,7 @@ function vAlumnos(){
   var act=D.st.filter(function(s){return s.active}).length;
   head('Alumnos',act+' activos · '+(D.st.length-act)+' desactivados');
   var F=[['todos','Todos'],['nuevos','Nuevos'],['dorm','Sin entrar'],['sinpw','Sin contraseña'],['fin','Terminaron'],['off','Desactivados']];
-  $('#main').innerHTML='<input class="srch" id="q" type="search" placeholder="🔍 Buscar por nombre, correo o teléfono" value="'+esc(Q)+'"><div class="chips">'+F.map(function(f){return '<button data-f="'+f[0]+'" class="'+(FIL===f[0]?'on':'')+'">'+f[1]+'</button>'}).join('')+'</div><div id="lst"></div>';
+  $('#main').innerHTML='<div id="bulk"></div><input class="srch" id="q" type="search" placeholder="🔍 Buscar por nombre, correo o teléfono" value="'+esc(Q)+'"><div class="chips">'+F.map(function(f){return '<button data-f="'+f[0]+'" class="'+(FIL===f[0]?'on':'')+'">'+f[1]+'</button>'}).join('')+'</div><div id="lst"></div>';
   function draw(){var now=Date.now(),q=Q.toLowerCase().replace(/\s+/g,' ').trim(),qd=q.replace(/\D/g,'');
     var L=D.st.filter(function(s){
       if(FIL==='nuevos'&&!(now-(+s.created_at||0)<7*DAY))return false;
@@ -212,27 +224,50 @@ function vAlumnos(){
       if(FIL==='off'&&s.active)return false;
       if(q){var t=((s.name||'')+' '+(s.email||'')).toLowerCase(),ph=String(s.phone||'').replace(/\D/g,'');if(t.indexOf(q)<0&&!(qd.length>=3&&ph.indexOf(qd)>=0))return false}
       return true});
-    $('#lst').innerHTML=L.length?L.map(row).join(''):'<p class="empty">No hay alumnos con ese filtro.</p>';bindRows()}
+    var S2=L.filter(function(s){return s.active});
+    $('#lst').innerHTML=(S2.length&&(FIL!=='todos'||q)?'<button class="btn bd" id="blk" style="width:100%;margin-bottom:10px">✉️ Escribir a '+(S2.length===1?'este alumno':'estos '+S2.length+' alumnos')+'</button>':'')+(L.length?L.map(row).join(''):'<p class="empty">No hay alumnos con ese filtro.</p>');bindRows();
+    var bk=$('#blk');if(bk)bk.onclick=function(){bulkForm(S2)}}
   $('#q').oninput=function(){Q=this.value;draw()};
   document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){FIL=b.dataset.f;document.querySelectorAll('.chips button').forEach(function(x){x.classList.toggle('on',x===b)});draw()}});
   draw();
 }
 
+function bulkForm(L){
+  var el=$('#bulk');el.innerHTML='<div class="card"><b>Mensaje para '+L.length+(L.length===1?' alumno':' alumnos')+'</b><p class="mut" style="margin:4px 0 8px">'+esc(L.slice(0,6).map(function(s){return String(s.name||'').split(' ')[0]}).join(', ')+(L.length>6?' y '+(L.length-6)+' más':''))+'. Les llega a su chat de la app (y un aviso si los tienen activados). Escribe <b>{nombre}</b> y se cambia por el nombre de cada uno.</p><textarea class="ta" id="bx" rows="4" maxlength="1000">Hola {nombre}, ¿cómo vas con la academia? Te espero para seguir con tu módulo 💪</textarea><div class="btns"><button class="btn bl" id="bcx">Cancelar</button><button class="btn by" id="bok">Enviar a todos</button></div><p class="mut" id="bst"></p></div>';
+  window.scrollTo(0,0);$('#bcx').onclick=function(){el.innerHTML=''};
+  $('#bok').onclick=async function(){var x=$('#bx').value.trim();if(!x)return;if(!confirm('¿Enviar este mensaje a '+L.length+(L.length===1?' alumno':' alumnos')+'?'))return;this.disabled=true;var ok=0,bad=0;
+    for(var i=0;i<L.length;i++){var s=L[i];$('#bst').textContent='Enviando '+(i+1)+' de '+L.length+'…';
+      try{var path=encodeURIComponent('msjin/'+s.uid),g=await api('/api/db/doc?path='+path),cur=(g&&g.data&&g.data.m)||[],m={t:Date.now(),x:x.replace(/\{nombre\}/g,String(s.name||'').split(' ')[0]).slice(0,1000)},d={m:cur.concat([m]).slice(-100),at:m.t};
+        var j=await api('/api/db/doc?path='+path,{method:'PUT',body:{data:d}});if(j.ok){ok++;D.msjin[s.uid]=d}else bad++}catch(e){bad++}}
+    $('#bst').textContent='';el.innerHTML='<div class="card mut">✅ Enviado a '+ok+(ok===1?' alumno':' alumnos')+(bad?' · ❌ '+bad+' no se pudieron enviar':'')+'.</div>';badge()};
+}
 function waNum(p){var d=String(p||'').replace(/\D/g,'');if(d.length===10)d='1'+d;return d}
 function vFicha(uid){
   var s=stu(uid);if(!s){head('Ficha','',1);$('#main').innerHTML='<p class="empty">No encontré a ese alumno.</p>';return}
   var p=prog(s),d=p.done||{},st=status(s),pl=p.plan||null;
   head('Ficha del alumno','Todo lo de una persona',1);
-  var plan=pl&&pl.min?(pl.min+' min al día'):'Sin plan';
+  var plan=pl&&(pl.mpd||pl.min)?((pl.mpd||pl.min)+' min · '+((pl.days&&pl.days.length)||pl.dpw||'?')+' días por semana'):'Sin plan';
+  var cert=p.cert?('<span class="tag tg">🎓 '+esc(p.cert)+'</span> '+esc(fdate(p.certAt))):((d.examen?'Examen aprobado · falta la práctica':'Todavía no'));
   var mods=MODS.map(function(m,i){return '<i class="'+(d[m[0]]?'d':'')+'" title="'+esc(m[1])+'">'+(i+1)+'</i>'}).join('');
   var wa=waNum(s.phone);
   $('#main').innerHTML='<div class="card fh"><span class="av" style="background:'+(s.active?col(s):'#94a3b8')+'">'+esc(ini(s.name))+'</span><b>'+esc(s.name)+'</b><small>'+esc(s.email)+'</small><div style="margin-top:8px"><span class="tag '+st[1]+'">'+st[0]+'</span> <span class="tag '+(s.has_pw?'tg':'ta')+'">'+(s.has_pw?'Contraseña creada ✓':'Sin contraseña')+'</span></div></div>'+
-   '<div class="card"><div class="rowi"><span>Teléfono</span><b>'+esc(s.phone||'—')+'</b></div><div class="rowi"><span>Se registró</span><b>'+fdate(s.created_at)+'</b></div><div class="rowi"><span>Cómo nos conoció</span><b>'+esc(s.referrer||'—')+'</b></div><div class="rowi"><span>Última vez</span><b>'+esc(ago(lastSeen(s)))+'</b></div><div class="rowi"><span>Puntos</span><b>'+(+p.xp||0)+' XP</b></div><div class="rowi"><span>Plan de estudio</span><b>'+esc(plan)+'</b></div>'+
+   '<div class="card"><div class="rowi"><span>Teléfono</span><b>'+esc(s.phone||'—')+'</b></div><div class="rowi"><span>Se registró</span><b>'+fdate(s.created_at)+'</b></div><div class="rowi"><span>Cómo nos conoció</span><b>'+esc(s.referrer||'—')+'</b></div><div class="rowi"><span>Última vez</span><b>'+esc(ago(lastSeen(s)))+'</b></div><div class="rowi"><span>Puntos</span><b>'+(+p.xp||0)+' XP</b></div><div class="rowi"><span>Plan de estudio</span><b>'+esc(plan)+'</b></div><div class="rowi"><span>Certificado</span><b>'+cert+'</b></div>'+
    '<div style="font-size:12px;font-weight:700;color:#64748b;margin-top:8px">Avance por módulo ('+doneN(s)+' de '+MODS.length+')</div><div class="mods">'+mods+'</div></div>'+
    '<h3>Acciones</h3><div class="btns"><button class="btn by" id="ftmp">🔑 Contraseña temporal</button>'+(wa?'<a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">💬 WhatsApp</a>':'<button class="btn bl" disabled>Sin teléfono</button>')+
-   '<button class="btn bl" id="fmsg">✉️ Mensaje en la app</button><a class="btn bl" href="mailto:'+esc(s.email)+'">📧 Correo</a>'+
+   '<button class="btn bl" id="fmsg">✉️ Mensaje en la app</button><button class="btn bl" id="fedit">✏️ Corregir datos</button>'+
+   (p.cert?'<a class="btn bd" href="../#panel" style="grid-column:1/-1">🎓 Abrir su certificado en la Oficina</a>':'')+
    (s.active?'<button class="btn br" id="fact" style="grid-column:1/-1">🚫 Quitar acceso</button>':'<button class="btn bg" id="fact" style="grid-column:1/-1">✅ Devolver el acceso</button>')+'</div><div id="tmpout"></div>';
   $('#fmsg').onclick=function(){go('chat',encodeURIComponent(uid))};
+  $('#fedit').onclick=function(){
+    $('#tmpout').innerHTML='<div class="card" style="margin-top:10px"><b>Corregir datos</b><p class="mut" style="margin:4px 0 10px">El nombre es el que sale en su certificado.</p><label class="lb" for="en">Nombre completo</label><input class="in" id="en" maxlength="60" value="'+esc(s.name)+'"><label class="lb" for="ep">Teléfono</label><input class="in" id="ep" type="tel" maxlength="25" value="'+esc(s.phone||'')+'"><label class="lb" for="ee">Correo (con el que entra)</label><input class="in" id="ee" type="email" autocapitalize="off" value="'+esc(s.email)+'"><div class="btns"><button class="btn bl" id="ecx">Cancelar</button><button class="btn by" id="eok">Guardar</button></div></div>';
+    $('#tmpout').scrollIntoView({behavior:'smooth',block:'center'});
+    $('#ecx').onclick=function(){$('#tmpout').innerHTML=''};
+    $('#eok').onclick=async function(){var n=$('#en').value.replace(/\s+/g,' ').trim(),ph=$('#ep').value.trim(),em=$('#ee').value.trim().toLowerCase();
+      if(n.length<3){toast('Escribe el nombre completo.');return}if(em!==s.email&&!confirm('¿Cambiar el correo a '+em+'? Desde ahora entrará con ese correo.'))return;
+      this.disabled=true;var j;try{j=await api('/api/instructor/student-update',{method:'POST',body:{email:s.email,name:n,phone:ph,newEmail:em}})}catch(e){this.disabled=false;toast('Sin conexión');return}
+      if(!j.ok){this.disabled=false;toast(j.error||'No se pudo guardar.');return}
+      s.name=j.name;s.phone=j.phone;s.email=j.email;if(D.prog[uid]){D.prog[uid].alias=j.name;D.prog[uid].email=j.email}toast('Datos guardados ✅');vFicha(uid)};
+  };
   $('#ftmp').onclick=async function(){
     if(!confirm('¿Crear una contraseña temporal para '+s.name+'? Su contraseña actual deja de servir y, al entrar, tendrá que crear una nueva.'))return;
     this.disabled=true;var j;try{j=await api('/api/instructor/temp-password',{method:'POST',body:{email:s.email}})}catch(e){this.disabled=false;toast('Sin conexión');return}this.disabled=false;
@@ -296,16 +331,33 @@ function vAvisos(){
     try{var g=await api('/api/db/doc?path=acceso/lista'),prev=((g&&g.data&&g.data.avisos)||[]);await saveLista({avisos:prev.filter(function(a){return a.id!==b.dataset.del})});vAvisos()}catch(e){toast('No se pudo borrar.')}}});
 }
 
+function u8(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function pushState(){if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))return 'no';if(Notification.permission==='denied')return 'denied';return (Notification.permission==='granted'&&localStorage.getItem('eaeAdminPush')==='1')?'on':'off'}
+async function pushOn(btn){
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),inst=window.matchMedia&&matchMedia('(display-mode: standalone)').matches;
+  if(pushState()==='no'){toast(ios&&!inst?'Primero instala la página (Ajustes → Instalar) y ábrela desde su ícono.':'Este navegador no permite avisos.');return}
+  if(btn)btn.disabled=true;
+  try{var perm=await Notification.requestPermission();if(perm!=='granted'){toast('Avisos no permitidos. Puedes activarlos en los ajustes del teléfono.');if(btn)btn.disabled=false;return}
+    var reg=await navigator.serviceWorker.register('../sw.js');reg=await navigator.serviceWorker.ready;
+    var v=await api('/push/vapid');if(!v.ok)throw new Error(v.error);
+    var sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(v.publicKey)});
+    var j=await api('/push/sub',{method:'POST',body:{subscription:sub.toJSON(),app:'admin'}});if(!j.ok)throw new Error(j.error);
+    localStorage.setItem('eaeAdminPush','1');toast('🔔 Avisos activados');try{await api('/push/test',{method:'POST',body:{endpoint:sub.endpoint}})}catch(e){}
+  }catch(e){toast('No se pudieron activar los avisos.');}
+  if(btn)btn.disabled=false;route();
+}
 function vAjustes(){
   head('Ajustes','Tu página de administración');
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent),inst=window.matchMedia&&matchMedia('(display-mode: standalone)').matches;
   $('#main').innerHTML='<h3>Instalar en tu teléfono</h3><div class="card inst">'+(inst?'<p style="margin:0">✅ Ya la tienes instalada.</p>':ios?
     '<p style="margin:0 0 6px"><b>En iPhone (Safari):</b></p><p style="margin:0">1. Toca el botón <b>Compartir</b> (cuadrito con flecha).<br>2. Toca <b>«Agregar a inicio»</b>.<br>3. Toca <b>«Agregar»</b>. Aparece el ícono «EAE Admin».</p>':
     '<p style="margin:0 0 8px">Instálala como una app aparte, con su propio ícono.</p><button class="btn by" id="ins" style="width:100%">📲 Instalar «EAE Admin»</button><p class="mut" style="color:#94a3b8;margin:8px 0 0">Si no aparece el botón: menú ⋮ del navegador → «Instalar app» o «Agregar a la pantalla principal».</p>')+'</div>'+
+    '<h3>Avisos en este teléfono</h3><div class="card">'+({on:'<p class="mut" style="margin:0">✅ Activados. Te llega un aviso cuando un alumno se registra o te escribe.</p>',denied:'<p class="mut" style="margin:0">Los avisos están bloqueados. Actívalos en los ajustes del teléfono para esta app.</p>',no:'<p class="mut" style="margin:0">'+(ios&&!inst?'Para recibir avisos en iPhone, primero instala la página (arriba) y ábrela desde su ícono.':'Este navegador no permite avisos.')+'</p>'}[pushState()]||'<p class="mut" style="margin:0 0 8px">Recibe un aviso cuando un alumno se registre o te escriba, aunque no tengas la página abierta.</p><button class="btn by" id="pon" style="width:100%">🔔 Activar avisos</button>')+'</div>'+
     '<h3>Accesos</h3><div class="card"><a class="btn bl" href="../" style="margin-bottom:8px">🎓 Abrir la app de los alumnos</a><a class="btn bl" href="../#instructor">🏢 Oficina completa (dentro de la app)</a></div>'+
     (D.mail?'<h3>Correos</h3><div class="card mut">Hoy se han enviado <b>'+D.mail.sent+'</b> de <b>'+D.mail.limit+'</b> correos gratis (códigos de registro y de contraseña).</div>':'')+
     '<h3>Sesión</h3><div class="card"><button class="btn br" id="out" style="width:100%">Cerrar sesión en este teléfono</button></div>';
   var b=$('#ins');if(b){if(!window.__bip)b.classList.add('hide');b.onclick=async function(){if(!window.__bip)return;window.__bip.prompt();try{await window.__bip.userChoice}catch(e){}window.__bip=null;vAjustes()}}
+  var po=$('#pon');if(po)po.onclick=function(){pushOn(po)};
   $('#out').onclick=function(){if(confirm('¿Cerrar sesión en este teléfono?'))logout()};
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__bip=e;if(V==='ajustes'||location.hash==='#ajustes')vAjustes()});

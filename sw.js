@@ -1,7 +1,7 @@
 /* Academia EAE: app instalable y modo sin señal.
    Páginas y código: primero internet (siempre la versión nueva), si no hay señal usa la copia guardada.
    Fotos, audios y fuentes: se guardan la primera vez que se usan y luego cargan al instante. */
-const V = 'eae-v5';
+const V = 'eae-v6';
 const BASE = ['./', 'index.html', 'claude-bridge.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', e => {
@@ -47,8 +47,10 @@ self.addEventListener('notificationclick', e => {
   const target = new URL((e.notification.data && e.notification.data.url) || './#clases', self.registration.scope).href;
   const hash = new URL(target).hash;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const adm = new URL(target).pathname.startsWith('/admin/');
+    list.sort((a, b) => (new URL(b.url).pathname.startsWith('/admin/') === adm) - (new URL(a.url).pathname.startsWith('/admin/') === adm));
     for (const c of list) {
-      if (new URL(c.url).origin === self.location.origin && 'focus' in c) {
+      if (new URL(c.url).origin === self.location.origin && new URL(c.url).pathname.startsWith('/admin/') === adm && 'focus' in c) {
         return c.focus().then(w => { const cl = w || c; if (hash && 'navigate' in cl) return cl.navigate(target).catch(() => cl); return cl; });
       }
     }
