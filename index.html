@@ -2290,7 +2290,7 @@ body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-si
 #v-centros .pghead .lsn{display:none!important}
 .m1layo{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7c2d12,#1c1917);border:2px solid #fb923c;border-radius:16px;padding:8px 10px;margin:10px 0 8px;cursor:pointer;color:#fff}
 .m1layo .lyb{width:46px;height:46px;min-height:0!important;border-radius:50%!important;background:#fb923c!important;color:#1c1917!important;border:0!important;font-size:18px!important;font-weight:900;flex:none;padding:0!important}
-.m1layo .lyav{font-size:30px;line-height:1;flex:none}.m1layo .lyx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.m1layo .lyx b{color:#fdba74;font-size:16px}.m1layo .lyx span{font-size:13px;color:#e7e5e4}
+.m1layo .lyav{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #fb923c;flex:none;background:#fff}.m1layo .lyx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.m1layo .lyx b{color:#fdba74;font-size:16px}.m1layo .lyx span{font-size:13px;color:#e7e5e4}
 .m1layo .lyp{height:6px;background:#44403c;border-radius:9px;overflow:hidden}.m1layo .lyp i{display:block;height:100%;width:0;background:#fb923c}
 .m1layo .lym{width:40px;height:40px;min-height:0!important;border-radius:50%!important;background:rgba(255,255,255,.12)!important;border:0!important;font-size:18px!important;flex:none;padding:0!important}
 .m1layo.on{box-shadow:0 0 0 4px rgba(251,146,60,.35)}
@@ -4712,7 +4712,7 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
    if($('#linabox').hidden){LINA.askOpen=true;LINA.greeted2=true;lnOpen();LINA.askOpen=false;LINA.conv=false;try{lnMicStop()}catch(_){}lnConvUI()}
    setTimeout(()=>lnAsk('Repasa conmigo «'+tl+'»'),350)})})})();
 /* Jesus (voz venezolana) explica cada simulacion del modulo 1 */
-(function(){const IDS=['m1el','m1vr','m1oh','m1pw','m1sp','m1cr','m1pn','m1bk','m1fl','m1aw','m1ac','m1hn','m1pt','m1ld','m1mm','m1lv','m1cn','cxb','m1rk','m1sy','m1why','m1diag','dcvbd'];
+(function(){const IDS=['m1el','m1srcsv','m1vr','m1oh','m1pw','m1lled','m1sp','m1cr','m1pn','m1bk','m1fl','m1aw','m1ac','m1hn','vsysb','m1pt','m1ld','m1mm','m1fx','m1lv','m1swi','m1cn','cxb','m1rk','m1sy','m1why','m1diag','chain','dcvbd'];
  const A=new Audio();A.preload='none';let cur=null,unl=false;const done=new Set();
  const muted=()=>localStorage.getItem('eaeLayoOff')==='1';
  const unlock=()=>{if(unl)return;unl=true;try{A.src='audio/m1layo/m1el.mp3';A.muted=true;const p=A.play();if(p)p.then(()=>{A.pause();A.muted=false;A.currentTime=0}).catch(()=>{A.muted=false})}catch(e){A.muted=false}};
@@ -4722,9 +4722,9 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
  const play=(w,id)=>{try{window.m1VozStop&&m1VozStop()}catch(_){}try{speechSynthesis.cancel()}catch(_){}cur=w;A.muted=false;A.src='audio/m1layo/'+id+'.mp3';A.play().catch(()=>{});done.add(id);ui()};
  window.m1LayoStop=()=>{try{A.pause()}catch(e){}};
  const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const w=e.target,id=w.dataset.ly;if(done.has(id)||muted()||!unl)return;if(!A.paused&&cur)return;play(w,id)}),{threshold:.6}):null;
- IDS.forEach(id=>{const b=document.getElementById(id);if(!b||b.parentNode.querySelector('.m1layo[data-ly="'+id+'"]'))return;
+ IDS.forEach(id=>{const b0=document.getElementById(id);if(!b0)return;const b=(b0.closest('.m1board')&&!b0.classList.contains('m1board'))?b0.closest('.m1board'):b0;if(b.parentNode.querySelector('.m1layo[data-ly="'+id+'"]'))return;
   const w=document.createElement('div');w.className='m1layo';w.dataset.ly=id;
-  w.innerHTML='<button type="button" class="lyb" aria-label="Escuchar a Jesús">▶</button><span class="lyav">👷🏽‍♂️</span><div class="lyx"><b>Jesús te explica</b><span>Cómo hacer esta práctica, paso a paso</span><div class="lyp"><i></i></div></div><button type="button" class="lym" aria-label="Silenciar a Jesús">🔊</button>';
+  w.innerHTML='<button type="button" class="lyb" aria-label="Escuchar a Jesús">▶</button><img class="lyav" src="fotos/instructor_cara.webp" alt=""><div class="lyx"><b>Jesús te explica</b><span>Cómo hacer esta práctica, paso a paso</span><div class="lyp"><i></i></div></div><button type="button" class="lym" aria-label="Silenciar a Jesús">🔊</button>';
   b.before(w);
   w.onclick=e=>{if(e.target.closest('.lym')){const off=!muted();localStorage.setItem('eaeLayoOff',off?'1':'0');if(off&&cur)A.pause();ui();return}
    if(cur===w&&!A.paused){A.pause();return}if(cur===w&&A.src&&A.currentTime>0&&!A.ended){A.play().catch(()=>{});return}play(w,id)};
