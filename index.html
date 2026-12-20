@@ -2283,6 +2283,11 @@ body.qzfull #v-centros .pgnav button,body.qzfull #v-instal .pgnav button{font-si
 .qzfailcard .row{flex-direction:column!important;align-items:stretch!important;gap:0}.qzfailcard .row button{width:100%!important}
 .qzfailcard .row button{flex:none!important;height:72px!important;min-height:0!important}.qzfailcard .row .qzsal{height:60px!important}
 .qzauto{position:relative;overflow:hidden}.qzauto::after{content:'';position:absolute;left:0;bottom:0;height:5px;background:#0f172a;opacity:.35;animation:qzbar 1.4s linear forwards}@keyframes qzbar{from{width:0}to{width:100%}}
+.m1voz{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1e1b4b,#0f172a);border:2px solid #facc15;border-radius:16px;padding:8px 12px;margin:8px 0 12px;cursor:pointer;color:#fff}.m1voz img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex:none}
+.m1vb{width:46px;height:46px;min-height:0!important;border-radius:50%!important;background:#facc15!important;color:#0f172a!important;border:0!important;font-size:18px!important;font-weight:900;flex:none;padding:0!important}
+.m1vx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.m1vx b{color:#fde047;font-size:16px}.m1vt{font-size:13px;color:#cbd5e1}.m1vp{height:6px;background:#334155;border-radius:9px;overflow:hidden}.m1vp i{display:block;height:100%;width:0;background:#facc15}
+.m1voz.on{box-shadow:0 0 0 4px rgba(250,204,21,.35)}
+#v-centros .pghead .lsn{display:none!important}
 </style>
 </head>
 <body>
@@ -4693,6 +4698,24 @@ function m1Clack(kind){eaeSnd(kind||'trip');try{navigator.vibrate&&navigator.vib
 
 /* Lina en cada parte del módulo 1 */
 (function(){$$('#v-centros .m1sec').forEach(sec=>{const h=sec.querySelector('.m1h');if(!h||h.querySelector('.m1lina'))return;const b=document.createElement('button');b.type='button';b.className='m1lina';b.innerHTML='<img src="fotos/lina_cara.webp" alt="">Lina';b.setAttribute('aria-label','Repasa esta parte con Lina');h.appendChild(b);
+
+/* Voz grabada de Lina por parte del modulo 1 */
+(function(){const A=new Audio();A.preload='none';let cur=null;
+ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ const ui=()=>{document.querySelectorAll('.m1voz').forEach(w=>{const on=w===cur&&!A.paused;w.classList.toggle('on',on);w.querySelector('.m1vb').textContent=on?'❚❚':'▶';if(w===cur){const d=A.duration||0;w.querySelector('.m1vp i').style.width=(d?A.currentTime/d*100:0)+'%';w.querySelector('.m1vt').textContent=d?fmt(A.currentTime)+' / '+fmt(d):'Cargando…'}})};
+ A.ontimeupdate=ui;A.onplay=ui;A.onpause=ui;A.onended=ui;
+ window.m1VozStop=()=>{try{A.pause()}catch(e){}};
+ const secs=[...document.querySelectorAll('#v-centros .m1sec')];
+ secs.forEach((sec,k)=>{const h=sec.querySelector('.m1h');if(!h||sec.querySelector('.m1voz'))return;
+  const w=document.createElement('div');w.className='m1voz';w.innerHTML='<button type="button" class="m1vb" aria-label="Escuchar a Lina">▶</button><img src="fotos/lina_cara.webp" alt=""><div class="m1vx"><b>Escucha a Lina</b><span class="m1vt">Te explica esta parte</span><div class="m1vp"><i></i></div></div>';
+  h.after(w);
+  w.onclick=e=>{const bar=e.target.closest('.m1vp');if(bar&&cur===w&&A.duration){const r=bar.getBoundingClientRect();A.currentTime=A.duration*Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));return}
+   if(cur===w){A.paused?A.play().catch(()=>{}):A.pause();return}
+   try{speechSynthesis.cancel()}catch(_){}
+   cur=w;A.src='audio/m1lina/p'+String(k).padStart(2,'0')+'.mp3';A.play().catch(()=>{});ui()}});
+ addEventListener('hashchange',()=>{if(!A.paused)A.pause()});
+ document.addEventListener('click',e=>{if(e.target.closest('.pgnav button')&&!A.paused)A.pause()},true);
+})();
   b.addEventListener('click',e=>{e.stopPropagation();const tl=(h.childNodes[1]&&h.childNodes[1].textContent||h.textContent).trim();
    if(!LINA.S){try{toast('Lina no está disponible ahora. Intenta en un momento.')}catch(_){}return}
    const txt=(sec.querySelector('.m1sb')||sec).innerText.replace(/\s+/g,' ').slice(0,1800);
