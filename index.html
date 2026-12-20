@@ -2339,6 +2339,9 @@ body.commode .cltabs{display:none!important}body:not(.commode) .cltabs button[da
 .avrow>div{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(2,76px);grid-auto-columns:76px;grid-template-columns:none!important;gap:10px!important;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:0!important;scrollbar-width:thin}
 .avrow button{scroll-snap-align:start;width:76px;height:76px}
 .pfbd span .ebdg{width:38px;margin:0 auto}
+.pwntbig{background:#facc15!important;color:#0f172a!important;border-color:#facc15!important;font-weight:900!important;font-size:18px!important;min-height:60px!important;box-shadow:0 5px 0 #a16207;animation:pwpulse 1.6s ease-in-out infinite}
+@keyframes pwpulse{50%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){.pwntbig{animation:none}}
+.pwskip{background:none;border:0;color:#64748b;font-weight:700;font-size:15px;text-decoration:underline;min-height:44px;padding:0 10px}
 </style>
 </head>
 <body>
@@ -5247,6 +5250,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  m.addEventListener('click',e=>{if(e.target.closest('.mmt')){open=!open;R()}else if(e.target.closest('a')){open=false;setTimeout(R,50)}});R();setInterval(R,1000)};setTimeout(mk,300)})();
 
 setInterval(gdLock,700);
+/* Al salir de la app (otra app, pantalla bloqueada o app cerrada) se detiene todo el audio */
+(function(){const PLY=new Set();const op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){PLY.add(this);return op.apply(this,arguments)};
+ const stopAll=()=>{PLY.forEach(a=>{try{if(!a.paused)a.pause()}catch(e){}});document.querySelectorAll('audio,video').forEach(a=>{try{if(!a.paused)a.pause()}catch(e){}});
+  try{speechSynthesis.cancel()}catch(e){}try{window.m1VozStop&&m1VozStop()}catch(e){}try{window.m1LayoStop&&m1LayoStop()}catch(e){}};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopAll()});addEventListener('pagehide',stopAll);addEventListener('blur',()=>{setTimeout(()=>{if(document.visibilityState==='hidden')stopAll()},300)});
+ window.eaeStopAll=stopAll})();
+
 /* Comunidad (foro) separada de Clases en vivo */
 function comModeSync(){const on=location.hash==='#comunidad';document.body.classList.toggle('commode',on);const h=document.querySelector('.clh');if(h)h.textContent=on?'Comunidad':'Clases en vivo';
   document.querySelectorAll('#bnav a,[data-n]').forEach(a=>{if(a.dataset.n==='comunidad')a.classList.toggle('on',on);if(a.dataset.n==='clases'&&on)a.classList.remove('on')});
@@ -8288,6 +8298,7 @@ function planWiz(first){if($('#pwz'))return;const old=P.plan||{};const st={mpd:o
   const draw=()=>{const k=st.step,last=k===S.length-1;d.innerHTML=`<div class="pwbox"><div class="pwtop"><div class="pwbar">${S.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>${first?'':'<button type="button" class="pwx" aria-label="Cerrar">✕</button>'}</div><div class="pwbody">${S[k]()}</div><div class="pwnav">${k?'<button type="button" class="pwback">‹ Atrás</button>':'<span></span>'}<button type="button" class="pri pwnext">${last?(first?'🚀 ¡Empezar el curso!':'Guardar mi plan'):'Siguiente ›'}</button></div></div>`;
     const q=x=>d.querySelector(x),qa=x=>d.querySelectorAll(x);q('.pwx')&&(q('.pwx').onclick=close);q('.pwback')&&(q('.pwback').onclick=()=>{st.step--;draw()});
     const nx=q('.pwnext');const okStep=()=>!(k===1&&!st.days.length);nx.disabled=!okStep();
+    if(q('#pwnt')&&!st.nt){nx.hidden=true;const sk=document.createElement('button');sk.type='button';sk.className='pwskip';sk.textContent='Ahora no, después';sk.onclick=()=>{try{rsDing(660)}catch(e){}if(last){end();close();if(first){const c=curMod&&curMod();if(c)location.hash='#'+c[0]}return}st.step++;draw()};nx.after(sk);q('#pwnt').classList.add('pwntbig')}
     nx.onclick=()=>{if(!okStep())return;try{rsDing(880)}catch(e){}if(last){end();close();try{confetti()}catch(e){}if(first){const c=curMod&&curMod();if(c)location.hash='#'+c[0]}return}st.step++;draw()};
     qa('[data-m]').forEach(b=>b.onclick=()=>{st.mpd=+b.dataset.m;draw()});
     qa('[data-w]').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;st.days=st.days.includes(w)?st.days.filter(x=>x!==w):[...st.days,w];draw()});
