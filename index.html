@@ -2427,6 +2427,12 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
 .inst .ione{display:block;width:100%;min-height:62px;font-size:20px;margin:6px 0 10px}
 .inst li.help{background:#fef9c3}
 .inst li.help:before{content:"?"}
+
+.m2vmw circle{animation:m2vmw .9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.m2vmw circle+circle{animation-delay:.45s}
+@keyframes m2vmw{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.m2lens{animation:m2lens 1.6s ease-in-out infinite}
+@keyframes m2lens{50%{opacity:.55}}
 </style>
 </head>
 <body>
@@ -3048,7 +3054,7 @@ body.qzfull #v-seguridad .pgnav button{font-size:17px!important;white-space:nowr
     <p>Antes de usar una <b>extension cord</b> o una herramienta, revísala. Una extensión dañada es una de las causas más comunes de toques en la obra. Toca cada extensión: ¿se usa o se saca de servicio?</p>
     <div class="m1board" id="m2ec"><div class="m1bh"><span class="m1led on"></span><b>Simulador · inspección de la extensión</b></div>
       <div class="m1pills" id="m2eck"></div>
-      <svg id="m2ecsv" viewBox="0 0 320 180" role="img" aria-label="Extensión eléctrica"></svg>
+      <svg id="m2ecsv" viewBox="0 0 320 220" role="img" aria-label="Extensión eléctrica"></svg>
       <div class="m1tabs" id="m2eca"><button type="button" data-a="1">✅ Se usa</button><button type="button" data-a="0">🏷️ Fuera de servicio</button></div>
       <div class="m1scard" id="m2ect"></div>
     </div>
@@ -4914,12 +4920,12 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
 /* pitido del pen tester (Web Audio; en iPhone suena aunque esté en silencio si el sistema lo permite) */
 /* sonidos como archivo WAV (un <audio> sí suena con el iPhone en silencio; Web Audio no) */
 var EAESND={};
-function eaeWav(kind){if(EAESND[kind])return EAESND[kind];const R=22050;let d;
+function eaeWav(kind,vr){vr=vr||0;const KEY=kind+'_'+vr;if(EAESND[KEY])return EAESND[KEY];const R=22050;let d;const PF=[1,.9,1.12][vr]||1;
  const N=s=>Math.floor(s*R),mk=s=>new Float32Array(N(s));
  const add=(a,t0,f)=>{const i0=N(t0);for(let i=0;i<f.length&&i0+i<a.length;i++)a[i0+i]+=f[i]};
- const tone=(dur,fr,type,vol,dec)=>{const a=mk(dur);for(let i=0;i<a.length;i++){const t=i/R,ph=(t*fr)%1;const w=type==='sq'?(ph<.5?1:-1):type==='saw'?ph*2-1:Math.sin(2*Math.PI*ph);const env=dec?Math.exp(-t*dec):Math.min(1,t*200,(dur-t)*200);a[i]=w*vol*env}return a};
+ const tone=(dur,fr,type,vol,dec)=>{fr*=PF;const a=mk(dur);for(let i=0;i<a.length;i++){const t=i/R,ph=(t*fr)%1;const w=type==='sq'?(ph<.5?1:-1):type==='saw'?ph*2-1:Math.sin(2*Math.PI*ph);const env=dec?Math.exp(-t*dec):Math.min(1,t*200,(dur-t)*200);a[i]=w*vol*env}return a};
  const noise=(dur,vol,dec,hp)=>{const a=mk(dur);let lp=0,prev=0;for(let i=0;i<a.length;i++){const t=i/R,r=Math.random()*2-1;lp+=(r-lp)*.35;const v=hp?(r-prev):lp;prev=r;a[i]=v*vol*Math.exp(-t*dec)}return a};
- const thump=(dur,f0,vol)=>{const a=mk(dur);let ph=0;for(let i=0;i<a.length;i++){const t=i/R,f=f0*Math.pow(.4,t/dur);ph+=f/R;a[i]=Math.sin(2*Math.PI*ph)*vol*Math.exp(-t*25)}return a};
+ const thump=(dur,f0,vol)=>{f0*=PF;const a=mk(dur);let ph=0;for(let i=0;i<a.length;i++){const t=i/R,f=f0*Math.pow(.4,t/dur);ph+=f/R;a[i]=Math.sin(2*Math.PI*ph)*vol*Math.exp(-t*25)}return a};
  if(kind==='beep'){d=mk(1.6);for(let k=0;k<8;k++)add(d,k*.19,tone(.12,2900,'sq',.35))}
  else if(kind==='cont'){d=tone(.6,2700,'sine',.5)}
  else if(kind==='tick'){d=tone(.03,1800,'sq',.25,120)}
@@ -4939,19 +4945,28 @@ function eaeWav(kind){if(EAESND[kind])return EAESND[kind];const R=22050;let d;
  else if(kind==='thud'){d=mk(.6);add(d,0,thump(.45,75,1));add(d,0,noise(.2,.9,22,0));add(d,.05,noise(.08,.5,40,1))}
  else if(kind==='fall'){d=mk(1);let ph=0;for(let i=0;i<d.length;i++){const t=i/R,f=1300*Math.pow(.3,t);ph+=f/R;d[i]=Math.sin(2*Math.PI*ph)*.28*Math.min(1,t/.05,(1-t)/.1)}}
  else if(kind==='snap'){d=mk(.16);add(d,0,noise(.012,.9,320,1));add(d,0,tone(.04,2300,'sq',.18,90));add(d,.06,noise(.01,.7,320,1));add(d,.06,thump(.05,400,.35))}
+ else if(kind==='chime'){d=mk(.9);add(d,0,tone(.9,1319,'sine',.35,5));add(d,.09,tone(.8,1976,'sine',.22,6));add(d,0,tone(.5,2637,'sine',.06,12))}
+ else if(kind==='pop'){d=mk(.14);let ph=0;for(let i=0;i<d.length;i++){const t=i/R,f=PF*(700-2600*t);ph+=Math.max(f,180)/R;d[i]=Math.sin(2*Math.PI*ph)*.5*Math.exp(-t*30)}}
+ else if(kind==='click2'){d=mk(.1);add(d,0,tone(.06,1100,'sine',.4,70));add(d,0,noise(.01,.35,300,0))}
+ else if(kind==='whoosh'){d=mk(.5);const a=noise(.5,.8,0,0);for(let i=0;i<d.length;i++){const t=i/R;d[i]=a[i]*Math.sin(Math.PI*t/.5)*.7}}
+ else if(kind==='bonk'){d=mk(.35);let ph=0;for(let i=0;i<d.length;i++){const t=i/R,f=PF*(260-200*t);ph+=f/R;d[i]=Math.sin(2*Math.PI*ph)*.6*Math.exp(-t*9)}}
  else if(kind==='flip'){d=mk(.3);const a=noise(.3,.6,0,1);for(let i=0;i<a.length;i++){const t=i/R;d[i]=a[i]*Math.sin(Math.PI*t/.3)*.6}add(d,.22,noise(.015,.6,250,1))}
  else{/* trip y short: el clac del breaker */d=mk(kind==='short'?.6:.3);const t1=kind==='short'?.06:0;
   if(kind==='short'){add(d,0,noise(.35,1,8,1));for(let k=0;k<6;k++)add(d,.03+k*.045,noise(.02,.9,250,1));add(d,0,thump(.25,90,.7))}
   add(d,t1,noise(.05,1,90,0));add(d,t1,thump(.12,140,.8));add(d,t1+.06,noise(.03,.5,150,1))}
- let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));const g=mx>.95?.95/mx:1;
+ if(/^(beep|alarm|err|tick|cont|snap|zap|win|on|short)$/.test(kind)){let lp=0;for(let i=0;i<d.length;i++){lp+=(d[i]-lp)*.42;d[i]=lp}}
+ const LV={beep:.24,alarm:.22,zap:.3,short:.34,err:.26,win:.5,hum:.3,cont:.24,tick:.26,ok:.32,chime:.3,snap:.3,thud:.4,trip:.36,reset:.3,on:.34,clamp:.34,gf:.3,twist:.3,spray:.24,creak:.26,fall:.26,flip:.3,pop:.3,click2:.3,whoosh:.24,bonk:.32};
+ let mx=0;for(const v of d)mx=Math.max(mx,Math.abs(v));const g=(LV[kind]||.32)/(mx||1);
  const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
  w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
  for(let i=0;i<d.length;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]*g))*32767,true);
- return EAESND[kind]=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+ return EAESND[KEY]=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
 var EAESNDA={};
 function eaeSnd(kind){if(window.vfQuiet)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='play-and-record')navigator.audioSession.type='playback'}catch(e){}
- try{let a=EAESNDA[kind];if(!a){a=EAESNDA[kind]=new Audio(eaeWav(kind));a.setAttribute('playsinline','');a.preload='auto'}else{a.pause()}a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-function eaeSndStop(kind){try{const a=EAESNDA[kind];if(a)a.pause()}catch(e){}}
+ try{const AL=EAEALT[kind];const kk=AL?AL[Math.floor(Math.random()*AL.length)]:kind;let vr=Math.floor(Math.random()*3);if(vr===EAELV[kk])vr=(vr+1)%3;EAELV[kk]=vr;const key=kk+'_'+vr;
+  let a=EAESNDA[key];if(!a){a=EAESNDA[key]=new Audio(eaeWav(kk,vr));a.setAttribute('playsinline','');a.preload='auto'}else{a.pause()}a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+var EAEALT={ok:['ok','chime','ok'],tick:['tick','pop','click2'],err:['err','bonk'],twist:['twist','whoosh']},EAELV={};
+function eaeSndStop(kind){try{const ks=[kind].concat(EAEALT[kind]||[]);Object.keys(EAESNDA).forEach(k=>{if(ks.indexOf(k.replace(/_\d+$/,''))>=0)EAESNDA[k].pause()})}catch(e){}}
 function qzWin(el,pass){try{eaeSnd(pass?'win':'err')}catch(_){}try{navigator.vibrate&&navigator.vibrate(pass?[80,60,80,60,200]:[120])}catch(_){}if(!pass){setTimeout(()=>{const k=el.querySelector('.kpi');if(k){k.classList.add('qzlose');k.insertAdjacentHTML('beforebegin','<div class="qztro">💪</div><div class="qzfel qzfl">¡CASI LO LOGRAS!</div>');const c=el.closest('.card');if(c)c.classList.add('qzwoncard','qzfailcard');const ps=el.querySelectorAll('p:not(.kpi)');ps.forEach(p=>p.classList.add('qzmsg'));k.insertAdjacentHTML('afterend','<div class="qzneed">Necesitas <b>7 de 10</b> para pasar al siguiente módulo</div>');const rb=el.querySelector('button.pri');if(rb){rb.textContent='🔁 Repetir el quiz';const sx=document.createElement('button');sx.type='button';sx.className='qzsal';sx.textContent='✕ Salir';sx.onclick=()=>{location.hash='#'};rb.after(sx)}}},0);return}
  const c=document.createElement('canvas');c.className='qzconf';document.body.appendChild(c);const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d'),C=['#facc15','#22c55e','#3b82f6','#ef4444','#f97316','#a855f7','#fff'];
  const P=[];for(let b=0;b<3;b++){const cx=W*(.2+.3*b),cy=H*.45;for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,v=(6+Math.random()*14)*devicePixelRatio;P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8*devicePixelRatio,r:(3+Math.random()*5)*devicePixelRatio,c:C[i%C.length],t:Math.random()*6,d:b*12})}}
@@ -7648,10 +7663,12 @@ function lotoSVG(){const s=LS.st,pv=LS._pv||{},nw=k=>s[k]&&!pv[k];let g=`<rect w
   if(s.tag)g+=`<g class="${nw('tag')?'m2pop':''}"><path d="M226 262q8 6 18 2" stroke="#94a3b8" stroke-width="1.5" fill="none"/><g transform="translate(244 236) rotate(-6)"><rect width="62" height="58" rx="4" fill="#fff" stroke="#7f1d1d" stroke-width="1.5"/><rect width="62" height="16" rx="4" fill="#dc2626"/><circle cx="8" cy="8" r="3" fill="#fff" stroke="#7f1d1d"/><text x="35" y="12" text-anchor="middle" font-family="Arial Black,Arial" font-size="9" fill="#fff">DANGER</text><text x="31" y="28" text-anchor="middle" font-family="Arial" font-weight="900" font-size="7" fill="#0f172a">DO NOT OPERATE</text><text x="6" y="40" font-family="Arial" font-size="6" fill="#334155">Nombre: Tú</text><text x="6" y="50" font-family="Arial" font-size="6" fill="#334155">Fecha: hoy · Luz 104</text></g></g>`;
   const rd=s.t3?'120.4 V':s.t2?'0.0 V':s.t1?'120.4 V':'—';const live=(s.t1&&!s.t2)||s.t3;const tc=s.t2&&!s.t3?'#16a34a':s.t1?'#dc2626':'#64748b';
   g+=`<g transform="translate(330 150)"><rect width="76" height="118" rx="12" fill="#facc15" stroke="#0f172a" stroke-width="3"/><rect x="5" y="5" width="66" height="108" rx="9" fill="none" stroke="#a16207" stroke-width="2"/><rect x="10" y="12" width="56" height="28" rx="3" fill="#a3b18a"/><text x="38" y="32" text-anchor="middle" font-family="Courier New,monospace" font-weight="900" font-size="14" fill="${s.t1?'#0f172a':'#6b7280'}">${rd}</text><circle cx="38" cy="66" r="16" fill="#1f2937"/><path d="M38 66l-8 -10" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/><text x="16" y="56" font-family="Arial" font-size="6" fill="#0f172a">V~</text><circle cx="22" cy="102" r="5" fill="#111827"/><circle cx="54" cy="102" r="5" fill="#dc2626"/></g>`;
-  if(s.t1||s.t2||s.t3){const tx=live?268:190,ty=live?210:254;g+=`<path d="M352 252C340 290 ${tx-20} 290 ${tx} ${ty}" stroke="#111827" stroke-width="3" fill="none"/><path d="M384 252C380 296 ${tx} 296 ${tx+10} ${ty}" stroke="#dc2626" stroke-width="3" fill="none"/>`;
-   if(live)g+=`<g transform="translate(250 168)"><rect width="34" height="50" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/><circle cx="17" cy="35" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/></g>`+m2Tag(267,162,'VIVO CONOCIDO','#4ade80','middle');
+  let MT=null;if(s.t1||s.t2||s.t3){const tx=live?268:190,ty=live?210:254;MT=[tx+4,ty+4];g+=`<path d="M352 252C340 290 ${tx-20} 290 ${tx} ${ty}" stroke="#111827" stroke-width="3" fill="none"/><path d="M384 252C380 296 ${tx} 296 ${tx+10} ${ty}" stroke="#dc2626" stroke-width="3" fill="none"/>`;
+   if(live)g+=`<g transform="translate(250 168)"><rect width="34" height="50" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/><circle cx="17" cy="35" r="7.5" fill="#fafaf9" stroke="#d6d3d1"/></g>`+(s.done?'':m2Tag(267,162,'VIVO CONOCIDO','#4ade80','middle'));
    else g+=m2Tag(190,222,'CIRCUITO 12','#fca5a5','middle');
    g+=`<circle cx="368" cy="138" r="7" fill="${tc}" filter="url(#m2glow)"/>`}
+  {const mx=300,my=292,sc=.58,up={al:[[-24,-104],[-18,-130]],ar:[[24,-104],[18,-130]]};let o;if(s.done||!(s.id||s.off||s.lock||s.tag||MT))o=up;else{const t=MT||(s.tag?[262,250]:s.lock?[206,250]:[196,236]);o=m2Reach(mx,my,sc,t[0],t[1])}
+   g+=m2Man(mx,my,sc,Object.assign({hat:1,ve:1,gl:1,gv:1,bo:1},o));if(!(s.id||s.off||s.lock||s.tag||MT||s.done))g+=`<g transform="translate(236 156)"><rect width="110" height="34" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><path d="M70 34l8 10 2-10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="55" y="14" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8.5" fill="#0f172a">📢 ¡Voy a apagar</text><text x="55" y="26" text-anchor="middle" font-family="Arial" font-weight="900" font-size="8.5" fill="#0f172a">el circuito 12!</text></g>`}
   if(s.done)g+=m2Tag(236,160,'✔ BLOQUEO COMPLETO','#4ade80');
   $('#lotosvg').innerHTML=g;
   if(nw('off'))m2Snd('trip');else if(nw('lock'))m2Snd('snap');else if(nw('tag'))m2Snd('flip');else if(nw('t1')||nw('t3')){try{m1Beep(1);setTimeout(()=>eaeSndStop('beep'),900)}catch(_){}}else if(nw('id'))m2Snd('reset');
@@ -10414,6 +10431,7 @@ function m2ManV1(x,y,s,o){o=o||{};const sk='#c68642',sh=o.shirt||'#475569',nw=o.
  g+=o.hat||o.hatc?P('hat',`<path d="M-12.6 -126Q-13 -142 0 -143Q13 -142 12.6 -126z" fill="url(#${o.hatc==='w'?'m2hatw':'m2hat'})"/><path d="M0 -143V-127" stroke="${o.hatc==='w'?'#cbd5e1':'#ca8a04'}" stroke-width="2.4"/><path d="M-16.5 -126.5Q0 -130 16.5 -126.5Q16.5 -124 14.5 -123.4Q0 -126 -14.5 -123.4Q-16.5 -124 -16.5 -126.5z" fill="${o.hatc==='w'?'#e5e7eb':'#eab308'}"/><path d="M-8 -139q4 -3 9 -2" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none"/>`):`<path d="M-11.4 -125Q-11.6 -137 0 -137Q11.6 -137 11.4 -125Q8 -131 0 -131Q-8 -131 -11.4 -125z" fill="#1c1917"/>`;
  if(o.fs)g+=P('fs',`<rect x="-15.5" y="-131" width="31" height="3.4" rx="1.5" fill="#1f2937"/><path d="M-15 -128H15V-108Q0 -100 -15 -108z" fill="#bae6fd" opacity=".3" stroke="#e0f2fe" stroke-width="1.1"/><path d="M-11 -125l4 14" stroke="#fff" stroke-width="1.4" opacity=".55"/>`);
  return g+(o.extra||'')+'</g>'}
+function m2Reach(mx,my,sc,tx,ty){let lx=(tx-mx)/sc,ly=(ty-my)/sc;const sd=lx<0?-1:1,sx=sd*20,sy=-108;let vx=lx-sx,vy=ly-sy;const L=Math.hypot(vx,vy),M=72;if(L>M){vx*=M/L;vy*=M/L}const h=[sx+vx,sy+vy],e=[sx+vx*.5+sd*6,sy+vy*.5+12];return sd<0?{al:[e,h]}:{ar:[e,h]}}
 function m2Man(x,y,s,o){o=o||{};if(o.v1)return m2ManV1(x,y,s,o);const k=1.07,nw=o.nw||{},P=(q,h)=>nw[q]?`<g class="m2pop">${h}</g>`:h;
  const hp=a=>a?[a[1][0]/k,215+a[1][1]/k]:0;let m=sxMan(0,hp(o.al),hp(o.ar),{});let c='m2jm '+(o.cls||'');
  if(!(o.hat||o.hatc))c+=' m2nh';if(!o.bo)c+=' m2nb';['hat','bo','gl'].forEach(q=>{if(nw[q])c+=' m2nw'+q});
@@ -10645,11 +10663,11 @@ function m2Man(x,y,s,o){o=o||{};if(o.v1)return m2ManV1(x,y,s,o);const k=1.07,nw=
   const ns=arc?'arc':d<10||(k===2)?'warn':'ok';if(ns!==st){if(st){if(ns==='arc')m2Snd('zap');else if(ns==='warn')m2Snd('alarm');else m2Snd('ok')}st=ns}};
  $('#m2old').addEventListener('input',draw);$('#m2olk').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;st='';m2Snd('tick');draw()}});draw()})();
 /* 4.4 inspección de extensiones */
-(function(){const sv=$('#m2ecsv');if(!sv)return;let k=0,ans=null;
+(function(){const sv=$('#m2ecsv');if(!sv)return;let k=0,ans=null,lx=60,an=null;const LX=[200,284,140,140,210];
  const C=[['Extensión 1',1,'Está completa: forro sin cortes, la pata de tierra (ground) en su lugar y conectada a un GFCI.',''],['Extensión 2',0,'Le falta la <b>pata redonda de tierra</b> (ground pin). Sin ella, una falla puede pasar por tu cuerpo.','pin'],['Extensión 3',0,'El forro está cortado y se ven los wires y el cobre. Nunca se arregla con tape: se saca de servicio.','cut'],['Extensión 4',0,'Está aplastada y amarrada con un nudo. El cable se daña por dentro y se calienta.','knot'],['Extensión 5',1,'Bien. Es de uso pesado (marca <b>SJOW</b>, para exteriores), está colgada en un gancho y conectada a un GFCI.','hook']];
  const cord=(d)=>`<path d="${d}" stroke="#431407" stroke-width="17" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ea580c" stroke-width="13.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fdba74" stroke-width="3.5" fill="none" stroke-linecap="round" transform="translate(0 -3.5)" opacity=".85"/>`;
  const draw=()=>{const c=C[k],t=c[3];m2Pills($('#m2eck'),C.map(x=>x[0]),k);
-  let g=`<rect width="320" height="180" rx="14" fill="#3f3f46"/>`;for(let i=0;i<40;i++)g+=`<circle cx="${(i*73)%320}" cy="${(i*41)%180}" r="${1+(i%3)}" fill="#52525b"/>`;
+  let g=`<rect width="320" height="220" rx="14" fill="#3f3f46"/><rect y="196" width="320" height="24" fill="url(#m2floor)"/>`;for(let i=0;i<40;i++)g+=`<circle cx="${(i*73)%320}" cy="${(i*41)%190}" r="${1+(i%3)}" fill="#52525b"/>`;
   const y=96,d=t==='knot'?`M28 ${y}C70 ${y} 84 ${y-40} 112 ${y-20}S100 ${y+26} 130 ${y+8}S200 ${y} 236 ${y}`:t==='hook'?`M28 ${y+30}C90 ${y+30} 110 ${y-56} 146 ${y-56}S200 ${y} 236 ${y}`:`M28 ${y}C100 ${y+0.01} 160 ${y-0.01} 236 ${y}`;
   g+=cord(d);
   if(t!=='knot'&&t!=='hook')g+=`<text x="60" y="${y+2.5}" font-size="6.2" fill="#fff7ed" opacity=".85" ${M2F}>12/3 SJOW 300V · WATER RESISTANT · 50 FT</text>`;
@@ -10663,10 +10681,11 @@ function m2Man(x,y,s,o){o=o||{};if(o.v1)return m2ManV1(x,y,s,o);const k=1.07,nw=
    if(!c[1]&&ans===0)g+=`<g transform="translate(176 ${y+12}) rotate(8)"><path d="M0 0v14" stroke="#94a3b8" stroke-width="1.5"/><rect x="-22" y="14" width="44" height="30" rx="3" fill="#dc2626" stroke="#7f1d1d"/><text x="0" y="26" text-anchor="middle" font-size="7.5" fill="#fff" ${M2F}>DANGER</text><text x="0" y="37" text-anchor="middle" font-size="6.2" fill="#fff" ${M2F}>DO NOT USE</text></g>`;
    if(c[1]&&ans===1)g+=`<g transform="translate(196 ${y+16})"><rect width="64" height="18" rx="9" fill="#16a34a"/><text x="32" y="12.5" text-anchor="middle" font-size="8" fill="#fff" ${M2F}>✔ REVISADA</text></g>`;
    g+=m2Tag(14,170,ok?'✔ CORRECTO':'✖ REVISA OTRA VEZ',ok?'#4ade80':'#f87171')}
+  {const ly=100,hx=lx+16,hy=ly+30,mx=Math.min(296,Math.max(24,hx-14)),my=218;g+=m2Man(mx,my,.62,Object.assign({hat:1,ve:1,gl:1,gv:1,bo:1},m2Reach(mx,my,.62,hx,hy)))+`<path d="M${lx+9} ${ly+11}L${hx} ${hy}" stroke="#111827" stroke-width="5" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="15" fill="#e0f2fe" fill-opacity=".25" stroke="#111827" stroke-width="4"/><circle class="m2lens" cx="${lx-5}" cy="${ly-5}" r="4" fill="#fff" opacity=".8"/>`}
   g+=m2Tag(14,22,'Revísala bien: ¿se usa?','#e2e8f0');
   sv.innerHTML=g;$('#m2ect').innerHTML=ans==null?'<p>Mira el forro, las 3 patas del enchufe, si está aplastada y dónde está conectada. Luego escoge.</p>':`<p>${c[2]}</p>`};
- $('#m2eck').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;ans=null;m2Snd('twist');draw()}});
- $('#m2eca').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans=+b.dataset.a;const ok=ans===C[k][1];m2Snd(ok?'ok':'err');if(ok&&ans===0)setTimeout(()=>m2Snd('snap'),250);draw()});draw()})();
+ $('#m2eck').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;ans=null;m2Snd('whoosh');const to=LX[k],t0=performance.now();lx=40;if(an)cancelAnimationFrame(an);const st=now=>{const u=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-u,3);lx=40+(to-40)*e;draw();if(u<1)an=requestAnimationFrame(st);else{an=null;m2Snd('tick')}};an=requestAnimationFrame(st)}});
+ $('#m2eca').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ans=+b.dataset.a;const ok=ans===C[k][1];m2Snd(ok?'ok':'err');if(ok&&ans===0)setTimeout(()=>m2Snd('snap'),250);draw()});lx=LX[0];draw()})();
 /* 5.3 extintores con fuego animado */
 (function(){const sv=$('#m2fxsv');if(!sv)return;let k=0,e=null,an=null;
  const T=[['A · Madera, papel, cartón','#f59e0b',[1,1,0],'Clase A: materiales comunes. Sirven el agua y el ABC.'],['B · Gasolina, pintura','#ef4444',[0,1,1],'Clase B: líquidos que arden. El agua <b>riega el fuego</b>. Usa ABC o CO2.'],['C · Eléctrico (energizado)','#3b82f6',[0,1,1],'Clase C: equipo con corriente. <b>Nunca agua</b>: conduce y te electrocuta. Usa ABC o CO2, y si puedes, corta la energía.']];
@@ -10781,18 +10800,23 @@ function m2Ladder(bx,by,tx,ty,mat){const dx=tx-bx,dy=ty-by,Lp=Math.hypot(dx,dy),
  $('#m2f4k').addEventListener('click',e=>{const b=e.target.closest('button');if(b){k=+b.dataset.k;m2Snd('tick');draw()}});
  $('#m2f4a').addEventListener('click',()=>run(0));$('#m2f4b').addEventListener('click',()=>run(1));draw()})();
 /* Vivo–Muerto–Vivo con el pen tester */
-(function(){const sv=$('#m2vmsv');if(!sv)return;let done=[0,0,0],cur=-1,an=null;
- const T=[[78,112,'Vivo conocido'],[242,112,'Circuito 12 (bloqueado)'],[78,112,'Vivo conocido']];
- const pen=(x,y,live,on)=>`<g transform="translate(${x} ${y}) rotate(-28)"><rect x="-6" y="0" width="12" height="16" rx="4" fill="${live?'#fecaca':'#f1f5f9'}" opacity=".95" stroke="#94a3b8"/>${live?`<circle cx="0" cy="6" r="9" fill="#ef4444" opacity=".55" filter="url(#m2glow)"/>`:''}<rect x="-7" y="15" width="14" height="58" rx="5" fill="#facc15" stroke="#854d0e"/><rect x="-7" y="44" width="14" height="29" rx="5" fill="#1f2937"/><circle cx="0" cy="24" r="3" fill="${live?'#ef4444':on?'#22c55e':'#334155'}" stroke="#111827"/><rect x="-3" y="73" width="6" height="8" rx="2" fill="#111827"/></g>`+(live?`<g stroke="#f87171" stroke-width="2" fill="none" opacity=".9"><path d="M${x+14} ${y-4}q8 8 0 16"/><path d="M${x+20} ${y-8}q12 12 0 24"/></g>`:'');
- const outlet=(x,y,lab,col,locked)=>`<g transform="translate(${x-17} ${y-26})"><rect width="34" height="52" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="11" width="2" height="7" fill="#44403c"/><rect x="19" y="11" width="2" height="7" fill="#44403c"/><circle cx="17" cy="37" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="33" width="2" height="7" fill="#44403c"/><rect x="19" y="33" width="2" height="7" fill="#44403c"/></g>`+m2Tag(x,y-40,lab,col,'middle')+(locked?`<g transform="translate(${x-46} ${y-22})"><path d="M4 8v-4a6 6 0 0 1 12 0v4" stroke="#9ca3af" stroke-width="2.6" fill="none"/><rect x="0" y="7" width="20" height="16" rx="3" fill="url(#m2red)"/><rect x="-2" y="26" width="24" height="26" rx="2" fill="#fff" stroke="#dc2626"/><rect x="-2" y="26" width="24" height="8" fill="#dc2626"/><text x="10" y="32.5" text-anchor="middle" font-size="5" fill="#fff" ${M2F}>DANGER</text></g>`:'');
- const scene=(px,py,live)=>`<rect width="320" height="200" rx="14" fill="url(#m2wall)"/><rect y="176" width="320" height="24" fill="url(#m2floor)"/>`+outlet(78,92,'VIVO','#4ade80')+outlet(242,92,'CIRCUITO 12','#fca5a5',1)+pen(px,py,live,1)+`<g transform="translate(118 10)"><rect width="84" height="30" rx="6" fill="#020617" stroke="#334155"/><text x="42" y="20" text-anchor="middle" font-size="12" fill="${live?'#f87171':'#4ade80'}" ${M2F}>${live?'🔊 BEEP':'— sin sonido —'}</text></g>`;
- const draw=(st)=>{$('#m2vmk').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.textContent=(done[i]?'✔ ':'')+['1 · Vivo','2 · Muerto','3 · Vivo'][i]})};
- const go=s=>{const need=done.indexOf(0);if(s!==need){m2Snd('err');$('#m2vmst').innerHTML=need<0?'Ya terminaste. Toca otra vez el paso 1 para repetir.':'Primero haz el paso <b>'+(need+1)+'</b>. El orden importa: Vivo → Muerto → Vivo.';if(need<0){done=[0,0,0];cur=-1;draw();sv.innerHTML=scene(160,100,0)}return}
-  cur=s;draw();const [tx,ty]=T[s],t0=performance.now(),x0=160,y0=100;if(an)cancelAnimationFrame(an);m2Snd('tick');
-  const step=now=>{const u=Math.min(1,(now-t0)/900),e=1-Math.pow(1-u,3),live=u>=1&&s!==1;sv.innerHTML=scene(x0+(tx+6-x0)*e,y0+(ty-8-y0)*e,live);
-   if(u<1)an=requestAnimationFrame(step);else{an=null;done[s]=1;draw();if(s===1){m2Snd('ok');$('#m2vmst').innerHTML='<b>2 · Muerto:</b> en el circuito bloqueado el pen tester <b>no suena</b>: no hay voltage. Pero todavía falta un paso…'}else{try{m1Beep(1)}catch(_){m2Snd('beep')}setTimeout(()=>{try{eaeSndStop('beep')}catch(_){}},1200);$('#m2vmst').innerHTML=s===0?'<b>1 · Vivo:</b> en algo que <b>sabes</b> que tiene corriente, el pen tester pita y prende rojo: <b>funciona</b>.':'<b>3 · Vivo:</b> vuelve a pitar en el vivo conocido: el pen tester <b>no se descompuso</b>. ✅ Ahora sí puedes confiar en que el circuito 12 está muerto.';if(s===2){$('#m2vml').classList.add('on');setTimeout(()=>m2Snd('win'),1300)}}}};
-  an=requestAnimationFrame(step)};
- $('#m2vmk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});sv.innerHTML=scene(160,100,0);draw();$('#m2vmst').innerHTML='Toca los pasos en orden: <b>1 · Vivo</b>, <b>2 · Muerto</b> y <b>3 · Vivo</b>.'})();
+(function(){const sv=$('#m2vmsv');if(!sv)return;let done=[0,0,0],cur=-1,an=null;const S=.6,MY=196;
+ const REST={tx:176,ty:122,a:0,mx:160};const TG=[{tx:84,ty:106,a:-30,mx:139},{tx:236,ty:106,a:30,mx:181},{tx:84,ty:106,a:-30,mx:139}];let P=Object.assign({},REST);
+ const pen=(x,y,a,live,dead)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-6" y="0" width="12" height="16" rx="4" fill="${live?'#fecaca':'#f1f5f9'}" opacity=".95" stroke="#94a3b8"/>${live?`<circle cx="0" cy="6" r="9" fill="#ef4444" opacity=".55" filter="url(#m2glow)"/>`:''}<rect x="-7" y="15" width="14" height="58" rx="5" fill="#facc15" stroke="#854d0e"/><rect x="-7" y="44" width="14" height="29" rx="5" fill="#1f2937"/><circle cx="0" cy="24" r="3" fill="${live?'#ef4444':dead?'#22c55e':'#334155'}" stroke="#111827"/><rect x="-3" y="73" width="6" height="8" rx="2" fill="#111827"/></g>`+(live?`<g class="m2vmw" transform="translate(${x} ${y+4})"><circle r="10" fill="none" stroke="#f87171" stroke-width="2.5"/><circle r="10" fill="none" stroke="#f87171" stroke-width="2.5"/></g>`:'');
+ const outlet=(x,y,lab,col,locked)=>`<rect x="${x-24}" y="${y-33}" width="48" height="66" rx="5" fill="#d6d3d1" opacity=".6"/><g transform="translate(${x-17} ${y-26})"><rect width="34" height="52" rx="4" fill="#f5f5f4" stroke="#a8a29e"/><circle cx="17" cy="15" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="11" width="2" height="7" fill="#44403c"/><rect x="19" y="11" width="2" height="7" fill="#44403c"/><circle cx="17" cy="37" r="8" fill="#fafaf9" stroke="#d6d3d1"/><rect x="13" y="33" width="2" height="7" fill="#44403c"/><rect x="19" y="33" width="2" height="7" fill="#44403c"/></g>`+m2Tag(x,y-42,lab,col,'middle')+(locked?`<g transform="translate(${x+28} ${y-22})"><path d="M4 8v-4a6 6 0 0 1 12 0v4" stroke="#9ca3af" stroke-width="2.6" fill="none"/><rect x="0" y="7" width="20" height="16" rx="3" fill="url(#m2red)"/><rect x="-2" y="26" width="24" height="26" rx="2" fill="#fff" stroke="#dc2626"/><rect x="-2" y="26" width="24" height="8" fill="#dc2626"/><text x="10" y="32.5" text-anchor="middle" font-size="5" fill="#fff" ${M2F}>DANGER</text></g>`:'');
+ const scene=(q,live,dead,bob)=>{const hx=q.tx-44*Math.sin(q.a*Math.PI/180),hy=q.ty+44*Math.cos(q.a*Math.PI/180),my=MY-(bob||0);
+  const lcd=live?['🔊 ¡BEEP! HAY VOLTAGE','#f87171']:dead?['🔇 NO SUENA · 0 V','#4ade80']:['PEN TESTER LISTO','#cbd5e1'];
+  return `<rect width="320" height="200" rx="14" fill="url(#m2wall)"/><rect y="176" width="320" height="24" fill="url(#m2floor)"/>`+outlet(78,92,'VIVO CONOCIDO','#4ade80')+outlet(242,92,'CIRCUITO 12','#fca5a5',1)
+  +m2Man(q.mx,my,S,Object.assign({hat:1,ve:1,gl:1,gv:1,bo:1},m2Reach(q.mx,my,S,hx,hy)))+pen(q.tx,q.ty,q.a,live,dead)
+  +`<g transform="translate(96 6)"><rect width="128" height="26" rx="13" fill="#020617" stroke="${lcd[1]}" stroke-width="1.5"/><text x="64" y="17.5" text-anchor="middle" font-size="10.5" fill="${lcd[1]}" ${M2F}>${lcd[0]}</text></g>`};
+ const draw=()=>{$('#m2vmk').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===cur);b.textContent=(done[i]?'✔ ':'')+['1 · Vivo','2 · Muerto','3 · Vivo'][i]})};
+ const move=(to,cb)=>{const fr=Object.assign({},P),t0=performance.now();if(an)cancelAnimationFrame(an);
+  const step=now=>{const u=Math.min(1,(now-t0)/1100),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;['tx','ty','a','mx'].forEach(k=>P[k]=fr[k]+(to[k]-fr[k])*e);sv.innerHTML=scene(P,0,0,Math.abs(Math.sin(u*Math.PI*4))*2.5*(1-u));if(u<1)an=requestAnimationFrame(step);else{an=null;cb()}};an=requestAnimationFrame(step)};
+ const go=s=>{const need=done.indexOf(0);if(s!==need){m2Snd('err');$('#m2vmst').innerHTML=need<0?'Ya terminaste. Toca otra vez el paso 1 para repetir.':'Primero haz el paso <b>'+(need+1)+'</b>. El orden importa: Vivo → Muerto → Vivo.';if(need<0){done=[0,0,0];cur=-1;draw();move(REST,()=>sv.innerHTML=scene(P,0,0))}return}
+  cur=s;draw();m2Snd('whoosh');$('#m2vmst').innerHTML=s===1?'Jesús lleva el pen tester al <b>circuito 12</b>, el que bloqueó…':'Jesús acerca el pen tester a un receptacle que <b>sabe</b> que tiene corriente…';
+  move(TG[s],()=>{done[s]=1;draw();if(s===1){sv.innerHTML=scene(P,0,1);m2Snd('chime');$('#m2vmst').innerHTML='<b>2 · Muerto:</b> en el circuito bloqueado el pen tester <b>no suena</b>: no hay voltage. Pero todavía falta un paso…'}
+   else{sv.innerHTML=scene(P,1,0);try{m1Beep(1)}catch(_){m2Snd('beep')}setTimeout(()=>{try{eaeSndStop('beep')}catch(_){}},1100);$('#m2vmst').innerHTML=s===0?'<b>1 · Vivo:</b> en algo que <b>sabes</b> que tiene corriente, el pen tester pita y prende rojo: <b>funciona</b>.':'<b>3 · Vivo:</b> vuelve a pitar en el vivo conocido: el pen tester <b>no se descompuso</b>. ✅ Ahora sí puedes confiar en que el circuito 12 está muerto.';if(s===2){$('#m2vml').classList.add('on');setTimeout(()=>m2Snd('win'),1300)}}})};
+ $('#m2vmk').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.s)});sv.innerHTML=scene(P,0,0);draw();$('#m2vmst').innerHTML='Toca los pasos en orden: <b>1 · Vivo</b>, <b>2 · Muerto</b> y <b>3 · Vivo</b>. Jesús hace la prueba.'})();
 /* sonidos del panel LOTO */
 (function(){const s=$('#lotosvg');if(!s)return;s.addEventListener('click',()=>{setTimeout(()=>{const f=$('#lotoq .fb');if(f&&/\bok\b/.test(f.className))m2Snd('ok');else if(f&&/\bno\b/.test(f.className))m2Snd('err')},60)})})();
 
