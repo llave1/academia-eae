@@ -4991,7 +4991,7 @@ function gdQuiet(){try{speechSynthesis.cancel()}catch(e){}try{eaeTTSStop()}catch
  const w=document.createElement('div');w.className='gdw';w.dataset.gd=id;bd.before(w);bd.classList.add('gdbd');
  let k=-1,tm=null,run=false;const hl=()=>{$$('#'+id+' .gdhl').forEach(e=>e.classList.remove('gdhl'));if(run&&k>=0&&k<G.steps.length){const e=$(G.steps[k].tg);e&&e.classList.add('gdhl')}};
  const idle=()=>{run=false;clearInterval(tm);hl();const d=!!GDP[id];
-  w.innerHTML=`<div class="gdc"><img src="assets/lina/lina-poster.jpg" alt=""><div><b>${d?'✔ Práctica completada':'Practica con Lina'}</b><span>${d?'Puedes repetirla cuando quieras.':'Ella te dice qué tocar, paso a paso. Así se abre «Siguiente».'}</span></div><button type="button" class="pri gdgo">${d?'↻ Repetir':'▶ Empezar'}</button></div>`;
+  w.innerHTML=`<div class="gdc"><img src="assets/lina/lina-poster.jpg" alt=""><div><b>${d?'✔ Ya practicaste':'Practica aquí'}</b><span>${d?'🔓 «Siguiente» ya está abierto. Si quieres, Lina te guía paso a paso.':'Toca los botones del simulador para practicar y se abre «Siguiente». O deja que Lina te guíe.'}</span></div><button type="button" class="pri gdgo">${d?'▶ Con Lina':'▶ Con Lina'}</button></div>`;
   w.querySelector('.gdgo').onclick=start};
  const panel=(t,extra)=>{w.innerHTML=`<div class="gdc on"><img src="assets/lina/lina-poster.jpg" alt=""><div><b>Lina · paso ${Math.min(k+1,G.steps.length)} de ${G.steps.length}</b><span>${t}</span></div><button type="button" class="gdx" aria-label="Parar">✕</button></div><div class="gdbar">${G.steps.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div>${extra||''}`;w.querySelector('.gdx').onclick=()=>{gdQuiet();idle()}};
  const step=()=>{if(k>=G.steps.length){quiz();return}const s=G.steps[k];panel(s.say);gdSay(s.say);hl();const e=$(s.tg);if(e)e.scrollIntoView({block:'center',behavior:'smooth'})};
@@ -5002,12 +5002,13 @@ function gdQuiet(){try{speechSynthesis.cancel()}catch(e){}try{eaeTTSStop()}catch
    if(r){b.classList.add('ok');w.querySelectorAll('.gdq button').forEach(x=>x.disabled=true);f.innerHTML='<b class="m1ok">¡Correcto!</b> '+q.e+'<br><b>🔓 Ya puedes seguir con «Siguiente».</b>';GDP[id]=Date.now();gdSave();try{eaeSnd('on')}catch(_){}gdSay('¡Correcto, cariño! '+q.e+' Ya puedes seguir.');run=false;gdLock();setTimeout(()=>{if(!run)idle()},9000)}
    else{b.classList.add('no');f.innerHTML='<b class="m1no">Casi.</b> Piénsalo otra vez, cariño.';try{eaeSnd('err')}catch(_){}gdSay('Casi, cariño. Piénsalo otra vez.')}}};
  const start=()=>{try{eaeUnmute()}catch(e){}try{G.reset()}catch(e){}k=0;run=true;clearInterval(tm);setTimeout(()=>{if(!run)return;step();tm=setInterval(tick,350)},250)};
+ bd.addEventListener('click',e=>{if(e.target.closest('button,[data-a],[data-d],svg')&&!GDP[id]){GDP[id]=Date.now();gdSave();gdLock();if(!run)idle()}},false);
  bd.addEventListener('click',e=>{if(!run||k<0||k>=G.steps.length)return;const s=G.steps[k],t=$(s.tg),b=e.target.closest('button,[data-a],#m1bkbr');if(!b||!t||b===t||t.contains(b))return;setTimeout(()=>{if(run&&G.steps[k]===s){try{if(s.ok())return}catch(_){}gdSay('Ese no, cariño. Toca el que está brillando.')}},120)},true);
  idle()})})();
 function gdPending(){const v=[...document.querySelectorAll('#v-centros .gdw')].filter(x=>x.offsetParent&&!GDP[x.dataset.gd]);return v[0]||null}
 function gdLock(){const nb=document.querySelector('#v-centros .pgn');if(!nb)return;const p=!OWNER&&gdPending();nb.classList.toggle('pglk',!!p);if(p&&!nb.textContent.startsWith('🔒'))nb.textContent='🔒 '+nb.textContent;if(!p&&nb.textContent.startsWith('🔒 '))nb.textContent=nb.textContent.slice(3)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-centros .pgn');if(!b||OWNER)return;const p=gdPending();if(!p)return;e.preventDefault();e.stopImmediatePropagation();try{eaeSnd('err')}catch(_){}
- const n=document.querySelector('#v-centros .pgnote');if(n)n.textContent='🔒 Primero termina la práctica con Lina en el simulador. Así aprendes de verdad.';p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.remove('gdshk');void p.offsetWidth;p.classList.add('gdshk')},true);
+ const n=document.querySelector('#v-centros .pgnote');if(n)n.textContent='🔒 Primero toca los botones del simulador para practicar.';p.scrollIntoView({block:'center',behavior:'smooth'});p.classList.remove('gdshk');void p.offsetWidth;p.classList.add('gdshk')},true);
 setInterval(gdLock,700);
 /* ---------- electricidad básica: diseño visual ---------- */
 const ECOL=['#f59e0b','#dc2626','#2563eb','#7c3aed','#ea580c','#0d9488','#16a34a','#0891b2','#db2777','#4f46e5','#0f172a'];
