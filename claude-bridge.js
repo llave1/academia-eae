@@ -444,11 +444,14 @@
   }
 
   function vcodeFromLink() {
-    var m = /^#vcode-(\d{6})$/.exec(location.hash || ''); if (!m) return false;
+    var m = /^#vcode-(\d{6})(?:-([gr])([A-Za-z0-9_-]+))?$/.exec(location.hash || ''); if (!m) return false;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var email = '', purpose = m[2] === 'r' ? 'reset' : 'reg';
+    if (m[3]) { try { var b64 = m[3].replace(/-/g, '+').replace(/_/g, '/'); while (b64.length % 4) b64 += '='; email = norm(decodeURIComponent(escape(atob(b64)))); } catch (e) { email = ''; } }
     var p = lsGet('eaePend', null);
-    if (p && p.email && Date.now() - (p.at || 0) < 36e5) { emailCodeScreen(p.email, p.purpose || 'reg', p.name, m[1]); return true; }
-    var g = openGate('<p class="egbig">Tu código: ' + m[1] + '</p><p>Abre la academia en el mismo teléfono y navegador donde empezaste el registro, y escribe este código.</p><button class="pri" id="egOkv" type="button">Entendido</button>');
+    if (!email && p && p.email && Date.now() - (p.at || 0) < 36e5) { email = p.email; purpose = p.purpose || purpose; }
+    if (email) { emailCodeScreen(email, purpose, p && p.email === email ? p.name : '', m[1]); return true; }
+    var g = openGate('<p class="egbig">Tu código: ' + m[1] + '</p><p>Abre la academia donde empezaste el registro y escribe este código.</p><button class="pri" id="egOkv" type="button">Entendido</button>');
     g.querySelector('#egOkv').onclick = welcomeScreen; return true;
   }
   function boot() {
