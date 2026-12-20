@@ -2220,6 +2220,12 @@ body.vnec{padding-bottom:0!important}
 
 html body{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
 .rutah2{font-size:26px!important;margin:4px 0 10px!important}
+
+.bkvz .bkli.on{outline:2px solid var(--ac,#facc15);border-radius:10px}.bkvz small{opacity:.6;font-size:11px}.bkvzt{font-size:13px;line-height:1.45;margin:8px 0 0;opacity:.85}
+.bkqz{margin-top:18px;padding:14px;border-radius:14px;border:1px dashed var(--ln,#dcc9a3);background:var(--cd,#f5ecd9)}
+.bkqzgo{width:100%;min-height:48px;border-radius:12px!important;background:#0f172a!important;color:#facc15!important;font-weight:900!important;border:0!important;font-size:16px!important}
+.bkqzq{font-weight:700;margin:0 0 8px}.bkqzo{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border-radius:10px!important;border:1px solid var(--ln,#dcc9a3)!important;background:var(--bg,#fff)!important;color:var(--tx,#1f2937)!important;font-weight:600}
+.bkqzo.ok{background:#dcfce7!important;border-color:#16a34a!important;color:#14532d!important}.bkqzo.no{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d!important}.bkqzr{font-size:17px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -4190,7 +4196,11 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
   <div class="bkcv-top"><b>⭐ Lo más usado en la obra</b><div>${[['210','GFCI y receptacles'],['240','Breaker y wire'],['250','Grounding'],['310','Ampacity'],['314','Box fill'],['358','EMT'],['110','Espacio de trabajo'],['406','Receptacles'],['Anexo C','Wires en el tubo']].map(x=>`<button type="button" data-go="${x[0]}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div></div>
   <ul class="bkcv-how"><li>Desliza a los lados (o usa ‹ ›) para pasar la página.</li><li>Selecciona un texto para <mark class="bkhl-y">resaltarlo</mark>.</li><li>Al final de cada artículo puedes escribir tus notas.</li><li>Toca la cinta roja de arriba para guardar un marcador.</li><li>En <b>Lectura</b> cambias a modo noche y el tamaño de la letra.</li></ul>
   <p class="bkcv-note"><b>Importante:</b> son resúmenes nuestros, en palabras sencillas; no es el texto oficial del código (ese es de la NFPA, nfpa.org). Se basan en la edición 2023; tu estado puede usar otra edición y tener sus propias reglas. Ante cualquier duda mandan el inspector y tu foreman.</p></div>`;
- const capPg=ci=>{const c=NECLIB[ci];return`<div class="bkcap"><div class="bkcap-n">${capNum(ci)}</div><h2>${esc(capName(ci))}</h2><p class="bkdrop">${c[1]}</p><ol>${c[2].map(a=>`<li><button type="button" class="bkli" data-go="${esc(a[0])}"><span>${esc(a[0])}</span>${esc(a[1])}</button></li>`).join('')}</ol></div>`};
+ const capPg=ci=>{const c=NECLIB[ci];return`<div class="bkcap"><div class="bkcap-n">${capNum(ci)}</div><h2>${esc(capName(ci))}</h2><p class="bkdrop">${c[1]}</p><ol>${c[2].map(a=>`<li><button type="button" class="bkli" data-go="${esc(a[0])}"><span>${esc(a[0])}</span>${esc(a[1])}</button></li>`).join('')}</ol>${c[2].length>=3?`<div class="bkqz" data-ci="${ci}"><button type="button" class="bkqzgo" data-act="qz">🧠 Mini quiz del capítulo · 3 preguntas</button><div class="bkqzb"></div></div>`:''}</div>`};
+ const necQuiz=box=>{const c=NECLIB[+box.dataset.ci][2],sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);const qs=sh(c.slice()).slice(0,3).map(a=>({a,o:sh([a,...sh(c.filter(x=>x!==a)).slice(0,2)])}));let i=0,ok=0;const b=box.querySelector('.bkqzb');
+  const show=()=>{if(i>=qs.length){b.innerHTML=`<p class="bkqzr">${ok===3?'🏆':ok===2?'👍':'📚'} Sacaste <b>${ok} de 3</b>. ${ok===3?'¡Excelente!':'Repasa los artículos y vuelve a intentarlo.'}</p><button type="button" class="bkqzgo" data-act="qz">↻ Otra vez</button>`;return}
+   const q=qs[i];b.innerHTML=`<p class="bkqzq">Pregunta ${i+1} de 3: ¿De qué trata el <b>artículo ${esc(q.a[0])}</b>?</p>${q.o.map((x,k)=>`<button type="button" class="bkqzo" data-qa="${k}">${esc(x[1])}</button>`).join('')}`;
+   b.querySelectorAll('[data-qa]').forEach(x=>x.onclick=()=>{if(b.dataset.l)return;b.dataset.l=1;const r=q.o[+x.dataset.qa]===q.a;if(r)ok++;x.classList.add(r?'ok':'no');if(!r)b.querySelectorAll('[data-qa]')[q.o.indexOf(q.a)].classList.add('ok');try{axBeep(r?1:0)}catch(_){}setTimeout(()=>{delete b.dataset.l;i++;show()},1300)})};show()};
  const artPg=p=>{const c=NECLIB[p.ci],a=c[2][p.ai],k=a[0];
   return`<div class="bkhd"><span>${capNum(p.ci)} · ${esc(capName(p.ci))}</span><button type="button" class="bkrib${S.bm.includes(k)?' on':''}" data-act="bm" aria-label="Marcador" aria-pressed="${S.bm.includes(k)}">${RIB}</button></div>
   <div class="bkno">${/^\d/.test(k)?'Artículo '+esc(k):esc(k)}</div><h2 class="bkti">${esc(a[1])}</h2><div class="bkact"><button type="button" data-act="tts">🔊 Escuchar</button><button type="button" data-act="lina">💬 Pregúntale a Lina</button></div>
@@ -4220,7 +4230,7 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
  document.addEventListener('keydown',e=>{if(location.hash!=='#nec'||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)});
  pg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(idxOf(g.dataset.go),1);return}
   if(e.target.closest('[data-act="bm"]')){const k=keyOf(cur);S.bm=S.bm.includes(k)?S.bm.filter(x=>x!==k):[...S.bm,k];save();const r=pg.querySelector('.bkrib');r.classList.toggle('on');r.setAttribute('aria-pressed',S.bm.includes(k));return}
-  const ac=e.target.closest('[data-act]');if(ac&&ac.dataset.act==='tts'){necTTS(ac);return}
+  const ac=e.target.closest('[data-act]');if(ac&&ac.dataset.act==='qz'){necQuiz(ac.closest('.bkqz'));return}if(ac&&ac.dataset.act==='tts'){necTTS(ac);return}
   if(ac&&ac.dataset.act==='dict'){const ta=$('#bknt');if(ta)cdnDictate(ta,ac);return}
   if(ac&&ac.dataset.act==='cdn'){cdnOpen();return}
   if(ac&&ac.dataset.act==='lina'){const a=artOf(keyOf(cur));necTTS(null);try{lnOpen();setTimeout(()=>{try{lnAsk('Explícame con un ejemplo de la obra el artículo '+a[0]+' del NEC ('+a[1]+').')}catch(_){}},700)}catch(_){}return}
@@ -4248,12 +4258,21 @@ function necFind(q,max){max=max||4;const toks=necNorm(q).split(/[^a-z0-9.()ñ]+/
    <h4>🖍️ Resaltados (${hl.length})</h4>${hl.map(h=>`<button type="button" class="bkli" data-go="${esc(h.k)}"><span>${esc(h.k)}</span><mark class="bkhl-${h.c}">${esc(h.t.slice(0,120))}${h.t.length>120?'…':''}</mark></button>`).join('')||'<p>Selecciona un texto en cualquier página para resaltarlo.</p>'}
    <h4>✍️ Notas (${nt.length})</h4>${nt.map(k=>`<button type="button" class="bkli" data-go="${esc(k)}"><span>${esc(k)}</span>${esc(S.nt[k].slice(0,140))}</button>`).join('')||'<p>Escribe notas al final de cada artículo.</p>'}`},
   aa:()=>`<h4>Modo de lectura</h4><div class="bkth">${[['papel','Papel','#fbf7ef','#1f2937'],['sepia','Sepia','#f1e4c8','#3b2f1e'],['noche','Noche','#111827','#e5e7eb']].map(t=>`<button type="button" data-th="${t[0]}" class="${S.th===t[0]?'on':''}" style="background:${t[2]};color:${t[3]}">${t[1]}</button>`).join('')}</div>
-   <h4>Tamaño de la letra</h4><div class="bkfsz"><button type="button" data-fs="-1">A−</button><b id="bkfsv">${S.fs}</b><button type="button" data-fs="1">A+</button></div>`};
+   <h4>Tamaño de la letra</h4><div class="bkfsz"><button type="button" data-fs="-1">A−</button><b id="bkfsv">${S.fs}</b><button type="button" data-fs="1">A+</button></div>
+   <h4>🗣️ Voz para escuchar</h4><div class="bkvz" id="bkvz">${vzList()}</div>
+   <h4>Velocidad</h4><div class="bkth">${[[.85,'🐢 Lenta'],[0,'Normal'],[1.15,'⚡ Rápida']].map(v=>`<button type="button" data-vel="${v[0]}" class="${eaeVel()===v[0]?'on':''}">${v[1]}</button>`).join('')}</div>`};
+ function vzList(){const vs=eaeVoices().sort((a,c)=>eaeVScore(c)-eaeVScore(a));let id='';try{id=localStorage.getItem('eaeVoz')||''}catch(e){}const best=eaeBookVoice();
+  const tip='<p class="bkvzt">💡 En iPhone, para una voz más natural: <b>Ajustes › Accesibilidad › Contenido leído › Voces › Español</b> y descarga <b>Paulina (Mejorada)</b> o <b>Mónica (Premium)</b>. Luego vuelve aquí y escógela.</p>';
+  if(!vs.length)return '<p>Todavía no aparecen voces en español en este teléfono.</p>'+tip;
+  return `<button type="button" data-vz="" class="bkli${id?'':' on'}"><span>✨</span>Automática${best?' · '+esc(best.name):''}</button>`+vs.slice(0,14).map(v=>`<button type="button" data-vz="${esc(v.voiceURI)}" class="bkli${id===v.voiceURI?' on':''}"><span>${eaeVScore(v)>=30?'⭐':'🔈'}</span>${esc(v.name)} <small>${esc(v.lang)}</small></button>`).join('')+tip}
+ try{speechSynthesis.addEventListener('voiceschanged',()=>{const z=$('#bkvz');if(z)z.innerHTML=vzList()})}catch(e){}
  $('.bkbar').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p,open=!pn.hidden&&pn.dataset.p===k;
   $$('.bkbar button').forEach(x=>x.classList.toggle('on',x===b&&!open));if(open){pn.hidden=true;return}pn.dataset.p=k;pn.innerHTML=panels[k]();pn.hidden=false;
   if(k==='bus'){const q=$('#bkq');q.focus();q.oninput=()=>{const r=necFind(q.value,30);$('#bkqr').innerHTML=q.value.trim()?(r.length?r.map(x=>`<button type="button" class="bkli" data-go="${esc(x.articulo)}"><span>${esc(x.articulo)}</span><div>${esc(x.titulo)}<em>${esc(x.resumen.slice(0,110))}…</em></div></button>`).join(''):'<p>No encontré nada. Prueba con otra palabra.</p>'):''}}});
  pn.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(idxOf(g.dataset.go),1);return}
   const t=e.target.closest('button[data-th]');if(t&&pn.contains(t)){S.th=t.dataset.th;save();theme();pn.innerHTML=panels.aa();return}
+  const vz=e.target.closest('[data-vz]');if(vz){try{if(vz.dataset.vz)localStorage.setItem('eaeVoz',vz.dataset.vz);else localStorage.removeItem('eaeVoz')}catch(_){}$('#bkvz').innerHTML=vzList();eaeTTS('Hola. Así se escucha esta voz en el libro del NEC.');return}
+  const vl=e.target.closest('[data-vel]');if(vl){try{localStorage.setItem('eaeVel',vl.dataset.vel)}catch(_){}pn.innerHTML=panels.aa();eaeTTS('Así de rápido voy a leer.');return}
   const f=e.target.closest('[data-fs]');if(f){S.fs=Math.max(14,Math.min(24,S.fs+ +f.dataset.fs));save();theme();$('#bkfsv').textContent=S.fs}});
  window.necNotes=()=>({nt:S.nt,ts:S.ntt||{}});window.necSetNote=(k,v)=>{if(v&&v.trim()){S.nt[k]=v;S.ntt=S.ntt||{};S.ntt[k]=Date.now()}else delete S.nt[k];save()};
  window.necGoArt=k=>{const i=idxOf(k);if(i<0)return;location.hash='#nec';setTimeout(()=>{try{go(i,1)}catch(e){}},250)};
@@ -4579,16 +4598,20 @@ function eaeUnmute(){try{if(navigator.audioSession&&navigator.audioSession.type!
 function eaeUnmuteStop(){try{EAEMUTE.a&&EAEMUTE.a.pause()}catch(e){}}
 /* voz para leer textos largos (libro NEC): frase por frase, suena aunque el iPhone esté en silencio */
 var EAETTS={tok:0};
+function eaeVoices(){try{return speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang))}catch(e){return[]}}
+function eaeVScore(v){const n=v.name||'';let s=0;if(/premium/i.test(n))s+=40;if(/enhanced|mejorad|natural|neural|online/i.test(n))s+=30;if(/siri/i.test(n))s+=20;if(/google/i.test(n))s+=10;if(/^es[-_](US|MX)/i.test(v.lang))s+=5;if(/compact|eloquence|grandma|grandpa|rocko|shelley|flo\b|reed|sandy|eddy|bad news|bells|bubbles|jester|organ|trinoids|whisper|zarvox|superstar|wobble|cellos|boing|bahh|albert|fred|junior|kathy|ralph/i.test(n))s-=40;return s}
+function eaeBookVoice(){const vs=eaeVoices();let id='';try{id=localStorage.getItem('eaeVoz')||''}catch(e){}if(id){const v=vs.find(x=>x.voiceURI===id);if(v)return v}const b=vs.slice().sort((a,c)=>eaeVScore(c)-eaeVScore(a))[0];return b&&eaeVScore(b)>=20?b:null}
+function eaeVel(){let r=0;try{r=+localStorage.getItem('eaeVel')}catch(e){}return r||0}
 function eaeTTSStop(){EAETTS.tok++;clearInterval(EAETTS.ka);try{speechSynthesis.cancel()}catch(e){}eaeUnmuteStop()}
 function eaeTTS(text,onEnd,onStart){eaeTTSStop();const tok=EAETTS.tok,ss=window.speechSynthesis;if(!ss){onEnd&&onEnd(false);return}
  eaeUnmute();
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const parts=[];String(text).replace(/\s+/g,' ').split(/(?<=[.:;!?])\s+/).forEach(p=>{p=p.trim();if(!p)return;while(p.length>220){let c=p.lastIndexOf(',',220);if(c<80)c=p.lastIndexOf(' ',220);parts.push(p.slice(0,c+1));p=p.slice(c+1).trim()}if(p)parts.push(p)});
- let k=0,started=false,useV=!ios;
- const pick=()=>{try{if(typeof lnPickVoice==='function')return lnPickVoice()}catch(e){}const v=ss.getVoices();return v.find(x=>/^es[-_](US|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null};
+ let k=0,started=false,useV=!ios||!!eaeBookVoice();
+ const pick=()=>{const bv=eaeBookVoice();if(bv)return bv;try{if(typeof lnPickVoice==='function')return lnPickVoice()}catch(e){}const v=ss.getVoices();return v.find(x=>/^es[-_](US|MX)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null};
  const fin=ok=>{if(tok!==EAETTS.tok)return;EAETTS.tok++;clearInterval(EAETTS.ka);eaeUnmuteStop();onEnd&&onEnd(ok)};
  const next=()=>{if(tok!==EAETTS.tok)return;if(k>=parts.length){fin(true);return}const u=new SpeechSynthesisUtterance(parts[k]);EAETTS.u=u;
-  const v=useV?pick():null;u.lang=v?v.lang:(ios?'es-MX':'es-US');if(v)u.voice=v;u.rate=ios?1:.98;u.pitch=1;
+  const v=useV?pick():null;u.lang=v?v.lang:(ios?'es-MX':'es-US');if(v)u.voice=v;u.rate=eaeVel()||(ios?1:.98);u.pitch=1;
   u.onstart=()=>{if(!started){started=true;onStart&&onStart()}};u.onend=()=>{k++;setTimeout(next,60)};u.onerror=e=>{if(e&&e.error==='interrupted'||e&&e.error==='canceled')return;k++;setTimeout(next,60)};
   try{if(ss.paused)ss.resume()}catch(e){}ss.speak(u)};
  next();
