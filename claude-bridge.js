@@ -211,18 +211,24 @@
   }
 
   function newStudentForm() {
-    var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><p>Crea tu cuenta. Te enviaremos un <b>código a tu correo</b> para confirmarlo.</p>' +
+    var g = openGate(tabs('new') + '<p>Crea tu cuenta y <b>entra de una vez</b> al curso. Es gratis.</p>' +
       '<label for="egName">Nombre completo <small class="egmut">(sale en tu certificado)</small></label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez">' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<label for="egTel">Número de teléfono</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
       '<label for="egRef">¿Cómo nos conociste?</label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
       '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div>' +
+      '<label for="egPw">Crea tu contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="new-password" maxlength="100" placeholder="Mínimo 8, con letras y un número"><button type="button" class="egeye" aria-label="Mostrar contraseña">👁</button></div>' +
+      '<p class="egchk" id="egC1">○ Mínimo 8 caracteres, con letras y al menos un número</p>' +
+      '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
-      '<button class="pri" id="egGo" type="button">Continuar</button>' +
+      '<button class="pri" id="egGo" type="button">Crear mi cuenta</button>' +
       '<p class="egmut" style="margin-top:10px">Tu nombre, correo y teléfono solo los ve tu instructor.</p>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     wireTabs(g);
     var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
+    var pw = g.querySelector('#egPw'), c1 = g.querySelector('#egC1');
+    var pwOk = function () { var a = pw.value, ok = a.length >= 8 && /\d/.test(a) && /[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(a); c1.textContent = (ok ? '✓ ' : '○ ') + 'Mínimo 8 caracteres, con letras y al menos un número'; c1.classList.toggle('ok', ok); return ok; };
+    pw.oninput = pwOk; g.querySelector('.egeye').onclick = function () { pw.type = pw.type === 'password' ? 'text' : 'password'; };
     var rs = g.querySelector('#egRef'), rm = g.querySelector('#egRefMore'), rl = g.querySelector('#egRefLbl'), ri = g.querySelector('#egRefName');
     rs.required = true; rs.onchange = function () { var v = rs.value, need = /amigo|compañero|Otro/.test(v); rm.hidden = !need; ri.value = ''; g.querySelector('#egErr').textContent = '';
       rl.textContent = v === 'Otro' ? '¿Cómo nos conociste?' : '¿Cómo se llama? (si quieres)'; ri.placeholder = v === 'Otro' ? 'Cuéntanos en pocas palabras' : 'Ej.: Carlos Gómez'; if (!need) ri.value = ''; else setTimeout(function () { ri.focus(); }, 50); };
@@ -234,19 +240,23 @@
       if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu número de teléfono (ej.: 704 555 1234).'; return; }
       if (!refSel) { errEl.textContent = 'Escoge cómo nos conociste.'; return; }
       if (refSel === 'Otro' && refMore.length < 2) { errEl.textContent = 'Cuéntanos cómo nos conociste.'; return; }
-      btn.disabled = true; btn.textContent = 'Enviando el código a tu correo…';
+      if (!pwOk()) { errEl.textContent = 'Tu contraseña necesita mínimo 8 caracteres, con letras y al menos un número.'; return; }
+      btn.disabled = true; btn.textContent = 'Creando tu cuenta…';
       var j;
-      try { j = await api('/api/auth/start', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer } }); }
-      catch (e) { btn.disabled = false; btn.textContent = 'Continuar'; errEl.textContent = netErr(e); return; }
-      btn.disabled = false; btn.textContent = 'Continuar';
+      try { j = await api('/api/auth/register', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer, password: pw.value } }); }
+      catch (e) { btn.disabled = false; btn.textContent = 'Crear mi cuenta'; errEl.textContent = netErr(e); return; }
+      btn.disabled = false; btn.textContent = 'Crear mi cuenta';
       if (!j.ok) {
         errEl.textContent = j.error || 'No se pudo registrar. Intenta otra vez.';
         if (j.code === 'exists') { var l = document.createElement('button'); l.type = 'button'; l.className = 'lnk'; l.textContent = 'Ir a «Ya tengo cuenta»'; l.onclick = function () { loginForm(email); }; errEl.appendChild(document.createElement('br')); errEl.appendChild(l); }
         return;
       }
-      emailCodeScreen(email, 'reg', name);
+      saveSession({ role: 'student', eok: 0, token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
+      try { sessionStorage.setItem('eaeAlive', '1'); localStorage.removeItem('eaePend'); lsSet('eaeNewAcct', 1); } catch (e) {}
+      primeProgress(j.student.name, j.student.email);
+      location.hash = ''; location.reload();
     };
-    btn.onclick = go;
+    btn.onclick = go; wireEnter(g, go);
     g.querySelector('#egInst').onclick = instructorForm;
   }
 
@@ -283,7 +293,7 @@
       btn.disabled = false; btn.textContent = 'Entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; return; }
       if (j.needPassword && j.ticket) { passwordScreen(j.ticket, 'old', j.student.name); return; }
-      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer });
+      saveSession({ role: 'student', eok: j.student && j.student.email_ok === 0 ? 0 : 1, token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer });
       primeProgress(j.student.name, j.student.email);
       location.hash = ''; location.reload();
     };
@@ -353,7 +363,7 @@
       try { j = await api('/api/auth/password', { method: 'POST', auth: false, body: { ticket: ticket, password: p1.value } }); } catch (e) { btn.disabled = false; btn.textContent = 'Intentar otra vez'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = reg ? 'Crear mi cuenta' : 'Guardar y entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo guardar.'; return; }
-      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
+      saveSession({ role: 'student', eok: j.student && j.student.email_ok === 0 ? 0 : 1, token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
       try { sessionStorage.setItem('eaeAlive', '1'); localStorage.removeItem('eaePend'); } catch (e) {}
       primeProgress(j.student.name, j.student.email);
       location.hash = ''; location.reload();
@@ -384,7 +394,7 @@
       btn.disabled = false; btn.textContent = 'Entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'no_password') { var l = document.createElement('button'); l.type = 'button'; l.className = 'lnk'; l.textContent = 'Entrar con mi código'; l.onclick = codeForm; errEl.appendChild(document.createElement('br')); errEl.appendChild(l); } return; }
       if (j.mustChange) { passwordScreen(j.ticket, 'temp'); return; }
-      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
+      saveSession({ role: 'student', eok: j.student && j.student.email_ok === 0 ? 0 : 1, token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
       try { sessionStorage.setItem('eaeAlive', '1'); } catch (e) {}
       primeProgress(j.student.name, j.student.email);
       location.hash = ''; location.reload();
@@ -458,14 +468,104 @@
     var g = openGate('<p class="egbig">Tu código: ' + m[1] + '</p><p>Abre la academia donde empezaste el registro y escribe este código.</p><button class="pri" id="egOkv" type="button">Entendido</button>');
     g.querySelector('#egOkv').onclick = welcomeScreen; return true;
   }
+
+  /* ======================= Confirmar el correo después de entrar ======================= */
+  var MLOCK = /^#(seguridad|cinta|herramientas|materiales|videos|doblado|examen|certificado)(\/|$)/;
+  function mailCss() {
+    if (document.getElementById('eaeMailCss')) return; var st = document.createElement('style'); st.id = 'eaeMailCss';
+    st.textContent = '#eaeMail{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 84px);z-index:2147482000;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:10px 16px;font:800 15px/1.2 Montserrat,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px;max-width:92vw;white-space:nowrap}' +
+      '#eaeMailS{position:fixed;inset:0;z-index:2147483100;background:rgba(2,6,23,.7);display:flex;align-items:flex-end;justify-content:center;font:16px/1.45 Montserrat,system-ui,sans-serif}' +
+      '#eaeMailS .ms{background:#0f172a;color:#eef2f7;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 22px);border-top:3px solid #facc15}' +
+      '#eaeMailS h3{margin:0 0 8px;font-size:21px;color:#facc15}#eaeMailS p{margin:6px 0}#eaeMailS b.em{color:#fff;word-break:break-all}' +
+      '#eaeMailS button{width:100%;font:800 16px Montserrat,system-ui,sans-serif;padding:14px;border-radius:14px;margin-top:10px;border:2px solid #334155;background:#1e293b;color:#fff;cursor:pointer}#eaeMailS button.p{background:#facc15;color:#0f172a;border-color:#facc15}' +
+      '#eaeMailS input{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b1222;color:#fff;margin-top:8px}#eaeMailS .er{color:#fca5a5;min-height:1em}#eaeMailS .okm{color:#86efac}';
+    document.head.appendChild(st);
+  }
+  function mailUi() {
+    var pill = document.getElementById('eaeMail');
+    if (!session || session.role !== 'student' || session.eok !== 0) { if (pill) pill.remove(); return; }
+    mailCss();
+    if (!pill) { pill = document.createElement('button'); pill.type = 'button'; pill.id = 'eaeMail'; pill.innerHTML = '📧 Confirma tu correo <span style="text-decoration:underline">Ver</span>'; pill.onclick = function () { mailSheet(''); }; document.body.appendChild(pill); }
+    if (lsGet('eaeNewAcct', 0)) { try { localStorage.removeItem('eaeNewAcct'); } catch (e) {} setTimeout(function () { mailSheet('new'); }, 1200); }
+  }
+  function mailSheet(why) {
+    mailCss(); var old = document.getElementById('eaeMailS'); if (old) old.remove();
+    var d = document.createElement('div'); d.id = 'eaeMailS'; d.setAttribute('role', 'dialog');
+    var head = why === 'new' ? '<h3>🎉 ¡Bienvenido, ' + esc(String(session.name || '').split(' ')[0]) + '!</h3><p>Ya puedes empezar el <b>Módulo 1</b>. Te mandamos un correo para confirmar tu cuenta:</p>'
+      : why === 'lock' ? '<h3>📧 Confirma tu correo para seguir</h3><p>Para pasar al <b>Módulo 2</b> y recibir tu certificado, confirma tu correo. Te enviamos un botón a:</p>'
+      : '<h3>📧 Confirma tu correo</h3><p>Así proteges tu cuenta y puedes recibir tu certificado. Te enviamos un botón a:</p>';
+    d.innerHTML = '<div class="ms">' + head + '<p><b class="em">' + esc(session.email) + '</b></p><p class="egmut" style="color:#94a3b8;font-size:14px">Abre ese correo y toca <b>«Confirmar mi correo»</b>. Si no lo ves, revisa <b>Spam</b> o <b>Promociones</b>.</p>' +
+      '<p class="er" id="msEr" aria-live="polite"></p>' +
+      '<button type="button" class="p" id="msOk">' + (why === 'new' ? 'Empezar el Módulo 1' : 'Ya lo confirmé') + '</button>' +
+      '<button type="button" id="msRe">🔁 Reenviar el correo</button>' +
+      '<button type="button" id="msCh">✏️ Me equivoqué de correo</button>' +
+      '<div id="msChBox" hidden><input id="msNew" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Tu correo correcto"><button type="button" class="p" id="msSave">Guardar y enviar</button></div>' +
+      '<button type="button" id="msX" style="background:none;border:none;color:#94a3b8;font-weight:600">Cerrar</button></div>';
+    document.body.appendChild(d);
+    var q = function (x) { return d.querySelector(x); }, er = q('#msEr');
+    var close = function () { d.remove(); };
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    q('#msX').onclick = close;
+    q('#msOk').onclick = async function () {
+      if (why === 'new') { close(); return; }
+      er.className = 'er'; er.textContent = 'Revisando…';
+      try { var j = await api('/api/me'); if (j.ok && j.email_ok !== 0) { session.eok = 1; saveSession(session); mailUi(); er.className = 'er okm'; er.textContent = '✅ ¡Correo confirmado! Ya puedes seguir.'; setTimeout(close, 1300); return; } } catch (e) {}
+      er.textContent = 'Todavía no aparece confirmado. Toca el botón del correo que te enviamos.';
+    };
+    q('#msRe').onclick = async function () {
+      var b = q('#msRe'); b.disabled = true; er.className = 'er'; er.textContent = 'Enviando…'; var j;
+      try { j = await api('/api/auth/vresend', { method: 'POST', body: {} }); } catch (e) { b.disabled = false; er.textContent = netErr(e); return; }
+      b.disabled = false;
+      if (j.ok && j.already) { session.eok = 1; saveSession(session); mailUi(); er.className = 'er okm'; er.textContent = '✅ Tu correo ya está confirmado.'; return; }
+      if (!j.ok) { er.textContent = j.error || 'No se pudo enviar.'; return; }
+      er.className = 'er okm'; er.textContent = '✅ Listo, te lo enviamos otra vez. Revisa también Spam.';
+    };
+    q('#msCh').onclick = function () { q('#msChBox').hidden = false; q('#msCh').hidden = true; setTimeout(function () { try { q('#msNew').focus(); } catch (e) {} }, 50); };
+    q('#msSave').onclick = async function () {
+      var ne = norm(q('#msNew').value); er.className = 'er';
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(ne)) { er.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
+      var b = q('#msSave'); b.disabled = true; er.textContent = 'Guardando…'; var j;
+      try { j = await api('/api/auth/vchange', { method: 'POST', body: { email: ne } }); } catch (e) { b.disabled = false; er.textContent = netErr(e); return; }
+      b.disabled = false;
+      if (!j.ok) { er.textContent = j.error || 'No se pudo cambiar.'; return; }
+      session.token = j.token; session.email = j.student.email; session.eok = 0; saveSession(session); primeProgress(session.name, session.email);
+      q('.em').textContent = session.email; q('#msChBox').hidden = true; q('#msCh').hidden = false;
+      er.className = j.sent ? 'er okm' : 'er'; er.textContent = j.sent ? '✅ Correo cambiado. Te enviamos el botón al correo nuevo.' : (j.error || 'Correo cambiado, pero no pudimos enviar el mensaje. Toca «Reenviar».');
+    };
+  }
+  function mailGuard() {
+    var chk = function () {
+      if (!session || session.role !== 'student' || session.eok !== 0) return;
+      if (MLOCK.test(location.hash || '')) { try { history.replaceState(null, '', location.pathname + location.search + '#inicio'); } catch (e) {} try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) {} mailSheet('lock'); }
+    };
+    addEventListener('hashchange', chk, true); chk();
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && session && session.eok === 0) api('/api/me').then(function (j) { if (j.ok && j.email_ok !== 0) { session.eok = 1; saveSession(session); mailUi(); } }).catch(function () {}); });
+  }
+  function vmailFromLink() {
+    var m = /^#vmail-([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)$/.exec(location.hash || ''); if (!m) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    var g = openGate('<p class="egbig">Confirmando tu correo…</p>');
+    api('/api/auth/confirm', { method: 'POST', auth: false, body: { t: m[1] } }).then(function (j) {
+      if (!j.ok) { g = openGate('<p class="egbig">😕 ' + esc(j.error || 'No se pudo confirmar.') + '</p><button class="pri" id="egVm" type="button">' + (session ? 'Ir a la academia' : 'Entrar') + '</button>'); g.querySelector('#egVm').onclick = function () { location.reload(); }; return; }
+      var mine = session && session.role === 'student' && session.uid === j.uid;
+      if (mine) { session.eok = 1; saveSession(session); }
+      g = openGate('<div class="egok">✅ ¡Correo confirmado!</div><p style="text-align:center">Tu cuenta quedó protegida. Ya puedes seguir con todos los módulos y recibir tu certificado.</p>' +
+        (session ? '<button class="pri" id="egVm" type="button">Seguir estudiando</button>' : '<p class="egmut" style="text-align:center">Si estudias en la app instalada, ciérrala y vuelve a abrirla.</p><button class="pri" id="egVm" type="button">Entrar con mi correo y contraseña</button>'));
+      g.querySelector('#egVm').onclick = function () { if (session) location.reload(); else loginForm(j.email); };
+    }).catch(function (e) { g = openGate('<p class="egbig">' + esc(netErr(e)) + '</p><button class="pri" id="egVm" type="button">Intentar otra vez</button>'); g.querySelector('#egVm').onclick = function () { location.hash = '#vmail-' + m[1]; location.reload(); }; });
+    return true;
+  }
   function boot() {
     if (session && session.keep === false) { var alive = false; try { alive = !!sessionStorage.getItem('eaeAlive'); } catch (e) {} if (!alive) { saveSession(null); } }
+    if (vmailFromLink()) return;
     if (session) {
       // Comprueba que la sesión siga siendo válida (alumno desactivado = cerrar sesión).
       addSalir();
       api('/api/me').then(function (j) {
-        if (j.__status === 401) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.reload(); }
+        if (j.__status === 401) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.reload(); return; }
+        if (j.ok && session && session.role === 'student') { var e0 = j.email_ok === 0 ? 0 : 1; if (session.eok !== e0) { session.eok = e0; saveSession(session); } mailUi(); }
       }).catch(function () {});
+      if (session.role === 'student') { mailUi(); mailGuard(); }
       releaseSession();
       if (session.role === 'instructor') { refreshStudents(); startOfficeEnhancer(); }
       return;
@@ -494,7 +594,7 @@
       var html = '<div>📞 Teléfono: <b>' + esc(st.phone || '—') + '</b> · 🤝 Recomendado por / cómo nos conoció: <b>' + esc(st.referrer || '—') + '</b></div>' +
         '<div class="row"><span>Acceso: ' + (st.active ? '<span class="on">Activo</span>' : '<span class="off">Desactivado</span>') + '</span>' +
         '<button type="button" data-eae-active="' + esc(st.email) + '" data-to="' + (st.active ? '0' : '1') + '">' + (st.active ? '🚫 Desactivar acceso' : '✅ Reactivar acceso') + '</button><span class="egmut" data-eae-st></span></div>' +
-        '<div class="row"><span>Contraseña: <b>' + (st.has_pw ? 'creada ✅' : 'todavía no') + '</b></span><button type="button" data-eae-tmp="' + esc(st.email) + '">🔑 Crear contraseña temporal</button></div><div data-eae-tmpout></div>';
+        '<div class="row"><span>Correo: <b>' + (st.email_ok === 0 ? 'sin confirmar ⏳' : 'confirmado ✅') + '</b></span></div><div class="row"><span>Contraseña: <b>' + (st.has_pw ? 'creada ✅' : 'todavía no') + '</b></span><button type="button" data-eae-tmp="' + esc(st.email) + '">🔑 Crear contraseña temporal</button></div><div data-eae-tmpout></div>';
       if (box.__h !== html && !box.contains(document.activeElement) && !box.querySelector('.eaeTmp')) { box.innerHTML = html; box.__h = html; }
     });
   }
