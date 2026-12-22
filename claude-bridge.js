@@ -321,9 +321,9 @@
     var reg = purpose === 'reg';
     lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: Date.now() });
     var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') +
-      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un código de 6 números a <b>' + esc(email) + '</b>. Escríbelo aquí:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>' +
+      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>' +
       '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
-      '<button class="sec egpaste" id="egPaste" type="button">📋 Pegar código</button>' +
+      '<button class="sec egpaste" id="egPaste" type="button">📧 Abrir mi correo</button><p class="egmut" style="margin:6px 0 0;text-align:center">En el mensaje toca <b>«Confirmar mi correo»</b>.</p>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Confirmar</button>' +
       '<div class="egnote">¿No te llegó? Mira en <b>Spam</b> o <b>Promociones</b>.<br><button class="lnk" id="egRes" type="button" disabled>Reenviar código</button></div>' +
@@ -342,7 +342,14 @@
       passwordScreen(j.ticket, purpose, name);
     };
     btn.onclick = go; wireEnter(g, go); inp.addEventListener('input', function () { if (inp.value.replace(/\D/g, '').length === 6) go(); });
-    g.querySelector('#egPaste').onclick = async function () { try { var t = await navigator.clipboard.readText(); var c = digitsOf(t, 6); if (c.length === 6) { inp.value = c; go(); } else errEl.textContent = 'No encontré un código de 6 números. Cópialo del correo e intenta otra vez.'; } catch (e) { errEl.textContent = 'Mantén presionado el cuadro de arriba y toca «Pegar».'; inp.focus(); } };
+    g.querySelector('#egPaste').onclick = function () {
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), dm = (email.split('@')[1] || '');
+      var web = /gmail\.com$/.test(dm) ? 'https://mail.google.com/mail/u/0/#inbox' : /(hotmail|outlook|live|msn)\./.test(dm) ? 'https://outlook.live.com/mail/0/inbox' : /yahoo\./.test(dm) ? 'https://mail.yahoo.com/' : /(icloud|me|mac)\.com$/.test(dm) ? 'https://www.icloud.com/mail' : '';
+      var app = /gmail\.com$/.test(dm) ? 'googlegmail://' : /(hotmail|outlook|live|msn)\./.test(dm) ? 'ms-outlook://' : /yahoo\./.test(dm) ? 'ymail://' : (ios ? 'message://' : '');
+      var left = false, onh = function () { if (document.hidden) left = true; }; document.addEventListener('visibilitychange', onh);
+      if (app) { try { location.href = app; } catch (e) {} }
+      setTimeout(function () { document.removeEventListener('visibilitychange', onh); if (!left && !document.hidden) { if (web) window.open(web, '_blank'); else if (ios) location.href = 'message://'; else errEl.textContent = 'Abre tu correo y busca el mensaje de la Academia (mira también en Spam).'; } }, app ? 1400 : 0);
+    };
     if (autoCode) { inp.value = autoCode; setTimeout(go, 300); }
     g.querySelector('#egBack').onclick = reg ? newStudentForm : function () { loginForm(email); };
     if (reg) { if (!LASTREG) LASTREG = { name: name || '', email: email }; g.querySelector('#egChg').onclick = newStudentForm; }
