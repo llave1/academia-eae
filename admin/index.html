@@ -93,6 +93,9 @@ label.lb{display:block;font-size:13px;font-weight:700;margin:4px 0 4px;color:#33
 .chart b{font-size:10px;color:#0f172a;margin-bottom:2px}.chart small{font-size:9px;color:#94a3b8;margin-top:3px}
 .hb{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.hb span{width:118px;flex:none;color:#334155;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb div{flex:1;background:#f1f5f9;border-radius:6px;height:16px;overflow:hidden}.hb div i{display:block;height:100%;background:#22c55e;border-radius:6px}.hb b{width:22px;text-align:right}
+.lq{font-weight:800;font-size:15px;line-height:1.35;margin:6px 0}.lp{font-size:14px;line-height:1.5;color:#334155;background:#f8fafc;border-radius:12px;padding:10px 12px;white-space:pre-wrap}.lt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.b3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.b3 .btn{padding:13px 4px;min-height:48px}.lw{background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;margin-top:8px}.lf{font-size:12.5px;color:#475569;margin-top:8px}
+textarea.ta{min-height:110px;color:#0f172a}
 .inst{background:#0f172a;color:#e2e8f0}.inst p{color:#cbd5e1}
 </style>
 </head><body>
@@ -113,6 +116,7 @@ label.lb{display:block;font-size:13px;font-weight:700;margin:4px 0 4px;color:#33
   <button data-v="inicio" class="on"><b>🏠</b><span>Resumen</span></button>
   <button data-v="alumnos"><b>👥</b><span>Alumnos</span></button>
   <button data-v="mensajes"><b>💬</b><span>Mensajes</span><i id="nbm" class="hide"></i></button>
+  <button data-v="lina"><b>🧠</b><span>Lina</span><i id="nbl" class="hide"></i></button>
   <button data-v="avisos"><b>📢</b><span>Avisos</span></button>
   <button data-v="ajustes"><b>⚙️</b><span>Ajustes</span></button>
 </div></nav>
@@ -144,7 +148,7 @@ async function load(quiet){
     var r=await Promise.all([api('/api/instructor/students'),api('/api/db/col?name=progress'),api('/api/db/col?name=msjal'),api('/api/db/col?name=msjin'),api('/api/db/doc?path=acceso/lista'),api('/api/instructor/mailcount')]);
     D.st=(r[0].students||[]);D.prog=colMap(r[1]);D.msjal=colMap(r[2]);D.msjin=colMap(r[3]);D.lista=(r[4]&&r[4].data)||{};D.mail=r[5]&&r[5].ok?r[5]:null;
   }catch(e){if(e.message!=='auth')$('#main').innerHTML='<p class="empty">No pudimos conectar. Toca ⟳ para intentar otra vez.</p>';return}
-  badge();route();
+  badge();route();linaLoad().then(function(){if((location.hash||'').indexOf('#lina')===0)vLina();else if(V==='inicio'&&!location.hash.replace('#inicio',''))route()}).catch(function(){});
 }
 function stu(uid){return D.st.find(function(s){return s.uid===uid})}
 function prog(s){return D.prog[s.uid]||{}}
@@ -177,6 +181,7 @@ function route(){
   if(v==='ficha')return vFicha(decodeURIComponent(p[1]||''));
   if(v==='mensajes')return vMensajes();
   if(v==='chat')return vChat(decodeURIComponent(p[1]||''));
+  if(v==='lina')return vLina();
   if(v==='avisos')return vAvisos();
   if(v==='ajustes')return vAjustes();
   return vInicio();
@@ -192,6 +197,7 @@ function vInicio(){
   if(un)al+=alert('b','💬',un+(un===1?' mensaje nuevo':' mensajes nuevos'),'Alumnos esperando tu respuesta.','mensajes','Abrir');
   if(sinpw.length)al+=alert('a','🔑',sinpw.length+(sinpw.length===1?' alumno sin contraseña':' alumnos sin contraseña'),'Aún no han creado su contraseña nueva.','alumnos?f=sinpw','Ver');
   if(dorm.length)al+=alert('r','😴',dorm.length+(dorm.length===1?' alumno sin entrar':' alumnos sin entrar')+' hace 7 días','Mándales un mensaje para animarlos.','alumnos?f=dorm','Ver');
+  if(LN&&LN.pend.length)al+=alert('b','🧠',LN.pend.length+(LN.pend.length===1?' pregunta de Lina':' preguntas de Lina')+' sin respuesta en el curso','Si quieres, escríbele la respuesta.','lina','Ver');
   if(!al)al='<div class="card mut">✅ Todo en orden. No hay nada pendiente.</div>';
   if(pushState()==='off')al='<button class="card al" id="pcard"><span class="ic a">🔔</span><p><b>Activa los avisos</b><br>Entérate al momento de registros y mensajes.</p><span class="go">Activar ›</span></button>'+al;
   var days=[],t0=new Date();t0.setHours(0,0,0,0);for(var i=13;i>=0;i--){var a=t0.getTime()-i*DAY,b=a+DAY;days.push({d:new Date(a),n:D.st.filter(function(s){var c=+s.created_at||0;return c>=a&&c<b}).length,e:D.st.filter(function(s){var l=lastSeen(s);return l>=a&&l<b}).length})}
@@ -295,6 +301,43 @@ function vFicha(uid){
     s.active=to?1:0;toast(to?'Acceso devuelto ✅':'Acceso quitado');vFicha(uid)};
 }
 
+/* ---------- Lina: preguntas por aprobar, voz Dora pendiente y banco ---------- */
+var LINA='https://lina-ia.eae-aprendiz.workers.dev/cerebro/admin',LN=null,LT='ban',LERR='';
+function linaApi(b){return fetch(LINA,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(S&&S.token||'')},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+async function linaLoad(){try{var j=await linaApi({op:'lista'});if(j.ok){LN=j;LERR=''}else LERR=j.error||'No pude abrir las preguntas de Lina.'}catch(e){LERR='No pude conectar con Lina. Toca ⟳.'}
+  var n=LN?LN.pend.length:0,b=$('#nbl');b.textContent=n;b.classList.toggle('hide',!n)}
+function vLina(){
+  head('Lina','Todo automático · tú solo miras');
+  if(!LN){$('#main').innerHTML='<p class="empty">'+esc(LERR||'Cargando…')+'</p>';return}
+  var sv=LN.banco.filter(function(x){return !x.voz}),h=LN.hoy||{},pc=Math.min(100,Math.round((h.neu||0)/(h.techo||8000)*100));
+  var T=[['ban','Lo que aprendió',LN.banco.length],['rev','Sin respuesta',LN.pend.length],['voz','Voz pendiente',sv.length],['fal','Fallos comunes','']];
+  var o='<div class="card"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>Uso gratis de hoy</span><span style="color:#16a34a">'+(h.agotado?'Agotado por hoy':'$0 ✓')+'</span></div><div class="meter"><i style="width:'+pc+'%"></i></div><div class="mut">'+(h.neu||0)+' de '+(h.techo||8000)+' neuronas · '+(h.preguntas||0)+' preguntas nuevas · '+(h.fotos||0)+' fotos</div></div>'+
+    '<div class="chips">'+T.map(function(t){return '<button data-lt="'+t[0]+'" class="'+(LT===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' ('+t[2]+')':'')+'</button>'}).join('')+'</div>';
+  if(LT==='rev')o+=LN.pend.map(function(p){var v=p.veces>1?p.veces+' veces':'1 vez';
+    return '<div class="card" data-id="'+p.id+'"><div class="lt"><span class="tag '+(p.propuesta?'tb':'tr')+'">'+(p.propuesta?(p.aviso?'Respuesta detenida':'Respuesta nueva'):(p.motivo==='agotado'?'Sin cuota ese día':'Sin respuesta'))+'</span><span class="tag tx">Preguntada '+v+'</span><span class="mut" style="font-size:12px">'+esc(ago(+p.ult))+'</span></div>'+
+      '<div class="lq">'+esc(p.q)+'</div>'+(p.loc?'<div class="lf" style="margin:0 0 8px">📍 '+esc(p.loc)+'</div>':'')+
+      (p.propuesta?'<div class="lp">'+esc(p.propuesta)+'</div><div class="lf">📖 Fuente: <b>'+esc(p.fuente||'no citó ninguna')+'</b></div>':'')+(p.aviso?'<div class="lw">⚠️ '+esc(p.aviso)+'</div>':'')+
+      '<textarea class="ta '+(p.propuesta?'hide':'')+'" aria-label="Tu respuesta" placeholder="Escribe aquí la respuesta que dará Lina…" style="margin-top:8px">'+esc(p.propuesta)+'</textarea>'+
+      '<div class="b3">'+(p.propuesta?'<button class="btn bg" data-a="ok">Aprobar</button><button class="btn by" data-a="ed">Corregir</button>':'<button class="btn bg" data-a="ok" style="grid-column:span 2">Guardar y aprobar</button>')+'<button class="btn br" data-a="no">Rechazar</button></div></div>'}).join('')||'<p class="empty">✅ No hay preguntas sin respuesta.</p>';
+  else if(LT==='fal')o+=fallosHtml();
+  else{var L=LT==='voz'?sv:LN.banco;
+    if(LT==='voz')o+='<div class="card inst"><b>🎙️ Se graban solas</b><p style="font-size:13px;line-height:1.5;margin:6px 0 0">Tu computadora las graba con la voz Dora cada 15 minutos mientras esté prendida. Mientras tanto, Lina ya las responde con la voz del teléfono.</p></div>';
+    o+=L.map(function(p){return '<div class="card" data-id="'+p.id+'"><div class="lt"><span class="tag '+(p.voz?'tg':'ta')+'">'+(p.voz?'🔊 Con voz Dora':'🎙️ Voz pendiente')+'</span><span class="tag '+(p.auto?'tb':'tx')+'">'+(p.auto?'Automática':'Tuya')+'</span><span class="mut" style="font-size:12px">'+(p.veces>1?p.veces+' veces':'1 vez')+' · '+esc(ago(+p.ts))+'</span></div><div class="lq">'+esc(p.q)+'</div><div class="lp">'+esc(p.respuesta)+'</div>'+(p.fuente?'<div class="lf">📖 '+esc(p.fuente)+'</div>':'')+'<textarea class="ta hide" aria-label="Tu respuesta" style="margin-top:8px">'+esc(p.respuesta)+'</textarea><div class="b3">'+(p.voz?'<button class="btn bl" data-a="oir" data-h="'+esc(p.voz)+'">▶ Escuchar</button>':'')+'<button class="btn by" data-a="eb">Corregir</button><button class="btn br" data-a="qu">Quitar</button></div></div>'}).join('')||'<p class="empty">'+(LT==='voz'?'✅ Todas ya tienen la voz Dora.':'Aquí aparece lo que Lina va aprendiendo.')+'</p>'}
+  $('#main').innerHTML=o;
+  document.querySelectorAll('[data-lt]').forEach(function(b){b.onclick=function(){LT=b.dataset.lt;vLina()}});
+  document.querySelectorAll('.card[data-id] [data-a]').forEach(function(b){b.onclick=async function(){var c=b.closest('.card'),id=+c.dataset.id,a=b.dataset.a,t=$('textarea',c);
+    if(a==='oir'){new Audio('../audio/lina/b/'+b.dataset.h+'.mp3').play();return}
+    if((a==='ed'||a==='eb')&&t.classList.contains('hide')){t.classList.remove('hide');$('.lp',c).classList.add('hide');b.textContent=a==='eb'?'Guardar':'Cancelar';if(a==='ed')$('[data-a=ok]',c).textContent='Guardar y aprobar';t.focus();return}
+    if(a==='ed'){vLina();return}
+    if(a!=='no'&&a!=='qu'&&t.value.trim().length<3){toast('Escribe la respuesta primero');t.focus();return}
+    c.querySelectorAll('button').forEach(function(x){x.disabled=true});
+    try{var j=await linaApi(a==='no'||a==='qu'?{op:a==='no'?'rechazar':'quitar',id:id}:{op:a==='eb'?'editar':'aprobar',id:id,respuesta:t.value.trim()});if(!j.ok)throw new Error(j.error||'');
+      toast(a==='no'||a==='qu'?'Listo. Lina no volverá a decirla.':'✅ Lina ya la sabe. La voz se graba sola.');var y=window.scrollY;await linaLoad();vLina();window.scrollTo(0,y)}
+    catch(e){toast(e.message||'No se guardó. Intenta otra vez.');c.querySelectorAll('button').forEach(function(x){x.disabled=false})}}});
+}
+function fallosHtml(){var o={};D.st.forEach(function(s){var v={};(prog(s).fl||[]).forEach(function(f){var k=f[0]+'|'+f[1];if(v[k])return;v[k]=1;(o[k]=o[k]||{s:f[0],q:f[1],n:0}).n++})});
+  var L=Object.keys(o).map(function(k){return o[k]}).sort(function(a,b){return b.n-a.n}).slice(0,40),nm={};MODS.forEach(function(m){nm[m[0]]=m[1]});
+  return '<p class="mut" style="margin:2px 4px 10px">Lo que tus alumnos tienen pendiente de repasar. Se llena solo cuando ellos abren la app.</p>'+(L.map(function(x){return '<div class="card"><div class="lt"><span class="tag tr">'+x.n+(x.n===1?' alumno':' alumnos')+'</span><span class="tag tx">'+esc(nm[x.s]||x.s)+'</span></div><div class="lq" style="margin-bottom:0">'+esc(x.q)+'</div></div>'}).join('')||'<p class="empty">Todavía no hay fallos registrados.</p>')}
 function vMensajes(){
   head('Mensajes','Lo que te escriben tus alumnos');
   var ids=Object.keys(D.msjal).concat(Object.keys(D.msjin)).filter(function(v,i,a){return a.indexOf(v)===i});

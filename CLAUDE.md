@@ -24,7 +24,7 @@ Este archivo explica cómo está armada la Academia El Aprendiz Eléctrico para 
 | `README.txt` | Notas originales del paquete exportado desde Claude. |
 | `LEEME-PRUEBA.txt` | Resumen corto de la versión de prueba. |
 | `.nojekyll` | Evita que GitHub Pages procese los archivos con Jekyll. |
-| `admin/` | Página de administración aparte (20-12-2026): https://academia.elaprendizelectrico.com/admin/ — entra con el PIN de instructor; Resumen, Alumnos (buscador, filtros, ficha, contraseña temporal, quitar/devolver acceso, WhatsApp), Mensajes (`msjal`/`msjin`), Avisos y clase en vivo (`acceso/lista`), Ajustes. Instalable como «EAE Admin» (`admin/manifest.json`, íconos `admin/icono-admin-*.png`). Sesión en `localStorage` `eaeAdmin1`. Usa `GET /api/instructor/mailcount` (correos enviados hoy) y `POST /api/instructor/student-update` (corregir nombre, teléfono o correo; también actualiza `progress` y `acceso/lista`). Gráficas de registros y módulos, mensaje a varios alumnos (`msjin`), certificado en la ficha. Avisos push propios: `/push/sub` con `app:'admin'`; el servidor cambia la URL a `/admin/#mensajes` o `/admin/#alumnos`, y `sw.js` abre la ventana de admin. |
+| `admin/` | (Incluye la pantalla «Lina»: lo que aprendió, sin respuesta, voz pendiente y fallos comunes.) Página de administración aparte (20-12-2026): https://academia.elaprendizelectrico.com/admin/ — entra con el PIN de instructor; Resumen, Alumnos (buscador, filtros, ficha, contraseña temporal, quitar/devolver acceso, WhatsApp), Mensajes (`msjal`/`msjin`), Avisos y clase en vivo (`acceso/lista`), Ajustes. Instalable como «EAE Admin» (`admin/manifest.json`, íconos `admin/icono-admin-*.png`). Sesión en `localStorage` `eaeAdmin1`. Usa `GET /api/instructor/mailcount` (correos enviados hoy) y `POST /api/instructor/student-update` (corregir nombre, teléfono o correo; también actualiza `progress` y `acceso/lista`). Gráficas de registros y módulos, mensaje a varios alumnos (`msjin`), certificado en la ficha. Avisos push propios: `/push/sub` con `app:'admin'`; el servidor cambia la URL a `/admin/#mensajes` o `/admin/#alumnos`, y `sw.js` abre la ventana de admin. |
 | `manifest.json` | Hace la app instalable (nombre "Academia EAE", ícono ⚡, pantalla completa). |
 | `sw.js` | Service Worker: modo sin señal. HTML/JS primero desde internet (siempre la versión nueva); fotos y audios se guardan al usarlos. Si cambias su lógica, sube la versión `V`. |
 | `portada.jpg` | Imagen 1200×630 de la vista previa al compartir el enlace (etiquetas `og:` del `<head>`). |
@@ -57,7 +57,7 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
   - Al registrarse o entrar, el nombre y el correo se guardan en `localStorage` (`eaeAcademy1`) para que la app no los vuelva a pedir.
 - **`db` (base de datos en la nube):** implementa `DB.doc(ruta).get/set/onSnapshot` y `DB.collection(nombre).onSnapshot` contra `/api/db/*` del Worker, que lee y escribe en D1. Hay una copia local (`eaeBridge2_cache_<usuario>`) para que la pantalla cargue al instante, y se consulta al servidor cada ~12 segundos para ver cambios de otros dispositivos. Colecciones: `progress`, `solicitudes`, `practicas`, `certs`, `msjal`, `msjin`, `notas`, `agenda`, `envios`; documentos `acceso/lista` y `acceso/llaves`.
 - **Oficina:** el adaptador agrega en la ficha de cada alumno su teléfono, quién lo recomendó y un botón **Desactivar / Reactivar acceso** (`POST /api/instructor/student-active`).
-- **`sample` (Lina):** llama a `POST /api/lina`. Si Lina pide la herramienta `buscar_en_curso`, la búsqueda se hace en el navegador y se le devuelve el resultado. Si no hay conexión, Lina responde con un fragmento del curso.
+- **`sample` (Lina):** llama al servidor `lina-ia` (nunca a OpenRouter). Si Lina pide la herramienta `buscar_en_curso`, la búsqueda se hace en el navegador y se le devuelve el resultado. Si no hay conexión, Lina responde con un fragmento del curso.
 - **`tts` y `dictation`:** devuelven `null`, y la app usa la voz (`speechSynthesis`) y el micrófono (`SpeechRecognition` / `webkitSpeechRecognition`, `es-US`) del navegador.
 - **`downloads`:** descarga directa del navegador (Blob + `<a download>`) para el certificado JPG/PDF y el CSV de la Oficina.
 - **`mcp` (correos):** los correos automáticos están desactivados; se avisa por WhatsApp.
@@ -67,7 +67,7 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
 - **Worker:** `academia-eae-api` → https://academia-eae-api.eae-aprendiz.workers.dev
 - **Base de datos D1:** `academia-eae-db`
 - **CORS:** acepta peticiones desde https://academia.elaprendizelectrico.com, https://verify.elaprendizelectrico.com y https://llave1.github.io (lista ALLOWED_ORIGINS en el código del Worker).
-- **Secretos del Worker** (guardados como *secrets* en Cloudflare, nunca en este repo): `OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SESSION_SECRET`.
+- **Secretos del Worker** (guardados como *secrets* en Cloudflare, nunca en este repo): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SESSION_SECRET`.
 
 ### Endpoints
 
@@ -87,7 +87,7 @@ La app llama a `window.claude.use('user' | 'db' | 'sample' | 'tts' | 'dictation'
 | `GET / PUT / DELETE /api/db/doc?path=col/id` | Leer, guardar o borrar un documento. |
 | `GET /api/db/col?name=col` | Leer una colección completa. |
 | `GET /api/me` | Datos de la sesión actual. |
-| `POST /api/lina` | Pregunta a Lina (IA gratuita de OpenRouter, con modelos de respaldo). |
+| `POST /api/lina` | Apagada (410). Desde el 22-12-2026 Lina responde desde el servidor `lina-ia` (Workers AI, plan gratis; carpeta `lina-ia/`). |
 
 Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-active`, `/api/instructor/student-code`, `/api/me` y `/api/lina` necesitan `Authorization: Bearer <token>`. Un alumno solo puede leer y escribir sus propios documentos y leer `acceso/lista`.
 
@@ -102,7 +102,7 @@ Las rutas `/api/db/*`, `/api/instructor/students`, `/api/instructor/student-acti
 1. **NUNCA** pongas secretos, llaves de API, tokens ni llaves privadas en este repositorio público. Los secretos van solo como *secrets* del Worker en Cloudflare.
 2. **NUNCA** borres ni rompas `claude-bridge.js`, y mantenlo cargado antes del script principal de `index.html`. Sin él, la academia vuelve a depender de Claude y nadie puede entrar.
 3. **NUNCA** toques el repositorio `llave1/academia` ni el enlace https://llave1.github.io/academia/.
-4. Todo debe seguir costando **$0 al mes**: GitHub Pages, Cloudflare Workers Free, D1 Free, modelos gratuitos de OpenRouter y Telegram Bot API. No actives planes pagados.
+4. Todo debe seguir costando **$0 al mes**: GitHub Pages, Cloudflare Workers Free, D1 Free, Workers AI (cuota gratis, con techo propio) y Telegram Bot API. No actives planes pagados.
 5. **Los certificados se mantienen SOLO en inglés.**
 6. El verificador de certificados ahora es https://verify.elaprendizelectrico.com/ (antes https://llave1.github.io/verify/, que redirige). No lo cambies a otra dirección. Si cambia la llave de firma del instructor, hay que agregar su parte pública a keys.json de ese verificador. Si cambia la llave de firma del instructor, hay que agregar su parte pública a `keys.json` de ese verificador.
 7. Todo texto visible para los alumnos va en español; los nombres de materiales eléctricos se quedan en inglés.

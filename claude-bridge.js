@@ -2,7 +2,7 @@
    Reemplaza window.claude.use(...) con:
    - acceso: alumno nuevo (registro con código de 6 dígitos), alumno con código, instructor con PIN (guardado en la nube)
    - base de datos en la nube (Cloudflare D1) a través del Worker academia-eae-api, con copia local para carga instantánea
-   - Lina con IA a través de /api/lina (si no hay conexión, busca en el curso)
+   - Lina con IA a través del servidor lina-ia (Workers AI, plan gratis; si no hay conexión, busca en el curso)
    - voz y micrófono del navegador, descargas directas, correos desactivados (se usa WhatsApp)
    Este archivo NO contiene llaves ni contraseñas. */
 (function () {
@@ -596,21 +596,14 @@
   function textOf(c) { if (typeof c === 'string') return c; if (Array.isArray(c)) return c.map(function (p) { return typeof p === 'string' ? p : (p && p.text) || ''; }).join(''); return c == null ? '' : String(c); }
   function emit(opts, text) { try { if (opts && typeof opts.onText === 'function') opts.onText({ text: text }); } catch (e) {} }
 
-  /* Lina primero en Workers AI (servidor lina-ia, gratis); si no está o falla, el /api/lina de siempre. */
+  /* Lina: solo Workers AI (servidor lina-ia, plan gratis). OpenRouter se retiró el 22-12-2026. */
   var LINA_IA = 'https://lina-ia.eae-aprendiz.workers.dev/';
-  var linaIaOff = 0;
   async function linaCall(body) {
-    if (Date.now() > linaIaOff) {
-      try {
-        var h = { 'Content-Type': 'application/json' };
-        if (session && session.token) h.Authorization = 'Bearer ' + session.token;
-        var r = await fetch(LINA_IA, { method: 'POST', headers: h, body: JSON.stringify(body) });
-        var j = await r.json().catch(function () { return {}; }); j.__status = r.status;
-        if (j.ok) return j;
-        linaIaOff = Date.now() + (j.code === 'rate_limited' ? 10 * 60000 : 60000);
-      } catch (e) { linaIaOff = Date.now() + 5 * 60000; }
-    }
-    return api('/api/lina', { method: 'POST', body: body });
+    var h = { 'Content-Type': 'application/json' };
+    if (session && session.token) h.Authorization = 'Bearer ' + session.token;
+    var r = await fetch(LINA_IA, { method: 'POST', headers: h, body: JSON.stringify(body) });
+    var j = await r.json().catch(function () { return {}; }); j.__status = r.status;
+    return j;
   }
 
   async function remoteSample(msgs, opts) {

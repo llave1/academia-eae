@@ -6,7 +6,8 @@
   "workers_dev": true,
   "ai": { "binding": "AI" },
   "services": [{ "binding": "Api", "service": "academia-eae-api" }],
-  "durable_objects": { "bindings": [{ "name": "COM", "class_name": "Comunidad" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Comunidad"] }],
+  "d1_databases": [{ "binding": "DB", "database_name": "academia-eae-db", "database_id": "9ef641e4-0b72-4a54-9474-11b316e1164b" }],
+  "durable_objects": { "bindings": [{ "name": "COM", "class_name": "Comunidad" }, { "name": "CER", "class_name": "Cerebro" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Comunidad"] }, { "tag": "v2", "new_sqlite_classes": ["Cerebro"] }],
   "observability": { "enabled": true }
 }
