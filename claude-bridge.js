@@ -212,10 +212,10 @@
 
   function newStudentForm() {
     var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><p>Crea tu cuenta. Te enviaremos un <b>código a tu correo</b> para confirmarlo.</p>' +
-      '<label for="egName">Nombre completo <small class="egmut">(sale en tu certificado)</small></label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez">' +
+      '<label for="egName">Tu nombre o apodo</label><input id="egName" autocomplete="given-name" maxlength="60" placeholder="Ej.: Juan o Juancho">' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egTel">Número de teléfono</label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
-      '<label for="egRef">¿Cómo nos conociste?</label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
+      '<label for="egTel">Número de teléfono <small class="egmut">(opcional)</small></label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
+      '<label for="egRef">¿Cómo nos conociste? <small class="egmut">(opcional)</small></label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
       '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Continuar</button>' +
@@ -224,16 +224,14 @@
     wireTabs(g);
     var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     var rs = g.querySelector('#egRef'), rm = g.querySelector('#egRefMore'), rl = g.querySelector('#egRefLbl'), ri = g.querySelector('#egRefName');
-    rs.required = true; rs.onchange = function () { var v = rs.value, need = /amigo|compañero|Otro/.test(v); rm.hidden = !need; ri.value = ''; g.querySelector('#egErr').textContent = '';
+    rs.onchange = function () { var v = rs.value, need = /amigo|compañero|Otro/.test(v); rm.hidden = !need; ri.value = ''; g.querySelector('#egErr').textContent = '';
       rl.textContent = v === 'Otro' ? '¿Cómo nos conociste?' : '¿Cómo se llama? (si quieres)'; ri.placeholder = v === 'Otro' ? 'Cuéntanos en pocas palabras' : 'Ej.: Carlos Gómez'; if (!need) ri.value = ''; else setTimeout(function () { ri.focus(); }, 50); };
     var go = async function () {
       var refSel, refMore; var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), refSel = g.querySelector('#egRef').value, refMore = g.querySelector('#egRefName').value.replace(/\s+/g, ' ').trim(), referrer = (refSel && refMore ? refSel + ': ' + refMore : refSel).slice(0, 80);
       errEl.textContent = '';
-      if (name.length < 3 || name.indexOf(' ') < 0) { errEl.textContent = 'Escribe tu nombre completo (nombre y apellido).'; return; }
+      if (name.length < 2) { errEl.textContent = 'Escribe tu nombre o apodo.'; return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
-      if (phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Escribe tu número de teléfono (ej.: 704 555 1234).'; return; }
-      if (!refSel) { errEl.textContent = 'Escoge cómo nos conociste.'; return; }
-      if (refSel === 'Otro' && refMore.length < 2) { errEl.textContent = 'Cuéntanos cómo nos conociste.'; return; }
+      if (phone && phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Revisa tu teléfono (ej.: 704 555 1234) o déjalo vacío.'; return; }
       btn.disabled = true; btn.textContent = 'Enviando el código a tu correo…';
       var j;
       try { j = await api('/api/auth/start', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer } }); }
