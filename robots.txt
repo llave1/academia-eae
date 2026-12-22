@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /lina-ia/
+Disallow: /copiar-lina.html
+Disallow: /prueba-voz.html
+Disallow: /LEEME-PRUEBA.txt
+Disallow: /README.txt
+
+Sitemap: https://academia.elaprendizelectrico.com/sitemap.xml

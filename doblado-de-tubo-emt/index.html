@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doblado de tubo EMT: stub, offset y saddle explicado en español | El Aprendiz Eléctrico</title>
+<meta name="description" content="Aprende a doblar tubo EMT en español: deducción del 90°, multiplicadores de offset, shrink y saddle de 3 puntos, con simulador y calculadora.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://academia.elaprendizelectrico.com/doblado-de-tubo-emt/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="El Aprendiz Eléctrico">
+<meta property="og:title" content="Doblado de tubo EMT: stub, offset y saddle explicado en español | El Aprendiz Eléctrico"><meta property="og:description" content="Aprende a doblar tubo EMT en español: deducción del 90°, multiplicadores de offset, shrink y saddle de 3 puntos, con simulador y calculadora.">
+<meta property="og:url" content="https://academia.elaprendizelectrico.com/doblado-de-tubo-emt/"><meta property="og:image" content="https://academia.elaprendizelectrico.com/og-eae.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_US">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://academia.elaprendizelectrico.com/og-eae.jpg">
+<meta name="theme-color" content="#0a1838">
+<link rel="icon" type="image/png" sizes="192x192" href="/icono-192.png"><link rel="apple-touch-icon" href="/icono-180.png">
+<style>*{box-sizing:border-box}html,body{margin:0;background:#0a1838;color:#e2e8f0;font:16px/1.6 Montserrat,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#facc15}.w{max-width:760px;margin:0 auto;padding:16px}
+header.t{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:760px;margin:0 auto}header.t img{width:40px;height:40px;border-radius:10px}header.t b{color:#fff;font-size:15px;line-height:1.2}header.t b span{color:#facc15;display:block}
+.hero{background:linear-gradient(160deg,#13306b,#0b1d45);border:1px solid #2a4a85;border-radius:22px;padding:18px;margin:4px 0 18px}
+.hero img.ban{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px}
+h1{font:800 clamp(26px,7vw,38px)/1.12 Montserrat,sans-serif;color:#facc15;margin:0 0 10px}
+h2{font:800 22px/1.25 Montserrat,sans-serif;color:#fff;margin:26px 0 8px}h3{font:800 17px Montserrat,sans-serif;color:#fff;margin:16px 0 4px}
+p,li{color:#cbd5e1}ul{padding-left:20px}
+.cta{display:block;text-align:center;background:linear-gradient(180deg,#fde047,#facc15);color:#0f172a!important;text-decoration:none;font-weight:900;font-size:18px;border-radius:14px;padding:15px;margin:16px 0;box-shadow:0 0 18px rgba(250,204,21,.3)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.grid div{background:#0f234f;border:1px solid #2a4a85;border-radius:14px;padding:12px}.grid b{display:block;color:#fff}.grid small{color:#94a3b8;font-size:13px}
+.lina{display:flex;gap:12px;align-items:center;background:#0f234f;border:1px solid #2a4a85;border-radius:16px;padding:12px;margin:14px 0}.lina img{width:64px;height:64px;border-radius:50%;border:3px solid #facc15;object-fit:cover;background:#fde68a;flex:none}.lina p{margin:0}
+details{background:#0f234f;border:1px solid #2a4a85;border-radius:14px;padding:12px 14px;margin:8px 0}summary{font-weight:800;color:#fff;cursor:pointer}details p{margin:8px 0 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}th,td{border:1px solid #2a4a85;padding:8px;text-align:left}th{background:#13306b;color:#fff}td{color:#cbd5e1}
+nav.rel{margin:26px 0 8px}nav.rel a{display:block;padding:10px 12px;margin:6px 0;background:#0f234f;border:1px solid #2a4a85;border-radius:12px;text-decoration:none;color:#fff;font-weight:700}
+.aviso{font-size:13px;color:#94a3b8;border-top:1px solid #1e3a6b;margin-top:24px;padding-top:12px}
+footer{max-width:760px;margin:0 auto;padding:8px 16px 40px;font-size:13px;color:#94a3b8}footer a{color:#94a3b8}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Doblado de tubo EMT: stub, offset y saddle explicado en español | El Aprendiz Eléctrico", "description": "Aprende a doblar tubo EMT en español: deducción del 90°, multiplicadores de offset, shrink y saddle de 3 puntos, con simulador y calculadora.", "url": "https://academia.elaprendizelectrico.com/doblado-de-tubo-emt/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "El Aprendiz Eléctrico", "url": "https://academia.elaprendizelectrico.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la deducción de un 90° en EMT de 3/4?", "acceptedAnswer": {"@type": "Answer", "text": "La deducción típica es de 6 pulgadas, pero confírmala con la marca de tu dobladora."}}, {"@type": "Question", "name": "¿Qué multiplicador uso para un offset de 30°?", "acceptedAnswer": {"@type": "Answer", "text": "El multiplicador de 30° es 2, con un shrink de 1/4 de pulgada por cada pulgada de offset."}}, {"@type": "Question", "name": "¿Cuántos grados de dobleces se permiten entre cajas?", "acceptedAnswer": {"@type": "Answer", "text": "El NEC permite como máximo 360° de dobleces entre dos puntos de jalado."}}]}]</script>
+</head>
+<body>
+<header class="t"><a href="/"><img src="/icono-192.png" alt="El Aprendiz Eléctrico" width="40" height="40"></a><b>El Aprendiz<span>Eléctrico</span></b></header>
+<main class="w">
+<div class="hero"><h1>Doblado de tubo EMT</h1><p>Doblar tubo es una de las habilidades que separan al ayudante que observa del que produce. Aquí tienes lo básico, explicado en español.</p><a class="cta" href="/">Empieza gratis</a></div>
+<h2>El 90° (stub)</h2><p>Para un stub, a la altura que quieres le restas la <b>deducción</b> de tu dobladora y marcas ahí. Valores típicos:</p>
+<table><tr><th>Tubo EMT</th><th>Deducción típica</th></tr><tr><td>1/2″</td><td>5″</td></tr><tr><td>3/4″</td><td>6″</td></tr><tr><td>1″</td><td>8″</td></tr></table><p>Ejemplo: stub de 14″ con tubo de 3/4″ → 14 − 6 = marca a 8″. Confirma siempre la deducción de tu dobladora.</p>
+<h2>El offset</h2><p>Sirve para esquivar un obstáculo. La distancia entre marcas es la altura del obstáculo por el <b>multiplicador</b> del ángulo:</p>
+<table><tr><th>Ángulo</th><th>Multiplicador</th><th>Shrink por pulgada</th></tr><tr><td>10°</td><td>6</td><td>1/16″</td></tr><tr><td>22.5°</td><td>2.6</td><td>3/16″</td></tr><tr><td>30°</td><td>2</td><td>1/4″</td></tr><tr><td>45°</td><td>1.4</td><td>3/8″</td></tr></table>
+<p>Ejemplo: offset de 6″ a 30° → marcas a 12″ (6 × 2) y un shrink de 1 1/2″.</p>
+<h2>Cómo se usa la dobladora</h2><ul><li>El tubo va en el piso y la dobladora arriba, con el mango hacia arriba.</li><li>Pisa el talón de la dobladora y jala el mango de forma pareja.</li><li>Para doblar al otro lado, gira el tubo media vuelta (180°); la dobladora no se pone al revés.</li><li>Revisa con un nivel que los dobleces queden en el mismo plano, sin torcerse (dog-leg).</li></ul>
+<h2>Regla del NEC</h2><p>Entre dos puntos de jalado (cajas o condulets) el total de dobleces no puede pasar de 360° (NEC 358.26).</p>
+<p>En la academia tienes un simulador de doblado y una calculadora que te da las marcas con tus medidas.</p>
+<h2>Preguntas frecuentes</h2><details><summary>¿Cuál es la deducción de un 90° en EMT de 3/4?</summary><p>La deducción típica es de 6 pulgadas, pero confírmala con la marca de tu dobladora.</p></details><details><summary>¿Qué multiplicador uso para un offset de 30°?</summary><p>El multiplicador de 30° es 2, con un shrink de 1/4 de pulgada por cada pulgada de offset.</p></details><details><summary>¿Cuántos grados de dobleces se permiten entre cajas?</summary><p>El NEC permite como máximo 360° de dobleces entre dos puntos de jalado.</p></details>
+<a class="cta" href="/">Empieza gratis</a>
+<nav class="rel"><h2>Sigue leyendo</h2><a href="/curso-de-electricidad-gratis/">Curso de electricidad gratis ›</a><a href="/curso-de-electricidad-en-espanol/">Curso en español ›</a><a href="/como-ser-ayudante-de-electricista-en-estados-unidos/">Cómo ser ayudante de electricista ›</a><a href="/materiales-electricos-en-ingles/">Materiales eléctricos en inglés ›</a><a href="/lectura-de-planos-electricos/">Lectura de planos eléctricos ›</a><a href="/preguntas-frecuentes/">Preguntas frecuentes ›</a></nav>
+<p class="aviso">La academia da un certificado de la academia al terminar. La licencia de electricista la da cada estado, con sus propios requisitos. No prometemos licencia ni empleo.</p>
+</main>
+<footer>© 2026 El Aprendiz Eléctrico · <a href="https://elaprendizelectrico.com/terms.html">Términos</a> · <a href="https://elaprendizelectrico.com/privacy.html">Privacidad</a></footer>
+</body>
+</html>
