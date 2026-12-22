@@ -175,6 +175,7 @@
     '#eaeGate button.sec{width:100%;margin-top:10px;min-height:50px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}' +
     '#eaeGate button.lnk{background:none;border:0;color:#93c5fd;text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 0}' +
     '#eaeGate .egfix{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#422006;color:#fde68a;font-size:15px;line-height:1.4}#eaeGate .egfix b{color:#fff;word-break:break-all}#eaeGate .egfixb{display:block;margin-top:8px;width:100%;padding:10px;border:0;border-radius:8px;background:#facc15;color:#0f172a;font:inherit;font-weight:800}#eaeGate .egchg{display:inline-block;margin-top:6px;padding:0;border:0;background:none;color:#facc15;font:inherit;font-weight:700;text-decoration:underline}' +
+    '#eaeGate .eg:has(.egwel){overflow:hidden}#eaeGate .eg:has(.egwel) .eglogo{display:none}#eaeGate .egwel .egban{display:block;width:calc(100% + 32px);max-width:none;margin:-18px -16px 14px;height:auto;aspect-ratio:1200/534;object-fit:cover}#eaeGate .egwel .egbig{margin-bottom:4px}#eaeGate .egsub{color:#cbd5e1;margin:0 0 12px}#eaeGate .egpts{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}#eaeGate .egpts li{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #24314d;border-radius:12px;padding:9px 12px}#eaeGate .egpts span{font-size:20px}#eaeGate .egpts b{font-size:14.5px;font-weight:700}#eaeGate .eglina{display:flex;align-items:center;gap:10px;margin:0 0 14px}#eaeGate .eglina img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fde68a;flex:none}#eaeGate .eglina p{margin:0;font-size:14px;color:#cbd5e1}' +
     '#eaeGate .egerr{color:#fca5a5;font-weight:700;min-height:1.2em;margin:8px 0 0}#eaeGate .egmut{font-size:13px;color:#94a3b8}' +
     '#eaeGate .egfoot{display:flex;justify-content:center;align-items:center;margin-top:12px}' +
     '#eaeGate .egcode{font:800 52px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-align:center;color:#facc15;background:#0b1222;border:2px dashed #facc15;border-radius:14px;padding:14px 6px;margin:10px 0}' +
@@ -311,8 +312,11 @@
 
   // ===== Registro nuevo: código por correo + contraseña (20-12-2026) =====
   function welcomeScreen() {
-    var g = openGate('<div class="egwel"><p class="egbig">Bienvenido a la academia</p><p>Aprende el oficio de electricista paso a paso, a tu ritmo, desde tu teléfono.</p>' +
-      '<button class="pri" id="egNew" type="button">Soy nuevo · Registrarme</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button></div>' +
+    var g = openGate('<div class="egwel"><img class="egban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
+      '<p class="egbig">Aprende el oficio de electricista</p><p class="egsub">Paso a paso, en español y desde tu teléfono. Para ayudantes que quieren crecer en la obra en Estados Unidos.</p>' +
+      '<ul class="egpts"><li><span>🔌</span><b>Electricidad, seguridad OSHA y herramientas</b></li><li><span>📏</span><b>Cinta métrica y doblado de tubo EMT</b></li><li><span>🗣️</span><b>Los nombres de los materiales en inglés</b></li><li><span>🎓</span><b>Certificado al terminar</b></li></ul>' +
+      '<div class="eglina"><img src="fotos/lina_cara.webp" alt=""><p><b>Lina</b>, tu asistente, te acompaña en cada lección.</p></div>' +
+      '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button></div>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;
   }
