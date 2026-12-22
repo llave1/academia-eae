@@ -12,7 +12,7 @@ const RESPALDO = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';  // pregunta difíc
 const NEU = { [CEREBRO]: [5500, 36400], [VISION]: [9091, 27273], [RESPALDO]: [26668, 204805] };
 const TECHO_DIA = 8000;  // de 10,000 gratis; Whisper tiene aparte 1,500 en academia-eae-api
 // Límites diarios por alumno y para toda la academia; "res" = neuronas apartadas antes de llamar
-const TIPOS = { q: { al: 25, tot: 1e6, res: 15 }, foto: { al: 6, tot: 60, res: 20 }, charla: { al: 30, tot: 200, res: 30 }, llama: { al: 3, tot: 15, res: 90 } };
+const TIPOS = { q: { al: 25, tot: 1e6, res: 15 }, foto: { al: 6, tot: 60, res: 20 }, charla: { al: 30, tot: 200, res: 30 }, voz: { al: 120, tot: 3000, res: 0 }, llama: { al: 3, tot: 15, res: 90 } };
 
 export default {
   async fetch(req, env) {
@@ -27,6 +27,17 @@ export default {
     const out = (d, s) => new Response(JSON.stringify(d), { status: s || 200, headers: { ...cors, 'Content-Type': 'application/json' } });
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
+    // Voz de Lina: trozos de audio ya grabados con Dora. Público (es solo la voz); el nombre es una huella del texto.
+    if (path === '/voz/prueba' && req.method === 'GET') { console.log('VOZ {"h":"e0e0e0e0e0e0e0e0","t":"Hola, cariño. Aprieta el set screw connector."}'); return out({ ok: true }); } // solo para comprobar que la computadora escucha
+    const mv = path.match(/^\/voz\/([0-9a-f]{16})(?:\/(\d{1,2})\.mp3)?$/);
+    if (mv && req.method === 'GET') {
+      if (!env.DB) return out({ ok: false }, 503);
+      if (mv[2] == null) { const r = await env.DB.prepare('SELECT COUNT(*) hay, MAX(n) n FROM lina_voz WHERE h=?').bind(mv[1]).first(); return new Response(JSON.stringify({ ok: true, hay: r.hay | 0, n: r.n | 0 }), { headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }); }
+      const r = await env.DB.prepare('SELECT b FROM lina_voz WHERE h=? AND i=?').bind(mv[1], +mv[2]).first();
+      if (!r) return out({ ok: false }, 404);
+      const bin = Uint8Array.from(atob(r.b), c => c.charCodeAt(0));
+      return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
+    }
     if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, openrouter: false });
 
     // 1) Solo alumnos con sesión válida de la academia
@@ -64,6 +75,7 @@ async function rutas(env, user, path, body) {
   const stub = env.CER.get(env.CER.idFromName('main'));
   const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
   try {
+    if (path === '/voz') return [await pideVoz(env, call, body)];
     if (path === '/cerebro/admin') return user.role === 'instructor' ? [await panel(env, call, body)] : [{ ok: false, code: 'forbidden' }, 403];
     if (path === '/cerebro/foto') return [await foto(env, call, body)];
     if (path === '/cerebro') return [await cerebro(env, call, body)];
@@ -196,6 +208,17 @@ async function charla(env, call, b) {
   try { const r = await pensar(env, call, CEREBRO, TIPOS.charla.res, messages, 320); return r.text ? { ok: true, text: r.text, model: CEREBRO } : { ok: false, code: 'error_ia' }; }
   catch (e) { const m = String(e && e.message || e); if (sinCuota(m)) await call('agotar', {}); return { ok: false, code: 'rate_limited', error: m.slice(0, 160) }; }
 }
+// Pide que la computadora de Jesús grabe un texto con la voz de Lina. Si ya está grabado, contesta de una vez.
+async function pideVoz(env, call, b) {
+  const t = String(b.t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 1500); if (t.length < 2) return { ok: false, code: 'bad_request' };
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('dora2|' + t)), h = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  const r = await env.DB.prepare('SELECT COUNT(*) hay, MAX(n) n FROM lina_voz WHERE h=?').bind(h).first();
+  if (r.hay && r.hay >= r.n) return { ok: true, h, hay: r.hay, n: r.n };
+  const pre = await call('pre', { tipo: 'voz' }); if (!pre.ok) return { ok: false, code: 'limite' };
+  await env.DB.prepare('INSERT INTO lina_vozcola(h,t,ts) VALUES(?,?,?) ON CONFLICT(h) DO UPDATE SET ts=excluded.ts').bind(h, t, Date.now()).run();
+  console.log('VOZ ' + JSON.stringify({ h, t }));
+  return { ok: true, h, hay: r.hay | 0, n: r.n | 0 };
+}
 // Panel del instructor
 async function panel(env, call, b) {
   const D = env.DB, op = String(b.op || 'lista'), id = b.id | 0, now = Date.now();
@@ -248,7 +271,7 @@ export class Cerebro extends DurableObject {
       case 'pre': {
         if (b.k) { const c = this.one('SELECT texto FROM cache2 WHERE k=? AND ts>?', b.k, now - 14 * 864e5); if (c) return J({ cache: c.texto }); }
         const t = TIPOS[b.tipo], lim = b.role === 'instructor' ? t.al * 10 : t.al;
-        if (g.agotado || g.neu + t.res > b.techo) return J({ agotado: true });
+        if (b.tipo !== 'voz' && (g.agotado || g.neu + t.res > b.techo)) return J({ agotado: true });
         if (n(b.uid + ':' + b.tipo) >= lim || n('*:' + b.tipo) >= t.tot) return J({ limite: true, lim });
         for (const u of [b.uid + ':' + b.tipo, '*:' + b.tipo]) this.sql.exec('INSERT INTO uso(uid,dia,n) VALUES(?,?,1) ON CONFLICT(uid,dia) DO UPDATE SET n=n+1', u, dia);
         mas(t.res); return J({ ok: true });
