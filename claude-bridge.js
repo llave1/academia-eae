@@ -27,7 +27,7 @@
     if (bd <= 2 && best) return u + '@' + best; if (!/\./.test(dm)) { MAILD.forEach(function (k) { if (!best || k.split('.')[0] === dm) best = k; }); if (lev(dm, best.split('.')[0]) <= 2) return u + '@' + best; }
     return ''; }
   function wireMailFix(g) { var m = g.querySelector('#egMail'); if (!m) return; var s = document.createElement('div'); s.className = 'egfix'; s.hidden = true; m.insertAdjacentElement('afterend', s);
-    var chk = function () { var f = mailFix(m.value); if (!f) { s.hidden = true; return; } s.hidden = false; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; s.querySelector('button').onclick = function () { m.value = f; s.hidden = true; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
+    var chk = function () { var f = mailFix(m.value); if (!f) { s.hidden = true; s.dataset.f = ''; return; } s.hidden = false; if (s.dataset.f === f) return; s.dataset.f = f; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; var bt = s.querySelector('button'); bt.addEventListener('pointerdown', function (e) { e.preventDefault(); }); bt.onclick = function () { m.value = f; s.hidden = true; s.dataset.f = ''; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
     m.addEventListener('input', chk); m.addEventListener('blur', chk); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
