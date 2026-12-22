@@ -17,6 +17,18 @@
   function lsGet(k, def) { try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function norm(e) { return String(e || '').replace(/\s+/g, '').toLowerCase(); }
+  var MAILD = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'live.com', 'aol.com', 'msn.com', 'me.com', 'yahoo.com.mx', 'hotmail.es', 'outlook.es'];
+  function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+    return d[m][n]; }
+  function mailFix(e) { e = norm(e); var at = e.lastIndexOf('@'); if (at < 1) return ''; var u = e.slice(0, at), dm = e.slice(at + 1); if (!dm || MAILD.indexOf(dm) >= 0) return '';
+    var best = '', bd = 9; MAILD.forEach(function (k) { var x = lev(dm, k); if (x < bd) { bd = x; best = k; } });
+    var base = dm.replace(/\.(con|cmo|ocm|vom|xom|om|co|cm|comm|coom)$/, '.com'); if (base !== dm && MAILD.indexOf(base) >= 0) return u + '@' + base;
+    if (bd <= 2 && best) return u + '@' + best; if (!/\./.test(dm)) { MAILD.forEach(function (k) { if (!best || k.split('.')[0] === dm) best = k; }); if (lev(dm, best.split('.')[0]) <= 2) return u + '@' + best; }
+    return ''; }
+  function wireMailFix(g) { var m = g.querySelector('#egMail'); if (!m) return; var s = document.createElement('div'); s.className = 'egfix'; s.hidden = true; m.insertAdjacentElement('afterend', s);
+    var chk = function () { var f = mailFix(m.value); if (!f) { s.hidden = true; return; } s.hidden = false; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; s.querySelector('button').onclick = function () { m.value = f; s.hidden = true; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
+    m.addEventListener('input', chk); m.addEventListener('blur', chk); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
 
@@ -162,6 +174,7 @@
     '#eaeGate button.pri[disabled]{opacity:.6}' +
     '#eaeGate button.sec{width:100%;margin-top:10px;min-height:50px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}' +
     '#eaeGate button.lnk{background:none;border:0;color:#93c5fd;text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 0}' +
+    '#eaeGate .egfix{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#422006;color:#fde68a;font-size:15px;line-height:1.4}#eaeGate .egfix b{color:#fff;word-break:break-all}#eaeGate .egfixb{display:block;margin-top:8px;width:100%;padding:10px;border:0;border-radius:8px;background:#facc15;color:#0f172a;font:inherit;font-weight:800}#eaeGate .egchg{display:inline-block;margin-top:6px;padding:0;border:0;background:none;color:#facc15;font:inherit;font-weight:700;text-decoration:underline}' +
     '#eaeGate .egerr{color:#fca5a5;font-weight:700;min-height:1.2em;margin:8px 0 0}#eaeGate .egmut{font-size:13px;color:#94a3b8}' +
     '#eaeGate .egfoot{display:flex;justify-content:center;align-items:center;margin-top:12px}' +
     '#eaeGate .egcode{font:800 52px/1.1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-align:center;color:#facc15;background:#0b1222;border:2px dashed #facc15;border-radius:14px;padding:14px 6px;margin:10px 0}' +
@@ -190,6 +203,7 @@
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
     g.innerHTML = '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>';
+    try { wireMailFix(g); } catch (e) {}
     return g;
   }
   function addSalir() {
@@ -210,6 +224,7 @@
     try { var p = JSON.parse(localStorage.getItem(K.prog) || 'null'); if (!p || typeof p.xp !== 'number') p = { xp: 0, done: {} }; if (name) p.alias = String(name).slice(0, 60); if (email) p.email = norm(email); localStorage.setItem(K.prog, JSON.stringify(p)); } catch (e) {}
   }
 
+  var LASTREG = null;
   function newStudentForm() {
     var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><p>Crea tu cuenta. Te enviaremos un <b>código a tu correo</b> para confirmarlo.</p>' +
       '<label for="egName">Tu nombre o apodo</label><input id="egName" autocomplete="given-name" maxlength="60" placeholder="Ej.: Juan o Juancho">' +
@@ -224,14 +239,18 @@
     wireTabs(g);
     var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     var rs = g.querySelector('#egRef'), rm = g.querySelector('#egRefMore'), rl = g.querySelector('#egRefLbl'), ri = g.querySelector('#egRefName');
+    var LR = LASTREG;
     rs.onchange = function () { var v = rs.value, need = /amigo|compañero|Otro/.test(v); rm.hidden = !need; ri.value = ''; g.querySelector('#egErr').textContent = '';
       rl.textContent = v === 'Otro' ? '¿Cómo nos conociste?' : '¿Cómo se llama? (si quieres)'; ri.placeholder = v === 'Otro' ? 'Cuéntanos en pocas palabras' : 'Ej.: Carlos Gómez'; if (!need) ri.value = ''; else setTimeout(function () { ri.focus(); }, 50); };
+    if (LR) { g.querySelector('#egName').value = LR.name || ''; g.querySelector('#egMail').value = LR.email || ''; g.querySelector('#egTel').value = LR.phone || ''; if (LR.ref) { rs.value = LR.ref; rs.onchange(); ri.value = LR.more || ''; } setTimeout(function () { var m = g.querySelector('#egMail'); m.focus(); try { m.setSelectionRange(m.value.length, m.value.length); } catch (e) {} m.dispatchEvent(new Event('input')); }, 80); }
     var go = async function () {
       var refSel, refMore; var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), refSel = g.querySelector('#egRef').value, refMore = g.querySelector('#egRefName').value.replace(/\s+/g, ' ').trim(), referrer = (refSel && refMore ? refSel + ': ' + refMore : refSel).slice(0, 80);
       errEl.textContent = '';
       if (name.length < 2) { errEl.textContent = 'Escribe tu nombre o apodo.'; return; }
+      if (mailFix(email)) { errEl.textContent = 'Revisa tu correo: parece que está mal escrito (mira la sugerencia debajo del correo).'; g.querySelector('#egMail').dispatchEvent(new Event('input')); g.querySelector('#egMail').focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
       if (phone && phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Revisa tu teléfono (ej.: 704 555 1234) o déjalo vacío.'; return; }
+      LASTREG = { name: name, email: email, phone: phone, ref: refSel, more: refMore };
       btn.disabled = true; btn.textContent = 'Enviando el código a tu correo…';
       var j;
       try { j = await api('/api/auth/start', { method: 'POST', auth: false, body: { name: name, email: email, phone: phone, referrer: referrer } }); }
@@ -302,7 +321,7 @@
     var reg = purpose === 'reg';
     lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: Date.now() });
     var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') +
-      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un código de 6 números a <b>' + esc(email) + '</b>. Escríbelo aquí:</p>' +
+      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un código de 6 números a <b>' + esc(email) + '</b>. Escríbelo aquí:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>' +
       '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
       '<button class="sec egpaste" id="egPaste" type="button">📋 Pegar código</button>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
@@ -326,6 +345,7 @@
     g.querySelector('#egPaste').onclick = async function () { try { var t = await navigator.clipboard.readText(); var c = digitsOf(t, 6); if (c.length === 6) { inp.value = c; go(); } else errEl.textContent = 'No encontré un código de 6 números. Cópialo del correo e intenta otra vez.'; } catch (e) { errEl.textContent = 'Mantén presionado el cuadro de arriba y toca «Pegar».'; inp.focus(); } };
     if (autoCode) { inp.value = autoCode; setTimeout(go, 300); }
     g.querySelector('#egBack').onclick = reg ? newStudentForm : function () { loginForm(email); };
+    if (reg) { if (!LASTREG) LASTREG = { name: name || '', email: email }; g.querySelector('#egChg').onclick = newStudentForm; }
     setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
   function passwordScreen(ticket, purpose, name) {
