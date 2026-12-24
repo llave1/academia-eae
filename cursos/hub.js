@@ -450,7 +450,7 @@
           '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
         var lb = root.querySelector('#ldBack');
         if (lb) lb.addEventListener('click', function () { showHub(); });
-        fetch('./cursos/data/' + cfg.dataFile + '?v=12')
+        fetch('./cursos/data/' + cfg.dataFile + '?v=13')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
             DATA_CACHE[cfg.dataFile] = data;
@@ -556,23 +556,50 @@
         '</div>' + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
     }
 
+
+    function v13ChapKey(t) {
+      return String(t || '').replace(/\s*\(Parte\s+\d+\)\s*$/i, '').replace(/\s+/g, ' ').trim();
+    }
+    function v13Chapters(pages) {
+      var runs = [];
+      pages.forEach(function (pg, i) {
+        var k = v13ChapKey(pg.title) || ('Paso ' + (i + 1));
+        var last = runs[runs.length - 1];
+        if (last && last.key === k) last.end = i; else runs.push({ key: k, start: i, end: i });
+      });
+      var merged = [];
+      runs.forEach(function (r) {
+        var last = merged[merged.length - 1];
+        var len = r.end - r.start + 1;
+        if (last) {
+          var ll = last.end - last.start + 1;
+          if ((ll < 12 || len < 6) && ll + len <= 34) { last.end = r.end; return; }
+        }
+        merged.push({ key: r.key, start: r.start, end: r.end });
+      });
+      if (merged.length > 1) {
+        var lastM = merged[merged.length - 1], prevM = merged[merged.length - 2];
+        if (lastM.end - lastM.start + 1 < 6 && (prevM.end - prevM.start + 1) + (lastM.end - lastM.start + 1) <= 40) { prevM.end = lastM.end; merged.pop(); }
+      }
+      var out = [];
+      merged.forEach(function (g) {
+        var len = g.end - g.start + 1;
+        if (len <= 40) { out.push(g); return; }
+        var parts = Math.ceil(len / 25), size = Math.ceil(len / parts);
+        for (var s = g.start, n = 1; s <= g.end; s += size, n++) {
+          out.push({ key: g.key + ' · Parte ' + n + '/' + parts, start: s, end: Math.min(g.end, s + size - 1) });
+        }
+      });
+      return out;
+    }
+
     function renderModuleTimeline() {
       var m = cfg.modules[st.modIdx], pages = modPages[st.modIdx], p = getProg(cfg.id), mp = modPct(st.modIdx);
       var firstUnseen = 0;
       for (var i = 0; i < pages.length; i++) { if (!p.doneSteps['m' + m.num + '_' + i]) { firstUnseen = i; break; } }
       var qScore = p.quizScores['m' + m.num];
 
-      return '<main class="cwrap">' +
-        '<button type="button" class="back-pill" id="mBackHome">‹ Inicio</button>' +
-        '<h1 style="font-size:30px;margin:4px 0 8px">' + esc(m.title) + '</h1>' +
-        '<div class="mod-banner"><div><small>MÓDULO ' + m.num + '</small><h2>' + esc(m.title) + '</h2></div><span style="font-size:36px">' + (m.icon || '⚡') + '</span></div>' +
-        '<button type="button" class="mod-start" id="mStartFirst">' +
-        '<div class="ring-dark">' + mp + '%</div>' +
-        '<div><b style="display:block;font-size:15px">' + (mp > 0 ? 'Continuar' : 'Empezar') + ' · Paso ' + (firstUnseen + 1) + '</b><span style="font-size:12.5px;color:#94a3b8">' + esc(pages[firstUnseen].title) + '</span></div>' +
-        '<div class="play-dot">▶</div>' +
-        '</button>' +
-        '<div class="timeline">' +
-        pages.map(function (pg, idx) {
+        function v13Row(pg, idx) {
           var isDone = !!p.doneSteps['m' + m.num + '_' + idx];
           var isCur = idx === firstUnseen && !isDone;
           return '<div class="tl-row">' +
@@ -584,7 +611,38 @@
             (isDone ? '<span class="tl-tag done">Visto</span>' : '') +
             '</div></div><span style="font-size:20px;color:#64748b">›</span>' +
             '</button></div>';
-        }).join('') +
+        }
+        var v13List;
+        if (pages.length > 24) {
+          var chaps = v13Chapters(pages);
+          var activeChap = 0;
+          for (var ci = 0; ci < chaps.length; ci++) { if (firstUnseen >= chaps[ci].start && firstUnseen <= chaps[ci].end) { activeChap = ci; break; } }
+          v13List = '<div class="v13-chaps-h"><b>📚 ' + chaps.length + ' sub-capítulos</b><span>' + pages.length + ' pasos · toca un sub-capítulo para abrirlo</span></div>' +
+            chaps.map(function (c, n) {
+              var seen = 0, tot = c.end - c.start + 1;
+              for (var j = c.start; j <= c.end; j++) if (p.doneSteps['m' + m.num + '_' + j]) seen++;
+              var pct = Math.round(seen / tot * 100);
+              var rows = '';
+              for (var k = c.start; k <= c.end; k++) rows += v13Row(pages[k], k);
+              return '<details class="v13-chap' + (n === activeChap ? ' active' : '') + '"' + (n === activeChap ? ' open' : '') + '>' +
+                '<summary><span class="v13-chap-n">' + (n + 1) + '</span><span class="v13-chap-t"><b>' + esc(c.key) + '</b>' +
+                '<small>Págs. ' + (c.start + 1) + '–' + (c.end + 1) + ' · ' + tot + ' pasos' + (n === activeChap ? ' · Estás aquí' : '') + '</small></span>' +
+                '<span class="v13-chap-p' + (pct === 100 ? ' ok' : '') + '">' + (pct === 100 ? '✓' : pct + '%') + '</span></summary>' +
+                '<div class="timeline v13-chap-body">' + rows + '</div></details>';
+            }).join('');
+        } else {
+          v13List = '<div class="timeline">' + pages.map(v13Row).join('') + '</div>';
+        }
+      return '<main class="cwrap">' +
+        '<button type="button" class="back-pill" id="mBackHome">‹ Inicio</button>' +
+        '<h1 style="font-size:30px;margin:4px 0 8px">' + esc(m.title) + '</h1>' +
+        '<div class="mod-banner"><div><small>MÓDULO ' + m.num + '</small><h2>' + esc(m.title) + '</h2></div><span style="font-size:36px">' + (m.icon || '⚡') + '</span></div>' +
+        '<button type="button" class="mod-start" id="mStartFirst">' +
+        '<div class="ring-dark">' + mp + '%</div>' +
+        '<div><b style="display:block;font-size:15px">' + (mp > 0 ? 'Continuar' : 'Empezar') + ' · Paso ' + (firstUnseen + 1) + '</b><span style="font-size:12.5px;color:#94a3b8">' + esc(pages[firstUnseen].title) + '</span></div>' +
+        '<div class="play-dot">▶</div>' +
+        '</button>' +
+        v13List + (pages.length > 24 ? '<div class="timeline v13-quizrow">' : '<div class="timeline">') +
         '<div class="tl-row">' +
         '<div class="tl-num ' + (qScore >= 80 ? 'done' : '') + '">' + (qScore >= 80 ? '✓' : '★') + '</div>' +
         '<button type="button" class="tl-card" id="mOpenQuiz">' +

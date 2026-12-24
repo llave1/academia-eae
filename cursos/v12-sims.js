@@ -747,8 +747,10 @@
           ['lights', scene.lightLabel || '💡 Iluminación / Racks']
         ];
         var on = { struct: true, conduit: true, equip: true, lights: true };
-        var yaw = -35, pitch = 32, sel = null;
-        box.innerHTML = '<div class="v3d-wrap"><canvas id="v3d-c" width="720" height="520" aria-label="Visor 3D"></canvas></div>'
+        var yaw = -35, pitch = 32, sel = null, beaconTag = null, beaconOn = false, beaconTimer = null, beaconT0 = 0;
+        var chips = scene.chips || [];
+        box.innerHTML = (chips.length ? '<div class="v13-strip"><div class="v13-strip-h"><b>Plano 2D ↔ Realidad 3D</b><span>Toca un símbolo para ubicarlo en el modelo 3D</span></div><div class="v13-chips">' + chips.map(function (c, i) { return '<button type="button" class="v13-chip" data-chip="' + i + '"><span class="v13-sym">' + c.sym + '</span><span>' + esc(c.label) + '</span></button>'; }).join('') + '</div></div>' : '')
+          + '<div class="v3d-wrap"><canvas id="v3d-c" width="720" height="520" aria-label="Visor 3D"></canvas></div>'
           + '<div class="sim-pills" style="margin-top:8px">'
           + '<button type="button" class="sim-pill on" data-v3="iso">Vista Isométrica</button>'
           + '<button type="button" class="sim-pill" data-v3="top">Planta (Top)</button>'
@@ -790,6 +792,16 @@
           var x = b.x, z = b.z, w = b.w, d = b.d, y0 = b.y0 || 0, h = b.h;
           var P = [[x, z, y0], [x + w, z, y0], [x + w, z + d, y0], [x, z + d, y0], [x, z, y0 + h], [x + w, z, y0 + h], [x + w, z + d, y0 + h], [x, z + d, y0 + h]];
           var faces = [[4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+          var thin = Math.min(w, d) <= 0.6, lng = Math.max(w, d);
+          if (b.layer === 'struct' && thin && lng > 3) {
+            var nSeg = Math.ceil(lng / 2.5), out = [];
+            for (var si = 0; si < nSeg; si++) {
+              var sub = w >= d ? { layer: b.layer, tag: b.tag, color: b.color, x: x + w * si / nSeg, z: z, w: w / nSeg, d: d, h: h, y0: y0 }
+                               : { layer: b.layer, tag: b.tag, color: b.color, x: x, z: z + d * si / nSeg, w: w, d: d / nSeg, h: h, y0: y0 };
+              out = out.concat(boxFaces(sub));
+            }
+            return out;
+          }
           return faces.map(function (f) {
             var pts = f.map(function (i) { return P[i]; });
             var dep = pts.reduce(function (s, p) { return s + proj(p).d; }, 0) / 4;
@@ -802,6 +814,7 @@
           return 'rgb(' + r + ',' + g + ',' + b + ')';
         }
         function render() {
+          beaconOn = false;
           ctx.clearRect(0, 0, W, H);
           var grd = ctx.createLinearGradient(0, 0, 0, H); grd.addColorStop(0, '#0b162c'); grd.addColorStop(1, '#0f2240');
           ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
@@ -828,10 +841,13 @@
           faces.sort(function (a, b) { return b.d - a.d; });
           // draw walls first if top-down? painter handles it.
           // Lines behind solids: draw conduit after solids? Conduits run along walls/ceiling; draw after faces.
+          var camD = -Math.sin(pitch * Math.PI / 180);
           faces.forEach(function (f, i) {
             var k = f.pts[0][2] === f.pts[1][2] && f.pts[1][2] === f.pts[2][2] ? 1.15 : (i % 2 ? 0.85 : 0.95);
             var hl = sel && f.b.tag === sel;
-            poly(f.pts, shade(f.b.color, Math.min(k, 1.2)), hl ? '#facc15' : 'rgba(226,232,240,.55)', hl ? 3 : 1.2);
+            var fill = shade(f.b.color, Math.min(k, 1.2));
+            if (f.b.layer === 'struct' && f.d < camD - 0.5 && pitch < 75) fill = fill.replace('rgb(', 'rgba(').replace(')', ',0.28)');
+            poly(f.pts, fill, hl ? '#facc15' : 'rgba(226,232,240,.55)', hl ? 3 : 1.2);
           });
           (scene.lines || []).forEach(function (l) {
             if (!on[l.layer]) return;
@@ -851,6 +867,24 @@
             ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(11,22,44,.85)'; ctx.strokeText(m.t, q.x, q.y);
             ctx.fillStyle = m.color || '#e2e8f0'; ctx.fillText(m.t, q.x, q.y);
           });
+          if (beacon && beaconTag) {
+            var bq = null, bestD = Infinity;
+            scene.boxes.forEach(function (b) {
+              if (b.tag !== beaconTag) return;
+              var q = proj([b.x + b.w / 2, b.z + b.d / 2, (b.y0 || 0) + b.h]);
+              bq = bq || q;
+            });
+            if (!bq) (scene.lines || []).concat([]).forEach(function (l) { if (l.tag === beaconTag && !bq) { var mp = l.pts[Math.floor(l.pts.length / 2)]; bq = proj(mp); } });
+            if (!bq) (scene.marks || []).forEach(function (m) { if (m.tag === beaconTag && !bq) bq = proj([m.x, m.z, m.y]); });
+            if (bq) {
+              var ph = (Date.now() % 1400) / 1400;
+              ctx.save();
+              ctx.beginPath(); ctx.arc(bq.x, bq.y, 16 + ph * 26, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(250,204,21,' + (1 - ph).toFixed(2) + ')'; ctx.lineWidth = 4; ctx.stroke();
+              ctx.beginPath(); ctx.arc(bq.x, bq.y, 15, 0, Math.PI * 2); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; ctx.shadowColor = '#facc15'; ctx.shadowBlur = 18; ctx.stroke();
+              ctx.restore();
+              beaconOn = true;
+            }
+          }
           ctx.font = '800 18px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#facc15';
           ctx.fillText(scene.title, 16, 28);
           box.querySelector('#v3d-yv').textContent = Math.round(yaw) + '°';
@@ -866,6 +900,17 @@
         }
         var raf = null;
         function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = null; render(); }); }
+        function beaconLoop() {
+          if (!beacon || !document.body.contains(cv) || Date.now() - beaconT0 > 4000) { beacon = false; render(); return; }
+          render();
+          beaconTimer = requestAnimationFrame(beaconLoop);
+        }
+        var beacon = false;
+        function startBeacon(tag) {
+          beaconTag = tag; beacon = true; beaconT0 = Date.now();
+          if (beaconTimer) cancelAnimationFrame(beaconTimer);
+          beaconLoop();
+        }
         box.querySelector('#v3d-y').addEventListener('input', function (e) { yaw = Number(e.target.value); schedule(); });
         box.querySelector('#v3d-p').addEventListener('input', function (e) { pitch = Number(e.target.value); schedule(); });
         box.querySelectorAll('[data-v3]').forEach(function (b) {
@@ -880,6 +925,23 @@
           b.addEventListener('click', function () { var k = b.getAttribute('data-layer'); on[k] = !on[k]; b.classList.toggle('on', on[k]); schedule(); });
         });
         box.querySelectorAll('[data-leg]').forEach(function (b) { b.addEventListener('click', function () { info(Number(b.getAttribute('data-leg'))); }); });
+        box.querySelectorAll('[data-chip]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var c = chips[Number(b.getAttribute('data-chip'))];
+            box.querySelectorAll('[data-chip]').forEach(function (x) { x.classList.toggle('on', x === b); });
+            var li = -1;
+            scene.legend.forEach(function (g, gi) { if (g.tag === c.tag && li < 0) li = gi; });
+            sel = c.tag;
+            if (c.layer && !on[c.layer]) { on[c.layer] = true; var lb = box.querySelector('[data-layer="' + c.layer + '"]'); if (lb) lb.classList.add('on'); }
+            var g = li >= 0 ? scene.legend[li] : null;
+            box.querySelector('#v3d-info').innerHTML = '<h3>' + esc(c.label) + (g && g.name !== c.label ? ' · ' + esc(g.name) : '') + '</h3>'
+              + '<div class="row"><span>Altura de montaje (AFF)</span><b>' + esc(c.aff) + '</b></div>'
+              + (g ? g.specs.map(function (r) { return '<div class="row"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '<div class="note">' + esc(g.note) + '</div>' : '');
+            startBeacon(c.tag);
+            var infoEl = box.querySelector('#v3d-info');
+            try { box.querySelector('.v3d-wrap').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+          });
+        });
         var drag = null;
         cv.style.touchAction = 'none';
         cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch }; try { cv.setPointerCapture(e.pointerId); } catch (err) {} });
@@ -1042,6 +1104,31 @@
     ]
   };
 
+  houseScene.chips = [
+    { label: 'GFCI Cocina', sym: 'GFCI', tag: 'sabc', layer: 'lights', aff: '42"–44" sobre el piso (encimera)' },
+    { label: 'S3 (3-Way)', sym: 'S₃', tag: 's3', layer: 'lights', aff: '48" al centro de la palanca' },
+    { label: 'Panel 200A', sym: '▣', tag: 'panel', layer: 'equip', aff: 'Breaker más alto ≤ 6 ft 7 in (79")' },
+    { label: 'Range 240V', sym: 'R', tag: 'range', layer: 'equip', aff: '16"–24" (receptáculo NEMA 14-50R)' },
+    { label: 'EVSE', sym: 'EV', tag: 'ev', layer: 'equip', aff: '≈ 48" (conector 18"–48")' },
+    { label: 'Ground Rod', sym: '⏚', tag: 'rod', layer: 'equip', aff: 'Varilla de 8 ft enterrada (bajo nivel)' }
+  ];
+  indScene.chips = [
+    { label: 'MCCB 480V', sym: 'MCCB', tag: 'swbd', layer: 'equip', aff: 'Manija ≤ 6 ft 7 in (79")' },
+    { label: 'VFD', sym: 'VFD', tag: 'vfd', layer: 'equip', aff: 'Montaje en pared/rack ≈ 48"–60"' },
+    { label: 'Motor M1', sym: 'M', tag: 'motor', layer: 'equip', aff: 'A nivel de piso sobre base' },
+    { label: 'XFMR Dry-Type', sym: 'XF', tag: 'xfmr', layer: 'equip', aff: 'Piso o plataforma' },
+    { label: 'PLC', sym: 'PLC', tag: 'plc', layer: 'equip', aff: '≈ 48"–60" en gabinete' },
+    { label: 'Cable Tray', sym: '▭', tag: 'tray', layer: 'conduit', aff: 'Elevado cerca del techo' },
+    { label: 'High-Bay', sym: '⊗', tag: 'hb', layer: 'lights', aff: 'Suspendida a gran altura' }
+  ];
+  dcScene.chips = [
+    { label: 'UPS', sym: 'UPS', tag: 'ups', layer: 'equip', aff: 'Piso, sala eléctrica' },
+    { label: 'PDU', sym: 'PDU', tag: 'pdu', layer: 'equip', aff: 'Piso, junto a racks' },
+    { label: 'CRAC', sym: 'CRAC', tag: 'crac', layer: 'equip', aff: 'Piso, perímetro de la sala' },
+    { label: 'Busway', sym: 'BUS', tag: 'busway', layer: 'conduit', aff: 'Sobre los racks (overhead)' },
+    { label: 'Racks IT', sym: '▤', tag: 'rack', layer: 'lights', aff: 'Sobre piso elevado' },
+    { label: 'ATS', sym: 'ATS', tag: 'ats', layer: 'equip', aff: 'Pared/piso sala eléctrica' }
+  ];
   S.res.view3d = make3D('🏗️ Visor 3D · Casa EE. UU.', houseScene);
   S.ind.view3d = make3D('🏗️ Visor 3D · Nave Industrial 480V', indScene);
   S.dc.view3d = make3D('🏗️ Visor 3D · Sala Data Center', dcScene);
