@@ -1,8 +1,8 @@
 /* Academia EAE: app instalable y modo sin señal.
    Páginas y código: primero internet (siempre la versión nueva), si no hay señal usa la copia guardada.
    Fotos, audios y fuentes: se guardan la primera vez que se usan y luego cargan al instante. */
-const V = 'eae-v18';
-const BASE = ['./', 'index.html', 'claude-bridge.js', 'cursos/cursos.css', 'cursos/hub.js', 'cursos/planos-residenciales.js', 'cursos/planos.js', 'cursos/datacenters.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
+const V = 'eae-v19';
+const BASE = ['./', 'index.html', 'claude-bridge.js', 'cursos/cursos.css', 'cursos/hub.js', 'cursos/planos.js', 'cursos/datacenters.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));

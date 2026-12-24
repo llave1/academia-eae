@@ -952,6 +952,18 @@
     renderHub();
   }
 
+  /* Curso 2: el contenido vive en el servidor privado y solo se entrega con sesión de instructor */
+  function openPlanos(root) {
+    var s = getSession();
+    if (!s || !s.token) { launchBridgeLogin(); return; }
+    root.innerHTML = '<div style="min-height:100vh;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center"><img src="icono-192.png" alt="" style="width:76px;height:76px;border-radius:18px"><p id="eaeC2LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo Lectura de Planos…</p><button type="button" class="hback" onclick="window.EAE_HUB.goHub()">‹ Cursos</button></div>';
+    fetch(API + '/api/planos', { headers: { Authorization: 'Bearer ' + s.token }, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401) { launchBridgeLogin(); return; }
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text().then(function (h) { try { history.replaceState(null, '', location.pathname + '#'); } catch (e) {} document.open(); document.write(h); document.close(); });
+    }).catch(function () { var t = document.getElementById('eaeC2LoadT'); if (t) t.textContent = 'No se pudo abrir. Revisa tu internet y vuelve a intentar.'; });
+  }
+
   function goCourse(id) {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
@@ -963,7 +975,7 @@
     if (location.hash !== '#' + id) {
       try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = '#' + id; }
     }
-    if (id === 'planos-residenciales' && window.EAE_COURSE_PLANOS_RES) window.EAE_COURSE_PLANOS_RES.mount(root);
+    if (id === 'planos-residenciales') openPlanos(root);
     else if ((id === 'planos-industriales' || id === 'planos') && window.EAE_COURSE_PLANOS) window.EAE_COURSE_PLANOS.mount(root);
     else if (id === 'datacenters' && window.EAE_COURSE_DC) window.EAE_COURSE_DC.mount(root);
     else if (id === 'foreman' && window.EAE_COURSE_FOREMAN) window.EAE_COURSE_FOREMAN.mount(root);
