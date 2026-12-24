@@ -483,7 +483,7 @@
      --------------------------------------------------------------- */
   var BANK_P = null;
   function loadBank() {
-    if (!BANK_P) BANK_P = fetch('./cursos/data/nec-banco.json?v=17').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    if (!BANK_P) BANK_P = fetch('./cursos/data/nec-banco.json?v=18').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     return BANK_P;
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

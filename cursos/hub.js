@@ -356,7 +356,7 @@
     },
     'planos-industriales': {
       name: 'Lectura de Planos Industriales (EE. UU.)',
-      scope: 'NEC · NEMA · ANSI · NFPA 79 · UL 508A · NFPA 72 · TIA-568/942',
+      scope: 'NEC · NEMA · ANSI · NFPA 79 · UL 508A · comercial/industrial 120/208V y 277/480V · MCC · PLC · VFD · Switchgear · NFPA 72 · TIA-568/942',
       master: ['Navegar un set completo: Cover Sheet, Title Block, índices y escalas.', 'Leer Power Plans, Panel Schedules, One-Line Diagrams y Lighting Plans.', 'Interpretar planos de telecom, low voltage y Fire Alarm.', 'Leer diagramas escalera NEMA, VFD PowerFlex y PLC en tableros 480V.'],
       take: ['Cruzar planos E con A, S, M y P antes de instalar.', 'Verificar revisión, Addenda y nubes de cambio.', 'Levantar RFI con referencia, foto y solución propuesta.'],
       cheat: { title: 'Tabla Rápida · Industrial EE. UU. (NEMA / NEC)', headers: ['Tema', 'Referencia', 'Norma'], rows: [
@@ -476,7 +476,7 @@
           '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
         var lb = root.querySelector('#ldBack');
         if (lb) lb.addEventListener('click', function () { showHub(); });
-        fetch('./cursos/data/' + cfg.dataFile + '?v=17')
+        fetch('./cursos/data/' + cfg.dataFile + '?v=18')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
             DATA_CACHE[cfg.dataFile] = data;
