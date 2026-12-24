@@ -237,7 +237,7 @@
 
     var courses = [
       { id: 'c1', num: '1', title: 'Curso de Electricidad', sub: '9 módulos · ' + p1 + '%', action: 'open1', beta: false },
-      { id: 'c2', num: '2', title: 'Lectura de Planos Residenciales (EE. UU.)', sub: '9 módulos y examen · ' + (admin ? p2 + '%' : 'Próximamente'), action: 'planos-residenciales', beta: true },
+      { id: 'c2', num: '2', title: 'Planos e Instalaciones Residenciales (EE. UU.)', sub: '14 módulos y examen · ' + (admin ? p2 + '%' : 'Próximamente'), action: 'planos-residenciales', beta: true },
       { id: 'c3', num: '3', title: 'Lectura de Planos Industriales (EE. UU.)', sub: '8 módulos · ' + (admin ? p3 + '%' : 'Próximamente'), action: 'planos-industriales', beta: true },
       { id: 'c4', num: '4', title: 'Infraestructura Eléctrica para Data Centers', sub: '7 módulos · ' + (admin ? p4 + '%' : 'Próximamente'), action: 'datacenters', beta: true },
       { id: 'c5', num: '5', title: 'Electrical Foreman (Líder Eléctrico EE. UU.)', sub: '8 módulos · ' + (admin ? p5 + '%' : 'Próximamente'), action: 'foreman', beta: true },
