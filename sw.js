@@ -1,7 +1,9 @@
 /* Academia EAE: app instalable y modo sin señal.
    Páginas y código: primero internet (siempre la versión nueva), si no hay señal usa la copia guardada.
    Fotos, audios y fuentes: se guardan la primera vez que se usan y luego cargan al instante. */
-const V = 'eae-v23';
+const V = 'eae-v24';
+const CARAS = 'eae-caras-1'; // fotos de Jesús y Lina: no se borran al actualizar (llevan ?v= cuando cambian)
+const esCara = u => /\/fotos\/(j[st]_|lina3_)/.test(u.pathname);
 const BASE = ['./', 'index.html', 'claude-bridge.js', 'cursos/cursos.css', 'cursos/hub.js', 'cursos/planos.js', 'cursos/datacenters.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png'];
 
 self.addEventListener('install', e => {
@@ -9,7 +11,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== CARAS && k !== 'eae-curso').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -27,7 +29,7 @@ self.addEventListener('fetch', e => {
   }
   if (r.headers.has('range')) return; // audios por partes: directo
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {
-    if (res.status === 200) { const c = res.clone(); caches.open(V).then(k => k.put(r, c)); }
+    if (res.status === 200) { const c = res.clone(); caches.open(esCara(u) ? CARAS : V).then(k => k.put(r, c)); }
     return res;
   })));
 });
