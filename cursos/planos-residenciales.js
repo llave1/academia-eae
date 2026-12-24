@@ -435,251 +435,103 @@
     }
   };
 
-  function renderSectionHtml(sec, esc) {
-    var h = '<h3>' + esc(sec.heading) + '</h3>';
-    if (sec.body) h += '<p>' + esc(sec.body) + '</p>';
-    if (sec.table) {
-      h += '<div class="eae-table-wrap"><table class="eae-table"><thead><tr>';
-      sec.table.headers.forEach(function (th) { h += '<th>' + esc(th) + '</th>'; });
-      h += '</tr></thead><tbody>';
-      sec.table.rows.forEach(function (row) {
-        h += '<tr>';
-        row.forEach(function (cell) { h += '<td>' + esc(cell) + '</td>'; });
-        h += '</tr>';
-      });
-      h += '</tbody></table></div>';
-    }
-    if (sec.callout) {
-      h += '<div class="eae-callout gold"><b>💡 En obra EE. UU.:</b> ' + esc(sec.callout) + '</div>';
-    }
-    return h;
-  }
 
   function mount(root) {
     var H = window.EAE_HUB;
     var esc = H.esc;
-    var state = { tab: 'modulos', activeMod: null, room: 'cocina' };
+    var roomKey = 'cocina';
+    var icons = ['🏠', '📐', '💡', '🔌', '⚡', '📋'];
+    var mods = MODULES.map(function (m, i) {
+      return {
+        num: m.num,
+        icon: icons[i] || '⚡',
+        title: m.title,
+        subtitle: m.subtitle,
+        images: m.image ? [m.image] : [],
+        svgHtml: (m.svg && SVGS[m.svg]) ? SVGS[m.svg] : '',
+        sections: m.sections,
+        quiz: m.quiz
+      };
+    });
 
-    function render() {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var pct = H.calcCoursePct(COURSE_ID, MODULES.length);
-
-      var html =
-        H.renderTopBar({ inCourse: true, courseLabel: 'CURSO 2 · PLANOS RESIDENCIALES EE. UU.' }) +
-        '<section class="eae-course-hero"><div class="eae-course-hero-in">' +
-        '<div class="eae-kicker">🏠 100% Estados Unidos · NEC (NFPA 70) · 120/240V · 60 Hz · AWG</div>' +
-        '<h1>CURSO DE LECTURA DE PLANOS RESIDENCIALES (EE. UU.)</h1>' +
-        '<p>Domina la interpretación y diseño en obra de viviendas 120/240V Split-Phase: simbología NEC, circuitos 3-way/4-way, reglas GFCI/AFCI por habitación, panel 200A y cálculo Art. 220. Avance actual: <b>' + pct + '%</b>.</p>' +
-        '</div></section>' +
-        '<nav class="eae-tabs"><div class="eae-tabs-in">' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'modulos' ? 'active' : '') + '" data-tab="modulos">📚 Módulos (6)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'simuladores' ? 'active' : '') + '" data-tab="simuladores">⚡ Simuladores NEC (2)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'examen' ? 'active' : '') + '" data-tab="examen">🎓 Examen Final (20)</button>' +
-        '</div></nav>' +
-        '<main class="eae-wrap" id="resMainBody"></main>';
-
-      root.innerHTML = html;
-      H.wireTopBar(root);
-      root.querySelectorAll('[data-tab]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.tab = b.getAttribute('data-tab');
-          state.activeMod = null;
-          render();
-        });
-      });
-
-      var body = document.getElementById('resMainBody');
-      if (state.tab === 'modulos') {
-        if (state.activeMod != null) renderModuleDetail(body, MODULES[state.activeMod]);
-        else renderModuleGrid(body, prog);
-      } else if (state.tab === 'simuladores') {
-        renderSimulators(body);
-      } else if (state.tab === 'examen') {
-        H.renderQuizBlock(body, {
-          courseId: COURSE_ID,
-          quizId: 'final',
-          isExam: true,
-          title: 'Examen Final · Planos Residenciales EE. UU. (NEC · 80% para aprobar)',
-          passPct: 80,
-          questions: FINAL_EXAM
-        });
-      }
-    }
-
-    function renderModuleGrid(body, prog) {
-      var h = '<div class="eae-mod-grid">';
-      MODULES.forEach(function (m, idx) {
-        var isDone = prog.doneModules.indexOf(m.num) !== -1;
-        var qScore = prog.quizScores['m' + m.num];
-        h += '<button type="button" class="eae-mod-card ' + (isDone ? 'done' : '') + '" data-open-mod="' + idx + '">' +
-          '<div class="eae-mod-head"><span class="eae-mod-pill">Módulo ' + m.num + '</span>' +
-          '<span style="font-size:12px;font-weight:800;color:' + (isDone ? '#15803d' : '#64748b') + '">' + (isDone ? '✅ Completado' : 'Pendiente') + '</span></div>' +
-          '<h3>' + esc(m.title) + '</h3>' +
-          '<p style="margin:0;font-size:13.5px;color:#475569">' + esc(m.subtitle) + '</p>' +
-          '<div class="eae-mod-meta"><span>📖 ' + m.sections.length + ' lecciones</span><span>📝 Quiz (' + m.quiz.length + ' preg.)</span>' +
-          (qScore != null ? '<span>🏆 Mejor: ' + qScore + '%</span>' : '') + '</div>' +
-          '</button>';
-      });
-      h += '</div>';
-      body.innerHTML = h;
-      body.querySelectorAll('[data-open-mod]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.activeMod = Number(btn.getAttribute('data-open-mod'));
-          render();
-          window.scrollTo(0, 0);
-        });
-      });
-    }
-
-    function renderModuleDetail(body, m) {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var isDone = prog.doneModules.indexOf(m.num) !== -1;
-      var h =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
-        '<button type="button" class="eae-btn-top solid" id="resBackMods">← Todos los módulos</button>' +
-        '<button type="button" class="eae-btn-top ' + (isDone ? 'solid' : 'ghost') + '" style="background:' + (isDone ? '#15803d' : '#0f172a') + ';color:#fff;border-color:' + (isDone ? '#15803d' : '#0f172a') + '" id="resToggleDone">' +
-        (isDone ? '✅ Módulo completado' : 'Marcar módulo como completado') + '</button>' +
-        '</div>' +
-        '<article class="eae-lesson-box">' +
-        '<span class="eae-mod-pill">Módulo ' + m.num + ' de ' + MODULES.length + '</span>' +
-        '<h2 style="margin-top:8px">' + esc(m.title) + '</h2>' +
-        '<p style="color:#475569;font-weight:600">' + esc(m.subtitle) + '</p>';
-
-      if (m.image) {
-        h += '<div class="eae-bp-grid"><div class="eae-bp-card" data-lb-src="' + esc(m.image.file) + '" data-lb-cap="' + esc(m.image.caption) + '">' +
-          '<img src="' + esc(m.image.file) + '" alt="' + esc(m.image.caption) + '">' +
-          '<div class="eae-bp-cap"><span>' + esc(m.image.caption) + '</span><span class="eae-bp-zoom">🔍 Ampliar</span></div>' +
-          '</div></div>';
-      }
-      if (m.svg && SVGS[m.svg]) h += SVGS[m.svg];
-      m.sections.forEach(function (sec) { h += renderSectionHtml(sec, esc); });
-      h += '</article><div id="resModQuiz"></div>';
-
-      body.innerHTML = h;
-      document.getElementById('resBackMods').addEventListener('click', function () { state.activeMod = null; render(); });
-      document.getElementById('resToggleDone').addEventListener('click', function () {
-        var pr = H.getCourseProgress(COURSE_ID);
-        var i = pr.doneModules.indexOf(m.num);
-        if (i === -1) pr.doneModules.push(m.num);
-        else pr.doneModules.splice(i, 1);
-        H.saveCourseProgress(COURSE_ID, pr);
-        render();
-      });
-      body.querySelectorAll('[data-lb-src]').forEach(function (card) {
-        card.addEventListener('click', function () {
-          H.openLightbox(card.getAttribute('data-lb-src'), card.getAttribute('data-lb-cap'));
-        });
-      });
-      H.renderQuizBlock(document.getElementById('resModQuiz'), {
-        courseId: COURSE_ID,
-        quizId: 'm' + m.num,
-        isExam: false,
-        title: 'Quiz del Módulo ' + m.num + ' · ' + m.title,
-        passPct: 80,
-        questions: m.quiz
-      });
-    }
-
-    function renderSimulators(body) {
-      var r = ROOM_RULES[state.room];
-      var html =
-        /* SIMULADOR 1: GFCI / AFCI por Habitación NEC */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>🏠 Simulador 1 · Requisitos GFCI / AFCI y Circuitos por Habitación (NEC)</h3><span class="eae-badge gold">NEC 210.8 · 210.12 · 210.52</span></div>' +
-        '<div class="eae-sim-body">' +
-        '<p style="margin-top:0;color:#475569">Selecciona cualquier ambiente de una casa en Estados Unidos para verificar al instante el circuito, calibre AWG, protección GFCI/AFCI y espaciamiento exigido por el NEC.</p>' +
-        '<div class="eae-chip-row">' +
-        Object.keys(ROOM_RULES).map(function (k) {
-          return '<button type="button" class="eae-chip ' + (state.room === k ? 'active' : '') + '" data-room="' + k + '">' + esc(ROOM_RULES[k].name.split(' (')[0]) + '</button>';
-        }).join('') +
-        '</div>' +
-        '<div class="eae-lesson-box" style="margin-bottom:0;background:#f8fafc">' +
-        '<h3 style="margin-top:0;border:0;padding:0;color:#0f172a">' + esc(r.name) + '</h3>' +
-        '<div class="eae-table-wrap"><table class="eae-table"><tbody>' +
-        '<tr><th>Circuito / Calibre</th><td><b>' + esc(r.circuit) + '</b></td></tr>' +
-        '<tr><th>Protección GFCI</th><td>' + esc(r.gfci) + '</td></tr>' +
-        '<tr><th>Protección AFCI</th><td>' + esc(r.afci) + '</td></tr>' +
-        '<tr><th>Tipo de Dispositivo</th><td>' + esc(r.trwr) + '</td></tr>' +
-        '<tr><th>Regla de Ubicación</th><td>' + esc(r.spacing) + '</td></tr>' +
-        '<tr><th>Referencia Código</th><td><b>' + esc(r.nec) + '</b></td></tr>' +
-        '</tbody></table></div>' +
-        '<div class="eae-callout gold"><b>💡 Consejo de inspección:</b> ' + esc(r.tip) + '</div>' +
-        '</div></div></section>' +
-
-        /* SIMULADOR 2: Calculadora Panel Residencial 120/240V 200A NEC Art. 220 */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>⚡ Simulador 2 · Calculadora de Panel Residencial 120/240V (NEC Art. 220)</h3><span class="eae-badge gold">100A / 150A / 200A / 400A</span></div>' +
-        '<div class="eae-sim-body"><div class="eae-sim-grid">' +
-        '<div>' +
-        '<div class="eae-ctrl-group"><label><span>Área habitable (Square Feet)</span><b id="resSqftVal">2,200 ft²</b></label><input type="range" id="resSqft" min="800" max="5000" step="100" value="2200"></div>' +
-        '<div class="eae-ctrl-group"><label><span>Circuitos Small Appliance (20A)</span><b id="resSaVal">2</b></label><input type="range" id="resSa" min="2" max="5" step="1" value="2"></div>' +
-        '<div class="eae-ctrl-group"><label><span>Equipos 240V incluidos en el plano:</span></label>' +
-        '<div class="eae-chip-row" style="margin-top:6px">' +
-        '<label style="display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:8px 10px;border-radius:10px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="eqRange" checked> Estufa (8 kVA)</label>' +
-        '<label style="display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:8px 10px;border-radius:10px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="eqDryer" checked> Secadora (5 kVA)</label>' +
-        '<label style="display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:8px 10px;border-radius:10px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="eqWh" checked> Water Heater (4.5 kVA)</label>' +
-        '<label style="display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:8px 10px;border-radius:10px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="eqHvac" checked> HVAC A/C (6 kVA)</label>' +
-        '<label style="display:flex;align-items:center;gap:6px;background:#f1f5f9;padding:8px 10px;border-radius:10px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="eqEv"> Cargador EV 50A (9.6 kVA)</label>' +
-        '</div></div></div>' +
-        '<div>' +
-        '<div class="eae-kpi-grid">' +
-        '<div class="eae-kpi"><span>Demanda NEC Art. 220</span><strong id="resKvaOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Corriente a 240V</span><strong id="resAmpOut">—</strong></div>' +
-        '<div class="eae-kpi ok"><span>Panel Recomendado</span><strong id="resPanelOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Conductor Acometida</span><strong id="resWireOut" style="font-size:18px">—</strong></div>' +
-        '</div>' +
-        '<div class="eae-callout" id="resCalcNote" style="margin-top:12px"></div>' +
-        '</div></div></div></section>';
-
-      body.innerHTML = html;
-
-      body.querySelectorAll('[data-room]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.room = b.getAttribute('data-room');
-          renderSimulators(body);
-        });
-      });
-
-      function recalc() {
-        var sqft = Number(document.getElementById('resSqft').value);
-        var sa = Number(document.getElementById('resSa').value);
-        document.getElementById('resSqftVal').textContent = sqft.toLocaleString() + ' ft²';
-        document.getElementById('resSaVal').textContent = sa;
-
-        var gen = sqft * 3 + sa * 1500 + 1500; // +1500 Laundry
-        var genDemand = Math.min(gen, 3000) + Math.max(0, gen - 3000) * 0.35;
-        var extra = 0;
-        if (document.getElementById('eqRange').checked) extra += 8000;
-        if (document.getElementById('eqDryer').checked) extra += 5000;
-        if (document.getElementById('eqWh').checked) extra += 4500;
-        if (document.getElementById('eqHvac').checked) extra += 6000;
-        if (document.getElementById('eqEv').checked) extra += 9600;
-
-        var totalVa = Math.round(genDemand + extra);
-        var amps = totalVa / 240;
-        var panel = '100A';
-        var wire = '4 AWG CU / 2 AWG AL';
-        if (amps > 200) { panel = '400A (2×200A)'; wire = '400 kcmil CU / 600 kcmil AL'; }
-        else if (amps > 150) { panel = '200A'; wire = '2/0 CU / 4/0 AL'; }
-        else if (amps > 100) { panel = '150A–200A'; wire = '1/0 CU / 3/0 AL (o 200A)'; }
-
-        document.getElementById('resKvaOut').textContent = (totalVa / 1000).toFixed(1) + ' kVA';
-        document.getElementById('resAmpOut').textContent = amps.toFixed(1) + ' A';
-        document.getElementById('resPanelOut').textContent = panel;
-        document.getElementById('resWireOut').textContent = wire;
-        document.getElementById('resCalcNote').innerHTML =
-          '<b>Desglose NEC 220:</b> Carga general conectada ' + gen.toLocaleString() + ' VA → con factor de demanda (100% primeros 3 kVA + 35% resto) = <b>' +
-          Math.round(genDemand).toLocaleString() + ' VA</b> + cargas fijas 240V (<b>' + extra.toLocaleString() + ' VA</b>) = <b>' + totalVa.toLocaleString() + ' VA ÷ 240V</b>.';
-      }
-
-      ['resSqft', 'resSa', 'eqRange', 'eqDryer', 'eqWh', 'eqHvac', 'eqEv'].forEach(function (id) {
-        document.getElementById(id).addEventListener('input', recalc);
-        document.getElementById(id).addEventListener('change', recalc);
-      });
-      recalc();
-    }
-
-    render();
+    H.mountCourse(root, {
+      id: COURSE_ID,
+      shortTitle: 'Planos Residenciales',
+      routeTitle: 'De cero a leer',
+      routeAccent: 'planos residenciales EE. UU.',
+      modules: mods,
+      finalExam: FINAL_EXAM,
+      simulators: [
+        {
+          label: '🏠 GFCI / AFCI por habitación',
+          render: function (box) {
+            function draw() {
+              var r = ROOM_RULES[roomKey];
+              box.innerHTML =
+                '<h2 style="font-size:22px;margin-bottom:8px">GFCI / AFCI por habitación (NEC)</h2>' +
+                '<div class="chip-row">' +
+                Object.keys(ROOM_RULES).map(function (k) {
+                  return '<button type="button" class="chip ' + (roomKey === k ? 'on' : '') + '" data-rm="' + k + '">' + esc(ROOM_RULES[k].name.split(' (')[0]) + '</button>';
+                }).join('') +
+                '</div>' +
+                '<div class="t-wrap"><table class="t-tbl"><tbody>' +
+                '<tr><th>Circuito</th><td><b>' + esc(r.circuit) + '</b></td></tr>' +
+                '<tr><th>GFCI</th><td>' + esc(r.gfci) + '</td></tr>' +
+                '<tr><th>AFCI</th><td>' + esc(r.afci) + '</td></tr>' +
+                '<tr><th>Dispositivo</th><td>' + esc(r.trwr) + '</td></tr>' +
+                '<tr><th>Ubicación</th><td>' + esc(r.spacing) + '</td></tr>' +
+                '<tr><th>NEC</th><td><b>' + esc(r.nec) + '</b></td></tr>' +
+                '</tbody></table></div>' +
+                '<div class="short-tip"><b>💡 En obra:</b> ' + esc(r.tip) + '</div>';
+              box.querySelectorAll('[data-rm]').forEach(function (b) {
+                b.addEventListener('click', function () { roomKey = b.getAttribute('data-rm'); draw(); });
+              });
+            }
+            draw();
+          }
+        },
+        {
+          label: '⚡ Panel 200A (NEC Art. 220)',
+          render: function (box) {
+            box.innerHTML =
+              '<h2 style="font-size:22px;margin-bottom:10px">Calculadora Panel 120/240V</h2>' +
+              '<div class="ctrl-g"><label><span>Área (ft²)</span><b id="rSqV">2,200 ft²</b></label><input type="range" id="rSq" min="800" max="5000" step="100" value="2200"></div>' +
+              '<div class="ctrl-g"><label><span>Circuitos Cocina 20A</span><b id="rSaV">2</b></label><input type="range" id="rSa" min="2" max="5" step="1" value="2"></div>' +
+              '<div class="chip-row">' +
+              '<label class="chip"><input type="checkbox" id="cR" checked> Estufa</label>' +
+              '<label class="chip"><input type="checkbox" id="cD" checked> Secadora</label>' +
+              '<label class="chip"><input type="checkbox" id="cW" checked> Water Heater</label>' +
+              '<label class="chip"><input type="checkbox" id="cH" checked> HVAC</label>' +
+              '<label class="chip"><input type="checkbox" id="cE"> EV 50A</label>' +
+              '</div>' +
+              '<div class="kpi-row">' +
+              '<div class="kpi"><span>Demanda NEC</span><strong id="oKva">—</strong></div>' +
+              '<div class="kpi"><span>Corriente 240V</span><strong id="oAmp">—</strong></div>' +
+              '<div class="kpi ok"><span>Panel</span><strong id="oPan">—</strong></div>' +
+              '<div class="kpi"><span>Acometida</span><strong id="oWir" style="font-size:17px">—</strong></div>' +
+              '</div>';
+            function calc() {
+              var sq = Number(box.querySelector('#rSq').value);
+              var sa = Number(box.querySelector('#rSa').value);
+              box.querySelector('#rSqV').textContent = sq.toLocaleString() + ' ft²';
+              box.querySelector('#rSaV').textContent = sa;
+              var gen = sq * 3 + sa * 1500 + 1500;
+              var dem = Math.min(gen, 3000) + Math.max(0, gen - 3000) * 0.35;
+              var ex = (box.querySelector('#cR').checked ? 8000 : 0) + (box.querySelector('#cD').checked ? 5000 : 0) + (box.querySelector('#cW').checked ? 4500 : 0) + (box.querySelector('#cH').checked ? 6000 : 0) + (box.querySelector('#cE').checked ? 9600 : 0);
+              var tot = Math.round(dem + ex), a = tot / 240;
+              var pan = a > 200 ? '400A' : a > 150 ? '200A' : a > 100 ? '150A–200A' : '100A';
+              var wir = a > 200 ? '400 kcmil CU' : a > 150 ? '2/0 CU / 4/0 AL' : a > 100 ? '1/0 CU / 3/0 AL' : '4 CU / 2 AL';
+              box.querySelector('#oKva').textContent = (tot / 1000).toFixed(1) + ' kVA';
+              box.querySelector('#oAmp').textContent = a.toFixed(1) + ' A';
+              box.querySelector('#oPan').textContent = pan;
+              box.querySelector('#oWir').textContent = wir;
+            }
+            box.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', calc); i.addEventListener('change', calc); });
+            calc();
+          }
+        }
+      ]
+    });
   }
 
   window.EAE_COURSE_PLANOS_RES = { mount: mount };

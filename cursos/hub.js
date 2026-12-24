@@ -1,4 +1,4 @@
-/* El Aprendiz Eléctrico Academy — Hub de 4 Cursos + Motor de Progreso & Quiz */
+/* El Aprendiz Eléctrico Academy — Hub Ultra-Limpio + Motor Exacto del Modelo Curso 1 */
 (function () {
   'use strict';
 
@@ -6,6 +6,7 @@
   var SK = 'eaeBridge2_session';
   var CK = 'eae-curso';
   var CU = '/__curso__';
+  var BOLT_SVG = '<svg class="bolt" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#facc15"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#0f172a"/></svg>';
 
   function getSession() {
     var s = null;
@@ -24,10 +25,7 @@
   }
 
   function lsGet(k, def) {
-    try {
-      var v = localStorage.getItem(k);
-      return v == null ? def : JSON.parse(v);
-    } catch (e) { return def; }
+    try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; }
   }
   function lsSet(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
@@ -38,37 +36,35 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function fmtBold(text) {
+    return esc(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
 
-  /* Progreso localStorage por curso y alumno (nunca toca D1) */
-  function getCourseProgress(courseId) {
-    var key = 'eae_prog_' + courseId + '_' + userKey();
-    var def = { doneModules: [], quizScores: {}, examBest: null };
-    var p = lsGet(key, def);
-    if (!Array.isArray(p.doneModules)) p.doneModules = [];
+  function getProg(courseId) {
+    var key = 'eae_prog2_' + courseId + '_' + userKey();
+    var p = lsGet(key, { doneSteps: {}, quizScores: {}, examBest: null });
+    if (!p.doneSteps || typeof p.doneSteps !== 'object') p.doneSteps = {};
     if (!p.quizScores || typeof p.quizScores !== 'object') p.quizScores = {};
     return p;
   }
-  function saveCourseProgress(courseId, data) {
-    var key = 'eae_prog_' + courseId + '_' + userKey();
-    lsSet(key, data);
+  function saveProg(courseId, p) {
+    lsSet('eae_prog2_' + courseId + '_' + userKey(), p);
   }
-  function getCourse1Summary() {
+  function getCoursePct(courseId, totalMods) {
+    var p = getProg(courseId);
+    var doneCount = 0;
+    for (var i = 1; i <= totalMods; i++) {
+      if (p.quizScores['m' + i] >= 80 || p.doneSteps['m' + i + '_done']) doneCount++;
+    }
+    return Math.min(100, Math.round((doneCount / totalMods) * 100));
+  }
+  function getCourse1Pct() {
     var p = lsGet('eaeAcademy1', null);
-    if (!p || typeof p !== 'object') return { pct: 0, label: '9 módulos · Simuladores + Lina IA' };
-    var done = 0;
-    if (Array.isArray(p.done)) done = p.done.length;
-    else if (p.done && typeof p.done === 'object') done = Object.keys(p.done).length;
-    var pct = Math.min(100, Math.round((done / 36) * 100));
-    return { pct: pct, label: done > 0 ? (done + ' lecciones completadas') : '9 módulos · Simuladores + Lina IA' };
-  }
-  function calcCoursePct(courseId, totalMods) {
-    var p = getCourseProgress(courseId);
-    var modPart = (p.doneModules.length / totalMods) * 75;
-    var examPart = (p.examBest != null && p.examBest >= 80) ? 25 : (p.examBest != null ? Math.round((p.examBest / 80) * 20) : 0);
-    return Math.min(100, Math.round(modPart + examPart));
+    if (!p || typeof p !== 'object') return 0;
+    var done = Array.isArray(p.done) ? p.done.length : (p.done ? Object.keys(p.done).length : 0);
+    return Math.min(100, Math.round((done / 36) * 100));
   }
 
-  /* Lightbox para planos reales */
   function openLightbox(src, caption) {
     var old = document.getElementById('eaeLightbox');
     if (old) old.remove();
@@ -76,115 +72,26 @@
     ov.id = 'eaeLightbox';
     ov.className = 'eae-lightbox';
     ov.innerHTML =
-      '<img src="' + esc(src) + '" alt="' + esc(caption || 'Plano eléctrico EE. UU.') + '">' +
+      '<img src="' + esc(src) + '" alt="' + esc(caption || 'Plano') + '">' +
       '<div class="eae-lightbox-bar"><span>' + esc(caption || '') + '</span>' +
-      '<button type="button" class="eae-btn-top solid" id="eaeLbClose">✕ Cerrar</button></div>';
+      '<button type="button" class="btn-pri" id="eaeLbClose">✕ Cerrar</button></div>';
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.id === 'eaeLbClose') ov.remove();
     });
     document.body.appendChild(ov);
   }
 
-  /* Motor compartido de Quizzes y Examen Final */
-  function renderQuizBlock(container, opts) {
-    var state = { answered: {}, correct: 0 };
-    var prog = getCourseProgress(opts.courseId);
-    var best = opts.isExam ? prog.examBest : prog.quizScores[opts.quizId];
-
-    function draw() {
-      var total = opts.questions.length;
-      var ansCount = Object.keys(state.answered).length;
-      var pct = total ? Math.round((state.correct / total) * 100) : 0;
-      var passed = pct >= (opts.passPct || 80);
-
-      var html = '<div class="eae-score-banner">' +
-        '<div><div style="font-size:12px;font-weight:800;color:#fde047;text-transform:uppercase">' + esc(opts.title) + '</div>' +
-        '<div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">' +
-        (ansCount === total
-          ? (passed ? '✅ ¡Aprobado! Dominas esta sección.' : '⚠️ Necesitas ' + (opts.passPct || 80) + '% para aprobar. Revisa las explicaciones e intenta de nuevo.')
-          : 'Respondidas: ' + ansCount + ' de ' + total + (best != null ? ' · Mejor puntaje guardado: ' + best + '%' : '')) +
-        '</div></div>' +
-        '<div style="text-align:right"><strong>' + pct + '%</strong>' +
-        '<div style="font-size:12px;color:#cbd5e1">' + state.correct + '/' + total + ' correctas</div>' +
-        (ansCount > 0 ? '<button type="button" class="eae-btn-top" data-reset-quiz style="margin-top:8px">🔁 Reiniciar</button>' : '') +
-        '</div></div>';
-
-      opts.questions.forEach(function (item, idx) {
-        var chosen = state.answered[idx];
-        var locked = chosen !== undefined;
-        html += '<div class="eae-quiz-card" data-qidx="' + idx + '">' +
-          '<div class="eae-quiz-q">' + (idx + 1) + '. ' + esc(item.q) + '</div>' +
-          '<div class="eae-quiz-opts">';
-        item.opts.forEach(function (optText, oi) {
-          var cls = 'eae-quiz-opt';
-          if (locked) {
-            if (oi === item.a) cls += ' correct';
-            else if (oi === chosen && oi !== item.a) cls += ' wrong';
-          }
-          html += '<button type="button" class="' + cls + '" data-q="' + idx + '" data-o="' + oi + '"' + (locked ? ' disabled' : '') + '>' +
-            String.fromCharCode(65 + oi) + ') ' + esc(optText) + '</button>';
-        });
-        html += '</div>';
-        if (locked && item.exp) {
-          html += '<div class="eae-quiz-exp"><b>' + (chosen === item.a ? '✅ Correcto: ' : '❌ Explicación: ') + '</b>' + esc(item.exp) + '</div>';
-        }
-        html += '</div>';
-      });
-
-      container.innerHTML = html;
-
-      container.querySelectorAll('[data-q]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var qi = Number(btn.getAttribute('data-q'));
-          var oi = Number(btn.getAttribute('data-o'));
-          if (state.answered[qi] !== undefined) return;
-          state.answered[qi] = oi;
-          if (oi === opts.questions[qi].a) state.correct++;
-          var doneAll = Object.keys(state.answered).length === opts.questions.length;
-          if (doneAll) {
-            var finalPct = Math.round((state.correct / opts.questions.length) * 100);
-            var pr = getCourseProgress(opts.courseId);
-            if (opts.isExam) {
-              if (pr.examBest == null || finalPct > pr.examBest) pr.examBest = finalPct;
-            } else {
-              var prev = pr.quizScores[opts.quizId];
-              if (prev == null || finalPct > prev) pr.quizScores[opts.quizId] = finalPct;
-            }
-            saveCourseProgress(opts.courseId, pr);
-            best = opts.isExam ? pr.examBest : pr.quizScores[opts.quizId];
-            if (typeof opts.onUpdate === 'function') opts.onUpdate(finalPct);
-          }
-          draw();
-        });
-      });
-
-      var rb = container.querySelector('[data-reset-quiz]');
-      if (rb) {
-        rb.addEventListener('click', function () {
-          state = { answered: {}, correct: 0 };
-          draw();
-        });
-      }
-    }
-    draw();
-  }
-
-  /* Inyección segura del botón "← Cursos" al abrir Curso 1 (/api/app) */
-  function injectCourse1BackButton(html) {
-    var snippet =
-      '<style>#eaeHubBackC1{position:fixed;bottom:74px;right:12px;z-index:99999;background:#0f172a;color:#facc15;border:2px solid #facc15;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.38);display:inline-flex;align-items:center;gap:6px}#eaeHubBackC1:hover{background:#1e293b}</style>' +
-      '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">← Cursos</button>';
-    if (html.indexOf('</body>') !== -1) {
-      return html.replace('</body>', snippet + '</body>');
-    }
-    return html + snippet;
-  }
-
   function borrarCursoCache() {
     try { if (window.caches) caches.delete(CK); } catch (e) {}
   }
 
-  /* Abrir login oficial de claude-bridge.js sin modificar claude-bridge.js */
+  function injectCourse1BackButton(html) {
+    var snippet =
+      '<style>#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}</style>' +
+      '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">‹ Cursos</button>';
+    return html.indexOf('</body>') !== -1 ? html.replace('</body>', snippet + '</body>') : (html + snippet);
+  }
+
   function launchBridgeLogin() {
     var root = document.getElementById('eaeHubRoot');
     if (root) root.style.display = 'none';
@@ -193,7 +100,7 @@
     if (!document.getElementById('eaeBridgeBackBar')) {
       var bar = document.createElement('div');
       bar.id = 'eaeBridgeBackBar';
-      bar.innerHTML = '<button type="button" id="eaeBackFromLogin">← Volver a Cursos</button>';
+      bar.innerHTML = '<button type="button" id="eaeBackFromLogin">‹ Cursos</button>';
       document.body.appendChild(bar);
       document.getElementById('eaeBackFromLogin').onclick = function () {
         location.hash = '#hub';
@@ -209,254 +116,587 @@
     }
   }
 
-  /* Abrir Curso 1 (original 100% intacto) */
   function openCourse1() {
     var s = getSession();
-    if (!s || !s.token) {
-      launchBridgeLogin();
-      return;
-    }
+    if (!s || !s.token) { launchBridgeLogin(); return; }
     var root = document.getElementById('eaeHubRoot');
     if (root) {
       root.innerHTML =
         '<div style="min-height:100vh;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center">' +
-        '<img src="icono-192.png" alt="" style="width:84px;height:84px;border-radius:20px">' +
-        '<div style="width:38px;height:38px;border:4px solid #334155;border-top-color:#facc15;border-radius:50%;animation:g 1s linear infinite"></div>' +
+        '<img src="icono-192.png" alt="" style="width:76px;height:76px;border-radius:18px">' +
         '<p id="eaeC1LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo Curso de Electricidad…</p>' +
-        '<button type="button" class="eae-btn-top" onclick="window.EAE_HUB.goHub()">← Volver al Hub</button></div>';
+        '<button type="button" class="hback" onclick="window.EAE_HUB.goHub()">‹ Cursos</button></div>';
     }
-    function mostrar(h) {
-      document.open();
-      document.write(injectCourse1BackButton(h));
-      document.close();
-    }
-    function guardado() {
-      return window.caches ? caches.open(CK).then(function (c) { return c.match(CU); }) : Promise.resolve(null);
-    }
-    function falla() {
-      var t = document.getElementById('eaeC1LoadT');
-      if (t) t.textContent = 'No hay conexión. Conéctate a internet para abrir el Curso de Electricidad.';
-    }
+    function mostrar(h) { document.open(); document.write(injectCourse1BackButton(h)); document.close(); }
+    function guardado() { return window.caches ? caches.open(CK).then(function (c) { return c.match(CU); }) : Promise.resolve(null); }
     guardado().catch(function () { return null; }).then(function (m) {
       var tag = m && m.headers.get('X-Tag');
       var hd = { Authorization: 'Bearer ' + s.token };
       if (tag) hd['If-None-Match'] = tag;
       return fetch(API + '/api/app', { headers: hd, cache: 'no-store' }).then(function (r) {
-        if (r.status === 401 || r.status === 403) {
-          try { localStorage.removeItem(SK); } catch (e) {}
-          borrarCursoCache();
-          launchBridgeLogin();
-          return;
-        }
+        if (r.status === 401 || r.status === 403) { try { localStorage.removeItem(SK); } catch (e) {} borrarCursoCache(); launchBridgeLogin(); return; }
         if (r.status === 304 && m) return m.text().then(mostrar);
         if (!r.ok) throw new Error('http ' + r.status);
         var et = r.headers.get('ETag') || '';
         return r.text().then(function (h) {
-          try {
-            if (window.caches) {
-              caches.open(CK).then(function (c) {
-                return c.put(CU, new Response(h, { headers: { 'Content-Type': 'text/html', 'X-Tag': et } }));
-              });
-            }
-          } catch (e) {}
+          try { if (window.caches) caches.open(CK).then(function (c) { return c.put(CU, new Response(h, { headers: { 'Content-Type': 'text/html', 'X-Tag': et } })); }); } catch (e) {}
           mostrar(h);
         });
       }).catch(function () {
         if (m) return m.text().then(mostrar);
-        falla();
+        var t = document.getElementById('eaeC1LoadT');
+        if (t) t.textContent = 'Sin conexión. Revisa tu internet.';
       });
     });
   }
 
-  /* Render Top Bar compartido */
-  function renderTopBar(opts) {
-    var s = getSession();
-    var rightHtml = '';
-    if (opts && opts.inCourse) {
-      rightHtml += '<button type="button" class="eae-btn-top solid" data-go-hub>← Cursos</button>';
-    }
-    if (s) {
-      rightHtml += '<span class="eae-user-pill">👤 ' + esc(s.name || s.email || (s.role === 'instructor' ? 'Instructor' : 'Alumno')) + '</span>';
-      if (s.role === 'instructor' && !(opts && opts.inCourse)) {
-        rightHtml += '<button type="button" class="eae-btn-top" data-open-c1>Oficina</button>';
-      }
-      rightHtml += '<button type="button" class="eae-btn-top ghost" data-logout>Salir</button>';
-    } else {
-      rightHtml += '<button type="button" class="eae-btn-top" data-login>Iniciar sesión</button>';
-    }
-    return '<header class="eae-topbar"><div class="eae-topbar-in">' +
-      '<button type="button" class="eae-brand" data-go-hub>' +
-      '<img src="icono-192.png" alt="El Aprendiz Eléctrico">' +
-      '<div class="eae-brand-txt"><strong>EL APRENDIZ ELÉCTRICO</strong><span>' + esc((opts && opts.courseLabel) || 'ACADEMY · 4 CURSOS EE. UU.') + '</span></div>' +
-      '</button>' +
-      '<div class="eae-top-actions">' + rightHtml + '</div>' +
-      '</div></header>';
-  }
-
-  function wireTopBar(root) {
-    root.querySelectorAll('[data-go-hub]').forEach(function (b) {
-      b.addEventListener('click', function () { goHub(); });
-    });
-    root.querySelectorAll('[data-open-c1]').forEach(function (b) {
-      b.addEventListener('click', function () { openCourse1(); });
-    });
-    root.querySelectorAll('[data-login]').forEach(function (b) {
-      b.addEventListener('click', function () { launchBridgeLogin(); });
-    });
-    root.querySelectorAll('[data-logout]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); } catch (e) {}
-        borrarCursoCache();
-        goHub();
-      });
-    });
-  }
-
-  /* Render del Hub de 4 Cursos en orden 1 -> 2 -> 3 -> 4 */
+  /* === HUB ULTRA-LIMPIO DE 4 CURSOS === */
   function renderHub() {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
     root.style.display = '';
+    root.className = 'hub-mode';
     var pub = document.getElementById('eaePub');
     if (pub) pub.style.display = 'none';
 
-    var c1 = getCourse1Summary();
-    var c2Pct = calcCoursePct('planos_res', 6);
-    var c2Prog = getCourseProgress('planos_res');
-    var c3Pct = calcCoursePct('planos', 8);
-    var c3Prog = getCourseProgress('planos');
-    var c4Pct = calcCoursePct('datacenters', 7);
-    var c4Prog = getCourseProgress('datacenters');
+    var s = getSession();
+    var p1 = getCourse1Pct();
+    var p2 = getCoursePct('planos_res', 6);
+    var p3 = getCoursePct('planos', 8);
+    var p4 = getCoursePct('datacenters', 7);
+
+    var courses = [
+      { id: 'c1', num: '1', title: 'Curso de Electricidad', sub: '9 módulos · ' + p1 + '%', action: 'open1' },
+      { id: 'c2', num: '2', title: 'Lectura de Planos Residenciales', sub: '6 módulos · ' + p2 + '%', action: 'planos-residenciales' },
+      { id: 'c3', num: '3', title: 'Lectura de Planos Industriales', sub: '8 módulos · ' + p3 + '%', action: 'planos-industriales' },
+      { id: 'c4', num: '4', title: 'Infraestructura para Data Centers', sub: '7 módulos · ' + p4 + '%', action: 'datacenters' }
+    ];
 
     root.innerHTML =
-      renderTopBar({ inCourse: false, courseLabel: 'ACADEMY · 4 CURSOS EE. UU.' }) +
-      '<section class="eae-hub-hero"><div class="eae-hub-hero-in">' +
-      '<div>' +
-      '<div class="eae-kicker">⚡ El Aprendiz Eléctrico Academy · Edición Estados Unidos</div>' +
-      '<h1>ELIGE TU <span>CURSO</span> Y SUBE DE NIVEL EN LA OBRA</h1>' +
-      '<p>Formación práctica 100% en español para electricistas y ayudantes en Estados Unidos. Avanza desde electricidad básica hasta lectura de planos residenciales, planos industriales NEMA/VFD/PLC e infraestructura para Data Centers.</p>' +
-      '<div class="eae-hero-stats">' +
-      '<div class="eae-hero-stat"><strong>4</strong><span>Cursos Completos</span></div>' +
-      '<div class="eae-hero-stat"><strong>30</strong><span>Módulos Técnicos</span></div>' +
-      '<div class="eae-hero-stat"><strong>100%</strong><span>Estándar EE. UU.</span></div>' +
-      '</div></div>' +
-      '<div class="eae-hero-banner"><img src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico Academy"></div>' +
-      '</div></section>' +
+      '<header class="top"><div class="top-in">' +
+      '<button type="button" class="brand-btn" data-go-hub>' + BOLT_SVG +
+      '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
+      (s
+        ? '<button type="button" class="hbtn" id="hubLogout">Salir</button>'
+        : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
+      '</div></header>' +
+      '<main class="cwrap">' +
+      '<h1 class="hub-title">Elige tu curso</h1>' +
+      '<p class="hub-sub">Academia El Aprendiz Eléctrico · EE. UU.</p>' +
+      '<div class="hub-list">' +
+      courses.map(function (c) {
+        return '<article class="hub-card" data-course="' + c.id + '">' +
+          '<div class="hub-num">' + c.num + '</div>' +
+          '<div class="hub-info"><h2>' + esc(c.title) + '</h2><p>' + esc(c.sub) + '</p></div>' +
+          '<button type="button" class="hub-go" data-act="' + c.action + '">Entrar</button>' +
+          '</article>';
+      }).join('') +
+      '</div></main>';
 
-      '<main class="eae-wrap">' +
-      '<div class="eae-sec-head">' +
-      '<div><h2>RUTA DE FORMACIÓN PROFESIONAL (4 CURSOS)</h2>' +
-      '<p>Sigue la ruta completa paso a paso o entra directo al curso que necesitas hoy en obra.</p></div>' +
-      '</div>' +
-
-      '<div class="eae-courses-grid">' +
-
-      /* 1. CURSO DE ELECTRICIDAD */
-      '<article class="eae-course-card" data-card="curso1">' +
-      '<div class="eae-course-top">' +
-      '<span class="eae-course-num">⚡ CURSO 1 · BASE DEL OFICIO</span>' +
-      '<h3>Curso de Electricidad</h3>' +
-      '<p class="eae-course-sub">El curso original completo para ayudantes y aprendices en EE. UU.</p>' +
-      '</div>' +
-      '<div class="eae-course-body">' +
-      '<div class="eae-badges">' +
-      '<span class="eae-badge gold">9 Módulos</span>' +
-      '<span class="eae-badge blue">Simulador EMT</span>' +
-      '<span class="eae-badge green">Tutora Lina IA</span>' +
-      '<span class="eae-badge">OSHA · Cinta · Materiales</span>' +
-      '</div>' +
-      '<p class="eae-course-desc">Voltajes, colores de cables, calibres AWG, seguridad OSHA, cinta métrica en pulgadas, herramientas, materiales en inglés, doblado de tubo EMT y certificado oficial.</p>' +
-      '<div class="eae-prog-wrap">' +
-      '<div class="eae-prog-row"><span>Tu avance</span><span>' + (c1.pct > 0 ? c1.pct + '%' : 'Listo') + '</span></div>' +
-      '<div class="eae-prog-bar"><div class="eae-prog-fill" style="width:' + Math.max(c1.pct, 0) + '%"></div></div>' +
-      '<div style="font-size:11.5px;color:#64748b;margin-top:5px">' + esc(c1.label) + '</div>' +
-      '</div>' +
-      '<button type="button" class="eae-cta-btn" id="btnOpenC1">Entrar al Curso de Electricidad →</button>' +
-      '</div></article>' +
-
-      /* 2. CURSO DE LECTURA DE PLANOS RESIDENCIALES (EE. UU.) */
-      '<article class="eae-course-card" data-card="planos-residenciales">' +
-      '<div class="eae-course-top c2">' +
-      '<span class="eae-course-num">🏠 CURSO 2 · NEC 120/240V EE. UU.</span>' +
-      '<h3>Curso de Lectura de Planos Residenciales (EE. UU.)</h3>' +
-      '<p class="eae-course-sub">Viviendas Split-Phase 120/240V · NEC (NFPA 70) · 60 Hz · AWG</p>' +
-      '</div>' +
-      '<div class="eae-course-body">' +
-      '<div class="eae-badges">' +
-      '<span class="eae-badge gold">6 Módulos</span>' +
-      '<span class="eae-badge blue">Plano Real + SVGs NEC</span>' +
-      '<span class="eae-badge green">2 Simuladores</span>' +
-      '<span class="eae-badge">GFCI/AFCI · Panel 200A</span>' +
-      '</div>' +
-      '<p class="eae-course-desc">Domina planos de viviendas en EE. UU.: simbología NEC residencial, iluminación 3-way/4-way, regla de 6 ft / 12 ft y protección GFCI/AFCI por habitación, equipos 240V, Panel 200A y cálculo Art. 220.</p>' +
-      '<div class="eae-prog-wrap">' +
-      '<div class="eae-prog-row"><span>Tu avance</span><span>' + c2Pct + '%</span></div>' +
-      '<div class="eae-prog-bar"><div class="eae-prog-fill" style="width:' + c2Pct + '%"></div></div>' +
-      '<div style="font-size:11.5px;color:#64748b;margin-top:5px">' + c2Prog.doneModules.length + '/6 módulos' + (c2Prog.examBest != null ? ' · Examen: ' + c2Prog.examBest + '%' : '') + '</div>' +
-      '</div>' +
-      '<button type="button" class="eae-cta-btn" id="btnOpenC2">Entrar a Planos Residenciales →</button>' +
-      '</div></article>' +
-
-      /* 3. CURSO DE LECTURA DE PLANOS INDUSTRIALES (EE. UU.) */
-      '<article class="eae-course-card" data-card="planos-industriales">' +
-      '<div class="eae-course-top c3">' +
-      '<span class="eae-course-num">🏭 CURSO 3 · COMERCIAL & INDUSTRIAL EE. UU.</span>' +
-      '<h3>Curso de Lectura de Planos Industriales (EE. UU.)</h3>' +
-      '<p class="eae-course-sub">NEMA · ANSI · NFPA 79 · 120/208V & 277/480V · VFD · PLC</p>' +
-      '</div>' +
-      '<div class="eae-course-body">' +
-      '<div class="eae-badges">' +
-      '<span class="eae-badge gold">8 Módulos</span>' +
-      '<span class="eae-badge blue">13 Planos Reales EE. UU.</span>' +
-      '<span class="eae-badge green">3 Simuladores</span>' +
-      '<span class="eae-badge">PowerFlex VFD · MicroLogix</span>' +
-      '</div>' +
-      '<p class="eae-course-desc">Title Block, escalas imperiales, Power Plans 120/208V y 277/480V, Panel Schedules, Lighting 277V, Fire Alarm, tableros industriales NEMA 480V con VFD/PLC y gestión en Procore/RFIs.</p>' +
-      '<div class="eae-prog-wrap">' +
-      '<div class="eae-prog-row"><span>Tu avance</span><span>' + c3Pct + '%</span></div>' +
-      '<div class="eae-prog-bar"><div class="eae-prog-fill" style="width:' + c3Pct + '%"></div></div>' +
-      '<div style="font-size:11.5px;color:#64748b;margin-top:5px">' + c3Prog.doneModules.length + '/8 módulos' + (c3Prog.examBest != null ? ' · Examen: ' + c3Prog.examBest + '%' : '') + '</div>' +
-      '</div>' +
-      '<button type="button" class="eae-cta-btn" id="btnOpenC3">Entrar a Planos Industriales →</button>' +
-      '</div></article>' +
-
-      /* 4. CURSO DE INFRAESTRUCTURA ELÉCTRICA PARA DATA CENTERS */
-      '<article class="eae-course-card" data-card="datacenters">' +
-      '<div class="eae-course-top c4">' +
-      '<span class="eae-course-num">🏢 CURSO 4 · ALTA DEMANDA</span>' +
-      '<h3>Curso de Infraestructura Eléctrica para Data Centers</h3>' +
-      '<p class="eae-course-sub">Energía Crítica, Tiers I–IV, Cooling, TIA-942 y Operación</p>' +
-      '</div>' +
-      '<div class="eae-course-body">' +
-      '<div class="eae-badges">' +
-      '<span class="eae-badge gold">7 Módulos</span>' +
-      '<span class="eae-badge blue">Diagramas SVG</span>' +
-      '<span class="eae-badge green">2 Simuladores</span>' +
-      '<span class="eae-badge">Banco Entrevista + Examen</span>' +
-      '</div>' +
-      '<p class="eae-course-desc">Domina la cadena crítica de energía (Switchgear, ATS/STS, UPS, PDU, RPP), redundancia N/N+1/2N, cálculo de PUE y enfriamiento ASHRAE, supresión NFPA 75/76 y protocolos MOP/EOP.</p>' +
-      '<div class="eae-prog-wrap">' +
-      '<div class="eae-prog-row"><span>Tu avance</span><span>' + c4Pct + '%</span></div>' +
-      '<div class="eae-prog-bar"><div class="eae-prog-fill" style="width:' + c4Pct + '%"></div></div>' +
-      '<div style="font-size:11.5px;color:#64748b;margin-top:5px">' + c4Prog.doneModules.length + '/7 módulos' + (c4Prog.examBest != null ? ' · Examen: ' + c4Prog.examBest + '%' : '') + '</div>' +
-      '</div>' +
-      '<button type="button" class="eae-cta-btn" id="btnOpenC4">Entrar a Data Centers →</button>' +
-      '</div></article>' +
-
-      '</div>' +
-
-      '<footer style="margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;color:#64748b;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">' +
-      '<span>© 2026 El Aprendiz Eléctrico Academy · Formación técnica en español para EE. UU.</span>' +
-      '<span>Avance de cursos guardado automáticamente en este navegador.</span>' +
-      '</footer>' +
-      '</main>';
-
-    wireTopBar(root);
-    document.getElementById('btnOpenC1').addEventListener('click', openCourse1);
-    document.getElementById('btnOpenC2').addEventListener('click', function () { goCourse('planos-residenciales'); });
-    document.getElementById('btnOpenC3').addEventListener('click', function () { goCourse('planos-industriales'); });
-    document.getElementById('btnOpenC4').addEventListener('click', function () { goCourse('datacenters'); });
+    root.querySelectorAll('[data-act]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var act = btn.getAttribute('data-act');
+        if (act === 'open1') openCourse1();
+        else goCourse(act);
+      });
+    });
+    var lg = document.getElementById('hubLogin');
+    if (lg) lg.addEventListener('click', launchBridgeLogin);
+    var lo = document.getElementById('hubLogout');
+    if (lo) lo.addEventListener('click', function () {
+      try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); } catch (e) {}
+      borrarCursoCache();
+      renderHub();
+    });
     window.scrollTo(0, 0);
+  }
+
+  /* === MOTOR EXACTO DEL MODELO CURSO 1 PARA CURSOS 2, 3 Y 4 === */
+  /* Convierte cada módulo en páginas cortas (1 concepto / 1 plano / 1 diagrama por página) con ‹ Anterior y Siguiente › + Quiz 1 pregunta a la vez */
+  function buildShortPages(mod) {
+    var pages = [];
+    // Página 1: Objetivo / Introducción breve
+    if (mod.objective || mod.subtitle) {
+      pages.push({
+        kind: 'intro',
+        title: mod.title,
+        text: mod.objective || mod.subtitle,
+        tip: mod.fieldTip || ''
+      });
+    }
+    // Imágenes reales de planos: 1 página limpia por plano
+    (mod.images || []).forEach(function (im, idx) {
+      pages.push({
+        kind: 'blueprint',
+        title: 'Plano real ' + (idx + 1) + ' · ' + mod.title,
+        file: im.file,
+        caption: im.caption
+      });
+    });
+    // Diagrama SVG: 1 página dedicada
+    if (mod.svgHtml) {
+      pages.push({
+        kind: 'svg',
+        title: 'Esquema visual · Módulo ' + mod.num,
+        svgHtml: mod.svgHtml
+      });
+    }
+    // Cada sección -> dividida en páginas cortas (texto/bullets y tabla separadas si hay ambas)
+    (mod.sections || []).forEach(function (sec) {
+      if (sec.body || (sec.bullets && sec.bullets.length)) {
+        pages.push({
+          kind: 'lesson',
+          title: sec.heading,
+          text: sec.body || '',
+          bullets: sec.bullets || null,
+          tip: (!sec.table && sec.callout) ? sec.callout : ''
+        });
+      }
+      if (sec.table) {
+        pages.push({
+          kind: 'table',
+          title: sec.heading + ' · Resumen',
+          table: sec.table,
+          tip: sec.callout || ''
+        });
+      }
+    });
+    return pages;
+  }
+
+  function mountCourse(root, cfg) {
+    root.style.display = '';
+    root.className = '';
+    var pub = document.getElementById('eaePub');
+    if (pub) pub.style.display = 'none';
+
+    // Pre-build short pages for every module
+    var modPages = cfg.modules.map(buildShortPages);
+    var st = {
+      nav: 'inicio',       // inicio | practica | avance | examen
+      view: 'home',        // home | mod | step | quiz
+      modIdx: 0,
+      stepIdx: 0,
+      simIdx: 0,
+      qState: null         // { questions, idx, correct, chosen, quizId, isExam, title }
+    };
+
+    function modPct(mIdx) {
+      var m = cfg.modules[mIdx];
+      var p = getProg(cfg.id);
+      if (p.quizScores['m' + m.num] >= 80 || p.doneSteps['m' + m.num + '_done']) return 100;
+      var total = modPages[mIdx].length;
+      var seen = 0;
+      for (var i = 0; i < total; i++) {
+        if (p.doneSteps['m' + m.num + '_' + i]) seen++;
+      }
+      return total ? Math.round((seen / total) * 80) : 0;
+    }
+
+    function totalCoursePct() {
+      var sum = 0;
+      for (var i = 0; i < cfg.modules.length; i++) sum += modPct(i);
+      return Math.round(sum / cfg.modules.length);
+    }
+
+    function startQuiz(questions, quizId, isExam, title) {
+      st.view = 'quiz';
+      st.qState = { questions: questions, idx: 0, correct: 0, chosen: null, quizId: quizId, isExam: isExam, title: title };
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function renderHeader() {
+      var backLabel = (st.view === 'home' && st.nav === 'inicio') ? '‹ Cursos' : '‹ Atrás';
+      return '<header class="top"><div class="top-in">' +
+        '<button type="button" class="hback" id="c1BackBtn">' + backLabel + '</button>' +
+        '<button type="button" class="brand-btn" id="c1BrandBtn">' + BOLT_SVG +
+        '<span class="bt">' + esc(cfg.shortTitle) + '<span>El Aprendiz Eléctrico</span></span></button>' +
+        '</div></header>';
+    }
+
+    function renderBottomNav() {
+      var items = [
+        ['inicio', '🏠', 'Inicio'],
+        ['practica', '🛠️', 'Práctica'],
+        ['avance', '📊', 'Mi avance'],
+        ['examen', '🎓', 'Examen']
+      ];
+      return '<nav class="bnav">' + items.map(function (it) {
+        var on = st.nav === it[0] ? 'on' : '';
+        return '<button type="button" class="' + on + '" data-bnav="' + it[0] + '"><span class="bi">' + it[1] + '</span><span>' + it[2] + '</span></button>';
+      }).join('') + '</nav>';
+    }
+
+    function renderHome() {
+      var pct = totalCoursePct();
+      var nextIdx = 0;
+      for (var i = 0; i < cfg.modules.length; i++) {
+        if (modPct(i) < 100) { nextIdx = i; break; }
+      }
+      var nextMod = cfg.modules[nextIdx];
+      return '<section class="c1-darkband"><div class="cwrap">' +
+        '<div class="c1-progcard">' +
+        '<div class="c1-progrow"><span class="c1-kicker">PROGRESO TOTAL</span><span class="c1-pct">' + pct + '%</span></div>' +
+        '<div class="c1-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="c1-nextrow"><div><small>TU SIGUIENTE PASO</small><b>Módulo ' + nextMod.num + ' · ' + esc(nextMod.title) + '</b></div>' +
+        '<button type="button" class="btn-pri" id="c1ContinueBtn">' + (pct > 0 ? 'Seguir ▸' : 'Empezar ▸') + '</button></div>' +
+        '</div></div></section>' +
+        '<main class="cwrap">' +
+        '<p class="rutak">🗺️ TU RUTA EN LA OBRA</p>' +
+        '<h1 class="rutah">' + esc(cfg.routeTitle) + ' <span>' + esc(cfg.routeAccent) + '</span></h1>' +
+        '<p class="rutas">' + cfg.modules.length + ' módulos cortos, paso a paso.</p>' +
+        '<div class="mod-list">' +
+        cfg.modules.map(function (m, idx) {
+          var mp = modPct(idx);
+          return '<button type="button" class="mod-item ' + (idx === nextIdx ? 'active-mod' : '') + ' ' + (mp === 100 ? 'done-mod' : '') + '" data-open-m="' + idx + '">' +
+            '<div class="mod-ic">' + (m.icon || '⚡') + '</div>' +
+            '<div class="mod-txt"><b>' + m.num + '. ' + esc(m.title) + '</b><span>' + modPages[idx].length + ' pasos cortos · Quiz</span></div>' +
+            '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + (mp === 100 ? '✓' : mp + '%') + '</div>' +
+            '</button>';
+        }).join('') +
+        '</div></main>';
+    }
+
+    function renderModuleTimeline() {
+      var m = cfg.modules[st.modIdx];
+      var pages = modPages[st.modIdx];
+      var p = getProg(cfg.id);
+      var mp = modPct(st.modIdx);
+      var firstUnseen = 0;
+      for (var i = 0; i < pages.length; i++) {
+        if (!p.doneSteps['m' + m.num + '_' + i]) { firstUnseen = i; break; }
+      }
+      var qScore = p.quizScores['m' + m.num];
+
+      return '<main class="cwrap">' +
+        '<button type="button" class="back-pill" id="mBackHome">‹ Inicio</button>' +
+        '<h1 style="font-size:30px;margin:4px 0 8px">' + esc(m.title) + '</h1>' +
+        '<div class="mod-banner"><div><small>MÓDULO ' + m.num + '</small><h2>' + esc(m.title) + '</h2></div><span style="font-size:36px">' + (m.icon || '⚡') + '</span></div>' +
+        '<button type="button" class="mod-start" id="mStartFirst">' +
+        '<div class="ring-dark">' + mp + '%</div>' +
+        '<div><b style="display:block;font-size:15px">' + (mp > 0 ? 'Continuar' : 'Empezar') + ' · Paso ' + (firstUnseen + 1) + '</b><span style="font-size:12.5px;color:#94a3b8">' + esc(pages[firstUnseen].title) + '</span></div>' +
+        '<div class="play-dot">▶</div>' +
+        '</button>' +
+        '<div class="timeline">' +
+        pages.map(function (pg, idx) {
+          var isDone = !!p.doneSteps['m' + m.num + '_' + idx];
+          var isCur = idx === firstUnseen && !isDone;
+          return '<div class="tl-row">' +
+            '<div class="tl-num ' + (isDone ? 'done' : (isCur ? 'cur' : '')) + '">' + (isDone ? '✓' : (idx + 1)) + '</div>' +
+            '<button type="button" class="tl-card ' + (isCur ? 'cur' : '') + '" data-open-step="' + idx + '">' +
+            '<div><b>' + esc(pg.title) + '</b><div class="tl-tags">' +
+            '<span class="tl-tag">' + (pg.kind === 'blueprint' ? '🗺️ Plano real' : pg.kind === 'svg' ? '📐 Diagrama' : '📖 Paso corto') + '</span>' +
+            (isCur ? '<span class="tl-tag here">Sigue aquí</span>' : '') +
+            (isDone ? '<span class="tl-tag done">Visto</span>' : '') +
+            '</div></div><span style="font-size:20px;color:#64748b">›</span>' +
+            '</button></div>';
+        }).join('') +
+        '<div class="tl-row">' +
+        '<div class="tl-num ' + (qScore >= 80 ? 'done' : '') + '">' + (qScore >= 80 ? '✓' : '★') + '</div>' +
+        '<button type="button" class="tl-card" id="mOpenQuiz">' +
+        '<div><b>Quiz del Módulo ' + m.num + '</b><div class="tl-tags"><span class="tl-tag">📝 ' + (m.quiz || []).length + ' preguntas</span>' +
+        (qScore != null ? '<span class="tl-tag done">Mejor: ' + qScore + '%</span>' : '') +
+        '</div></div><span style="font-size:20px;color:#64748b">›</span>' +
+        '</button></div>' +
+        '</div></main>';
+    }
+
+    function renderShortStep() {
+      var m = cfg.modules[st.modIdx];
+      var pages = modPages[st.modIdx];
+      var pg = pages[st.stepIdx];
+      var total = pages.length;
+      var pct = Math.round(((st.stepIdx + 1) / total) * 100);
+
+      // Mark seen
+      var p = getProg(cfg.id);
+      p.doneSteps['m' + m.num + '_' + st.stepIdx] = true;
+      saveProg(cfg.id, p);
+
+      var inner = '<h2>' + esc(pg.title) + '</h2>';
+      if (pg.kind === 'blueprint') {
+        inner += '<div class="bp-box" data-lb-src="' + esc(pg.file) + '" data-lb-cap="' + esc(pg.caption) + '">' +
+          '<img src="' + esc(pg.file) + '" alt="' + esc(pg.caption) + '">' +
+          '<div class="bp-cap"><span>' + esc(pg.caption) + '</span><span class="bp-z">🔍 Ampliar</span></div></div>';
+      } else if (pg.kind === 'svg') {
+        inner += pg.svgHtml;
+      } else if (pg.kind === 'table' && pg.table) {
+        inner += '<div class="t-wrap"><table class="t-tbl"><thead><tr>' +
+          pg.table.headers.map(function (th) { return '<th>' + esc(th) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' +
+          pg.table.rows.map(function (r) {
+            return '<tr>' + r.map(function (c) { return '<td>' + fmtBold(c) + '</td>'; }).join('') + '</tr>';
+          }).join('') +
+          '</tbody></table></div>';
+      } else {
+        if (pg.text) inner += '<p>' + fmtBold(pg.text) + '</p>';
+        if (pg.bullets && pg.bullets.length) {
+          inner += '<ul>' + pg.bullets.map(function (b) { return '<li>' + fmtBold(b) + '</li>'; }).join('') + '</ul>';
+        }
+      }
+      if (pg.tip) {
+        inner += '<div class="short-tip"><b>💡 En obra:</b> ' + fmtBold(pg.tip) + '</div>';
+      }
+
+      var isLast = st.stepIdx >= total - 1;
+      return '<main class="cwrap">' +
+        '<div class="step-head">' +
+        '<button type="button" class="back-pill" style="margin:0" id="stepBackMod">‹ Módulo ' + m.num + '</button>' +
+        '<span class="step-count">' + (st.stepIdx + 1) + ' / ' + total + '</span>' +
+        '</div>' +
+        '<div class="step-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<article class="short-card">' + inner + '</article>' +
+        '<div class="step-nav">' +
+        '<button type="button" class="btn-sec" id="stepPrev"' + (st.stepIdx === 0 ? ' disabled' : '') + '>‹ Anterior</button>' +
+        '<button type="button" class="btn-pri" id="stepNext">' + (isLast ? 'Ir al Quiz ›' : 'Siguiente ›') + '</button>' +
+        '</div></main>';
+    }
+
+    function renderQuizOneByOne() {
+      var qs = st.qState;
+      var total = qs.questions.length;
+      if (qs.idx >= total) {
+        var score = Math.round((qs.correct / total) * 100);
+        var passed = score >= 80;
+        var p = getProg(cfg.id);
+        if (qs.isExam) {
+          if (p.examBest == null || score > p.examBest) p.examBest = score;
+        } else {
+          if (p.quizScores[qs.quizId] == null || score > p.quizScores[qs.quizId]) p.quizScores[qs.quizId] = score;
+          if (passed) p.doneSteps[qs.quizId + '_done'] = true;
+        }
+        saveProg(cfg.id, p);
+
+        return '<main class="cwrap">' +
+          '<article class="short-card" style="text-align:center">' +
+          '<div style="font-size:48px">' + (passed ? '🏆' : '🔁') + '</div>' +
+          '<h2>' + (passed ? '¡Excelente trabajo!' : 'Casi lo logras') + '</h2>' +
+          '<p style="font-size:28px;font-family:Anton,Impact,sans-serif;color:#0f172a;margin:6px 0">' + score + '% (' + qs.correct + ' / ' + total + ')</p>' +
+          '<p>' + (passed ? 'Aprobaste con el mínimo de 80%.' : 'Necesitas 80% para aprobar. Inténtalo de nuevo.') + '</p>' +
+          '<div class="step-nav">' +
+          '<button type="button" class="btn-sec" id="qRetry">Repetir</button>' +
+          '<button type="button" class="btn-pri" id="qFinish">' + (qs.isExam ? 'Volver al inicio' : 'Siguiente módulo ›') + '</button>' +
+          '</div></article></main>';
+      }
+
+      var item = qs.questions[qs.idx];
+      var pct = Math.round(((qs.idx + 1) / total) * 100);
+      var locked = qs.chosen !== null;
+
+      return '<main class="cwrap">' +
+        '<div class="step-head">' +
+        '<span class="step-count">' + esc(qs.title) + '</span>' +
+        '<span class="step-count">' + (qs.idx + 1) + ' / ' + total + '</span>' +
+        '</div>' +
+        '<div class="step-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<article class="short-card">' +
+        '<h2 style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;line-height:1.35">' + esc(item.q) + '</h2>' +
+        '<div class="q-opts">' +
+        item.opts.map(function (txt, oi) {
+          var cls = 'q-opt';
+          if (locked) {
+            if (oi === item.a) cls += ' ok';
+            else if (oi === qs.chosen) cls += ' bad';
+          }
+          return '<button type="button" class="' + cls + '" data-qopt="' + oi + '"' + (locked ? ' disabled' : '') + '>' +
+            String.fromCharCode(65 + oi) + ') ' + esc(txt) + '</button>';
+        }).join('') +
+        '</div>' +
+        (locked && item.exp ? '<div class="q-exp"><b>' + (qs.chosen === item.a ? '✅ Correcto: ' : '❌ Explicación: ') + '</b>' + esc(item.exp) + '</div>' : '') +
+        (locked ? '<div class="step-nav"><button type="button" class="btn-pri" id="qNextBtn">' + (qs.idx === total - 1 ? 'Ver resultado ›' : 'Siguiente ›') + '</button></div>' : '') +
+        '</article></main>';
+    }
+
+    function renderPractice() {
+      var sims = cfg.simulators || [];
+      var cur = sims[st.simIdx] || sims[0];
+      return '<main class="cwrap">' +
+        '<h1 style="font-size:28px;margin-bottom:10px">Práctica interactiva</h1>' +
+        '<div class="chip-row">' +
+        sims.map(function (sm, i) {
+          return '<button type="button" class="chip ' + (i === st.simIdx ? 'on' : '') + '" data-sim-tab="' + i + '">' + esc(sm.label) + '</button>';
+        }).join('') +
+        '</div>' +
+        '<div id="simMountBox" class="short-card"></div>' +
+        '</main>';
+    }
+
+    function renderAvance() {
+      var p = getProg(cfg.id);
+      var pct = totalCoursePct();
+      var extra = cfg.renderExtra ? '<div id="avExtra" style="margin-top:14px"></div>' : '';
+      return '<main class="cwrap">' +
+        '<h1 style="font-size:28px;margin-bottom:10px">Mi avance</h1>' +
+        '<div class="short-card" style="margin-bottom:14px">' +
+        '<div class="c1-progrow"><b>Progreso del curso</b><b style="font-size:22px">' + pct + '%</b></div>' +
+        '<div class="step-bar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' +
+        '<p style="margin:6px 0 0;font-size:13.5px;color:#475569">Examen Final: <b>' + (p.examBest != null ? p.examBest + '%' : 'Pendiente') + '</b></p>' +
+        '</div>' +
+        '<div class="mod-list">' +
+        cfg.modules.map(function (m, i) {
+          var mp = modPct(i);
+          return '<button type="button" class="mod-item" data-open-m="' + i + '">' +
+            '<div class="mod-ic">' + (m.icon || '⚡') + '</div>' +
+            '<div class="mod-txt"><b>' + m.num + '. ' + esc(m.title) + '</b><span>Quiz: ' + (p.quizScores['m' + m.num] != null ? p.quizScores['m' + m.num] + '%' : 'Sin hacer') + '</span></div>' +
+            '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + mp + '%</div></button>';
+        }).join('') +
+        '</div>' + extra + '</main>';
+    }
+
+    function render() {
+      var content = '';
+      if (st.nav === 'practica') content = renderPractice();
+      else if (st.nav === 'avance') content = renderAvance();
+      else if (st.view === 'quiz') content = renderQuizOneByOne();
+      else if (st.view === 'step') content = renderShortStep();
+      else if (st.view === 'mod') content = renderModuleTimeline();
+      else content = renderHome();
+
+      root.innerHTML = renderHeader() + content + renderBottomNav();
+
+      // Header back
+      document.getElementById('c1BackBtn').addEventListener('click', function () {
+        if (st.nav !== 'inicio') { st.nav = 'inicio'; st.view = 'home'; render(); return; }
+        if (st.view === 'step' || (st.view === 'quiz' && !st.qState.isExam)) { st.view = 'mod'; render(); return; }
+        if (st.view === 'mod' || st.view === 'quiz') { st.view = 'home'; render(); return; }
+        goHub();
+      });
+      document.getElementById('c1BrandBtn').addEventListener('click', function () {
+        st.nav = 'inicio'; st.view = 'home'; render();
+      });
+
+      // Bottom nav
+      root.querySelectorAll('[data-bnav]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = b.getAttribute('data-bnav');
+          st.nav = t;
+          if (t === 'inicio') st.view = 'home';
+          else if (t === 'examen') {
+            st.nav = 'examen';
+            startQuiz(cfg.finalExam, 'final', true, 'Examen Final');
+            return;
+          }
+          render();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // Home bindings
+      var cBtn = document.getElementById('c1ContinueBtn');
+      if (cBtn) cBtn.addEventListener('click', function () {
+        var nextIdx = 0;
+        for (var i = 0; i < cfg.modules.length; i++) { if (modPct(i) < 100) { nextIdx = i; break; } }
+        st.modIdx = nextIdx; st.view = 'mod'; render(); window.scrollTo(0, 0);
+      });
+      root.querySelectorAll('[data-open-m]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          st.nav = 'inicio';
+          st.modIdx = Number(b.getAttribute('data-open-m'));
+          st.view = 'mod';
+          render();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      // Timeline bindings
+      var mbh = document.getElementById('mBackHome');
+      if (mbh) mbh.addEventListener('click', function () { st.view = 'home'; render(); });
+      var msf = document.getElementById('mStartFirst');
+      if (msf) msf.addEventListener('click', function () {
+        var m = cfg.modules[st.modIdx], pages = modPages[st.modIdx], p = getProg(cfg.id), idx = 0;
+        for (var i = 0; i < pages.length; i++) { if (!p.doneSteps['m' + m.num + '_' + i]) { idx = i; break; } }
+        st.stepIdx = idx; st.view = 'step'; render(); window.scrollTo(0, 0);
+      });
+      root.querySelectorAll('[data-open-step]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          st.stepIdx = Number(b.getAttribute('data-open-step'));
+          st.view = 'step';
+          render();
+          window.scrollTo(0, 0);
+        });
+      });
+      var moq = document.getElementById('mOpenQuiz');
+      if (moq) moq.addEventListener('click', function () {
+        var m = cfg.modules[st.modIdx];
+        startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num);
+      });
+
+      // Short-page step bindings
+      var sbm = document.getElementById('stepBackMod');
+      if (sbm) sbm.addEventListener('click', function () { st.view = 'mod'; render(); });
+      var sp = document.getElementById('stepPrev');
+      if (sp) sp.addEventListener('click', function () {
+        if (st.stepIdx > 0) { st.stepIdx--; render(); window.scrollTo(0, 0); }
+      });
+      var sn = document.getElementById('stepNext');
+      if (sn) sn.addEventListener('click', function () {
+        var pages = modPages[st.modIdx];
+        if (st.stepIdx < pages.length - 1) {
+          st.stepIdx++; render(); window.scrollTo(0, 0);
+        } else {
+          var m = cfg.modules[st.modIdx];
+          startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num);
+        }
+      });
+
+      // Lightbox
+      root.querySelectorAll('[data-lb-src]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openLightbox(el.getAttribute('data-lb-src'), el.getAttribute('data-lb-cap'));
+        });
+      });
+
+      // Quiz 1-by-1 bindings
+      root.querySelectorAll('[data-qopt]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (st.qState.chosen !== null) return;
+          var oi = Number(b.getAttribute('data-qopt'));
+          st.qState.chosen = oi;
+          if (oi === st.qState.questions[st.qState.idx].a) st.qState.correct++;
+          render();
+        });
+      });
+      var qnb = document.getElementById('qNextBtn');
+      if (qnb) qnb.addEventListener('click', function () {
+        st.qState.idx++;
+        st.qState.chosen = null;
+        render();
+        window.scrollTo(0, 0);
+      });
+      var qr = document.getElementById('qRetry');
+      if (qr) qr.addEventListener('click', function () {
+        startQuiz(st.qState.questions, st.qState.quizId, st.qState.isExam, st.qState.title);
+      });
+      var qf = document.getElementById('qFinish');
+      if (qf) qf.addEventListener('click', function () {
+        if (st.qState.isExam) { st.nav = 'inicio'; st.view = 'home'; render(); return; }
+        if (st.modIdx < cfg.modules.length - 1) { st.modIdx++; st.view = 'mod'; }
+        else { st.view = 'home'; }
+        render();
+        window.scrollTo(0, 0);
+      });
+
+      // Simulators mount
+      root.querySelectorAll('[data-sim-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          st.simIdx = Number(b.getAttribute('data-sim-tab'));
+          render();
+        });
+      });
+      var smBox = document.getElementById('simMountBox');
+      if (smBox && cfg.simulators && cfg.simulators[st.simIdx]) {
+        cfg.simulators[st.simIdx].render(smBox);
+      }
+
+      // Extra in Mi avance (e.g. Glossary / Interview bank)
+      var avEx = document.getElementById('avExtra');
+      if (avEx && typeof cfg.renderExtra === 'function') {
+        cfg.renderExtra(avEx);
+      }
+    }
+
+    render();
   }
 
   function goHub() {
@@ -469,9 +709,6 @@
   function goCourse(id) {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
-    root.style.display = '';
-    var pub = document.getElementById('eaePub');
-    if (pub) pub.style.display = 'none';
     if (location.hash !== '#' + id) {
       try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = '#' + id; }
     }
@@ -491,10 +728,7 @@
     var loader = document.getElementById('eaeLoad');
     if (loader) loader.remove();
     var h = (location.hash || '').toLowerCase();
-    if (h === '#instructor') {
-      launchBridgeLogin();
-      return;
-    }
+    if (h === '#instructor') { launchBridgeLogin(); return; }
     if (h === '#planos-residenciales') { goCourse('planos-residenciales'); return; }
     if (h === '#planos-industriales' || h === '#planos') { goCourse('planos-industriales'); return; }
     if (h === '#datacenters') { goCourse('datacenters'); return; }
@@ -504,14 +738,9 @@
 
   window.EAE_HUB = {
     esc: esc,
-    getSession: getSession,
-    getCourseProgress: getCourseProgress,
-    saveCourseProgress: saveCourseProgress,
-    calcCoursePct: calcCoursePct,
+    fmtBold: fmtBold,
     openLightbox: openLightbox,
-    renderQuizBlock: renderQuizBlock,
-    renderTopBar: renderTopBar,
-    wireTopBar: wireTopBar,
+    mountCourse: mountCourse,
     goHub: goHub,
     goCourse: goCourse,
     openCourse1: openCourse1,

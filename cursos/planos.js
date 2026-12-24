@@ -54,359 +54,135 @@
     'E6.01': { title: 'E6.01 · Panel Schedules & Equipment Schedules', desc: 'Tablas circuito por circuito: MCB/MLO, kAIC, Bus Rating, amperaje de breaker, polos, carga en VA por Fase A/B/C y calibre AWG.' }
   };
 
-  function fmtBold(text, esc) {
-    return esc(text).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  }
 
   function mount(root) {
     var H = window.EAE_HUB;
     var esc = H.esc;
-    var state = {
-      tab: 'modulos',
-      activeMod: null,
-      sheetKey: 'E0.01',
-      panelVolt: '208',
-      panelLoads: [
-        { id: 1, name: 'Iluminación Oficina', kva: 3.6, phase: 'A', cont: true, breaker: 20 },
-        { id: 2, name: 'Tomacorrientes Cubículos', kva: 2.8, phase: 'B', cont: false, breaker: 20 },
-        { id: 3, name: 'Equipos Cocina Comercial', kva: 4.2, phase: 'C', cont: true, breaker: 30 },
-        { id: 4, name: 'Rack Servidores / IDF', kva: 3.0, phase: 'A', cont: true, breaker: 20 },
-        { id: 5, name: 'Extractor HVAC Auxiliar', kva: 2.4, phase: 'B', cont: true, breaker: 20 },
-        { id: 6, name: 'Iluminación Almacén', kva: 3.2, phase: 'A', cont: true, breaker: 20 }
+    var icons = ['🗺️', '🔣', '🏠', '⚡', '💡', '📡', '🏭', '📱'];
+    var mods = MODULES.map(function (m, i) {
+      return {
+        num: m.num,
+        icon: icons[i] || '⚡',
+        title: m.title,
+        subtitle: m.subtitle,
+        objective: m.objective,
+        images: m.images || [],
+        svgHtml: SVGS[m.num] || '',
+        sections: m.sections || [],
+        fieldTip: m.fieldTip || '',
+        quiz: MOD_QUIZZES[m.num] || []
+      };
+    });
+
+    var sheetKey = 'E0.01';
+    var pVolt = '208';
+    var loads = [
+      { name: 'Iluminación Oficina', kva: 3.6, phase: 'A', cont: true, breaker: 20 },
+      { name: 'Tomacorrientes', kva: 2.8, phase: 'B', cont: false, breaker: 20 },
+      { name: 'Cocina Comercial', kva: 4.2, phase: 'C', cont: true, breaker: 30 },
+      { name: 'Rack / IDF', kva: 3.0, phase: 'A', cont: true, breaker: 20 },
+      { name: 'Extractor HVAC', kva: 2.4, phase: 'B', cont: true, breaker: 20 }
+    ];
+    var lad = { estopOk: true, olOk: true, stopOk: true, startOn: true, plcOut: true, vfdFault: false };
+
+    H.mountCourse(root, {
+      id: COURSE_ID,
+      shortTitle: 'Planos Industriales',
+      routeTitle: 'Domina los',
+      routeAccent: 'planos industriales EE. UU.',
+      modules: mods,
+      finalExam: FINAL_EXAM,
+      simulators: [
+        {
+          label: '📐 Escalas & Hojas',
+          render: function (box) {
+            function draw() {
+              var sh = SHEET_INFO[sheetKey];
+              box.innerHTML =
+                '<h2 style="font-size:22px;margin-bottom:10px">Escalas Imperiales y Title Block</h2>' +
+                '<div class="ctrl-g"><label><span>Escala del plano</span></label>' +
+                '<select id="scSel"><option value="8">1/8" = 1′‑0" (Comercial)</option><option value="4" selected>1/4" = 1′‑0" (Estándar)</option><option value="2">1/2" = 1′‑0" (Detalle)</option></select></div>' +
+                '<div class="ctrl-g"><label><span>Medida en papel</span><b id="scInV">3.5 in</b></label><input type="range" id="scIn" min="0.5" max="12" step="0.25" value="3.5"></div>' +
+                '<div class="kpi-row"><div class="kpi ok"><span>Distancia Real</span><strong id="scFt">14′ 0"</strong></div><div class="kpi"><span>Pies</span><strong id="scDec">14.0 ft</strong></div></div>' +
+                '<div class="chip-row" style="margin-top:12px">' +
+                Object.keys(SHEET_INFO).map(function (k) { return '<button type="button" class="chip ' + (sheetKey === k ? 'on' : '') + '" data-sh="' + k + '">' + k + '</button>'; }).join('') +
+                '</div><div class="short-tip"><b>' + esc(sh.title) + ':</b> ' + esc(sh.desc) + '</div>';
+              function upd() {
+                var mult = Number(box.querySelector('#scSel').value), inc = Number(box.querySelector('#scIn').value);
+                box.querySelector('#scInV').textContent = inc.toFixed(2) + ' in';
+                var tot = inc * mult, ft = Math.floor(tot), r = Math.round((tot - ft) * 12);
+                if (r === 12) { ft++; r = 0; }
+                box.querySelector('#scFt').textContent = ft + '′ ' + r + '"';
+                box.querySelector('#scDec').textContent = tot.toFixed(1) + ' ft';
+              }
+              box.querySelector('#scSel').addEventListener('change', upd);
+              box.querySelector('#scIn').addEventListener('input', upd);
+              upd();
+              box.querySelectorAll('[data-sh]').forEach(function (b) {
+                b.addEventListener('click', function () { sheetKey = b.getAttribute('data-sh'); draw(); });
+              });
+            }
+            draw();
+          }
+        },
+        {
+          label: '⚡ Panel 208V / 480V',
+          render: function (box) {
+            function draw() {
+              var ph = { A: 0, B: 0, C: 0 }, vln = pVolt === '480' ? 277 : 120;
+              loads.forEach(function (l) { ph[l.phase] += l.kva; });
+              var mx = Math.max(ph.A, ph.B, ph.C), mn = Math.min(ph.A, ph.B, ph.C);
+              var imb = mx > 0 ? Math.round(((mx - mn) / mx) * 100) : 0;
+              box.innerHTML =
+                '<h2 style="font-size:22px;margin-bottom:10px">Balanceador de Panel Schedule</h2>' +
+                '<div class="chip-row">' +
+                '<button type="button" class="chip ' + (pVolt === '208' ? 'on' : '') + '" data-pv="208">120/208V</button>' +
+                '<button type="button" class="chip ' + (pVolt === '480' ? 'on' : '') + '" data-pv="480">277/480V</button></div>' +
+                '<div class="kpi-row"><div class="kpi"><span>A / B / C (kVA)</span><strong style="font-size:19px">' + ph.A.toFixed(1) + ' / ' + ph.B.toFixed(1) + ' / ' + ph.C.toFixed(1) + '</strong></div>' +
+                '<div class="kpi ' + (imb <= 15 ? 'ok' : 'bad') + '"><span>Desbalance</span><strong>' + imb + '%</strong></div></div>' +
+                '<div class="t-wrap"><table class="t-tbl"><thead><tr><th>Carga</th><th>Amps (' + vln + 'V)</th><th>Fase</th></tr></thead><tbody>' +
+                loads.map(function (l, i) {
+                  var a = (l.kva * 1000) / vln;
+                  return '<tr><td><b>' + esc(l.name) + '</b></td><td>' + a.toFixed(1) + ' A</td><td>' +
+                    ['A', 'B', 'C'].map(function (f) { return '<button type="button" class="chip ' + (l.phase === f ? 'on' : '') + '" style="padding:4px 8px;margin-right:3px" data-li="' + i + '" data-lf="' + f + '">' + f + '</button>'; }).join('') +
+                    '</td></tr>';
+                }).join('') + '</tbody></table></div>';
+              box.querySelectorAll('[data-pv]').forEach(function (b) { b.addEventListener('click', function () { pVolt = b.getAttribute('data-pv'); draw(); }); });
+              box.querySelectorAll('[data-li]').forEach(function (b) { b.addEventListener('click', function () { loads[Number(b.getAttribute('data-li'))].phase = b.getAttribute('data-lf'); draw(); }); });
+            }
+            draw();
+          }
+        },
+        {
+          label: '🏭 Tablero 480V VFD/PLC',
+          render: function (box) {
+            function draw() {
+              var bus = lad.estopOk && lad.olOk && lad.stopOk;
+              var run = bus && lad.startOn && lad.plcOut && !lad.vfdFault;
+              var msg = !lad.estopOk ? '🛑 E-Stop abierto en Rung 01.' : !lad.olOk ? '🔥 Overload OL1 disparado (95-96).' : !lad.stopOk ? '⏹️ STOP (NC) abierto.' : !lad.startOn ? '⏸️ Esperando START.' : !lad.plcOut ? '💻 PLC MicroLogix O:0/0 en OFF.' : lad.vfdFault ? '⚡ Falla PowerFlex VFD (F004/F007).' : '✅ Motor 480V en marcha normal (60 Hz).';
+              box.innerHTML =
+                '<h2 style="font-size:22px;margin-bottom:10px">Diagnóstico 480V NEMA / VFD / PLC</h2>' +
+                '<div class="chip-row">' +
+                '<button type="button" class="chip ' + (lad.estopOk ? 'on' : 'fault') + '" data-ld="estopOk">E-Stop: ' + (lad.estopOk ? 'OK' : 'ABIERTO') + '</button>' +
+                '<button type="button" class="chip ' + (lad.olOk ? 'on' : 'fault') + '" data-ld="olOk">OL1: ' + (lad.olOk ? 'OK' : 'TRIP') + '</button>' +
+                '<button type="button" class="chip ' + (lad.plcOut ? 'on' : 'fault') + '" data-ld="plcOut">PLC O:0/0: ' + (lad.plcOut ? 'ON' : 'OFF') + '</button>' +
+                '<button type="button" class="chip ' + (!lad.vfdFault ? 'on' : 'fault') + '" data-ld="vfdFault">VFD: ' + (!lad.vfdFault ? 'READY' : 'FAULT') + '</button></div>' +
+                '<div class="kpi-row"><div class="kpi ' + (bus ? 'ok' : 'bad') + '"><span>Control 120V</span><strong>' + (bus ? 'OK' : 'ABIERTO') + '</strong></div>' +
+                '<div class="kpi ' + (run ? 'ok' : 'bad') + '"><span>Motor 480V</span><strong>' + (run ? 'RUN' : 'STOP') + '</strong></div></div>' +
+                '<div class="short-tip">' + esc(msg) + '</div>';
+              box.querySelectorAll('[data-ld]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-ld'); lad[k] = !lad[k]; draw(); }); });
+            }
+            draw();
+          }
+        }
       ],
-      ladder: { estopOk: true, olOk: true, stopOk: true, startOn: true, plcOut: true, vfdFault: false },
-      glossQ: ''
-    };
-
-    function render() {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var pct = H.calcCoursePct(COURSE_ID, MODULES.length);
-
-      var html =
-        H.renderTopBar({ inCourse: true, courseLabel: 'CURSO 3 · PLANOS INDUSTRIALES EE. UU.' }) +
-        '<section class="eae-course-hero"><div class="eae-course-hero-in">' +
-        '<div class="eae-kicker">🏭 100% Estados Unidos · NEC · NEMA · ANSI · NFPA 79 · UL 508A</div>' +
-        '<h1>CURSO DE LECTURA DE PLANOS INDUSTRIALES Y COMERCIALES (EE. UU.)</h1>' +
-        '<p>8 módulos profesionales con 13 planos reales de EE. UU., 3 simuladores interactivos (Escalas/Title Block, Balanceo de Panel 208V/480V y Diagnóstico 480V NEMA/VFD/PLC), glosario bilingüe y examen final. Avance: <b>' + pct + '%</b>.</p>' +
-        '</div></section>' +
-        '<nav class="eae-tabs"><div class="eae-tabs-in">' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'modulos' ? 'active' : '') + '" data-tab="modulos">📚 Módulos (8)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'simuladores' ? 'active' : '') + '" data-tab="simuladores">⚙️ Simuladores (3)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'glosario' ? 'active' : '') + '" data-tab="glosario">📖 Glosario &amp; Checklist</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'examen' ? 'active' : '') + '" data-tab="examen">🎓 Examen Final (20)</button>' +
-        '</div></nav>' +
-        '<main class="eae-wrap" id="planosMainBody"></main>';
-
-      root.innerHTML = html;
-      H.wireTopBar(root);
-      root.querySelectorAll('[data-tab]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.tab = b.getAttribute('data-tab');
-          state.activeMod = null;
-          render();
-        });
-      });
-
-      var body = document.getElementById('planosMainBody');
-      if (state.tab === 'modulos') {
-        if (state.activeMod != null) renderModuleDetail(body, MODULES[state.activeMod]);
-        else renderModuleGrid(body, prog);
-      } else if (state.tab === 'simuladores') {
-        renderSimulators(body);
-      } else if (state.tab === 'glosario') {
-        renderGlossary(body);
-      } else if (state.tab === 'examen') {
-        H.renderQuizBlock(body, {
-          courseId: COURSE_ID,
-          quizId: 'final',
-          isExam: true,
-          title: 'Examen Final · Planos Industriales y Comerciales EE. UU. (80% para aprobar)',
-          passPct: 80,
-          questions: FINAL_EXAM
-        });
+      renderExtra: function (box) {
+        box.innerHTML = '<details class="short-card"><summary style="font-weight:800;cursor:pointer">📖 Glosario bilingüe (' + GLOSSARY.length + ' términos) y Checklist</summary>' +
+          '<div class="t-wrap" style="margin-top:10px"><table class="t-tbl"><tbody>' +
+          GLOSSARY.map(function (g) { return '<tr><td><b>' + esc(g[0]) + '</b></td><td>' + esc(g[1]) + '</td></tr>'; }).join('') +
+          '</tbody></table></div></details>';
       }
-    }
-
-    function renderModuleGrid(body, prog) {
-      var h = '<div class="eae-mod-grid">';
-      MODULES.forEach(function (m, idx) {
-        var isDone = prog.doneModules.indexOf(m.num) !== -1;
-        var qScore = prog.quizScores['m' + m.num];
-        h += '<button type="button" class="eae-mod-card ' + (isDone ? 'done' : '') + '" data-open-mod="' + idx + '">' +
-          '<div class="eae-mod-head"><span class="eae-mod-pill">Módulo ' + m.num + '</span>' +
-          '<span style="font-size:12px;font-weight:800;color:' + (isDone ? '#15803d' : '#64748b') + '">' + (isDone ? '✅ Completado' : 'Pendiente') + '</span></div>' +
-          '<h3>' + esc(m.title) + '</h3>' +
-          '<p style="margin:0;font-size:13.5px;color:#475569">' + esc(m.subtitle) + '</p>' +
-          '<div class="eae-mod-meta"><span>📖 ' + m.sections.length + ' secciones</span>' +
-          (m.images.length ? '<span>🗺️ ' + m.images.length + ' plano(s) real(es)</span>' : '') +
-          '<span>📝 Quiz (' + (MOD_QUIZZES[m.num] || []).length + ')</span>' +
-          (qScore != null ? '<span>🏆 ' + qScore + '%</span>' : '') +
-          '</div></button>';
-      });
-      h += '</div>';
-      body.innerHTML = h;
-      body.querySelectorAll('[data-open-mod]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.activeMod = Number(btn.getAttribute('data-open-mod'));
-          render();
-          window.scrollTo(0, 0);
-        });
-      });
-    }
-
-    function renderModuleDetail(body, m) {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var isDone = prog.doneModules.indexOf(m.num) !== -1;
-      var h =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
-        '<button type="button" class="eae-btn-top solid" id="plBackMods">← Todos los módulos</button>' +
-        '<button type="button" class="eae-btn-top" style="background:' + (isDone ? '#15803d' : '#0f172a') + ';color:#fff;border-color:' + (isDone ? '#15803d' : '#0f172a') + '" id="plToggleDone">' +
-        (isDone ? '✅ Módulo completado' : 'Marcar módulo como completado') + '</button>' +
-        '</div>' +
-        '<article class="eae-lesson-box">' +
-        '<span class="eae-mod-pill">Módulo ' + m.num + ' de ' + MODULES.length + '</span>' +
-        '<h2 style="margin-top:8px">' + esc(m.title) + '</h2>' +
-        '<p style="color:#475569;font-weight:600">' + esc(m.subtitle) + '</p>' +
-        (m.objective ? '<div class="eae-callout"><b>🎯 Objetivo:</b> ' + fmtBold(m.objective, esc) + '</div>' : '');
-
-      if (m.images && m.images.length) {
-        h += '<div class="eae-bp-grid">';
-        m.images.forEach(function (im) {
-          h += '<div class="eae-bp-card" data-lb-src="' + esc(im.file) + '" data-lb-cap="' + esc(im.caption) + '">' +
-            '<img src="' + esc(im.file) + '" alt="' + esc(im.caption) + '">' +
-            '<div class="eae-bp-cap"><span>' + esc(im.caption) + '</span><span class="eae-bp-zoom">🔍 Ampliar</span></div>' +
-            '</div>';
-        });
-        h += '</div>';
-      }
-
-      if (SVGS[m.num]) h += SVGS[m.num];
-
-      m.sections.forEach(function (sec) {
-        h += '<h3>' + esc(sec.heading) + '</h3>';
-        if (sec.body) h += '<p>' + fmtBold(sec.body, esc) + '</p>';
-        if (sec.bullets && sec.bullets.length) {
-          h += '<ul>' + sec.bullets.map(function (b) { return '<li>' + fmtBold(b, esc) + '</li>'; }).join('') + '</ul>';
-        }
-        if (sec.table) {
-          h += '<div class="eae-table-wrap"><table class="eae-table"><thead><tr>' +
-            sec.table.headers.map(function (th) { return '<th>' + esc(th) + '</th>'; }).join('') +
-            '</tr></thead><tbody>' +
-            sec.table.rows.map(function (r) {
-              return '<tr>' + r.map(function (c) { return '<td>' + fmtBold(c, esc) + '</td>'; }).join('') + '</tr>';
-            }).join('') +
-            '</tbody></table></div>';
-        }
-      });
-
-      if (m.fieldTip) {
-        h += '<div class="eae-callout gold"><b>💡 Consejo de campo EE. UU.:</b> ' + fmtBold(m.fieldTip, esc) + '</div>';
-      }
-
-      h += '</article><div id="plModQuiz"></div>';
-      body.innerHTML = h;
-
-      document.getElementById('plBackMods').addEventListener('click', function () { state.activeMod = null; render(); });
-      document.getElementById('plToggleDone').addEventListener('click', function () {
-        var pr = H.getCourseProgress(COURSE_ID);
-        var i = pr.doneModules.indexOf(m.num);
-        if (i === -1) pr.doneModules.push(m.num);
-        else pr.doneModules.splice(i, 1);
-        H.saveCourseProgress(COURSE_ID, pr);
-        render();
-      });
-      body.querySelectorAll('[data-lb-src]').forEach(function (card) {
-        card.addEventListener('click', function () {
-          H.openLightbox(card.getAttribute('data-lb-src'), card.getAttribute('data-lb-cap'));
-        });
-      });
-
-      H.renderQuizBlock(document.getElementById('plModQuiz'), {
-        courseId: COURSE_ID,
-        quizId: 'm' + m.num,
-        isExam: false,
-        title: 'Quiz del Módulo ' + m.num + ' · ' + m.title,
-        passPct: 80,
-        questions: MOD_QUIZZES[m.num] || []
-      });
-    }
-
-    function renderSimulators(body) {
-      var sh = SHEET_INFO[state.sheetKey];
-
-      /* Compute Panel Schedule Balance */
-      var phSum = { A: 0, B: 0, C: 0 };
-      var vLN = state.panelVolt === '480' ? 277 : 120;
-      state.panelLoads.forEach(function (l) { phSum[l.phase] += l.kva; });
-      var maxPh = Math.max(phSum.A, phSum.B, phSum.C);
-      var minPh = Math.min(phSum.A, phSum.B, phSum.C);
-      var imbal = maxPh > 0 ? Math.round(((maxPh - minPh) / maxPh) * 100) : 0;
-      var totalKva = phSum.A + phSum.B + phSum.C;
-
-      /* Compute 480V NEMA Ladder Status */
-      var L = state.ladder;
-      var rungPower = L.estopOk && L.olOk && L.stopOk;
-      var motorRun = rungPower && L.startOn && L.plcOut && !L.vfdFault;
-      var faultMsg = '✅ Sistema 480V NEMA / PowerFlex VFD operando normalmente. Motor energizado y PLC MicroLogix 1100 en RUN.';
-      if (!L.estopOk) faultMsg = '🛑 FALLA RUNG 01: E-Stop (NC) abierto. Verifica el hongo de emergencia y el relé de seguridad antes de rearmar.';
-      else if (!L.olOk) faultMsg = '🔥 FALLA RUNG 02: Relé de sobrecarga OL1 disparado (95–96 abierto). Revisa amperaje del motor 480V y estado mecánico.';
-      else if (!L.stopOk) faultMsg = '⏹️ PARO NORMAL: Botón STOP (NC) presionado o cable roto en terminal de control 120V AC.';
-      else if (!L.startOn) faultMsg = '⏸️ EN ESPERA: Circuito de seguridad OK (120V AC presente), esperando comando START o cierre del sello auxiliar.';
-      else if (!L.plcOut) faultMsg = '💻 FALLA PLC: Salida MicroLogix 1100 O:0/0 desactivada. Verifica permisivos en entradas I:0/0–I:0/5.';
-      else if (L.vfdFault) faultMsg = '⚡ FALLA VFD POWERFLEX: Código F004 (UnderVoltage) o F007 (Motor Overload). Revisa 480V 3Ø en MSP y parámetros P036/P038.';
-
-      body.innerHTML =
-        /* SIMULADOR 1: Escalas Imperiales y Title Block EE. UU. */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>📐 Simulador 1 · Escalas Imperiales y Prefijos de Hoja EE. UU.</h3><span class="eae-badge gold">US National CAD Standard</span></div>' +
-        '<div class="eae-sim-body"><div class="eae-sim-grid">' +
-        '<div>' +
-        '<div class="eae-ctrl-group"><label><span>Escala del Plano (Title Block)</span></label>' +
-        '<select id="simScaleSel">' +
-        '<option value="8">1/8" = 1′-0" (Comercial estándar)</option>' +
-        '<option value="4" selected>1/4" = 1′-0" (Residencial / Cuartos eléctricos)</option>' +
-        '<option value="5.3333">3/16" = 1′-0" (Comercial mediano)</option>' +
-        '<option value="2">1/2" = 1′-0" (Detalles ampliados)</option>' +
-        '</select></div>' +
-        '<div class="eae-ctrl-group"><label><span>Medida en el papel (pulgadas)</span><b id="simInVal">3.5 in</b></label>' +
-        '<input type="range" id="simInRange" min="0.5" max="12" step="0.25" value="3.5"></div>' +
-        '<div class="eae-kpi-grid">' +
-        '<div class="eae-kpi ok"><span>Distancia Real en Obra</span><strong id="simFtOut">14′ 0"</strong></div>' +
-        '<div class="eae-kpi"><span>Pies Decimales</span><strong id="simDecOut">14.0 ft</strong></div>' +
-        '</div></div>' +
-        '<div>' +
-        '<div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#0f172a">Explora las hojas clave del Set Eléctrico:</div>' +
-        '<div class="eae-chip-row">' +
-        Object.keys(SHEET_INFO).map(function (k) {
-          return '<button type="button" class="eae-chip ' + (state.sheetKey === k ? 'active' : '') + '" data-sheet="' + k + '">' + k + '</button>';
-        }).join('') +
-        '</div>' +
-        '<div class="eae-callout" style="margin:0"><b>' + esc(sh.title) + '</b><br>' + esc(sh.desc) + '</div>' +
-        '</div></div></div></section>' +
-
-        /* SIMULADOR 2: Balanceador de Panel Schedule 120/208V y 277/480V */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>⚡ Simulador 2 · Balanceador de Panel Schedule (120/208V y 277/480V)</h3><span class="eae-badge gold">Regla NEC 80%</span></div>' +
-        '<div class="eae-sim-body">' +
-        '<div class="eae-chip-row">' +
-        '<button type="button" class="eae-chip ' + (state.panelVolt === '208' ? 'active' : '') + '" data-pvolt="208">120/208V (Black · Red · Blue)</button>' +
-        '<button type="button" class="eae-chip ' + (state.panelVolt === '480' ? 'active' : '') + '" data-pvolt="480">277/480V (Brown · Orange · Yellow)</button>' +
-        '</div>' +
-        '<div class="eae-kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px">' +
-        '<div class="eae-kpi"><span>Fase A</span><strong>' + phSum.A.toFixed(1) + ' kVA</strong></div>' +
-        '<div class="eae-kpi"><span>Fase B</span><strong>' + phSum.B.toFixed(1) + ' kVA</strong></div>' +
-        '<div class="eae-kpi"><span>Fase C</span><strong>' + phSum.C.toFixed(1) + ' kVA</strong></div>' +
-        '<div class="eae-kpi ' + (imbal <= 15 ? 'ok' : 'bad') + '"><span>Desbalance</span><strong>' + imbal + '%</strong></div>' +
-        '</div>' +
-        '<div class="eae-table-wrap"><table class="eae-table"><thead><tr><th>Circuito</th><th>Carga (kVA)</th><th>Corriente (' + vLN + 'V)</th><th>Breaker / Regla 80%</th><th>Asignar Fase</th></tr></thead><tbody>' +
-        state.panelLoads.map(function (l, idx) {
-          var amps = (l.kva * 1000) / vLN;
-          var maxCont = l.breaker * (l.cont ? 0.8 : 1);
-          var ok = amps <= maxCont;
-          return '<tr><td><b>' + esc(l.name) + '</b>' + (l.cont ? ' <small>(Continua)</small>' : '') + '</td>' +
-            '<td>' + l.kva.toFixed(1) + ' kVA</td>' +
-            '<td>' + amps.toFixed(1) + ' A</td>' +
-            '<td style="color:' + (ok ? '#15803d' : '#b91c1c') + ';font-weight:700">' + l.breaker + 'A ' + (ok ? '✅ OK' : '⚠️ Excede 80% (' + maxCont.toFixed(0) + 'A)') + '</td>' +
-            '<td>' + ['A', 'B', 'C'].map(function (ph) {
-              return '<button type="button" class="eae-chip ' + (l.phase === ph ? 'active' : '') + '" style="padding:4px 9px;margin-right:4px" data-lidx="' + idx + '" data-lph="' + ph + '">' + ph + '</button>';
-            }).join('') + '</td></tr>';
-        }).join('') +
-        '</tbody></table></div>' +
-        '<div class="eae-callout ' + (imbal <= 15 ? '' : 'danger') + '" style="margin-top:10px"><b>Total conectado: ' + totalKva.toFixed(1) + ' kVA.</b> ' +
-        (imbal <= 15 ? '✅ Panel bien balanceado (desbalance ≤15%). Mueve circuitos entre fases A, B y C para practicar.' : '⚠️ Desbalance alto (' + imbal + '%). Reasigna circuitos de la fase más cargada hacia la fase más liviana para bajar el desbalance por debajo de 15%.') +
-        '</div></div></section>' +
-
-        /* SIMULADOR 3: Diagnóstico Tablero Industrial 480V NEMA / PowerFlex / MicroLogix */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>🏭 Simulador 3 · Diagnóstico Industrial 480V (NEMA / PowerFlex VFD / PLC MicroLogix)</h3><span class="eae-badge gold">NFPA 79 · Ladder Logic</span></div>' +
-        '<div class="eae-sim-body">' +
-        '<p style="margin-top:0;color:#475569">Activa o provoca fallas en los contactos del diagrama escalera (120V AC / 24V DC) para diagnosticar por qué se detiene un motor de 480V controlado por PLC MicroLogix 1100 y PowerFlex VFD.</p>' +
-        '<div class="eae-chip-row">' +
-        '<button type="button" class="eae-chip ' + (L.estopOk ? 'active' : 'fault-on') + '" data-lad="estopOk">E-Stop (NC): ' + (L.estopOk ? 'CERRADO OK' : 'ABIERTO 🛑') + '</button>' +
-        '<button type="button" class="eae-chip ' + (L.olOk ? 'active' : 'fault-on') + '" data-lad="olOk">Overload OL1 (95-96): ' + (L.olOk ? 'OK' : 'DISPARADO 🔥') + '</button>' +
-        '<button type="button" class="eae-chip ' + (L.stopOk ? 'active' : 'fault-on') + '" data-lad="stopOk">STOP PB (NC): ' + (L.stopOk ? 'OK' : 'ABIERTO') + '</button>' +
-        '<button type="button" class="eae-chip ' + (L.startOn ? 'active' : '') + '" data-lad="startOn">START / Sello: ' + (L.startOn ? 'ON' : 'OFF') + '</button>' +
-        '<button type="button" class="eae-chip ' + (L.plcOut ? 'active' : 'fault-on') + '" data-lad="plcOut">PLC O:0/0: ' + (L.plcOut ? 'ON (1)' : 'OFF (0)') + '</button>' +
-        '<button type="button" class="eae-chip ' + (!L.vfdFault ? 'active' : 'fault-on') + '" data-lad="vfdFault">PowerFlex VFD: ' + (!L.vfdFault ? 'READY' : 'FAULT F004 ⚡') + '</button>' +
-        '</div>' +
-        '<div class="eae-kpi-grid" style="margin-bottom:12px">' +
-        '<div class="eae-kpi ' + (rungPower ? 'ok' : 'bad') + '"><span>Bus de Seguridad 120V AC</span><strong>' + (rungPower ? 'ENERGIZADO' : 'ABIERTO') + '</strong></div>' +
-        '<div class="eae-kpi ' + (motorRun ? 'ok' : 'bad') + '"><span>Motor Trifásico 480V</span><strong>' + (motorRun ? 'EN MARCHA (60 Hz)' : 'DETENIDO') + '</strong></div>' +
-        '</div>' +
-        '<div class="eae-callout ' + (motorRun ? '' : 'danger') + '"><b>Diagnóstico en vivo:</b> ' + esc(faultMsg) + '</div>' +
-        '</div></section>';
-
-      function updateScale() {
-        var mult = Number(document.getElementById('simScaleSel').value);
-        var inches = Number(document.getElementById('simInRange').value);
-        document.getElementById('simInVal').textContent = inches.toFixed(2) + ' in';
-        var totalFt = inches * mult;
-        var ft = Math.floor(totalFt);
-        var remIn = Math.round((totalFt - ft) * 12);
-        if (remIn === 12) { ft++; remIn = 0; }
-        document.getElementById('simFtOut').textContent = ft + '′ ' + remIn + '"';
-        document.getElementById('simDecOut').textContent = totalFt.toFixed(1) + ' ft';
-      }
-      document.getElementById('simScaleSel').addEventListener('change', updateScale);
-      document.getElementById('simInRange').addEventListener('input', updateScale);
-      updateScale();
-
-      body.querySelectorAll('[data-sheet]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.sheetKey = b.getAttribute('data-sheet');
-          renderSimulators(body);
-        });
-      });
-      body.querySelectorAll('[data-pvolt]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.panelVolt = b.getAttribute('data-pvolt');
-          renderSimulators(body);
-        });
-      });
-      body.querySelectorAll('[data-lidx]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var i = Number(b.getAttribute('data-lidx'));
-          state.panelLoads[i].phase = b.getAttribute('data-lph');
-          renderSimulators(body);
-        });
-      });
-      body.querySelectorAll('[data-lad]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = b.getAttribute('data-lad');
-          state.ladder[k] = !state.ladder[k];
-          renderSimulators(body);
-        });
-      });
-    }
-
-    function renderGlossary(body) {
-      var q = state.glossQ.toLowerCase().trim();
-      var filtered = GLOSSARY.filter(function (g) {
-        return !q || g[0].toLowerCase().indexOf(q) !== -1 || g[1].toLowerCase().indexOf(q) !== -1;
-      });
-      body.innerHTML =
-        '<article class="eae-lesson-box">' +
-        '<h2>📖 Glosario Bilingüe de Planos EE. UU. (' + GLOSSARY.length + ' Términos)</h2>' +
-        '<input type="search" class="eae-search" id="plGlossSearch" placeholder="Buscar término en inglés o español (ej. AFF, GFCI, VFD, RFI, MCB)..." value="' + esc(state.glossQ) + '">' +
-        '<div class="eae-table-wrap"><table class="eae-table"><thead><tr><th>Término (EN / Plano EE. UU.)</th><th>Significado en Obra (ES)</th></tr></thead><tbody>' +
-        filtered.map(function (g) { return '<tr><td><b>' + esc(g[0]) + '</b></td><td>' + esc(g[1]) + '</td></tr>'; }).join('') +
-        '</tbody></table></div>' +
-        '</article>' +
-        '<article class="eae-lesson-box">' +
-        '<h2>✅ Checklist de Bolsillo en Obra (10 Puntos)</h2>' +
-        '<ul>' + CHECKLIST.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
-        '</article>';
-
-      var inp = document.getElementById('plGlossSearch');
-      inp.addEventListener('input', function () {
-        state.glossQ = inp.value;
-        renderGlossary(body);
-        var n = document.getElementById('plGlossSearch');
-        if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
-      });
-    }
-
-    render();
+    });
   }
 
   window.EAE_COURSE_PLANOS = { mount: mount };

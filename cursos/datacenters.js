@@ -301,314 +301,106 @@
     { q: 'Si un Data Center tiene MTBF = 9,990 horas y MTTR = 10 horas, ¿cuál es su disponibilidad A = MTBF / (MTBF + MTTR)?', opts: ['90.0%', '99.0%', '99.9%', '95.0%'], a: 2, exp: '9,990 ÷ (9,990 + 10) = 9,990 ÷ 10,000 = 0.999 = 99.9%.' }
   ];
 
+
   function mount(root) {
     var H = window.EAE_HUB;
     var esc = H.esc;
-    var state = {
-      tab: 'modulos',
-      activeMod: null,
-      tier: 'T4',
-      faults: { utility: false, upsA: false, maintA: false, genA: false },
-      qaFilter: ''
-    };
+    var icons = ['🏢', '⚡', '❄️', '🔌', '🧯', '📊', '💼'];
+    var mods = MODULES.map(function (m, i) {
+      return {
+        num: m.num,
+        icon: icons[i] || '🏢',
+        title: m.title,
+        subtitle: m.subtitle,
+        images: [],
+        svgHtml: (m.svg && SVGS[m.svg]) ? SVGS[m.svg] : '',
+        sections: m.sections || [],
+        quiz: m.quiz || []
+      };
+    });
 
-    function render() {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var pct = H.calcCoursePct(COURSE_ID, MODULES.length);
+    var tier = 'T4';
+    var faults = { utility: false, upsA: false, maintA: false, genA: false };
 
-      root.innerHTML =
-        H.renderTopBar({ inCourse: true, courseLabel: 'CURSO 4 · DATA CENTERS' }) +
-        '<section class="eae-course-hero"><div class="eae-course-hero-in">' +
-        '<div class="eae-kicker">🏢 Energía Crítica · Tiers I–IV · ASHRAE · TIA-942 · NFPA 75/76</div>' +
-        '<h1>CURSO DE INFRAESTRUCTURA ELÉCTRICA PARA DATA CENTERS</h1>' +
-        '<p>7 módulos integrales con diagramas SVG, 2 simuladores interactivos (Calculadora PUE/Carga 480V y Simulador de Fallas Tier I–IV), banco de entrevistas técnico y examen final. Avance: <b>' + pct + '%</b>.</p>' +
-        '</div></section>' +
-        '<nav class="eae-tabs"><div class="eae-tabs-in">' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'modulos' ? 'active' : '') + '" data-tab="modulos">📚 Módulos (7)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'simuladores' ? 'active' : '') + '" data-tab="simuladores">⚡ Simuladores (2)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'entrevista' ? 'active' : '') + '" data-tab="entrevista">💼 Banco Entrevista (15)</button>' +
-        '<button type="button" class="eae-tab ' + (state.tab === 'examen' ? 'active' : '') + '" data-tab="examen">🎓 Examen Final (20)</button>' +
-        '</div></nav>' +
-        '<main class="eae-wrap" id="dcMainBody"></main>';
+    function evalTier(t, f) {
+      var on = true, msg = '✅ Carga crítica IT 100% EN LÍNEA.';
+      if (t === 'T1' && (f.upsA || f.maintA || (f.utility && f.genA))) { on = false; msg = '🔴 CAÍDA (Tier I · N): sin redundancia ni ruta alterna.'; }
+      else if (t === 'T2' && f.maintA) { on = false; msg = '🔴 CAÍDA (Tier II): 1 sola ruta, mantenimiento requiere apagado.'; }
+      else if (t === 'T3' && f.maintA && f.upsA) { on = false; msg = '🔴 CAÍDA (Tier III): falla simultánea durante mantenimiento.'; }
+      else if (t === 'T4' && (f.utility || f.upsA || f.maintA || f.genA)) { msg = '✅ EN LÍNEA (Tier IV · 2N): Ruta B independiente sostiene 100% de la carga.'; }
+      return { online: on, reason: msg };
+    }
 
-      H.wireTopBar(root);
-      root.querySelectorAll('[data-tab]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.tab = b.getAttribute('data-tab');
-          state.activeMod = null;
-          render();
-        });
-      });
-
-      var body = document.getElementById('dcMainBody');
-      if (state.tab === 'modulos') {
-        if (state.activeMod != null) renderModuleDetail(body, MODULES[state.activeMod]);
-        else renderModuleGrid(body, prog);
-      } else if (state.tab === 'simuladores') {
-        renderSimulators(body);
-      } else if (state.tab === 'entrevista') {
-        renderInterview(body);
-      } else if (state.tab === 'examen') {
-        H.renderQuizBlock(body, {
-          courseId: COURSE_ID,
-          quizId: 'final',
-          isExam: true,
-          title: 'Examen Final · Infraestructura Eléctrica para Data Centers (80% para aprobar)',
-          passPct: 80,
-          questions: FINAL_EXAM
-        });
+    H.mountCourse(root, {
+      id: COURSE_ID,
+      shortTitle: 'Data Centers',
+      routeTitle: 'Domina la',
+      routeAccent: 'infraestructura de Data Centers',
+      modules: mods,
+      finalExam: FINAL_EXAM,
+      simulators: [
+        {
+          label: '📊 Calculadora PUE & 480V',
+          render: function (box) {
+            box.innerHTML =
+              '<h2 style="font-size:22px;margin-bottom:10px">Calculadora PUE y Carga 3Ø</h2>' +
+              '<div class="ctrl-g"><label><span>Racks IT</span><b id="dRkV">60</b></label><input type="range" id="dRk" min="10" max="300" step="10" value="60"></div>' +
+              '<div class="ctrl-g"><label><span>kW por Rack</span><b id="dKwV">12 kW</b></label><input type="range" id="dKw" min="3" max="50" step="1" value="12"></div>' +
+              '<div class="ctrl-g"><label><span>Factor PUE</span><b id="dPuV">1.35</b></label><input type="range" id="dPu" min="1.10" max="2.10" step="0.05" value="1.35"></div>' +
+              '<div class="ctrl-g"><label><span>Voltaje 3Ø</span></label><select id="dVo"><option value="480" selected>480V 3Ø</option><option value="415">415V 3Ø</option><option value="208">208V 3Ø</option></select></div>' +
+              '<div class="kpi-row">' +
+              '<div class="kpi"><span>Carga IT</span><strong id="dIt">—</strong></div>' +
+              '<div class="kpi"><span>Total Planta</span><strong id="dTo">—</strong></div>' +
+              '<div class="kpi ok"><span>PUE / DCiE</span><strong id="dPe">—</strong></div>' +
+              '<div class="kpi"><span>Corriente 3Ø</span><strong id="dAm">—</strong></div>' +
+              '</div>';
+            function calc() {
+              var rk = Number(box.querySelector('#dRk').value), kw = Number(box.querySelector('#dKw').value), pu = Number(box.querySelector('#dPu').value), vo = Number(box.querySelector('#dVo').value);
+              box.querySelector('#dRkV').textContent = rk;
+              box.querySelector('#dKwV').textContent = kw + ' kW';
+              box.querySelector('#dPuV').textContent = pu.toFixed(2);
+              var it = rk * kw, tot = it * pu, amps = (tot * 1000) / (1.732 * vo * 0.95);
+              box.querySelector('#dIt').textContent = it >= 1000 ? (it / 1000).toFixed(2) + ' MW' : it + ' kW';
+              box.querySelector('#dTo').textContent = tot >= 1000 ? (tot / 1000).toFixed(2) + ' MW' : Math.round(tot) + ' kW';
+              box.querySelector('#dPe').textContent = pu.toFixed(2) + ' (' + Math.round(100 / pu) + '%)';
+              box.querySelector('#dAm').textContent = Math.round(amps).toLocaleString() + ' A';
+            }
+            box.querySelectorAll('input,select').forEach(function (i) { i.addEventListener('input', calc); i.addEventListener('change', calc); });
+            calc();
+          }
+        },
+        {
+          label: '🛡️ Fallas Tier I–IV',
+          render: function (box) {
+            function draw() {
+              var ev = evalTier(tier, faults);
+              box.innerHTML =
+                '<h2 style="font-size:22px;margin-bottom:10px">Simulador Redundancia Tier I–IV</h2>' +
+                '<div class="chip-row">' +
+                [['T1', 'Tier I (N)'], ['T2', 'Tier II (N+1)'], ['T3', 'Tier III'], ['T4', 'Tier IV (2N)']].map(function (t) {
+                  return '<button type="button" class="chip ' + (tier === t[0] ? 'on' : '') + '" data-tr="' + t[0] + '">' + t[1] + '</button>';
+                }).join('') + '</div>' +
+                '<div class="chip-row">' +
+                [['utility', '⚡ Apagón'], ['upsA', '🔋 Falla UPS A'], ['maintA', '🔧 Mant. Ruta A'], ['genA', '⛽ Falla Gen A']].map(function (fl) {
+                  return '<button type="button" class="chip ' + (faults[fl[0]] ? 'fault' : '') + '" data-fl="' + fl[0] + '">' + fl[1] + '</button>';
+                }).join('') + '</div>' +
+                '<div class="kpi-row"><div class="kpi ' + (ev.online ? 'ok' : 'bad') + '"><span>Carga IT</span><strong>' + (ev.online ? 'ONLINE' : 'DOWN') + '</strong></div>' +
+                '<div class="kpi"><span>Topología</span><strong>' + tier + '</strong></div></div>' +
+                '<div class="short-tip">' + esc(ev.reason) + '</div>';
+              box.querySelectorAll('[data-tr]').forEach(function (b) { b.addEventListener('click', function () { tier = b.getAttribute('data-tr'); draw(); }); });
+              box.querySelectorAll('[data-fl]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-fl'); faults[k] = !faults[k]; draw(); }); });
+            }
+            draw();
+          }
+        }
+      ],
+      renderExtra: function (box) {
+        box.innerHTML = '<details class="short-card"><summary style="font-weight:800;cursor:pointer">💼 Banco de Entrevista (' + INTERVIEW_QA.length + ' preguntas clave)</summary>' +
+          '<div style="margin-top:10px">' + INTERVIEW_QA.map(function (it) {
+            return '<p style="margin:8px 0"><b>' + esc(it[0]) + '</b><br>' + esc(it[1]) + '</p>';
+          }).join('') + '</div></details>';
       }
-    }
-
-    function renderModuleGrid(body, prog) {
-      var h = '<div class="eae-mod-grid">';
-      MODULES.forEach(function (m, idx) {
-        var isDone = prog.doneModules.indexOf(m.num) !== -1;
-        var qScore = prog.quizScores['m' + m.num];
-        h += '<button type="button" class="eae-mod-card ' + (isDone ? 'done' : '') + '" data-open-mod="' + idx + '">' +
-          '<div class="eae-mod-head"><span class="eae-mod-pill">Módulo ' + m.num + '</span>' +
-          '<span style="font-size:12px;font-weight:800;color:' + (isDone ? '#15803d' : '#64748b') + '">' + (isDone ? '✅ Completado' : 'Pendiente') + '</span></div>' +
-          '<h3>' + esc(m.title) + '</h3>' +
-          '<p style="margin:0;font-size:13.5px;color:#475569">' + esc(m.subtitle) + '</p>' +
-          '<div class="eae-mod-meta"><span>📖 ' + m.sections.length + ' lecciones</span><span>📝 Quiz (' + m.quiz.length + ' preg.)</span>' +
-          (qScore != null ? '<span>🏆 Mejor: ' + qScore + '%</span>' : '') +
-          '</div></button>';
-      });
-      h += '</div>';
-      body.innerHTML = h;
-      body.querySelectorAll('[data-open-mod]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.activeMod = Number(btn.getAttribute('data-open-mod'));
-          render();
-          window.scrollTo(0, 0);
-        });
-      });
-    }
-
-    function renderModuleDetail(body, m) {
-      var prog = H.getCourseProgress(COURSE_ID);
-      var isDone = prog.doneModules.indexOf(m.num) !== -1;
-      var h =
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">' +
-        '<button type="button" class="eae-btn-top solid" id="dcBackMods">← Todos los módulos</button>' +
-        '<button type="button" class="eae-btn-top" style="background:' + (isDone ? '#15803d' : '#0f172a') + ';color:#fff;border-color:' + (isDone ? '#15803d' : '#0f172a') + '" id="dcToggleDone">' +
-        (isDone ? '✅ Módulo completado' : 'Marcar módulo como completado') + '</button>' +
-        '</div>' +
-        '<article class="eae-lesson-box">' +
-        '<span class="eae-mod-pill">Módulo ' + m.num + ' de ' + MODULES.length + '</span>' +
-        '<h2 style="margin-top:8px">' + esc(m.title) + '</h2>' +
-        '<p style="color:#475569;font-weight:600">' + esc(m.subtitle) + '</p>';
-
-      if (m.svg && SVGS[m.svg]) h += SVGS[m.svg];
-      m.sections.forEach(function (sec) {
-        h += '<h3>' + esc(sec.heading) + '</h3>';
-        if (sec.body) h += '<p>' + esc(sec.body) + '</p>';
-        if (sec.table) {
-          h += '<div class="eae-table-wrap"><table class="eae-table"><thead><tr>' +
-            sec.table.headers.map(function (th) { return '<th>' + esc(th) + '</th>'; }).join('') +
-            '</tr></thead><tbody>' +
-            sec.table.rows.map(function (r) {
-              return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
-            }).join('') +
-            '</tbody></table></div>';
-        }
-        if (sec.callout) h += '<div class="eae-callout gold"><b>💡 Clave de ingeniería:</b> ' + esc(sec.callout) + '</div>';
-      });
-      h += '</article><div id="dcModQuiz"></div>';
-      body.innerHTML = h;
-
-      document.getElementById('dcBackMods').addEventListener('click', function () { state.activeMod = null; render(); });
-      document.getElementById('dcToggleDone').addEventListener('click', function () {
-        var pr = H.getCourseProgress(COURSE_ID);
-        var i = pr.doneModules.indexOf(m.num);
-        if (i === -1) pr.doneModules.push(m.num);
-        else pr.doneModules.splice(i, 1);
-        H.saveCourseProgress(COURSE_ID, pr);
-        render();
-      });
-
-      H.renderQuizBlock(document.getElementById('dcModQuiz'), {
-        courseId: COURSE_ID,
-        quizId: 'm' + m.num,
-        isExam: false,
-        title: 'Quiz del Módulo ' + m.num + ' · ' + m.title,
-        passPct: 80,
-        questions: m.quiz
-      });
-    }
-
-    function evaluateTierFaults(tier, f) {
-      var online = true;
-      var reason = '✅ Carga crítica IT 100% EN LÍNEA. Operación estable.';
-      if (tier === 'T1') {
-        if (f.upsA || f.maintA || (f.utility && f.genA)) {
-          online = false;
-          reason = '🔴 CAÍDA DE CARGA CRÍTICA (Tier I · N): sin redundancia ni ruta alternativa; cualquier falla de UPS, mantenimiento o fallo de generador apaga los servidores.';
-        } else if (f.utility) {
-          reason = '🟡 EN LÍNEA EN GENERADOR: UPS puenteó 12 s y el generador único tomó la carga, pero sin respaldo (SPOF activo).';
-        }
-      } else if (tier === 'T2') {
-        if (f.maintA) {
-          online = false;
-          reason = '🔴 CAÍDA DE CARGA CRÍTICA (Tier II · N+1): aunque hay componentes redundantes (UPS/Gen N+1), existe UNA sola ruta de distribución, por lo que el mantenimiento de ruta exige apagado.';
-        } else if (f.upsA || (f.utility && f.genA)) {
-          reason = '🟡 EN LÍNEA CON MÓDULO +1: el componente redundante (+1) absorbió la falla, pero perdiste redundancia hasta reparar.';
-        } else if (f.utility) {
-          reason = '🟡 EN LÍNEA EN GENERADORES N+1: transferencia exitosa tras apagón de Utility.';
-        }
-      } else if (tier === 'T3') {
-        if (f.maintA && f.upsA) {
-          online = false;
-          reason = '🔴 CAÍDA DE CARGA CRÍTICA (Tier III): soporta mantenimiento concurrente (1 ruta pasiva), pero si ocurre una falla imprevista durante el mantenimiento simultáneo puede perder la carga.';
-        } else if (f.maintA) {
-          reason = '✅ MANTENIMIENTO CONCURRENTE EXITOSO (Tier III): la ruta alternativa sostiene el 100% de la carga IT sin corte mientras se interviene la Ruta A.';
-        } else if (f.upsA || f.utility || f.genA) {
-          reason = '✅ EN LÍNEA (Tier III · N+1): el respaldo N+1 + ruta alternativa mantienen la carga IT operando sin interrupción.';
-        }
-      } else if (tier === 'T4') {
-        if (f.utility && f.genA && f.upsA && f.maintA) {
-          reason = '🟡 EN LÍNEA EN RUTA B (Tier IV · 2N): toda la Ruta A está caída/en mantenimiento, pero la Ruta B independiente (Utility/Gen B + UPS B) sostiene el 100% de los servidores Dual PSU sin corte.';
-        } else if (f.utility || f.upsA || f.maintA || f.genA) {
-          reason = '✅ TOLERANTE A FALLOS (Tier IV · 2N): Ruta B completamente independiente sostiene la carga crítica al 100% de forma automática (0 ms).';
-        }
-      }
-      return { online: online, reason: reason };
-    }
-
-    function renderSimulators(body) {
-      var ev = evaluateTierFaults(state.tier, state.faults);
-      body.innerHTML =
-        /* SIMULADOR 1: Calculadora PUE, Carga por Rack y Capacidad 480V */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>📊 Simulador 1 · Calculadora de PUE, Carga por Rack y Capacidad Eléctrica</h3><span class="eae-badge gold">IT kW · MW · TR · Amps 3Ø</span></div>' +
-        '<div class="eae-sim-body"><div class="eae-sim-grid">' +
-        '<div>' +
-        '<div class="eae-ctrl-group"><label><span>Cantidad de Racks IT</span><b id="dcRacksVal">60 racks</b></label><input type="range" id="dcRacks" min="10" max="300" step="10" value="60"></div>' +
-        '<div class="eae-ctrl-group"><label><span>Densidad promedio por Rack (kW/rack)</span><b id="dcKwRackVal">12 kW</b></label><input type="range" id="dcKwRack" min="3" max="50" step="1" value="12"></div>' +
-        '<div class="eae-ctrl-group"><label><span>Overhead Cooling + Pérdidas (Factor PUE)</span><b id="dcPueSliderVal">1.35</b></label><input type="range" id="dcPueSlider" min="1.10" max="2.10" step="0.05" value="1.35"></div>' +
-        '<div class="eae-ctrl-group"><label><span>Voltaje Trifásico de Distribución</span></label>' +
-        '<select id="dcVoltSel"><option value="480" selected>480V 3Ø (Estándar primario EE. UU.)</option><option value="415">415V 3Ø (Alta eficiencia directa a rack)</option><option value="208">208V 3Ø (Distribución tradicional PDU)</option></select></div>' +
-        '</div>' +
-        '<div>' +
-        '<div class="eae-kpi-grid">' +
-        '<div class="eae-kpi"><span>Carga IT Crítica</span><strong id="dcItOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Potencia Total Planta</span><strong id="dcTotOut">—</strong></div>' +
-        '<div class="eae-kpi ok" id="dcPueBox"><span>PUE / DCiE</span><strong id="dcPueOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Corriente Trifásica</span><strong id="dcAmpOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Enfriamiento (TR)</span><strong id="dcTrOut">—</strong></div>' +
-        '<div class="eae-kpi"><span>Flujo de Aire (CFM)</span><strong id="dcCfmOut">—</strong></div>' +
-        '</div>' +
-        '<div class="eae-callout" id="dcSimNote" style="margin-top:12px"></div>' +
-        '</div></div></div></section>' +
-
-        /* SIMULADOR 2: Redundancia Tier I-IV y Fallas en Cadena */
-        '<section class="eae-sim-card">' +
-        '<div class="eae-sim-head"><h3>🛡️ Simulador 2 · Redundancia Tier I–IV y Fallas en Cadena</h3><span class="eae-badge gold">N · N+1 · 2N Interactivo</span></div>' +
-        '<div class="eae-sim-body">' +
-        '<div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#0f172a">1. Elige la topología del Data Center:</div>' +
-        '<div class="eae-chip-row">' +
-        [['T1', 'Tier I (N)'], ['T2', 'Tier II (N+1)'], ['T3', 'Tier III (N+1 Concurrente)'], ['T4', 'Tier IV (2N Tolerante)']].map(function (t) {
-          return '<button type="button" class="eae-chip ' + (state.tier === t[0] ? 'active' : '') + '" data-tier="' + t[0] + '">' + t[1] + '</button>';
-        }).join('') +
-        '</div>' +
-        '<div style="font-size:13px;font-weight:800;margin:12px 0 8px;color:#0f172a">2. Inyecta fallas o mantenimiento en vivo:</div>' +
-        '<div class="eae-chip-row">' +
-        [
-          ['utility', '⚡ Apagón Utility'],
-          ['upsA', '🔋 Falla UPS Ruta A'],
-          ['maintA', '🔧 Mantenimiento Ruta A'],
-          ['genA', '⛽ Falla Generador A']
-        ].map(function (fl) {
-          var on = !!state.faults[fl[0]];
-          return '<button type="button" class="eae-chip ' + (on ? 'fault-on' : '') + '" data-fault="' + fl[0] + '">' + fl[1] + (on ? ' (ACTIVO)' : '') + '</button>';
-        }).join('') +
-        '</div>' +
-        '<div class="eae-kpi-grid" style="margin-bottom:12px">' +
-        '<div class="eae-kpi ' + (ev.online ? 'ok' : 'bad') + '"><span>Estado Carga Crítica IT</span><strong>' + (ev.online ? '100% ONLINE' : 'DOWN / APAGADO') + '</strong></div>' +
-        '<div class="eae-kpi"><span>Topología Activa</span><strong>' + esc(state.tier === 'T1' ? 'Tier I · N' : state.tier === 'T2' ? 'Tier II · N+1' : state.tier === 'T3' ? 'Tier III · Conc.' : 'Tier IV · 2N') + '</strong></div>' +
-        '</div>' +
-        '<div class="eae-callout ' + (ev.online ? '' : 'danger') + '"><b>Resultado de la simulación:</b> ' + esc(ev.reason) + '</div>' +
-        '</div></section>';
-
-      function recalcDc() {
-        var racks = Number(document.getElementById('dcRacks').value);
-        var kwRack = Number(document.getElementById('dcKwRack').value);
-        var pue = Number(document.getElementById('dcPueSlider').value);
-        var volt = Number(document.getElementById('dcVoltSel').value);
-
-        document.getElementById('dcRacksVal').textContent = racks + ' racks';
-        document.getElementById('dcKwRackVal').textContent = kwRack + ' kW';
-        document.getElementById('dcPueSliderVal').textContent = pue.toFixed(2);
-
-        var itKw = racks * kwRack;
-        var totKw = itKw * pue;
-        var dcie = (1 / pue) * 100;
-        var amps = (totKw * 1000) / (1.732 * volt * 0.95);
-        var tr = (itKw * 1.1) / 3.517;
-        var cfm = tr * 400;
-
-        document.getElementById('dcItOut').textContent = itKw >= 1000 ? (itKw / 1000).toFixed(2) + ' MW' : itKw + ' kW';
-        document.getElementById('dcTotOut').textContent = totKw >= 1000 ? (totKw / 1000).toFixed(2) + ' MW' : Math.round(totKw) + ' kW';
-        document.getElementById('dcPueOut').textContent = pue.toFixed(2) + ' (' + Math.round(dcie) + '%)';
-        document.getElementById('dcAmpOut').textContent = Math.round(amps).toLocaleString() + ' A';
-        document.getElementById('dcTrOut').textContent = Math.round(tr) + ' TR';
-        document.getElementById('dcCfmOut').textContent = Math.round(cfm).toLocaleString() + ' CFM';
-
-        var box = document.getElementById('dcPueBox');
-        box.className = 'eae-kpi ' + (pue <= 1.4 ? 'ok' : pue <= 1.65 ? 'warn' : 'bad');
-
-        var coolingNote = kwRack >= 30
-          ? '⚠️ Densidad de IA/HPC (' + kwRack + ' kW/rack): supera el límite práctico del enfriamiento solo por aire; planifica Liquid Cooling (Direct-to-Chip).'
-          : '✅ Densidad compatible con enfriamiento por aire + Contención Hot/Cold Aisle.';
-        document.getElementById('dcSimNote').innerHTML =
-          '<b>Cálculo a ' + volt + 'V 3Ø (PF 0.95):</b> ' + coolingNote + ' En arquitectura 2N necesitarías 2 transformadores/UPS de al menos <b>' +
-          Math.ceil(totKw / 0.85) + ' kVA</b> cada uno (Ruta A y Ruta B).';
-      }
-
-      ['dcRacks', 'dcKwRack', 'dcPueSlider', 'dcVoltSel'].forEach(function (id) {
-        document.getElementById(id).addEventListener('input', recalcDc);
-        document.getElementById(id).addEventListener('change', recalcDc);
-      });
-      recalcDc();
-
-      body.querySelectorAll('[data-tier]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.tier = b.getAttribute('data-tier');
-          renderSimulators(body);
-        });
-      });
-      body.querySelectorAll('[data-fault]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = b.getAttribute('data-fault');
-          state.faults[k] = !state.faults[k];
-          renderSimulators(body);
-        });
-      });
-    }
-
-    function renderInterview(body) {
-      var q = state.qaFilter.toLowerCase().trim();
-      var list = INTERVIEW_QA.filter(function (item) {
-        return !q || item[0].toLowerCase().indexOf(q) !== -1 || item[1].toLowerCase().indexOf(q) !== -1;
-      });
-      body.innerHTML =
-        '<article class="eae-lesson-box">' +
-        '<h2>💼 Banco Técnico de Entrevista · Data Centers (' + INTERVIEW_QA.length + ' Preguntas)</h2>' +
-        '<input type="search" class="eae-search" id="dcQaSearch" placeholder="Filtrar por tema (ej. UPS, STS, 2N, PUE, MOP, VESDA, ASHRAE)..." value="' + esc(state.qaFilter) + '">' +
-        list.map(function (it) {
-          return '<div class="eae-quiz-card"><div class="eae-quiz-q">' + esc(it[0]) + '</div><p style="margin:0;color:#334155">' + esc(it[1]) + '</p></div>';
-        }).join('') +
-        '</article>';
-      var inp = document.getElementById('dcQaSearch');
-      inp.addEventListener('input', function () {
-        state.qaFilter = inp.value;
-        renderInterview(body);
-        var n = document.getElementById('dcQaSearch');
-        if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
-      });
-    }
-
-    render();
+    });
   }
 
   window.EAE_COURSE_DC = { mount: mount };
