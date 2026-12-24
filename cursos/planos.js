@@ -59,16 +59,28 @@
     var H = window.EAE_HUB;
     var esc = H.esc;
     var icons = ['🗺️', '🔣', '🏠', '⚡', '💡', '📡', '🏭', '📱'];
+    var EXTRA_IND = {"1":[{"heading":"1.5 Escalas Arquitectónicas vs. Escalas de Ingeniería (Ejemplos Resueltos)","body":"En planos de edificios comerciales EE. UU. se usan escalas arquitectónicas (fracciones de pulgada = 1 pie, ej. 1/8\" = 1′-0\" → 1\" = 8 ft). En planos de sitio exterior (Site Electrical Plan E0.10 / C-Series) se usan escalas de ingeniería (1\" = 20′, 1\" = 40′, 1\" = 100′). Ejemplo resuelto: en un Site Plan a 1\" = 40′, una zanja de acometida que mide 2.5\" en el plano equivale exactamente a 2.5 × 40 = 100 pies lineales de PVC Schedule 40."}],"2":[{"heading":"2.5 Decodificación de Callouts de Conduit y Conductores en Planos EE. UU.","body":"En Power Plans y One-Line Diagrams comerciales verás anotaciones compactas como \"3#10, 1#10G, 3/4\" EMT\" o \"4#3/0, 1#6G, 2\" EMT\". Así se lee cada bloque de izquierda a derecha:","table":{"headers":["Anotación en Plano","Significado Exacto en Obra EE. UU.","Uso Común"],"rows":[["3#12, 1#12N, 1#12G, 3/4\" EMT","3 fases #12 + 1 neutro #12 + 1 tierra #12 en EMT de 3/4\"","MWBC 20A trifásico (requiere Handle-Tie 210.4)"],["3#6, 1#10G, 1\" EMT","3 fases #6 CU + 1 tierra #10 CU en EMT de 1\"","RTU / Motor 480V 3Ø de 60A"],["4#3/0, 1#6G, 2\" EMT","3 fases + 1 neutro calibre 3/0 CU + tierra #6 en EMT 2\"","Feeder de 200A para Panelboard"],["(2) SETS 4#500 kcmil, 1#2/0G, 3-1/2\" EMT","2 juegos paralelos idénticos (misma longitud y conduit)","Switchboard 800A (NEC 310.10(G))"]]}}],"4":[{"heading":"4.4 Circuitos MWBC (Neutro Compartido — NEC 210.4) y Coordinación Selectiva","body":"Un Multiwire Branch Circuit (MWBC) comparte un solo conductor neutro entre dos o tres fases distintas (A, B, C). NEC 210.4 exige: 1) desconexión simultánea con breaker multipolar o Handle-Tie listado, 2) todas las fases deben venir de fases diferentes para que las corrientes en el neutro se cancelen en vez de sumarse, y 3) agrupar los conductores con cinta/marcas al entrar al panel. Además, en sistemas de emergencia (NEC Art. 700), el One-Line exige Selective Coordination para que una falla en un circuito ramal dispare solo su breaker local y nunca el Main Switchboard."}],"5":[{"heading":"5.5 Control de Iluminación 0-10V, Sensores y Circuitos EM (NEC Art. 700)","body":"En obra comercial moderna la mayoría de luminarias 277V LED llevan 2 cables de fuerza (fase 277V + neutro gris) y 2 cables de atenuación 0-10V (violeta + y rosa/gris -). Si se cruza 0-10V con 277V se quema el driver LED al instante. Las luminarias marcadas \"EM\" llevan alimentación de emergencia (generador/inverter) o batería integral (90 min mínimo) y su cableado debe mantenerse separado en canalizaciones independientes según NEC 700.10(B)."}],"6":[{"heading":"6.5 Supervisión de Lazos Fire Alarm (Class A vs. Class B y Resistor EOL)","body":"Bajo NFPA 72, los circuitos de alarma contra incendios se supervisan continuamente contra cable abierto o cortocircuito. En un circuito Class B, el último dispositivo del lazo lleva un Resistor de Fin de Línea (EOL — End of Line) que el FACP monitorea constantemente; nunca hagas derivaciones en \"T\" (T-Taps) en circuitos NAC porque el FACP perdería supervisión de la rama derivada. En Class A, el cable sale del panel, recorre todos los dispositivos y regresa al panel por ruta separada."}],"7":[{"heading":"7.4 Numeración de Cables por Rung y Coordenadas Cruzadas (NFPA 79 / UL 508A)","body":"En planos industriales de EE. UU. cada peldaño (rung) lleva un número consecutivo a la izquierda (101, 102, 103...). Todo cable conectado al mismo nodo eléctrico adopta el número de peldaño donde nace (ej. cable 101A, 101B). A la derecha de cada bobina (CR1, M1) aparecen números como \"(102, 105)\" o subrayados \"(104 NC)\": te indican exactamente en qué peldaños se encuentran sus contactos auxiliares abiertos (NO) o cerrados (NC), ahorrando horas de rastreo con multímetro."},{"heading":"7.5 Entradas Sinking vs. Sourcing en PLC MicroLogix 1100 y Terminales PowerFlex VFD","body":"Al diagnosticar un PLC Allen-Bradley MicroLogix 1100 (24V DC), verifica siempre el común (COM): si COM va a 0V DC y los sensores envían +24V DC a las entradas I:0/x, es configuración Sinking Input (PNP). En el PowerFlex VFD, separa físicamente la fuerza (R/S/T entrada 480V y U/V/W salida al motor — ¡nunca inviertas entrada y salida o destruirás el variador!) de la regleta de control (01 Stop NC, 02 Start, 04 Común, 13–14 entrada analógica 0-10V / 4-20 mA)."}],"8":[{"heading":"8.5 Coordination Drawings (BIM/Navisworks) y Flujo Profesional de RFIs","body":"En proyectos comerciales e industriales grandes (hospitales, Data Centers, escuelas), antes de colgar un solo tramo de EMT se aprueban los Coordination Drawings donde electricidad, HVAC, plomería y sprinklers resuelven choques en 3D. Cuando detectas una discrepancia en campo, redacta el RFI con 4 elementos: 1) Hoja y detalle exactos, 2) Foto del conflicto, 3) Pregunta concreta, y 4) Solución propuesta (\"Suggested Resolution\") para acelerar la aprobación del ingeniero."}]};
+    var BP_IND = {
+      1: ['commE001Legend'],
+      2: ['commE001Legend'],
+      3: ['resFloorPlan'],
+      4: ['commE201Power', 'commE501OneLine'],
+      6: ['commFA1Telecom'],
+      7: ['indNema480Ladder']
+    };
     var mods = MODULES.map(function (m, i) {
+      // Conservar solo PNGs de alta resolución (armario_vfd 2550x1650); reemplazar todos los PNGs pequeños por planos CAD vectoriales HD
+      var crispImgs = (m.images || []).filter(function (im) { return im.file.indexOf('armario_vfd-') !== -1; });
       return {
         num: m.num,
         icon: icons[i] || '⚡',
         title: m.title,
         subtitle: m.subtitle,
         objective: m.objective,
-        images: m.images || [],
+        vectorBlueprints: BP_IND[m.num] || [],
+        images: crispImgs,
         svgHtml: SVGS[m.num] || '',
-        sections: m.sections || [],
+        sections: (m.sections || []).concat(EXTRA_IND[m.num] || []),
         fieldTip: m.fieldTip || '',
         quiz: MOD_QUIZZES[m.num] || []
       };

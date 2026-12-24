@@ -1,4 +1,4 @@
-/* El Aprendiz Eléctrico Academy — Hub Ultra-Limpio + Motor Exacto del Modelo Curso 1 */
+/* El Aprendiz Eléctrico Academy — Hub Ultra-Limpio de 6 Cursos + BETA Gate (Solo Instructor) + Motor Curso 1 */
 (function () {
   'use strict';
 
@@ -17,6 +17,12 @@
       if (!al) s = null;
     }
     return (s && s.token) ? s : null;
+  }
+
+  /* BETA Gate: SOLO el instructor (Jesús) autenticado con role === 'instructor' puede abrir Cursos 2-6 */
+  function isInstructor() {
+    var s = getSession();
+    return !!(s && s.role === 'instructor' && s.token);
   }
 
   function userKey() {
@@ -77,6 +83,41 @@
       '<button type="button" class="btn-pri" id="eaeLbClose">✕ Cerrar</button></div>';
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.id === 'eaeLbClose') ov.remove();
+    });
+    document.body.appendChild(ov);
+  }
+
+  function openSvgLightbox(svgHtml, caption) {
+    var old = document.getElementById('eaeLightbox');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'eaeLightbox';
+    ov.className = 'eae-lightbox';
+    ov.innerHTML =
+      '<div class="eae-lb-svg">' + svgHtml + '</div>' +
+      '<div class="eae-lightbox-bar"><span>' + esc(caption || '') + '</span>' +
+      '<button type="button" class="btn-pri" id="eaeLbClose">✕ Cerrar</button></div>';
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.id === 'eaeLbClose') ov.remove();
+    });
+    document.body.appendChild(ov);
+  }
+
+  function showBetaNotice(courseTitle) {
+    var old = document.getElementById('eaeBetaModal');
+    if (old) old.remove();
+    var ov = document.createElement('div');
+    ov.id = 'eaeBetaModal';
+    ov.className = 'eae-lightbox';
+    ov.innerHTML =
+      '<div class="short-card" style="max-width:360px;width:92%;text-align:center">' +
+      '<div style="font-size:38px;margin-bottom:6px">🔒</div>' +
+      '<h2 style="font-size:24px;margin-bottom:8px">' + esc(courseTitle || 'Curso en BETA') + '</h2>' +
+      '<p style="margin:0 0 14px;color:#334155"><b>Curso en versión BETA — disponible próximamente.</b><br>Mientras tanto, continúa avanzando en el Curso de Electricidad.</p>' +
+      '<button type="button" class="btn-pri" id="eaeBetaOk" style="width:100%">Entendido</button>' +
+      '</div>';
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.id === 'eaeBetaOk') ov.remove();
     });
     document.body.appendChild(ov);
   }
@@ -150,7 +191,7 @@
     });
   }
 
-  /* === HUB ULTRA-LIMPIO DE 4 CURSOS === */
+  /* === HUB ULTRA-LIMPIO DE 6 CURSOS === */
   function renderHub() {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
@@ -160,16 +201,21 @@
     if (pub) pub.style.display = 'none';
 
     var s = getSession();
+    var admin = isInstructor();
     var p1 = getCourse1Pct();
     var p2 = getCoursePct('planos_res', 6);
     var p3 = getCoursePct('planos', 8);
     var p4 = getCoursePct('datacenters', 7);
+    var p5 = getCoursePct('foreman', 8);
+    var p6 = getCoursePct('licencia_usa', 6);
 
     var courses = [
-      { id: 'c1', num: '1', title: 'Curso de Electricidad', sub: '9 módulos · ' + p1 + '%', action: 'open1' },
-      { id: 'c2', num: '2', title: 'Lectura de Planos Residenciales', sub: '6 módulos · ' + p2 + '%', action: 'planos-residenciales' },
-      { id: 'c3', num: '3', title: 'Lectura de Planos Industriales', sub: '8 módulos · ' + p3 + '%', action: 'planos-industriales' },
-      { id: 'c4', num: '4', title: 'Infraestructura para Data Centers', sub: '7 módulos · ' + p4 + '%', action: 'datacenters' }
+      { id: 'c1', num: '1', title: 'Curso de Electricidad', sub: '9 módulos · ' + p1 + '%', action: 'open1', beta: false },
+      { id: 'c2', num: '2', title: 'Lectura de Planos Residenciales (EE. UU.)', sub: '6 módulos · ' + (admin ? p2 + '%' : 'Próximamente'), action: 'planos-residenciales', beta: true },
+      { id: 'c3', num: '3', title: 'Lectura de Planos Industriales (EE. UU.)', sub: '8 módulos · ' + (admin ? p3 + '%' : 'Próximamente'), action: 'planos-industriales', beta: true },
+      { id: 'c4', num: '4', title: 'Infraestructura Eléctrica para Data Centers', sub: '7 módulos · ' + (admin ? p4 + '%' : 'Próximamente'), action: 'datacenters', beta: true },
+      { id: 'c5', num: '5', title: 'Electrical Foreman (Líder Eléctrico EE. UU.)', sub: '8 módulos · ' + (admin ? p5 + '%' : 'Próximamente'), action: 'foreman', beta: true },
+      { id: 'c6', num: '6', title: 'Licencia de Electricista EE. UU. (NEC)', sub: '6 módulos · ' + (admin ? p6 + '%' : 'Próximamente'), action: 'licencia-usa', beta: true }
     ];
 
     root.innerHTML =
@@ -177,18 +223,23 @@
       '<button type="button" class="brand-btn" data-go-hub>' + BOLT_SVG +
       '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
       (s
-        ? '<button type="button" class="hbtn" id="hubLogout">Salir</button>'
+        ? '<button type="button" class="hbtn" id="hubLogout">' + (admin ? 'Instructor · Salir' : 'Salir') + '</button>'
         : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
       '</div></header>' +
       '<main class="cwrap">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
-      '<p class="hub-sub">Academia El Aprendiz Eléctrico · EE. UU.</p>' +
+      '<p class="hub-sub">Academia El Aprendiz Eléctrico · EE. UU.' + (admin ? ' · Modo Instructor' : '') + '</p>' +
       '<div class="hub-list">' +
       courses.map(function (c) {
-        return '<article class="hub-card" data-course="' + c.id + '">' +
+        var locked = c.beta && !admin;
+        var badge = c.beta
+          ? '<span class="beta-tag' + (admin ? ' inst' : '') + '">' + (admin ? 'BETA · Instructor' : 'BETA') + '</span>'
+          : '';
+        return '<article class="hub-card' + (locked ? ' locked' : '') + '" data-course="' + c.id + '">' +
           '<div class="hub-num">' + c.num + '</div>' +
-          '<div class="hub-info"><h2>' + esc(c.title) + '</h2><p>' + esc(c.sub) + '</p></div>' +
-          '<button type="button" class="hub-go" data-act="' + c.action + '">Entrar</button>' +
+          '<div class="hub-info"><h2>' + esc(c.title) + ' ' + badge + '</h2><p>' + esc(c.sub) + '</p></div>' +
+          '<button type="button" class="hub-go' + (locked ? ' lock' : '') + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
+          (locked ? '🔒 BETA' : 'Entrar') + '</button>' +
           '</article>';
       }).join('') +
       '</div></main>';
@@ -196,8 +247,13 @@
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-act');
-        if (act === 'open1') openCourse1();
-        else goCourse(act);
+        var isBeta = btn.getAttribute('data-beta') === '1';
+        if (act === 'open1') { openCourse1(); return; }
+        if (isBeta && !isInstructor()) {
+          showBetaNotice(btn.getAttribute('data-title'));
+          return;
+        }
+        goCourse(act);
       });
     });
     var lg = document.getElementById('hubLogin');
@@ -211,37 +267,28 @@
     window.scrollTo(0, 0);
   }
 
-  /* === MOTOR EXACTO DEL MODELO CURSO 1 PARA CURSOS 2, 3 Y 4 === */
-  /* Convierte cada módulo en páginas cortas (1 concepto / 1 plano / 1 diagrama por página) con ‹ Anterior y Siguiente › + Quiz 1 pregunta a la vez */
+  /* === MOTOR EXACTO DEL MODELO CURSO 1 === */
   function buildShortPages(mod) {
     var pages = [];
-    // Página 1: Objetivo / Introducción breve
     if (mod.objective || mod.subtitle) {
-      pages.push({
-        kind: 'intro',
-        title: mod.title,
-        text: mod.objective || mod.subtitle,
-        tip: mod.fieldTip || ''
-      });
+      pages.push({ kind: 'intro', title: mod.title, text: mod.objective || mod.subtitle, tip: mod.fieldTip || '' });
     }
-    // Imágenes reales de planos: 1 página limpia por plano
-    (mod.images || []).forEach(function (im, idx) {
-      pages.push({
-        kind: 'blueprint',
-        title: 'Plano real ' + (idx + 1) + ' · ' + mod.title,
-        file: im.file,
-        caption: im.caption
-      });
+    // Planos vectoriales CAD ultra-nítidos (1 página dedicada por plano)
+    (mod.vectorBlueprints || []).forEach(function (bpKey) {
+      var bp = window.EAE_BLUEPRINTS_SVG && window.EAE_BLUEPRINTS_SVG[bpKey];
+      if (bp) {
+        pages.push({ kind: 'svgbp', title: bp.title, svgHtml: bp.svg, caption: bp.caption });
+      }
     });
-    // Diagrama SVG: 1 página dedicada
+    // Imágenes PNG solo si se pasan explícitamente
+    (mod.images || []).forEach(function (im, idx) {
+      pages.push({ kind: 'blueprint', title: 'Plano ' + (idx + 1) + ' · ' + mod.title, file: im.file, caption: im.caption });
+    });
+    // Diagrama SVG propio del módulo
     if (mod.svgHtml) {
-      pages.push({
-        kind: 'svg',
-        title: 'Esquema visual · Módulo ' + mod.num,
-        svgHtml: mod.svgHtml
-      });
+      pages.push({ kind: 'svg', title: 'Esquema visual · Módulo ' + mod.num, svgHtml: mod.svgHtml });
     }
-    // Cada sección -> dividida en páginas cortas (texto/bullets y tabla separadas si hay ambas)
+    // Secciones divididas en páginas cortas (1 concepto / 1 tabla / 1 ejemplo por paso)
     (mod.sections || []).forEach(function (sec) {
       if (sec.body || (sec.bullets && sec.bullets.length)) {
         pages.push({
@@ -253,43 +300,34 @@
         });
       }
       if (sec.table) {
-        pages.push({
-          kind: 'table',
-          title: sec.heading + ' · Resumen',
-          table: sec.table,
-          tip: sec.callout || ''
-        });
+        pages.push({ kind: 'table', title: sec.heading + ' · Tabla', table: sec.table, tip: sec.callout || '' });
       }
     });
     return pages;
   }
 
   function mountCourse(root, cfg) {
+    // Seguridad extra: si no es instructor, bloquear acceso directo por URL/hash
+    if (!isInstructor()) {
+      renderHub();
+      showBetaNotice(cfg.shortTitle);
+      return;
+    }
+
     root.style.display = '';
     root.className = '';
     var pub = document.getElementById('eaePub');
     if (pub) pub.style.display = 'none';
 
-    // Pre-build short pages for every module
     var modPages = cfg.modules.map(buildShortPages);
-    var st = {
-      nav: 'inicio',       // inicio | practica | avance | examen
-      view: 'home',        // home | mod | step | quiz
-      modIdx: 0,
-      stepIdx: 0,
-      simIdx: 0,
-      qState: null         // { questions, idx, correct, chosen, quizId, isExam, title }
-    };
+    var st = { nav: 'inicio', view: 'home', modIdx: 0, stepIdx: 0, simIdx: 0, qState: null };
 
     function modPct(mIdx) {
       var m = cfg.modules[mIdx];
       var p = getProg(cfg.id);
       if (p.quizScores['m' + m.num] >= 80 || p.doneSteps['m' + m.num + '_done']) return 100;
-      var total = modPages[mIdx].length;
-      var seen = 0;
-      for (var i = 0; i < total; i++) {
-        if (p.doneSteps['m' + m.num + '_' + i]) seen++;
-      }
+      var total = modPages[mIdx].length, seen = 0;
+      for (var i = 0; i < total; i++) if (p.doneSteps['m' + m.num + '_' + i]) seen++;
       return total ? Math.round((seen / total) * 80) : 0;
     }
 
@@ -311,7 +349,7 @@
       return '<header class="top"><div class="top-in">' +
         '<button type="button" class="hback" id="c1BackBtn">' + backLabel + '</button>' +
         '<button type="button" class="brand-btn" id="c1BrandBtn">' + BOLT_SVG +
-        '<span class="bt">' + esc(cfg.shortTitle) + '<span>El Aprendiz Eléctrico</span></span></button>' +
+        '<span class="bt">' + esc(cfg.shortTitle) + '<span>El Aprendiz Eléctrico · BETA</span></span></button>' +
         '</div></header>';
     }
 
@@ -323,17 +361,14 @@
         ['examen', '🎓', 'Examen']
       ];
       return '<nav class="bnav">' + items.map(function (it) {
-        var on = st.nav === it[0] ? 'on' : '';
-        return '<button type="button" class="' + on + '" data-bnav="' + it[0] + '"><span class="bi">' + it[1] + '</span><span>' + it[2] + '</span></button>';
+        return '<button type="button" class="' + (st.nav === it[0] ? 'on' : '') + '" data-bnav="' + it[0] + '"><span class="bi">' + it[1] + '</span><span>' + it[2] + '</span></button>';
       }).join('') + '</nav>';
     }
 
     function renderHome() {
       var pct = totalCoursePct();
       var nextIdx = 0;
-      for (var i = 0; i < cfg.modules.length; i++) {
-        if (modPct(i) < 100) { nextIdx = i; break; }
-      }
+      for (var i = 0; i < cfg.modules.length; i++) { if (modPct(i) < 100) { nextIdx = i; break; } }
       var nextMod = cfg.modules[nextIdx];
       return '<section class="c1-darkband"><div class="cwrap">' +
         '<div class="c1-progcard">' +
@@ -345,7 +380,7 @@
         '<main class="cwrap">' +
         '<p class="rutak">🗺️ TU RUTA EN LA OBRA</p>' +
         '<h1 class="rutah">' + esc(cfg.routeTitle) + ' <span>' + esc(cfg.routeAccent) + '</span></h1>' +
-        '<p class="rutas">' + cfg.modules.length + ' módulos cortos, paso a paso.</p>' +
+        '<p class="rutas">' + cfg.modules.length + ' módulos completos en pasos cortos.</p>' +
         '<div class="mod-list">' +
         cfg.modules.map(function (m, idx) {
           var mp = modPct(idx);
@@ -359,14 +394,9 @@
     }
 
     function renderModuleTimeline() {
-      var m = cfg.modules[st.modIdx];
-      var pages = modPages[st.modIdx];
-      var p = getProg(cfg.id);
-      var mp = modPct(st.modIdx);
+      var m = cfg.modules[st.modIdx], pages = modPages[st.modIdx], p = getProg(cfg.id), mp = modPct(st.modIdx);
       var firstUnseen = 0;
-      for (var i = 0; i < pages.length; i++) {
-        if (!p.doneSteps['m' + m.num + '_' + i]) { firstUnseen = i; break; }
-      }
+      for (var i = 0; i < pages.length; i++) { if (!p.doneSteps['m' + m.num + '_' + i]) { firstUnseen = i; break; } }
       var qScore = p.quizScores['m' + m.num];
 
       return '<main class="cwrap">' +
@@ -386,7 +416,7 @@
             '<div class="tl-num ' + (isDone ? 'done' : (isCur ? 'cur' : '')) + '">' + (isDone ? '✓' : (idx + 1)) + '</div>' +
             '<button type="button" class="tl-card ' + (isCur ? 'cur' : '') + '" data-open-step="' + idx + '">' +
             '<div><b>' + esc(pg.title) + '</b><div class="tl-tags">' +
-            '<span class="tl-tag">' + (pg.kind === 'blueprint' ? '🗺️ Plano real' : pg.kind === 'svg' ? '📐 Diagrama' : '📖 Paso corto') + '</span>' +
+            '<span class="tl-tag">' + (pg.kind === 'svgbp' ? '📐 Plano CAD HD' : pg.kind === 'blueprint' ? '🗺️ Plano real' : pg.kind === 'svg' ? '📐 Diagrama' : '📖 Paso corto') + '</span>' +
             (isCur ? '<span class="tl-tag here">Sigue aquí</span>' : '') +
             (isDone ? '<span class="tl-tag done">Visto</span>' : '') +
             '</div></div><span style="font-size:20px;color:#64748b">›</span>' +
@@ -398,24 +428,22 @@
         '<div><b>Quiz del Módulo ' + m.num + '</b><div class="tl-tags"><span class="tl-tag">📝 ' + (m.quiz || []).length + ' preguntas</span>' +
         (qScore != null ? '<span class="tl-tag done">Mejor: ' + qScore + '%</span>' : '') +
         '</div></div><span style="font-size:20px;color:#64748b">›</span>' +
-        '</button></div>' +
-        '</div></main>';
+        '</button></div></div></main>';
     }
 
     function renderShortStep() {
-      var m = cfg.modules[st.modIdx];
-      var pages = modPages[st.modIdx];
-      var pg = pages[st.stepIdx];
-      var total = pages.length;
-      var pct = Math.round(((st.stepIdx + 1) / total) * 100);
-
-      // Mark seen
+      var m = cfg.modules[st.modIdx], pages = modPages[st.modIdx], pg = pages[st.stepIdx];
+      var total = pages.length, pct = Math.round(((st.stepIdx + 1) / total) * 100);
       var p = getProg(cfg.id);
       p.doneSteps['m' + m.num + '_' + st.stepIdx] = true;
       saveProg(cfg.id, p);
 
       var inner = '<h2>' + esc(pg.title) + '</h2>';
-      if (pg.kind === 'blueprint') {
+      if (pg.kind === 'svgbp') {
+        inner += '<div class="bp-box" data-svg-zoom="1">' +
+          '<div class="bp-svg-wrap">' + pg.svgHtml + '</div>' +
+          '<div class="bp-cap"><span>' + esc(pg.caption) + '</span><span class="bp-z">🔍 Ampliar HD</span></div></div>';
+      } else if (pg.kind === 'blueprint') {
         inner += '<div class="bp-box" data-lb-src="' + esc(pg.file) + '" data-lb-cap="' + esc(pg.caption) + '">' +
           '<img src="' + esc(pg.file) + '" alt="' + esc(pg.caption) + '">' +
           '<div class="bp-cap"><span>' + esc(pg.caption) + '</span><span class="bp-z">🔍 Ampliar</span></div></div>';
@@ -435,9 +463,7 @@
           inner += '<ul>' + pg.bullets.map(function (b) { return '<li>' + fmtBold(b) + '</li>'; }).join('') + '</ul>';
         }
       }
-      if (pg.tip) {
-        inner += '<div class="short-tip"><b>💡 En obra:</b> ' + fmtBold(pg.tip) + '</div>';
-      }
+      if (pg.tip) inner += '<div class="short-tip"><b>💡 En obra EE. UU.:</b> ' + fmtBold(pg.tip) + '</div>';
 
       var isLast = st.stepIdx >= total - 1;
       return '<main class="cwrap">' +
@@ -454,94 +480,64 @@
     }
 
     function renderQuizOneByOne() {
-      var qs = st.qState;
-      var total = qs.questions.length;
+      var qs = st.qState, total = qs.questions.length;
       if (qs.idx >= total) {
-        var score = Math.round((qs.correct / total) * 100);
-        var passed = score >= 80;
+        var score = Math.round((qs.correct / total) * 100), passed = score >= 80;
         var p = getProg(cfg.id);
-        if (qs.isExam) {
-          if (p.examBest == null || score > p.examBest) p.examBest = score;
-        } else {
+        if (qs.isExam) { if (p.examBest == null || score > p.examBest) p.examBest = score; }
+        else {
           if (p.quizScores[qs.quizId] == null || score > p.quizScores[qs.quizId]) p.quizScores[qs.quizId] = score;
           if (passed) p.doneSteps[qs.quizId + '_done'] = true;
         }
         saveProg(cfg.id, p);
-
-        return '<main class="cwrap">' +
-          '<article class="short-card" style="text-align:center">' +
+        return '<main class="cwrap"><article class="short-card" style="text-align:center">' +
           '<div style="font-size:48px">' + (passed ? '🏆' : '🔁') + '</div>' +
-          '<h2>' + (passed ? '¡Excelente trabajo!' : 'Casi lo logras') + '</h2>' +
+          '<h2>' + (passed ? '¡Aprobado!' : 'Sigue practicando') + '</h2>' +
           '<p style="font-size:28px;font-family:Anton,Impact,sans-serif;color:#0f172a;margin:6px 0">' + score + '% (' + qs.correct + ' / ' + total + ')</p>' +
-          '<p>' + (passed ? 'Aprobaste con el mínimo de 80%.' : 'Necesitas 80% para aprobar. Inténtalo de nuevo.') + '</p>' +
-          '<div class="step-nav">' +
-          '<button type="button" class="btn-sec" id="qRetry">Repetir</button>' +
-          '<button type="button" class="btn-pri" id="qFinish">' + (qs.isExam ? 'Volver al inicio' : 'Siguiente módulo ›') + '</button>' +
-          '</div></article></main>';
+          '<p>' + (passed ? 'Superaste el mínimo de 80%.' : 'Necesitas 80% para aprobar.') + '</p>' +
+          '<div class="step-nav"><button type="button" class="btn-sec" id="qRetry">Repetir</button>' +
+          '<button type="button" class="btn-pri" id="qFinish">' + (qs.isExam ? 'Volver al inicio' : 'Siguiente módulo ›') + '</button></div></article></main>';
       }
-
-      var item = qs.questions[qs.idx];
-      var pct = Math.round(((qs.idx + 1) / total) * 100);
-      var locked = qs.chosen !== null;
-
+      var item = qs.questions[qs.idx], ansIdx = (typeof item.a === 'number' ? item.a : item.ans), pct = Math.round(((qs.idx + 1) / total) * 100), locked = qs.chosen !== null;
       return '<main class="cwrap">' +
-        '<div class="step-head">' +
-        '<span class="step-count">' + esc(qs.title) + '</span>' +
-        '<span class="step-count">' + (qs.idx + 1) + ' / ' + total + '</span>' +
-        '</div>' +
+        '<div class="step-head"><span class="step-count">' + esc(qs.title) + '</span><span class="step-count">' + (qs.idx + 1) + ' / ' + total + '</span></div>' +
         '<div class="step-bar"><i style="width:' + pct + '%"></i></div>' +
         '<article class="short-card">' +
-        '<h2 style="font-family:Montserrat,sans-serif;font-weight:800;font-size:18px;line-height:1.35">' + esc(item.q) + '</h2>' +
+        '<h2 style="font-family:Montserrat,sans-serif;font-weight:800;font-size:17.5px;line-height:1.35">' + esc(item.q) + '</h2>' +
         '<div class="q-opts">' +
         item.opts.map(function (txt, oi) {
           var cls = 'q-opt';
-          if (locked) {
-            if (oi === item.a) cls += ' ok';
-            else if (oi === qs.chosen) cls += ' bad';
-          }
-          return '<button type="button" class="' + cls + '" data-qopt="' + oi + '"' + (locked ? ' disabled' : '') + '>' +
-            String.fromCharCode(65 + oi) + ') ' + esc(txt) + '</button>';
+          if (locked) { if (oi === ansIdx) cls += ' ok'; else if (oi === qs.chosen) cls += ' bad'; }
+          return '<button type="button" class="' + cls + '" data-qopt="' + oi + '"' + (locked ? ' disabled' : '') + '>' + String.fromCharCode(65 + oi) + ') ' + esc(txt) + '</button>';
         }).join('') +
         '</div>' +
-        (locked && item.exp ? '<div class="q-exp"><b>' + (qs.chosen === item.a ? '✅ Correcto: ' : '❌ Explicación: ') + '</b>' + esc(item.exp) + '</div>' : '') +
+        (locked && item.exp ? '<div class="q-exp"><b>' + (qs.chosen === ansIdx ? '✅ Correcto: ' : '❌ Explicación: ') + '</b>' + esc(item.exp) + '</div>' : '') +
         (locked ? '<div class="step-nav"><button type="button" class="btn-pri" id="qNextBtn">' + (qs.idx === total - 1 ? 'Ver resultado ›' : 'Siguiente ›') + '</button></div>' : '') +
         '</article></main>';
     }
 
     function renderPractice() {
       var sims = cfg.simulators || [];
-      var cur = sims[st.simIdx] || sims[0];
-      return '<main class="cwrap">' +
-        '<h1 style="font-size:28px;margin-bottom:10px">Práctica interactiva</h1>' +
+      return '<main class="cwrap"><h1 style="font-size:28px;margin-bottom:10px">Práctica interactiva</h1>' +
         '<div class="chip-row">' +
-        sims.map(function (sm, i) {
-          return '<button type="button" class="chip ' + (i === st.simIdx ? 'on' : '') + '" data-sim-tab="' + i + '">' + esc(sm.label) + '</button>';
-        }).join('') +
-        '</div>' +
-        '<div id="simMountBox" class="short-card"></div>' +
-        '</main>';
+        sims.map(function (sm, i) { return '<button type="button" class="chip ' + (i === st.simIdx ? 'on' : '') + '" data-sim-tab="' + i + '">' + esc(sm.label || sm.title) + '</button>'; }).join('') +
+        '</div><div id="simMountBox" class="short-card"></div></main>';
     }
 
     function renderAvance() {
-      var p = getProg(cfg.id);
-      var pct = totalCoursePct();
+      var p = getProg(cfg.id), pct = totalCoursePct();
       var extra = cfg.renderExtra ? '<div id="avExtra" style="margin-top:14px"></div>' : '';
-      return '<main class="cwrap">' +
-        '<h1 style="font-size:28px;margin-bottom:10px">Mi avance</h1>' +
-        '<div class="short-card" style="margin-bottom:14px">' +
-        '<div class="c1-progrow"><b>Progreso del curso</b><b style="font-size:22px">' + pct + '%</b></div>' +
+      return '<main class="cwrap"><h1 style="font-size:28px;margin-bottom:10px">Mi avance</h1>' +
+        '<div class="short-card" style="margin-bottom:14px"><div class="c1-progrow"><b>Progreso del curso</b><b style="font-size:22px">' + pct + '%</b></div>' +
         '<div class="step-bar" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' +
-        '<p style="margin:6px 0 0;font-size:13.5px;color:#475569">Examen Final: <b>' + (p.examBest != null ? p.examBest + '%' : 'Pendiente') + '</b></p>' +
-        '</div>' +
+        '<p style="margin:6px 0 0;font-size:13.5px;color:#475569">Examen Final: <b>' + (p.examBest != null ? p.examBest + '%' : 'Pendiente') + '</b></p></div>' +
         '<div class="mod-list">' +
         cfg.modules.map(function (m, i) {
           var mp = modPct(i);
-          return '<button type="button" class="mod-item" data-open-m="' + i + '">' +
-            '<div class="mod-ic">' + (m.icon || '⚡') + '</div>' +
+          return '<button type="button" class="mod-item" data-open-m="' + i + '"><div class="mod-ic">' + (m.icon || '⚡') + '</div>' +
             '<div class="mod-txt"><b>' + m.num + '. ' + esc(m.title) + '</b><span>Quiz: ' + (p.quizScores['m' + m.num] != null ? p.quizScores['m' + m.num] + '%' : 'Sin hacer') + '</span></div>' +
             '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + mp + '%</div></button>';
-        }).join('') +
-        '</div>' + extra + '</main>';
+        }).join('') + '</div>' + extra + '</main>';
     }
 
     function render() {
@@ -555,34 +551,24 @@
 
       root.innerHTML = renderHeader() + content + renderBottomNav();
 
-      // Header back
       document.getElementById('c1BackBtn').addEventListener('click', function () {
         if (st.nav !== 'inicio') { st.nav = 'inicio'; st.view = 'home'; render(); return; }
         if (st.view === 'step' || (st.view === 'quiz' && !st.qState.isExam)) { st.view = 'mod'; render(); return; }
         if (st.view === 'mod' || st.view === 'quiz') { st.view = 'home'; render(); return; }
         goHub();
       });
-      document.getElementById('c1BrandBtn').addEventListener('click', function () {
-        st.nav = 'inicio'; st.view = 'home'; render();
-      });
+      document.getElementById('c1BrandBtn').addEventListener('click', function () { st.nav = 'inicio'; st.view = 'home'; render(); });
 
-      // Bottom nav
       root.querySelectorAll('[data-bnav]').forEach(function (b) {
         b.addEventListener('click', function () {
           var t = b.getAttribute('data-bnav');
           st.nav = t;
           if (t === 'inicio') st.view = 'home';
-          else if (t === 'examen') {
-            st.nav = 'examen';
-            startQuiz(cfg.finalExam, 'final', true, 'Examen Final');
-            return;
-          }
-          render();
-          window.scrollTo(0, 0);
+          else if (t === 'examen') { st.nav = 'examen'; startQuiz((cfg.finalExam || cfg.exam || []), 'final', true, 'Examen Final'); return; }
+          render(); window.scrollTo(0, 0);
         });
       });
 
-      // Home bindings
       var cBtn = document.getElementById('c1ContinueBtn');
       if (cBtn) cBtn.addEventListener('click', function () {
         var nextIdx = 0;
@@ -590,16 +576,9 @@
         st.modIdx = nextIdx; st.view = 'mod'; render(); window.scrollTo(0, 0);
       });
       root.querySelectorAll('[data-open-m]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.nav = 'inicio';
-          st.modIdx = Number(b.getAttribute('data-open-m'));
-          st.view = 'mod';
-          render();
-          window.scrollTo(0, 0);
-        });
+        b.addEventListener('click', function () { st.nav = 'inicio'; st.modIdx = Number(b.getAttribute('data-open-m')); st.view = 'mod'; render(); window.scrollTo(0, 0); });
       });
 
-      // Timeline bindings
       var mbh = document.getElementById('mBackHome');
       if (mbh) mbh.addEventListener('click', function () { st.view = 'home'; render(); });
       var msf = document.getElementById('mStartFirst');
@@ -609,45 +588,32 @@
         st.stepIdx = idx; st.view = 'step'; render(); window.scrollTo(0, 0);
       });
       root.querySelectorAll('[data-open-step]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.stepIdx = Number(b.getAttribute('data-open-step'));
-          st.view = 'step';
-          render();
-          window.scrollTo(0, 0);
-        });
+        b.addEventListener('click', function () { st.stepIdx = Number(b.getAttribute('data-open-step')); st.view = 'step'; render(); window.scrollTo(0, 0); });
       });
       var moq = document.getElementById('mOpenQuiz');
-      if (moq) moq.addEventListener('click', function () {
-        var m = cfg.modules[st.modIdx];
-        startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num);
-      });
+      if (moq) moq.addEventListener('click', function () { var m = cfg.modules[st.modIdx]; startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num); });
 
-      // Short-page step bindings
       var sbm = document.getElementById('stepBackMod');
       if (sbm) sbm.addEventListener('click', function () { st.view = 'mod'; render(); });
       var sp = document.getElementById('stepPrev');
-      if (sp) sp.addEventListener('click', function () {
-        if (st.stepIdx > 0) { st.stepIdx--; render(); window.scrollTo(0, 0); }
-      });
+      if (sp) sp.addEventListener('click', function () { if (st.stepIdx > 0) { st.stepIdx--; render(); window.scrollTo(0, 0); } });
       var sn = document.getElementById('stepNext');
       if (sn) sn.addEventListener('click', function () {
         var pages = modPages[st.modIdx];
-        if (st.stepIdx < pages.length - 1) {
-          st.stepIdx++; render(); window.scrollTo(0, 0);
-        } else {
-          var m = cfg.modules[st.modIdx];
-          startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num);
-        }
+        if (st.stepIdx < pages.length - 1) { st.stepIdx++; render(); window.scrollTo(0, 0); }
+        else { var m = cfg.modules[st.modIdx]; startQuiz(m.quiz || [], 'm' + m.num, false, 'Quiz Módulo ' + m.num); }
       });
 
-      // Lightbox
       root.querySelectorAll('[data-lb-src]').forEach(function (el) {
+        el.addEventListener('click', function () { openLightbox(el.getAttribute('data-lb-src'), el.getAttribute('data-lb-cap')); });
+      });
+      root.querySelectorAll('[data-svg-zoom]').forEach(function (el) {
         el.addEventListener('click', function () {
-          openLightbox(el.getAttribute('data-lb-src'), el.getAttribute('data-lb-cap'));
+          var pg = modPages[st.modIdx][st.stepIdx];
+          if (pg && pg.svgHtml) openSvgLightbox(pg.svgHtml, pg.caption || pg.title);
         });
       });
 
-      // Quiz 1-by-1 bindings
       root.querySelectorAll('[data-qopt]').forEach(function (b) {
         b.addEventListener('click', function () {
           if (st.qState.chosen !== null) return;
@@ -658,42 +624,23 @@
         });
       });
       var qnb = document.getElementById('qNextBtn');
-      if (qnb) qnb.addEventListener('click', function () {
-        st.qState.idx++;
-        st.qState.chosen = null;
-        render();
-        window.scrollTo(0, 0);
-      });
+      if (qnb) qnb.addEventListener('click', function () { st.qState.idx++; st.qState.chosen = null; render(); window.scrollTo(0, 0); });
       var qr = document.getElementById('qRetry');
-      if (qr) qr.addEventListener('click', function () {
-        startQuiz(st.qState.questions, st.qState.quizId, st.qState.isExam, st.qState.title);
-      });
+      if (qr) qr.addEventListener('click', function () { startQuiz(st.qState.questions, st.qState.quizId, st.qState.isExam, st.qState.title); });
       var qf = document.getElementById('qFinish');
       if (qf) qf.addEventListener('click', function () {
         if (st.qState.isExam) { st.nav = 'inicio'; st.view = 'home'; render(); return; }
-        if (st.modIdx < cfg.modules.length - 1) { st.modIdx++; st.view = 'mod'; }
-        else { st.view = 'home'; }
-        render();
-        window.scrollTo(0, 0);
+        if (st.modIdx < cfg.modules.length - 1) { st.modIdx++; st.view = 'mod'; } else { st.view = 'home'; }
+        render(); window.scrollTo(0, 0);
       });
 
-      // Simulators mount
       root.querySelectorAll('[data-sim-tab]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.simIdx = Number(b.getAttribute('data-sim-tab'));
-          render();
-        });
+        b.addEventListener('click', function () { st.simIdx = Number(b.getAttribute('data-sim-tab')); render(); });
       });
       var smBox = document.getElementById('simMountBox');
-      if (smBox && cfg.simulators && cfg.simulators[st.simIdx]) {
-        cfg.simulators[st.simIdx].render(smBox);
-      }
-
-      // Extra in Mi avance (e.g. Glossary / Interview bank)
+      if (smBox && cfg.simulators && cfg.simulators[st.simIdx]) cfg.simulators[st.simIdx].render(smBox);
       var avEx = document.getElementById('avExtra');
-      if (avEx && typeof cfg.renderExtra === 'function') {
-        cfg.renderExtra(avEx);
-      }
+      if (avEx && typeof cfg.renderExtra === 'function') cfg.renderExtra(avEx);
     }
 
     render();
@@ -709,18 +656,20 @@
   function goCourse(id) {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
+    if (!isInstructor()) {
+      renderHub();
+      showBetaNotice('Curso en BETA');
+      return;
+    }
     if (location.hash !== '#' + id) {
       try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = '#' + id; }
     }
-    if (id === 'planos-residenciales' && window.EAE_COURSE_PLANOS_RES) {
-      window.EAE_COURSE_PLANOS_RES.mount(root);
-    } else if ((id === 'planos-industriales' || id === 'planos') && window.EAE_COURSE_PLANOS) {
-      window.EAE_COURSE_PLANOS.mount(root);
-    } else if (id === 'datacenters' && window.EAE_COURSE_DC) {
-      window.EAE_COURSE_DC.mount(root);
-    } else {
-      renderHub();
-    }
+    if (id === 'planos-residenciales' && window.EAE_COURSE_PLANOS_RES) window.EAE_COURSE_PLANOS_RES.mount(root);
+    else if ((id === 'planos-industriales' || id === 'planos') && window.EAE_COURSE_PLANOS) window.EAE_COURSE_PLANOS.mount(root);
+    else if (id === 'datacenters' && window.EAE_COURSE_DC) window.EAE_COURSE_DC.mount(root);
+    else if (id === 'foreman' && window.EAE_COURSE_FOREMAN) window.EAE_COURSE_FOREMAN.mount(root);
+    else if (id === 'licencia-usa' && window.EAE_COURSE_LICENCIA) window.EAE_COURSE_LICENCIA.mount(root);
+    else renderHub();
     window.scrollTo(0, 0);
   }
 
@@ -729,17 +678,20 @@
     if (loader) loader.remove();
     var h = (location.hash || '').toLowerCase();
     if (h === '#instructor') { launchBridgeLogin(); return; }
-    if (h === '#planos-residenciales') { goCourse('planos-residenciales'); return; }
-    if (h === '#planos-industriales' || h === '#planos') { goCourse('planos-industriales'); return; }
-    if (h === '#datacenters') { goCourse('datacenters'); return; }
     if (h === '#curso1') { openCourse1(); return; }
+    if (['#planos-residenciales', '#planos-industriales', '#planos', '#datacenters', '#foreman', '#licencia-usa'].indexOf(h) !== -1) {
+      goCourse(h.slice(1));
+      return;
+    }
     renderHub();
   }
 
   window.EAE_HUB = {
     esc: esc,
     fmtBold: fmtBold,
+    isInstructor: isInstructor,
     openLightbox: openLightbox,
+    openSvgLightbox: openSvgLightbox,
     mountCourse: mountCourse,
     goHub: goHub,
     goCourse: goCourse,
@@ -749,9 +701,7 @@
 
   window.addEventListener('hashchange', function () {
     var h = (location.hash || '').toLowerCase();
-    if (h === '#planos-residenciales') goCourse('planos-residenciales');
-    else if (h === '#planos-industriales' || h === '#planos') goCourse('planos-industriales');
-    else if (h === '#datacenters') goCourse('datacenters');
+    if (['#planos-residenciales', '#planos-industriales', '#planos', '#datacenters', '#foreman', '#licencia-usa'].indexOf(h) !== -1) goCourse(h.slice(1));
     else if (h === '#hub' || h === '') renderHub();
   });
 })();
