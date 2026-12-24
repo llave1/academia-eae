@@ -1112,3 +1112,19 @@ header.top .top-in {
 .v13-zoom { display: none; }
 @media (max-width: 640px) { .v13-zoom { display: flex; justify-content: flex-end; margin: 4px 0 6px; } }
 #simMountBox .v13-zoombtn { background: #0b162c; color: #facc15; border: 1.5px solid #facc15; font-weight: 800; }
+
+/* v13-bim: lección de planos digitales / BIM y Simulador de Tablet de Obra */
+.v13-bim { border-color: #cbd5e1; }
+.v13-bim .v12-k { color: #1d4ed8; }
+.v13-bim-lead { font-size: 13.8px; line-height: 1.55; color: #1e293b; margin: 10px 0 4px; }
+.v13-bim .t-wrap { overflow-x: auto; max-width: 100%; }
+.v13-bim-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.v13-bim-tbl th { background: #0f172a; color: #facc15; text-align: left; padding: 8px 10px; }
+.v13-bim-tbl td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; color: #1e293b; vertical-align: top; }
+.v13-bim-link { margin: 10px 0 0; font-size: 13px; color: #1e3a8a; background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 8px 10px; }
+.v13-tablet { background: #0b162c; border: 6px solid #1e293b; border-radius: 20px; overflow: hidden; max-width: 100%; box-shadow: 0 6px 18px rgba(15,23,42,.25); }
+.v13-tablet-bar { display: flex; justify-content: space-between; gap: 8px; padding: 7px 12px; background: #1e293b; color: #facc15; font-size: 12px; font-weight: 800; }
+.v13-tab-svg { width: 100%; height: auto; display: block; }
+.v13-tabhit { cursor: pointer; }
+.v13-pulse { animation: v13pulse 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes v13pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }

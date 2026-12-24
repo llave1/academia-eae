@@ -553,7 +553,7 @@
             '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + (mp === 100 ? '✓' : mp + '%') + '</div>' +
             '</button>';
         }).join('') +
-        '</div>' + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
+        '</div>' + (window.EAE_BIM ? window.EAE_BIM.card(cfg) : '') + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
     }
 
 
