@@ -151,7 +151,7 @@
   function injectCourse1BackButton(html) {
     var noSplash = '<style id="eaeNoDupSplash">#splash,.splash,#splashScreen,.splash-screen,[id*="splash" i],[class*="splash" i]{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;}</style>';
     var snippet =
-      '<style>#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}</style>' +
+      '<style>#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}body.lina-open #eaeHubBackC1,#linabox:not([hidden]) ~ #eaeHubBackC1{display:none!important}</style>' +
       '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">‹ Cursos</button>';
     var out = html;
     if (out.indexOf('</head>') !== -1) out = out.replace('</head>', noSplash + '</head>');
