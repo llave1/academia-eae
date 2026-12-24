@@ -235,40 +235,39 @@
     var p5 = getCoursePct('foreman', 8);
     var p6 = getCoursePct('licencia_usa', 6);
 
+    p2 = (function () { try { return Math.max(0, Math.min(100, Number(localStorage.getItem('eaePlanosPct')) || 0)); } catch (e) { return 0; } })();
     var courses = [
-      { id: 'c1', num: '1', title: 'Curso de Electricidad', sub: '9 módulos · ' + p1 + '%', action: 'open1', beta: false },
-      { id: 'c2', num: '2', title: 'Planos e Instalaciones Residenciales (EE. UU.)', sub: '14 módulos y examen · ' + (admin ? p2 + '%' : 'Próximamente'), action: 'planos-residenciales', beta: true },
-      { id: 'c3', num: '3', title: 'Lectura de Planos Industriales (EE. UU.)', sub: '8 módulos · ' + (admin ? p3 + '%' : 'Próximamente'), action: 'planos-industriales', beta: true },
-      { id: 'c4', num: '4', title: 'Infraestructura Eléctrica para Data Centers', sub: '7 módulos · ' + (admin ? p4 + '%' : 'Próximamente'), action: 'datacenters', beta: true },
-      { id: 'c5', num: '5', title: 'Electrical Foreman (Líder Eléctrico EE. UU.)', sub: '8 módulos · ' + (admin ? p5 + '%' : 'Próximamente'), action: 'foreman', beta: true },
-      { id: 'c6', num: '6', title: 'Licencia de Electricista EE. UU. (NEC)', sub: '6 módulos · ' + (admin ? p6 + '%' : 'Próximamente'), action: 'licencia-usa', beta: true }
+      { id: 'c1', title: 'Curso de Electricidad', desc: 'Electricidad básica, OSHA, herramientas, materiales y doblado de EMT.', sub: '9 módulos', pct: p1, action: 'open1', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c2', title: 'Planos e Instalaciones Residenciales', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos y examen', pct: p2, action: 'planos-residenciales', beta: true, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
+      { id: 'c3', title: 'Planos Industriales y Comerciales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
+      { id: 'c4', title: 'Data Centers', desc: 'Del utility al rack: UPS, PDU, busway y cooling.', sub: '7 módulos', pct: p4, action: 'datacenters', beta: true, color: '#22d3ee', ico: 'M12 8h24v9H12zM12 20h24v9H12zM12 32h24v9H12zM17 12.500h.1M17 24.500h.1M17 36.500h.1M24 12.500h8M24 24.500h8M24 36.500h8' },
+      { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
+      { id: 'c6', title: 'Preparación para la Licencia', desc: 'Práctica del NEC para el examen de tu estado.', sub: '6 módulos', pct: p6, action: 'licencia-usa', beta: true, color: '#4ade80', ico: 'M10 9h28v22H10zM16 16h16M16 22h10M29 31v10l4-3 4 3V31' }
     ];
-
+    function tarjeta(c, grande) {
+      var locked = c.beta && !admin, pct = Math.round(c.pct || 0);
+      return '<button type="button" class="hc' + (grande ? ' big' : '') + (locked ? ' lk' : '') + '" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
+        '<svg class="hc-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<span class="hc-t"><b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span>' +
+        (locked ? '<em>Próximamente</em>' : '<span class="hc-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><em>' + esc(c.sub) + ' · ' + pct + '%</em>') + '</span>' +
+        (grande ? '<span class="hc-go">' + (pct ? 'Continuar' : 'Empezar') + ' ▶</span>' : '<span class="hc-c" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>') + '</button>';
+    }
     root.innerHTML =
       '<header class="top"><div class="top-in">' +
       '<button type="button" class="brand-btn" data-go-hub>' + BOLT_SVG +
       '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
       (s
-        ? '<button type="button" class="hbtn" id="hubLogout">' + (admin ? 'Instructor · Salir' : 'Salir') + '</button>'
+        ? '<button type="button" class="hbtn" id="hubLogout">Salir</button>'
         : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
       '</div></header>' +
-      '<main class="cwrap">' +
+      '<main class="cwrap hub2">' +
+      '<img class="hub-ban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
-      '<p class="hub-sub">Academia El Aprendiz Eléctrico · EE. UU.' + (admin ? ' · Modo Instructor' : '') + '</p>' +
-      '<div class="hub-list">' +
-      courses.map(function (c) {
-        var locked = c.beta && !admin;
-        var badge = c.beta
-          ? '<span class="beta-tag' + (admin ? ' inst' : '') + '">' + (admin ? 'BETA · Instructor' : 'BETA') + '</span>'
-          : '';
-        return '<article class="hub-card' + (locked ? ' locked' : '') + '" data-course="' + c.id + '">' +
-          '<div class="hub-num">' + c.num + '</div>' +
-          '<div class="hub-info"><h2>' + esc(c.title) + ' ' + badge + '</h2><p>' + esc(c.sub) + '</p></div>' +
-          '<button type="button" class="hub-go' + (locked ? ' lock' : '') + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
-          (locked ? '🔒 BETA' : 'Entrar') + '</button>' +
-          '</article>';
-      }).join('') +
-      '</div></main>';
+      '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono.</p>' +
+      tarjeta(courses[0], true) +
+      '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
+      courses.slice(1).map(function (c) { return tarjeta(c, false); }).join('') +
+      '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
