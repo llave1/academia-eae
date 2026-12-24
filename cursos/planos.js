@@ -104,7 +104,7 @@
       routeAccent: 'planos industriales EE. UU.',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: [
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.ind.explorer, window.EAE_SIMS.ind.callout, window.EAE_SIMS.makeSearchFlash("🔍 Buscador NEMA/ANSI + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Industrial EE. UU."];}), "Buscar símbolo, VFD, PLC, NEMA...")] : []).concat([
         {
           label: '📐 Escalas & Hojas',
           render: function (box) {
@@ -187,7 +187,7 @@
             draw();
           }
         }
-      ],
+      ]),
       renderExtra: function (box) {
         box.innerHTML = '<details class="short-card"><summary style="font-weight:800;cursor:pointer">📖 Glosario bilingüe (' + GLOSSARY.length + ' términos) y Checklist</summary>' +
           '<div class="t-wrap" style="margin-top:10px"><table class="t-tbl"><tbody>' +

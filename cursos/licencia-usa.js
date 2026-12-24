@@ -435,12 +435,13 @@
     if (!window.EAE_HUB || !window.EAE_HUB.mountCourse) return;
     window.EAE_HUB.mountCourse(host, {
       id: 'licencia-usa',
+      dataFile: 'licencia-usa.json',
       badge: 'BETA · NEC / NFPA 70',
       shortTitle: 'Licencia EE. UU. (NEC)',
       title: 'Licencia de Electricista EE. UU. (NEC)',
       subtitle: 'Preparación Journeyman, Master Electrician & NCBEEC North Carolina con 35 preguntas oficiales NEC.',
       modules: MODULES,
-      simulators: SIMULATORS,
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.lic.necSearch, window.EAE_SIMS.lic.calcSuite6, window.EAE_SIMS.makeSearchFlash("🃏 Flashcards Artículos NEC", window.EAE_SIMS.lic.NEC_INDEX, "Buscar artículo NEC...")] : []).concat([SIMULATORS[1]]),
       exam: EXAM,
       glossary: GLOSSARY
     });

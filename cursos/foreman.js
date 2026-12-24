@@ -501,12 +501,13 @@
     if (!window.EAE_HUB || !window.EAE_HUB.mountCourse) return;
     window.EAE_HUB.mountCourse(host, {
       id: 'foreman',
+      dataFile: 'foreman.json',
       badge: 'BETA · EDICIÓN EE. UU.',
       shortTitle: 'Electrical Foreman',
       title: 'Electrical Foreman (Líder Eléctrico EE. UU.)',
       subtitle: 'Liderazgo de cuadrilla, 3-Week Look-Ahead, RFIs, Labor Units, OSHA/NFPA 70E, QA/QC y trato con GC/AHJ.',
       modules: MODULES,
-      simulators: SIMULATORS,
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.foreman.scenarios, window.EAE_SIMS.foreman.loto, window.EAE_SIMS.makeSearchFlash("🔍 Buscador 34 Términos + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Obra EE. UU."];}), "Buscar RFI, T&M, LOTO, AHJ, PF...")] : []).concat(SIMULATORS),
       exam: EXAM,
       glossary: GLOSSARY
     });

@@ -338,7 +338,7 @@
       routeAccent: 'infraestructura de Data Centers',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: [
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.dc.aisle, window.EAE_SIMS.dc.seq, window.EAE_SIMS.makeSearchFlash("🔍 Buscador + Flashcards Entrevista DC", INTERVIEW_QA.map(function(q){return [q[0], q[1], "Data Center"];}), "Buscar Tier, UPS, PUE, ASHRAE, NFPA...")] : []).concat([
         {
           label: '📊 Calculadora PUE & 480V',
           render: function (box) {
@@ -393,7 +393,7 @@
             draw();
           }
         }
-      ],
+      ]),
       renderExtra: function (box) {
         box.innerHTML = '<details class="short-card"><summary style="font-weight:800;cursor:pointer">💼 Banco de Entrevista (' + INTERVIEW_QA.length + ' preguntas clave)</summary>' +
           '<div style="margin-top:10px">' + INTERVIEW_QA.map(function (it) {

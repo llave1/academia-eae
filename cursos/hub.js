@@ -306,7 +306,41 @@
     return pages;
   }
 
+  var DATA_CACHE = {};
   function mountCourse(root, cfg) {
+    if (cfg && cfg.dataFile && !cfg._dataLoaded) {
+      if (DATA_CACHE[cfg.dataFile]) {
+        var cached = DATA_CACHE[cfg.dataFile];
+        cfg = Object.assign({}, cfg, {
+          _dataLoaded: true,
+          modules: (cfg.modules || []).map(function (m) {
+            var extra = cached[String(m.num)] || [];
+            return Object.assign({}, m, { sections: (m.sections || []).concat(extra) });
+          })
+        });
+      } else {
+        root.innerHTML = '<header class="c1-hdr"><div class="c1-hdr-in"><button type="button" class="back-pill" id="ldBack">‹ Atrás</button><div class="c1-brand"><div class="c1-bolt">⚡</div><div><b>' + esc(cfg.shortTitle || cfg.title || 'Curso') + '</b><small>Cargando contenido completo...</small></div></div></div></header>' +
+          '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
+        var lb = root.querySelector('#ldBack');
+        if (lb) lb.addEventListener('click', function () { showHub(); });
+        fetch('./cursos/data/' + cfg.dataFile + '?v=11')
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (data) {
+            DATA_CACHE[cfg.dataFile] = data;
+            mountCourse(root, Object.assign({}, cfg, {
+              _dataLoaded: true,
+              modules: (cfg.modules || []).map(function (m) {
+                var extra = data[String(m.num)] || [];
+                return Object.assign({}, m, { sections: (m.sections || []).concat(extra) });
+              })
+            }));
+          })
+          .catch(function () {
+            mountCourse(root, Object.assign({}, cfg, { _dataLoaded: true }));
+          });
+        return;
+      }
+    }
     // Seguridad extra: si no es instructor, bloquear acceso directo por URL/hash
     if (!isInstructor()) {
       renderHub();
@@ -381,6 +415,7 @@
         '<p class="rutak">🗺️ TU RUTA EN LA OBRA</p>' +
         '<h1 class="rutah">' + esc(cfg.routeTitle) + ' <span>' + esc(cfg.routeAccent) + '</span></h1>' +
         '<p class="rutas">' + cfg.modules.length + ' módulos completos en pasos cortos.</p>' +
+        '<div class="c-search-wrap"><input type="search" id="eaeCourseSearch" class="c-search-inp" placeholder="🔍 Buscar tema, tabla, norma o término en este curso..." autocomplete="off"><div id="eaeCourseSearchRes" class="c-search-res"></div></div>' +
         '<div class="mod-list">' +
         cfg.modules.map(function (m, idx) {
           var mp = modPct(idx);
@@ -575,6 +610,45 @@
         for (var i = 0; i < cfg.modules.length; i++) { if (modPct(i) < 100) { nextIdx = i; break; } }
         st.modIdx = nextIdx; st.view = 'mod'; render(); window.scrollTo(0, 0);
       });
+      var srch = root.querySelector('#eaeCourseSearch');
+      var srchRes = root.querySelector('#eaeCourseSearchRes');
+      if (srch && srchRes) {
+        srch.addEventListener('input', function () {
+          var q = (srch.value || '').trim().toLowerCase();
+          if (q.length < 2) { srchRes.innerHTML = ''; return; }
+          var hits = [];
+          (cfg.modules || []).forEach(function (m, mi) {
+            var steps = modPages[mi] || [];
+            steps.forEach(function (sp, si) {
+              var raw = ((sp.title || '') + ' ' + (sp.body || '') + ' ' + (sp.html || '').replace(/<[^>]+>/g, ' ') + ' ' + (sp.bullets || []).join(' ')).toLowerCase();
+              if (raw.indexOf(q) !== -1) {
+                var pos = raw.indexOf(q);
+                var snip = raw.slice(Math.max(0, pos - 35), pos + 85).replace(/\s+/g, ' ').trim();
+                hits.push({ mi: mi, si: si, mnum: m.num, title: sp.title || m.title, snip: snip });
+              }
+            });
+          });
+          if (!hits.length) {
+            srchRes.innerHTML = '<div class="c-srch-empty">Sin coincidencias para "' + esc(q) + '".</div>';
+            return;
+          }
+          srchRes.innerHTML = hits.slice(0, 8).map(function (h) {
+            return '<button type="button" class="c-srch-hit" data-jump-m="' + h.mi + '" data-jump-s="' + h.si + '">' +
+              '<b>Módulo ' + h.mnum + ' · ' + esc(h.title) + '</b>' +
+              '<span>…' + esc(h.snip) + '…</span></button>';
+          }).join('');
+          srchRes.querySelectorAll('[data-jump-m]').forEach(function (jb) {
+            jb.addEventListener('click', function () {
+              st.nav = 'inicio';
+              st.modIdx = Number(jb.getAttribute('data-jump-m'));
+              st.stepIdx = Number(jb.getAttribute('data-jump-s'));
+              st.view = 'step';
+              render();
+              window.scrollTo(0, 0);
+            });
+          });
+        });
+      }
       root.querySelectorAll('[data-open-m]').forEach(function (b) {
         b.addEventListener('click', function () { st.nav = 'inicio'; st.modIdx = Number(b.getAttribute('data-open-m')); st.view = 'mod'; render(); window.scrollTo(0, 0); });
       });
@@ -638,7 +712,16 @@
         b.addEventListener('click', function () { st.simIdx = Number(b.getAttribute('data-sim-tab')); render(); });
       });
       var smBox = document.getElementById('simMountBox');
-      if (smBox && cfg.simulators && cfg.simulators[st.simIdx]) cfg.simulators[st.simIdx].render(smBox);
+      if (smBox && cfg.simulators && cfg.simulators[st.simIdx]) {
+        var _sm = cfg.simulators[st.simIdx];
+        if (typeof _sm.render === 'function') _sm.render(smBox);
+        else if (typeof _sm.mount === 'function') _sm.mount(smBox);
+        else if (_sm.html) {
+          smBox.innerHTML = (_sm.title ? '<h3 style="margin:0 0 6px">' + esc(_sm.title) + '</h3>' : '') +
+            (_sm.desc ? '<p style="font-size:13px;color:#475569;margin:0 0 10px">' + esc(_sm.desc) + '</p>' : '') + _sm.html;
+          if (typeof _sm.bind === 'function') _sm.bind(smBox);
+        }
+      }
       var avEx = document.getElementById('avExtra');
       if (avEx && typeof cfg.renderExtra === 'function') cfg.renderExtra(avEx);
     }
