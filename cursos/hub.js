@@ -249,8 +249,8 @@
       return '<button type="button" class="hc' + (grande ? ' big' : '') + (locked ? ' lk' : '') + '" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
         '<svg class="hc-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<span class="hc-t"><b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span>' +
-        (locked ? '<em>Próximamente</em>' : '<span class="hc-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><em>' + esc(c.sub) + ' · ' + pct + '%</em>') + '</span>' +
-        (grande ? '<span class="hc-go">' + (pct ? 'Continuar' : 'Empezar') + ' ▶</span>' : '<span class="hc-c" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>') + '</button>';
+        (locked ? '<em>' + esc(c.sub) + '</em>' : '<span class="hc-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><em>' + esc(c.sub) + ' · ' + pct + '%</em>') + '</span>' +
+        (grande ? '<span class="hc-go' + (locked ? ' no' : '') + '">' + (locked ? '🔒 Próximamente' : (pct ? 'Continuar' : 'Empezar') + ' ▶') + '</span>' : '<span class="hc-c" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>') + '</button>';
     }
     root.innerHTML =
       '<header class="top"><div class="top-in">' +
@@ -266,7 +266,7 @@
       '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono.</p>' +
       tarjeta(courses[0], true) +
       '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
-      courses.slice(1).map(function (c) { return tarjeta(c, false); }).join('') +
+      courses.slice(1).map(function (c) { return tarjeta(c, true); }).join('') +
       '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {

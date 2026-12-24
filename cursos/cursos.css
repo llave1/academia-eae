@@ -1248,3 +1248,7 @@ header.top .top-in {
 .hub2 .hc-go { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 15px; background: #facc15; color: #0f172a; font-weight: 800; font-size: 18px; box-shadow: 0 3px 0 #ca8a04; }
 #eaeHubRoot.hub-mode .hub2 h2.hub-h2 { font-family: Montserrat, system-ui, sans-serif !important; font-weight: 800; letter-spacing: 0; margin: 28px 2px 14px !important; }
 #eaeHubRoot.hub-mode .hub2 h2.hub-h2 span { font-family: Montserrat, system-ui, sans-serif !important; }
+.hub2 .hc.big { margin-bottom: 16px; }
+.hub2 .hc.big.lk { opacity: 1; }
+.hub2 .hc-go.no { background: #1e293b; color: #cbd5e1; box-shadow: inset 0 0 0 1.5px #334155; font-size: 16px; }
+.hub2 .hc.big .hc-p i { background: #facc15; }
