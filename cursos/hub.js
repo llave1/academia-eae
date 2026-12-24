@@ -476,7 +476,7 @@
           '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
         var lb = root.querySelector('#ldBack');
         if (lb) lb.addEventListener('click', function () { showHub(); });
-        fetch('./cursos/data/' + cfg.dataFile + '?v=16')
+        fetch('./cursos/data/' + cfg.dataFile + '?v=17')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
             DATA_CACHE[cfg.dataFile] = data;
