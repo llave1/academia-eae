@@ -1128,3 +1128,95 @@ header.top .top-in {
 .v13-tabhit { cursor: pointer; }
 .v13-pulse { animation: v13pulse 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes v13pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* v14: Initial App Splash (before 6-Course Hub, no < Cursos button) */
+.eae-app-splash {
+  position: fixed; inset: 0; z-index: 999999; background: #0f172a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  transition: opacity .32s ease; opacity: 1;
+}
+.eae-app-splash.out { opacity: 0; pointer-events: none; }
+.eae-sp-bolt {
+  width: 72px; height: 72px; border-radius: 20px; background: #facc15; color: #0f172a;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(250,204,21,.28);
+}
+.eae-sp-bolt svg { width: 42px; height: 42px; }
+.eae-sp-title { font-family: Anton, Impact, sans-serif; font-size: 30px; letter-spacing: .03em; color: #fff; text-align: center; }
+.eae-sp-title span { color: #facc15; }
+.eae-sp-sub { font: 800 13px Montserrat, system-ui, sans-serif; letter-spacing: .28em; color: #94a3b8; }
+
+/* v14: Zoomable & Pannable Blueprint Lightbox */
+.eae-lb-tools {
+  width: 100%; max-width: 960px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin-bottom: 8px; padding: 0 4px;
+}
+.eae-lb-z {
+  min-width: 40px; min-height: 36px; padding: 6px 11px; border-radius: 999px;
+  border: 1.5px solid #475569; background: #1e293b; color: #fff;
+  font: 800 13px Montserrat, system-ui, sans-serif; cursor: pointer;
+}
+.eae-lb-z.on { background: #facc15; color: #0f172a; border-color: #facc15; }
+.eae-lb-stage {
+  width: 100%; max-width: 960px; max-height: 72vh; overflow: auto;
+  -webkit-overflow-scrolling: touch; border-radius: 12px; background: #0b162c;
+  border: 1.5px solid #334155; padding: 6px;
+}
+.eae-lb-inner { margin: 0 auto; transition: width .15s ease; }
+.eae-lb-inner img { width: 100%; max-height: none; height: auto; display: block; border-radius: 8px; }
+.eae-lb-inner.is-svg .eae-lb-svg { width: 100%; max-height: none; }
+
+/* v14: PDF Download Card */
+.v14-dl-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 2px solid #facc15; border-radius: 18px; padding: 14px 16px; margin: 14px 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: 0 6px 18px rgba(15,23,42,.18);
+}
+.v14-dl-txt { display: flex; flex-direction: column; gap: 3px; min-width: 210px; flex: 1; }
+.v14-dl-k { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #facc15; }
+.v14-dl-txt b { font-size: 15.5px; color: #fff; line-height: 1.3; }
+.v14-dl-txt small { font-size: 12.2px; color: #cbd5e1; }
+.v14-dl-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: #facc15; color: #0f172a !important; text-decoration: none;
+  font: 800 13.5px Montserrat, system-ui, sans-serif; padding: 11px 16px;
+  border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 10px rgba(250,204,21,.3);
+}
+
+/* v14: Takeoff, MOP, Phrases, Calculator */
+.v14-tk-form { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.v14-tk-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 9px 12px;
+  font-size: 13px; font-weight: 700; color: #0f172a;
+}
+.v14-tk-row input {
+  width: 72px; flex: none; padding: 8px; border-radius: 10px; border: 1.5px solid #94a3b8;
+  font: 800 15px Montserrat, system-ui, sans-serif; text-align: center; color: #0f172a; background: #fff;
+}
+.v14-tk-res { margin-top: 8px; padding: 10px 12px; border-radius: 12px; font-size: 13px; border: 1.5px solid #cbd5e1; }
+.v14-tk-res.ok { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+.v14-tk-res.bad { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+.v14-tk-res small { display: block; margin-top: 3px; opacity: .92; }
+
+.v14-mop-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0; }
+#simMountBox .v14-mop-btn {
+  text-align: left; width: 100%; border-radius: 12px; padding: 11px 14px;
+  background: #fff; color: #0f172a; border: 1.5px solid #cbd5e1; font-weight: 800;
+}
+#simMountBox .v14-mop-btn.done { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+
+.v14-ph-card {
+  background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px;
+  padding: 11px 13px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px;
+}
+.v14-ph-es { font-size: 13.2px; font-weight: 700; color: #0f172a; }
+.v14-ph-en { font-size: 14px; font-weight: 800; color: #1e3a8a; background: #fef9c3; border-left: 3px solid #facc15; padding: 5px 9px; border-radius: 6px; }
+.v14-ph-pr { font-size: 12.2px; color: #475569; }
+
+.v14-calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.v14-calc-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.2px; font-weight: 700; color: #334155; }
+.v14-calc-grid select, .v14-calc-grid input {
+  padding: 9px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+  background: #fff; color: #0f172a; font: 700 13.5px Montserrat, system-ui, sans-serif;
+}

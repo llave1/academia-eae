@@ -71,36 +71,58 @@
     return Math.min(100, Math.round((done / 36) * 100));
   }
 
-  function openLightbox(src, caption) {
+  function mountZoomLightbox(innerHtml, caption, isSvg) {
     var old = document.getElementById('eaeLightbox');
     if (old) old.remove();
     var ov = document.createElement('div');
     ov.id = 'eaeLightbox';
     ov.className = 'eae-lightbox';
+    var zoom = 1;
     ov.innerHTML =
-      '<img src="' + esc(src) + '" alt="' + esc(caption || 'Plano') + '">' +
-      '<div class="eae-lightbox-bar"><span>' + esc(caption || '') + '</span>' +
-      '<button type="button" class="btn-pri" id="eaeLbClose">✕ Cerrar</button></div>';
+      '<div class="eae-lb-tools">' +
+      '<button type="button" class="eae-lb-z" data-z="dec" aria-label="Alejar">−</button>' +
+      '<button type="button" class="eae-lb-z on" data-z="1">1×</button>' +
+      '<button type="button" class="eae-lb-z" data-z="2">2×</button>' +
+      '<button type="button" class="eae-lb-z" data-z="3">3×</button>' +
+      '<button type="button" class="eae-lb-z" data-z="inc" aria-label="Acercar">+</button>' +
+      '<button type="button" class="btn-pri" id="eaeLbClose" style="margin-left:auto">✕ Cerrar</button>' +
+      '</div>' +
+      '<div class="eae-lb-stage" id="eaeLbStage"><div class="eae-lb-inner' + (isSvg ? ' is-svg' : '') + '" id="eaeLbInner">' + innerHtml + '</div></div>' +
+      '<div class="eae-lightbox-bar"><span>' + esc(caption || '') + ' · ↔ Desliza con el dedo al hacer zoom</span></div>';
+    function applyZoom(z) {
+      zoom = Math.max(1, Math.min(4, Math.round(z * 10) / 10));
+      var inn = ov.querySelector('#eaeLbInner');
+      if (inn) {
+        inn.style.width = (zoom * 100) + '%';
+        inn.style.minWidth = zoom > 1 ? Math.round(zoom * 360) + 'px' : '';
+      }
+      ov.querySelectorAll('.eae-lb-z').forEach(function (b) {
+        var v = b.getAttribute('data-z');
+        b.classList.toggle('on', Number(v) === zoom);
+      });
+    }
+    ov.querySelectorAll('.eae-lb-z').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var v = b.getAttribute('data-z');
+        if (v === 'dec') applyZoom(zoom - 0.5);
+        else if (v === 'inc') applyZoom(zoom + 0.5);
+        else applyZoom(Number(v));
+      });
+    });
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.id === 'eaeLbClose') ov.remove();
     });
     document.body.appendChild(ov);
+    applyZoom(1);
+  }
+
+  function openLightbox(src, caption) {
+    mountZoomLightbox('<img src="' + esc(src) + '" alt="' + esc(caption || 'Plano') + '">', caption, false);
   }
 
   function openSvgLightbox(svgHtml, caption) {
-    var old = document.getElementById('eaeLightbox');
-    if (old) old.remove();
-    var ov = document.createElement('div');
-    ov.id = 'eaeLightbox';
-    ov.className = 'eae-lightbox';
-    ov.innerHTML =
-      '<div class="eae-lb-svg">' + svgHtml + '</div>' +
-      '<div class="eae-lightbox-bar"><span>' + esc(caption || '') + '</span>' +
-      '<button type="button" class="btn-pri" id="eaeLbClose">✕ Cerrar</button></div>';
-    ov.addEventListener('click', function (e) {
-      if (e.target === ov || e.target.id === 'eaeLbClose') ov.remove();
-    });
-    document.body.appendChild(ov);
+    mountZoomLightbox('<div class="eae-lb-svg">' + svgHtml + '</div>', caption, true);
   }
 
   function showBetaNotice(courseTitle) {
@@ -127,10 +149,14 @@
   }
 
   function injectCourse1BackButton(html) {
+    var noSplash = '<style id="eaeNoDupSplash">#splash,.splash,#splashScreen,.splash-screen,[id*="splash" i],[class*="splash" i]{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;}</style>';
     var snippet =
       '<style>#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}</style>' +
       '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">‹ Cursos</button>';
-    return html.indexOf('</body>') !== -1 ? html.replace('</body>', snippet + '</body>') : (html + snippet);
+    var out = html;
+    if (out.indexOf('</head>') !== -1) out = out.replace('</head>', noSplash + '</head>');
+    else out = noSplash + out;
+    return out.indexOf('</body>') !== -1 ? out.replace('</body>', snippet + '</body>') : (out + snippet);
   }
 
   function launchBridgeLogin() {
@@ -450,7 +476,7 @@
           '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
         var lb = root.querySelector('#ldBack');
         if (lb) lb.addEventListener('click', function () { showHub(); });
-        fetch('./cursos/data/' + cfg.dataFile + '?v=13')
+        fetch('./cursos/data/' + cfg.dataFile + '?v=14')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
             DATA_CACHE[cfg.dataFile] = data;
@@ -553,7 +579,7 @@
             '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + (mp === 100 ? '✓' : mp + '%') + '</div>' +
             '</button>';
         }).join('') +
-        '</div>' + (window.EAE_BIM ? window.EAE_BIM.card(cfg) : '') + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
+        '</div>' + (window.EAE_V14 ? window.EAE_V14.cards(cfg) : '') + (window.EAE_BIM ? window.EAE_BIM.card(cfg) : '') + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
     }
 
 
@@ -946,17 +972,42 @@
     window.scrollTo(0, 0);
   }
 
+  function showInitialSplash(done) {
+    var seen = false;
+    try { seen = sessionStorage.getItem('eaeSplashDone') === '1'; } catch (e) {}
+    if (seen) { done(); return; }
+    try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
+    var sp = document.createElement('div');
+    sp.id = 'eaeAppSplash';
+    sp.className = 'eae-app-splash';
+    sp.innerHTML =
+      '<div class="eae-sp-bolt">' + BOLT_SVG + '</div>' +
+      '<div class="eae-sp-title">El Aprendiz <span>Eléctrico</span></div>' +
+      '<div class="eae-sp-sub">ACADEMY</div>';
+    document.body.appendChild(sp);
+    done();
+    setTimeout(function () {
+      sp.classList.add('out');
+      setTimeout(function () { if (sp.parentNode) sp.remove(); }, 340);
+    }, 850);
+  }
+
   function bootHub() {
     var loader = document.getElementById('eaeLoad');
     if (loader) loader.remove();
     var h = (location.hash || '').toLowerCase();
     if (h === '#instructor') { launchBridgeLogin(); return; }
-    if (h === '#curso1') { openCourse1(); return; }
+    if (h === '#curso1') {
+      try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
+      openCourse1();
+      return;
+    }
     if (['#planos-residenciales', '#planos-industriales', '#planos', '#datacenters', '#foreman', '#licencia-usa'].indexOf(h) !== -1) {
+      try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
       goCourse(h.slice(1));
       return;
     }
-    renderHub();
+    showInitialSplash(renderHub);
   }
 
   window.EAE_HUB = {

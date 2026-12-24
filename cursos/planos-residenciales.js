@@ -470,7 +470,7 @@
       routeAccent: 'planos residenciales EE. UU.',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.res.floor, window.EAE_SIMS.res.threeWay, window.EAE_SIMS.res.view3d, window.EAE_SIMS.res.boxFill, window.EAE_SIMS.res.inspector, window.EAE_SIMS.makeSearchFlash("🔍 Buscador + Flashcards NEC", window.EAE_SIMS.lic.NEC_INDEX.slice(0, 18), "Buscar símbolo, GFCI, AFCI, AWG...")] : []).concat([
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.res.floor, window.EAE_SIMS.res.threeWay, window.EAE_SIMS.res.view3d, window.EAE_SIMS.res.boxFill, window.EAE_SIMS.res.inspector, window.EAE_V14 && window.EAE_V14.sims.c2Takeoff, window.EAE_SIMS.makeSearchFlash("🔍 Buscador + Flashcards NEC", window.EAE_SIMS.lic.NEC_INDEX.slice(0, 18), "Buscar símbolo, GFCI, AFCI, AWG...")] : []).concat([
         {
           label: '🏠 GFCI / AFCI por habitación',
           render: function (box) {

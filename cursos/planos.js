@@ -105,7 +105,7 @@
       routeAccent: 'planos industriales EE. UU.',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.ind.explorer, window.EAE_SIMS.ind.callout, window.EAE_SIMS.ind.view3d, window.EAE_SIMS.ind.inspector, window.EAE_SIMS.ind.ladder, window.EAE_BIM && window.EAE_BIM.tablet.c3, window.EAE_SIMS.makeSearchFlash("🔍 Buscador NEMA/ANSI + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Industrial EE. UU."];}), "Buscar símbolo, VFD, PLC, NEMA...")] : []).concat([
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.ind.explorer, window.EAE_SIMS.ind.callout, window.EAE_SIMS.ind.view3d, window.EAE_SIMS.ind.inspector, window.EAE_SIMS.ind.ladder, window.EAE_BIM && window.EAE_BIM.tablet.c3, window.EAE_V14 && window.EAE_V14.sims.c3Takeoff, window.EAE_SIMS.makeSearchFlash("🔍 Buscador NEMA/ANSI + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Industrial EE. UU."];}), "Buscar símbolo, VFD, PLC, NEMA...")] : []).concat([
         {
           label: '📐 Escalas & Hojas',
           render: function (box) {

@@ -441,7 +441,7 @@
       title: 'Licencia de Electricista EE. UU. (NEC)',
       subtitle: 'Preparación Journeyman, Master Electrician & NCBEEC North Carolina con 35 preguntas oficiales NEC.',
       modules: MODULES,
-      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.lic.reto, window.EAE_SIMS.hours, window.EAE_SIMS.glossary, window.EAE_SIMS.lic.necSearch, window.EAE_SIMS.lic.calcSuite6, window.EAE_SIMS.makeSearchFlash("🃏 Flashcards Artículos NEC", window.EAE_SIMS.lic.NEC_INDEX, "Buscar artículo NEC...")] : []).concat([SIMULATORS[1]]),
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.lic.reto, window.EAE_V14 && window.EAE_V14.sims.c6MotorXfmr, window.EAE_SIMS.hours, window.EAE_SIMS.glossary, window.EAE_SIMS.lic.necSearch, window.EAE_SIMS.lic.calcSuite6, window.EAE_SIMS.makeSearchFlash("🃏 Flashcards Artículos NEC", window.EAE_SIMS.lic.NEC_INDEX, "Buscar artículo NEC...")] : []).concat([SIMULATORS[1]]),
       exam: EXAM,
       glossary: GLOSSARY
     });
