@@ -70,7 +70,7 @@
     };
     var mods = MODULES.map(function (m, i) {
       // Conservar solo PNGs de alta resolución (armario_vfd 2550x1650); reemplazar todos los PNGs pequeños por planos CAD vectoriales HD
-      var crispImgs = (m.images || []).filter(function (im) { return im.file.indexOf('armario_vfd-') !== -1; });
+      var crispImgs = (m.images || []).slice();
       return {
         num: m.num,
         icon: icons[i] || '⚡',
@@ -99,12 +99,13 @@
 
     H.mountCourse(root, {
       id: COURSE_ID,
+      dataFile: 'planos-industriales.json',
       shortTitle: 'Planos Industriales',
       routeTitle: 'Domina los',
       routeAccent: 'planos industriales EE. UU.',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.ind.explorer, window.EAE_SIMS.ind.callout, window.EAE_SIMS.makeSearchFlash("🔍 Buscador NEMA/ANSI + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Industrial EE. UU."];}), "Buscar símbolo, VFD, PLC, NEMA...")] : []).concat([
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.ind.explorer, window.EAE_SIMS.ind.callout, window.EAE_SIMS.ind.view3d, window.EAE_SIMS.makeSearchFlash("🔍 Buscador NEMA/ANSI + Flashcards", GLOSSARY.map(function(g){return [g[0], g[1], "Industrial EE. UU."];}), "Buscar símbolo, VFD, PLC, NEMA...")] : []).concat([
         {
           label: '📐 Escalas & Hojas',
           render: function (box) {

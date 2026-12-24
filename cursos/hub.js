@@ -302,8 +302,135 @@
       if (sec.table) {
         pages.push({ kind: 'table', title: sec.heading + ' · Tabla', table: sec.table, tip: sec.callout || '' });
       }
+      if (sec.html) {
+        pages.push({ kind: 'rich', title: sec.heading || ('Módulo ' + mod.num), html: sec.html });
+      }
     });
     return pages;
+  }
+
+
+  /* ===== v12: Bienvenida, Cierre/Graduación y Tabla Rápida de Referencia ===== */
+  var V12_INFO = {
+    'planos-residenciales': {
+      name: 'Lectura de Planos Residenciales (EE. UU.)',
+      scope: 'NEC (NFPA 70) · planos residenciales 120/240V · GFCI/AFCI · Art. 210, 220, 250, 314',
+      master: ['Leer la planta eléctrica residencial, símbolos, escalas imperiales y alturas AFF.', 'Aplicar las reglas NEC de tomas 210.52, GFCI 210.8 y AFCI 210.12 por habitación.', 'Interpretar circuitos 3-Way/4-Way, calibres NM-B y llenado de cajas 314.16.', 'Verificar acometida 200A, puesta a tierra Art. 250 y cálculo de cargas Art. 220.'],
+      take: ['Verificar escala y revisión del plano antes de medir.', 'Revisar GFCI, AFCI, TR y Nail Plates antes de la inspección Rough-in.', 'Documentar cambios en Redlines / As-Builts el mismo día.'],
+      cheat: { title: 'Tabla Rápida · Residencial EE. UU. (NEC)', headers: ['Tema', 'Regla clave', 'NEC'], rows: [
+        ['Tomas en paredes', 'Ningún punto a más de 6 ft de una toma; pared ≥ 2 ft requiere toma', '210.52(A)'],
+        ['Encimera de cocina', 'Ningún punto a más de 24" de una toma; 2 circuitos 20A', '210.52(C)'],
+        ['GFCI vivienda', 'Baños, garaje, exterior, cocina, lavandería, sótano', '210.8(A)'],
+        ['AFCI vivienda', 'Dormitorios, salas, comedores, cocinas, pasillos, closets', '210.12(A)'],
+        ['Box Fill #14 / #12 / #10', '2.00 / 2.25 / 2.50 in³ por conductor', 'T. 314.16(B)'],
+        ['NM-B cobre (60°C)', '#14 = 15A · #12 = 20A · #10 = 30A', '334.80 / 240.4(D)'],
+        ['Altura breaker', 'Máx. 6 ft 7 in al centro de la palanca', '404.8(A)'],
+        ['Servicio 200A', '2/0 Cu o 4/0 Al · GEC #4 Cu', 'T. 310.12 / 250.66']
+      ] }
+    },
+    'planos-industriales': {
+      name: 'Lectura de Planos Industriales (EE. UU.)',
+      scope: 'NEC · NEMA · ANSI · NFPA 79 · UL 508A · NFPA 72 · TIA-568/942',
+      master: ['Navegar un set completo: Cover Sheet, Title Block, índices y escalas.', 'Leer Power Plans, Panel Schedules, One-Line Diagrams y Lighting Plans.', 'Interpretar planos de telecom, low voltage y Fire Alarm.', 'Leer diagramas escalera NEMA, VFD PowerFlex y PLC en tableros 480V.'],
+      take: ['Cruzar planos E con A, S, M y P antes de instalar.', 'Verificar revisión, Addenda y nubes de cambio.', 'Levantar RFI con referencia, foto y solución propuesta.'],
+      cheat: { title: 'Tabla Rápida · Industrial EE. UU. (NEMA / NEC)', headers: ['Tema', 'Referencia', 'Norma'], rows: [
+        ['Colores 120/208V', 'Negro · Rojo · Azul · Neutro blanco', 'Práctica EE. UU.'],
+        ['Colores 277/480V', 'Café · Naranja · Amarillo · Neutro gris', 'Práctica EE. UU.'],
+        ['Control industrial', 'AC rojo · DC azul · Tierra verde', 'NFPA 79'],
+        ['Conduit Fill', '1 cond. 53% · 2 cond. 31% · 3+ cond. 40% · nipple ≤24" 60%', 'Ch. 9 T. 1'],
+        ['Envolventes NEMA', '1 interior · 3R lluvia · 4/4X intemperie/corrosión · 12 polvo', 'NEMA 250'],
+        ['Motor: conductor', '125% de FLC de tabla', '430.22 / T. 430.250'],
+        ['Motor: breaker', 'Hasta 250% FLC (tiempo inverso)', 'T. 430.52'],
+        ['Soporte EMT', 'A 3 ft de cada caja y cada 10 ft', '358.30']
+      ] }
+    },
+    'datacenters': {
+      name: 'Infraestructura Eléctrica para Data Centers',
+      scope: 'Uptime Institute Tiers · ASHRAE TC 9.9 · TIA-942 · NFPA 75/76/2001 · IEEE',
+      master: ['Entender Tiers I–IV y redundancia N, N+1, 2N y 2N+1.', 'Seguir la cadena Utility → Switchgear → UPS → PDU → Racks.', 'Relacionar enfriamiento, contención Hot/Cold Aisle y PUE.', 'Conocer detección/supresión de incendios, BMS/DCIM y commissioning.'],
+      take: ['La carga IT nunca debe perder energía: UPS en 0 ms.', 'Separar pasillo frío y caliente reduce PUE.', 'Probar secuencias de emergencia antes de entregar.'],
+      cheat: { title: 'Tabla Rápida · Data Centers (Tiers y PUE)', headers: ['Nivel', 'Redundancia típica', 'Disponibilidad aprox.'], rows: [
+        ['Tier I', 'N (sin redundancia)', '99.671%'],
+        ['Tier II', 'N+1 en componentes', '99.741%'],
+        ['Tier III', 'N+1 · mantenimiento concurrente', '99.982%'],
+        ['Tier IV', '2N / 2N+1 · tolerante a fallas', '99.995%'],
+        ['PUE', 'Energía total ÷ energía IT (ideal ≈ 1.0)', 'Métrica de eficiencia'],
+        ['ASHRAE TC 9.9', 'Suministro recomendado 18–27 °C (64.4–80.6 °F)', 'ASHRAE'],
+        ['Conversión', '1 TR ≈ 3.517 kW · 1 TR ≈ 400 CFM aprox.', 'HVAC']
+      ] }
+    },
+    'foreman': {
+      name: 'Electrical Foreman (Líder Eléctrico EE. UU.)',
+      scope: 'OSHA 29 CFR 1926 Subpart K · OSHA 1910.147 (LOTO) · NFPA 70E · NEC',
+      master: ['Liderar la cuadrilla con liderazgo situacional y delegación clara.', 'Planificar con 3-Week Look-Ahead y logística sin tiempos muertos.', 'Proteger el contrato con RFIs, T&M Tickets y Change Orders.', 'Controlar horas con Performance Factor y cerrar con QA/QC y Punch List.'],
+      take: ['Seguridad primero: LOTO y Live-Dead-Live siempre.', 'Nunca ejecutar extras sin firma diaria.', 'Daily Log con fotos protege ante Backcharges.'],
+      cheat: { title: 'Tabla Rápida · Foreman (OSHA / Gestión)', headers: ['Tema', 'Regla clave', 'Referencia'], rows: [
+        ['LOTO', '6 pasos + verificación Live-Dead-Live; 1 persona = 1 candado', 'OSHA 1910.147'],
+        ['Trabajo energizado', 'Solo con EEWP, análisis Arc Flash y PPE', 'NFPA 70E'],
+        ['Construcción eléctrica', 'GFCI temporal, escaleras no conductivas', 'OSHA 1926 Subpart K'],
+        ['Performance Factor', 'Horas ganadas ÷ horas reales; < 1.00 = diagnosticar', 'Control de Labor'],
+        ['Retrabajo', 'Cuesta 3× a 5× después del Rough-in', 'Productividad'],
+        ['Look-Ahead', 'Semana 1 ejecución · 2 preparación · 3 restricciones', 'Planificación'],
+        ['Toolbox Talk', '5–10 min sobre el riesgo del día + asistencia firmada', 'OSHA']
+      ] }
+    },
+    'licencia-usa': {
+      name: 'Licencia de Electricista EE. UU. (NEC)',
+      scope: 'NEC (NFPA 70) · PSI · ICC R16/R17 · Prometric · NCBEEC (North Carolina)',
+      master: ['Navegar el libro NEC con la regla 90.3, pestañas e índice.', 'Resolver los 9 cálculos obligatorios con ejemplos resueltos.', 'Dominar Art. 250, 310, 314, 430 y 450 en preguntas de examen.', 'Aplicar la estrategia de 3 pasadas en examen cronometrado.'],
+      take: ['Buscar primero por sustantivo clave en el índice.', 'Leer excepciones y notas de tablas.', 'Nunca dejar preguntas en blanco.'],
+      cheat: { title: 'Tabla Rápida · Examen NEC', headers: ['Tema', 'Dato clave', 'NEC'], rows: [
+        ['Ampacidad Cu 75°C', '#14=20A · #12=25A · #10=35A · #8=50A · #6=65A', 'T. 310.16'],
+        ['Conductores pequeños', '#14=15A · #12=20A · #10=30A breaker máx.', '240.4(D)'],
+        ['Agrupamiento', '4–6 = 80% · 7–9 = 70% · 10–20 = 50%', '310.15(C)(1)'],
+        ['Box Fill', '#14=2.00 · #12=2.25 · #10=2.50 · #8=3.00 in³', 'T. 314.16(B)'],
+        ['EGC', '15A=#14 · 20A=#12 · 60A=#10 · 100A=#8 Cu', 'T. 250.122'],
+        ['GEC', '2/0 Cu → #4 Cu · tope varilla #6 Cu · tope Ufer #4 Cu', 'T. 250.66'],
+        ['Working Space', 'Ancho mín. 30" · profundidad 3–4 ft según condición', '110.26'],
+        ['Caída de voltaje', 'Recomendado ≤ 3% ramal · ≤ 5% total', '210.19 / 215.2']
+      ] }
+    }
+  };
+
+  var V12_ALIAS = { planos_res: 'planos-residenciales', planos: 'planos-industriales' };
+  function v12Info(cfg) { return V12_INFO[cfg.id] || V12_INFO[V12_ALIAS[cfg.id]] || null; }
+  function v12VideoSlot(kind) {
+    var isIntro = kind === 'intro';
+    return '<div class="v12-video" role="img" aria-label="' + (isIntro ? 'Video de bienvenida' : 'Video de finalización') + '">'
+      + '<div class="v12-play">▶</div>'
+      + '<div class="v12-vtxt"><b>' + (isIntro ? 'Video de Bienvenida' : 'Video de Finalización del Instructor') + '</b>'
+      + '<span>' + (isIntro ? 'Próximamente' : 'Listo para publicar') + '</span></div>'
+      + '<span class="v12-badge">🎬 Espacio reservado</span></div>';
+  }
+
+  function v12IntroCard(cfg) {
+    var info = v12Info(cfg);
+    if (!info) return '';
+    return '<details class="v12-card v12-intro" open><summary><span class="v12-k">👋 INTRODUCCIÓN DEL CURSO</span><b>' + esc(info.name) + '</b></summary>'
+      + '<p class="v12-by">Por <b>Jesús Moreno</b> · Fundador e Instructor Principal · El Aprendiz Eléctrico</p>'
+      + v12VideoSlot('intro')
+      + '<p class="v12-h">Lo que vas a dominar</p><ul class="v12-ul">' + info.master.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+      + '<div class="v12-scope"><b>Alcance normativo EE. UU.:</b> ' + esc(info.scope) + '</div></details>';
+  }
+
+  function v12CheatCard(cfg) {
+    var info = v12Info(cfg);
+    if (!info || !info.cheat) return '';
+    var c = info.cheat;
+    return '<details class="v12-card v12-cheat"><summary><span class="v12-k">📋 REFERENCIA RÁPIDA</span><b>' + esc(c.title) + '</b></summary>'
+      + '<div class="md-rich"><div class="t-wrap"><table class="t-tbl"><thead><tr>' + c.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + c.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('')
+      + '</tbody></table></div></div></details>';
+  }
+
+  function v12CloseCard(cfg) {
+    var info = v12Info(cfg);
+    if (!info) return '';
+    return '<section class="v12-card v12-close"><span class="v12-k">🏁 CIERRE Y VIDEO DE FINALIZACIÓN</span><b class="v12-title">Graduación · ' + esc(info.name) + '</b>'
+      + v12VideoSlot('close')
+      + '<p class="v12-h">Checklist final</p><ul class="v12-ul">' + info.take.map(function (t) { return '<li>✅ ' + esc(t) + '</li>'; }).join('') + '</ul>'
+      + '<button type="button" class="btn-pri v12-exam" id="v12ExamBtn">🎓 Ir al Examen Final ›</button>'
+      + '<p class="v12-note">Aprueba el Examen Final con 80% o más para completar el curso.</p></section>';
   }
 
   var DATA_CACHE = {};
@@ -323,7 +450,7 @@
           '<main class="cwrap"><div class="short-card" style="text-align:center;padding:36px 20px"><div style="font-size:34px;margin-bottom:8px">⚡</div><h2 style="margin:0 0 6px">Cargando curso completo...</h2><p style="margin:0;color:#64748b;font-size:14px">Preparando todos los módulos, tablas y simuladores.</p></div></main>';
         var lb = root.querySelector('#ldBack');
         if (lb) lb.addEventListener('click', function () { showHub(); });
-        fetch('./cursos/data/' + cfg.dataFile + '?v=11')
+        fetch('./cursos/data/' + cfg.dataFile + '?v=12')
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (data) {
             DATA_CACHE[cfg.dataFile] = data;
@@ -415,6 +542,7 @@
         '<p class="rutak">🗺️ TU RUTA EN LA OBRA</p>' +
         '<h1 class="rutah">' + esc(cfg.routeTitle) + ' <span>' + esc(cfg.routeAccent) + '</span></h1>' +
         '<p class="rutas">' + cfg.modules.length + ' módulos completos en pasos cortos.</p>' +
+        v12IntroCard(cfg) +
         '<div class="c-search-wrap"><input type="search" id="eaeCourseSearch" class="c-search-inp" placeholder="🔍 Buscar tema, tabla, norma o término en este curso..." autocomplete="off"><div id="eaeCourseSearchRes" class="c-search-res"></div></div>' +
         '<div class="mod-list">' +
         cfg.modules.map(function (m, idx) {
@@ -425,7 +553,7 @@
             '<div class="ring ' + (mp === 100 ? 'ok' : '') + '">' + (mp === 100 ? '✓' : mp + '%') + '</div>' +
             '</button>';
         }).join('') +
-        '</div></main>';
+        '</div>' + v12CheatCard(cfg) + v12CloseCard(cfg) + '</main>';
     }
 
     function renderModuleTimeline() {
@@ -492,6 +620,8 @@
             return '<tr>' + r.map(function (c) { return '<td>' + fmtBold(c) + '</td>'; }).join('') + '</tr>';
           }).join('') +
           '</tbody></table></div>';
+      } else if (pg.kind === 'rich') {
+        inner += '<div class="md-rich">' + pg.html + '</div>';
       } else {
         if (pg.text) inner += '<p>' + fmtBold(pg.text) + '</p>';
         if (pg.bullets && pg.bullets.length) {
@@ -604,6 +734,8 @@
         });
       });
 
+      var v12x = document.getElementById('v12ExamBtn');
+      if (v12x) v12x.addEventListener('click', function () { st.nav = 'examen'; startQuiz((cfg.finalExam || cfg.exam || []), 'final', true, 'Examen Final'); });
       var cBtn = document.getElementById('c1ContinueBtn');
       if (cBtn) cBtn.addEventListener('click', function () {
         var nextIdx = 0;

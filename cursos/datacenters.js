@@ -333,12 +333,13 @@
 
     H.mountCourse(root, {
       id: COURSE_ID,
+      dataFile: 'datacenters.json',
       shortTitle: 'Data Centers',
       routeTitle: 'Domina la',
       routeAccent: 'infraestructura de Data Centers',
       modules: mods,
       finalExam: FINAL_EXAM,
-      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.dc.aisle, window.EAE_SIMS.dc.seq, window.EAE_SIMS.makeSearchFlash("🔍 Buscador + Flashcards Entrevista DC", INTERVIEW_QA.map(function(q){return [q[0], q[1], "Data Center"];}), "Buscar Tier, UPS, PUE, ASHRAE, NFPA...")] : []).concat([
+      simulators: (window.EAE_SIMS ? [window.EAE_SIMS.dc.aisle, window.EAE_SIMS.dc.seq, window.EAE_SIMS.dc.view3d, window.EAE_SIMS.makeSearchFlash("🔍 Buscador + Flashcards Entrevista DC", INTERVIEW_QA.map(function(q){return [q[0], q[1], "Data Center"];}), "Buscar Tier, UPS, PUE, ASHRAE, NFPA...")] : []).concat([
         {
           label: '📊 Calculadora PUE & 480V',
           render: function (box) {
