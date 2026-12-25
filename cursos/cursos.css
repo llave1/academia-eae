@@ -1252,3 +1252,25 @@ header.top .top-in {
 .hub2 .hc.big.lk { opacity: 1; }
 .hub2 .hc-go.no { background: #1e293b; color: #cbd5e1; box-shadow: inset 0 0 0 1.5px #334155; font-size: 16px; }
 .hub2 .hc.big .hc-p i { background: #facc15; }
+
+/* ===== agregar a inicio (24-12-2026) ===== */
+#eaeInstPaso { position: fixed; inset: 0; z-index: 99990; background: #0f172a; overflow: auto; -webkit-overflow-scrolling: touch; padding: calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); display: flex; }
+#eaeInstPaso .ip { margin: auto; width: 100%; max-width: 440px; background: #fff; color: #0f172a; border-radius: 26px; padding: 22px 18px; text-align: center; font-family: Montserrat, system-ui, sans-serif; }
+#eaeInstPaso .ip-i { width: 74px; height: 74px; border-radius: 18px; box-shadow: 0 6px 18px rgba(15, 23, 42, .25); }
+#eaeInstPaso h2 { font: 800 23px/1.2 Montserrat, system-ui, sans-serif !important; margin: 12px 0 4px; color: #0f172a; }
+#eaeInstPaso .ip-s { margin: 0 0 14px; color: #475569; font-size: 15.5px; }
+#eaeInstPaso ol { list-style: none; margin: 0; padding: 0; text-align: left; }
+#eaeInstPaso li { display: flex; align-items: center; gap: 12px; background: #f1f5f9; border-radius: 16px; padding: 12px; margin: 0 0 9px; }
+#eaeInstPaso li i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #facc15; font: 800 16px/30px Montserrat, sans-serif; text-align: center; }
+#eaeInstPaso li svg { flex: none; width: 38px; height: 38px; background: #fff; border-radius: 10px; }
+#eaeInstPaso li span { font-size: 17px; line-height: 1.3; }
+#eaeInstPaso li small { display: block; color: #475569; font-size: 14px; margin-top: 2px; }
+#eaeInstPaso .ip-n { font-size: 14.5px; line-height: 1.4; color: #334155; margin: 10px 4px 14px; }
+#eaeInstPaso button, #eaeInstPaso a.btn-pri { font-family: Montserrat, system-ui, sans-serif; cursor: pointer; }
+#eaeInstPaso .ip-ok, #eaeInstPaso .ip-u { display: block; width: 100%; min-height: 54px; border: 0; border-radius: 15px; background: #facc15; color: #0f172a; font-weight: 800; font-size: 18px; box-shadow: 0 3px 0 #ca8a04; }
+#eaeInstPaso .ip-u { background: #16a34a; color: #fff; box-shadow: 0 3px 0 #166534; margin: 0 0 12px; }
+#eaeInstPaso .ip-u[hidden] { display: none; }
+#eaeInstPaso .ip-l { background: none; border: 0; color: #475569; font-weight: 700; font-size: 15.5px; min-height: 46px; margin-top: 8px; text-decoration: underline; }
+#eaeInstPaso .ip-w { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 16px; padding: 12px; margin: 0 0 12px; text-align: left; font-size: 15px; line-height: 1.4; }
+#eaeInstPaso .ip-r { display: flex; gap: 8px; margin-top: 10px; }
+#eaeInstPaso .ip-r > * { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 0; background: #0f172a; color: #fff; font-weight: 800; font-size: 14.5px; text-decoration: none; padding: 6px; }

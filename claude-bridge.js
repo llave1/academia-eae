@@ -317,7 +317,7 @@
     var g = openGate('<div class="egwel"><div class="egbanw"><img class="egban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534"></div>' +
       '<p class="egbig">Aprende el oficio de electricista</p><p class="egsub">Paso a paso, en español y desde tu teléfono. <br>Para ayudantes que quieren crecer en la obra en EE. UU.</p>' +
       '<ul class="egpts"><li><span>🔌</span><b>Electricidad, OSHA y herramientas</b></li><li><span>📏</span><b>Cinta métrica y doblado de EMT</b></li><li><span>🗣️</span><b>Materiales por su nombre en inglés</b></li><li><span>🎓</span><b>Certificado al terminar</b></li></ul>' +
-      '<div class="eglina"><span class="eglf"><img src="fotos/lina_cara.webp" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
+      '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara.webp" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
       '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Registro en menos de 1 minuto ⏱</p></div>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;
@@ -325,7 +325,7 @@
   function wireEnter(g, go) { g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); }); }
   function emailCodeScreen(email, purpose, name, autoCode) {
     var reg = purpose === 'reg';
-    lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: Date.now() });
+    var pv = lsGet('eaePend', null); lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: pv && pv.email === email && pv.purpose === purpose && Date.now() - pv.at < 9e5 ? pv.at : Date.now() });
     var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') +
       '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>' +
       '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
@@ -357,11 +357,19 @@
       setTimeout(function () { document.removeEventListener('visibilitychange', onh); if (!left && !document.hidden) { if (web) window.open(web, '_blank'); else if (ios) location.href = 'message://'; else errEl.textContent = 'Abre tu correo y busca el mensaje de la Academia (mira también en Spam).'; } }, app ? 1400 : 0);
     };
     if (autoCode) { inp.value = autoCode; setTimeout(go, 300); }
-    g.querySelector('#egBack').onclick = reg ? newStudentForm : function () { loginForm(email); };
-    if (reg) { if (!LASTREG) LASTREG = { name: name || '', email: email }; g.querySelector('#egChg').onclick = newStudentForm; }
+    var deja = function (f) { return function () { olvidaPaso(); f(); }; }; g.querySelector('#egBack').onclick = deja(reg ? newStudentForm : function () { loginForm(email); });
+    if (reg) { if (!LASTREG) LASTREG = { name: name || '', email: email }; g.querySelector('#egChg').onclick = deja(newStudentForm); }
     setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
-  function passwordScreen(ticket, purpose, name) {
+  function olvidaPaso() { try { localStorage.removeItem('eaePend'); } catch (e) {} }
+  function sigueDondeIba() {
+    var p = lsGet('eaePend', null); if (!p) return false; var ed = Date.now() - (p.at || 0);
+    if (p.ticket && ed < 16e5) { passwordScreen(p.ticket, p.purpose, p.name, p.at); return true; }
+    if (!p.ticket && p.email && ed < 9e5) { emailCodeScreen(p.email, p.purpose || 'reg', p.name); return true; }
+    olvidaPaso(); return false;
+  }
+  function passwordScreen(ticket, purpose, name, desde) {
+    lsSet('eaePend', { ticket: ticket, purpose: purpose, name: name || '', at: desde || Date.now() });
     var reg = purpose === 'reg';
     var head = reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="egpl">Paso 3 de 3 · Tu contraseña</p>' : '';
     var title = reg ? 'Crea tu contraseña' : purpose === 'reset' ? 'Crea tu contraseña nueva' : purpose === 'temp' ? 'Cambia tu contraseña temporal' : 'Crea tu contraseña';
@@ -383,7 +391,7 @@
       btn.disabled = true; btn.textContent = 'Guardando…'; var j;
       try { j = await api('/api/auth/password', { method: 'POST', auth: false, body: { ticket: ticket, password: p1.value } }); } catch (e) { btn.disabled = false; btn.textContent = 'Intentar otra vez'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = reg ? 'Crear mi cuenta' : 'Guardar y entrar';
-      if (!j.ok) { errEl.textContent = j.error || 'No se pudo guardar.'; return; }
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo guardar.'; if (j.__status === 401) { olvidaPaso(); var v = document.createElement('button'); v.type = 'button'; v.className = 'sec'; v.textContent = 'Pedir otro código'; v.onclick = function () { forgotForm(''); }; errEl.after(v); } return; }
       saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
       try { sessionStorage.setItem('eaeAlive', '1'); localStorage.removeItem('eaePend'); } catch (e) {}
       primeProgress(j.student.name, j.student.email);
@@ -399,13 +407,13 @@
       '<div style="text-align:right"><button class="lnk" id="egForgot" type="button">¿Olvidaste tu contraseña?</button></div>' +
       '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Entrar</button>' +
-      '<div class="egfoot"><button class="lnk" id="egOld" type="button">¿Te registraste antes y tienes un código de 6 números? Entra aquí</button><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
+      '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     wireTabs(g);
     var m = g.querySelector('#egMail'), pw = g.querySelector('#egPw'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     if (pre) m.value = pre;
     g.querySelector('.egeye').onclick = function () { pw.type = pw.type === 'password' ? 'text' : 'password'; };
     g.querySelector('#egForgot').onclick = function () { forgotForm(norm(m.value)); };
-    g.querySelector('#egOld').onclick = codeForm; g.querySelector('#egInst').onclick = instructorForm;
+    g.querySelector('#egInst').onclick = instructorForm;
     var go = async function () {
       var email = norm(m.value); errEl.textContent = '';
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
@@ -413,7 +421,7 @@
       btn.disabled = true; btn.textContent = 'Entrando…'; var j;
       try { j = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email, password: pw.value } }); } catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = 'Entrar';
-      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'no_password') { var l = document.createElement('button'); l.type = 'button'; l.className = 'lnk'; l.textContent = 'Entrar con mi código'; l.onclick = codeForm; errEl.appendChild(document.createElement('br')); errEl.appendChild(l); } return; }
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'no_password') { errEl.textContent = 'Te falta crear tu contraseña.'; var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-crea', '1'); l.textContent = 'Crear mi contraseña'; l.onclick = function () { enviaClave(email, l, errEl, 'Crear mi contraseña'); }; errEl.after(l); } return; }
       if (j.mustChange) { passwordScreen(j.ticket, 'temp'); return; }
       saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
       try { sessionStorage.setItem('eaeAlive', '1'); } catch (e) {}
@@ -423,25 +431,27 @@
     btn.onclick = go; wireEnter(g, go);
   }
   function forgotForm(pre) {
-    var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Para confirmar que eres tú:</p>' +
+    var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Escribe tu correo. Te enviamos un <b>código</b> y con él creas tu contraseña nueva.</p>' +
       '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="4" placeholder="••••">' +
-      '<div class="egnote">Si los datos coinciden, te enviamos un <b>código a tu correo</b>. Con él creas tu contraseña nueva.</div>' +
-      '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Enviar código</button>' +
+      '<div id="egP4b" hidden><label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="4" placeholder="••••"></div>' +
+      '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Enviar código a mi correo</button>' +
       '<div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver a entrar</button></div>');
     var m = g.querySelector('#egMail'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo'); if (pre) m.value = pre;
     g.querySelector('#egBack').onclick = function () { loginForm(norm(m.value)); };
-    var go = async function () {
-      var email = norm(m.value), p4 = g.querySelector('#egP4').value.replace(/\D/g, ''); errEl.textContent = '';
+    var go = function () {
+      var email = norm(m.value); errEl.textContent = '';
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
-      if (p4.length !== 4) { errEl.textContent = 'Escribe los últimos 4 números de tu teléfono.'; return; }
-      btn.disabled = true; btn.textContent = 'Enviando…'; var j;
-      try { j = await api('/api/auth/forgot', { method: 'POST', auth: false, body: { email: email, phone4: p4 } }); } catch (e) { btn.disabled = false; btn.textContent = 'Enviar código'; errEl.textContent = netErr(e); return; }
-      btn.disabled = false; btn.textContent = 'Enviar código';
-      if (!j.ok) { errEl.textContent = j.error || 'No se pudo enviar.'; return; }
-      emailCodeScreen(email, 'reset');
+      enviaClave(email, btn, errEl, 'Enviar código a mi correo');
     };
     btn.onclick = go; wireEnter(g, go);
+  }
+  /* manda el código para crear la contraseña: la olvidó o nunca la terminó de crear */
+  async function enviaClave(email, btn, errEl, txt) {
+    btn.disabled = true; btn.textContent = 'Enviando…'; var j;
+    try { j = await api('/api/auth/forgot', { method: 'POST', auth: false, body: { email: email, phone4: (document.getElementById('egP4') || {}).value || '' } }); } catch (e) { btn.disabled = false; btn.textContent = txt; errEl.textContent = netErr(e); return; }
+    btn.disabled = false; btn.textContent = txt;
+    if (!j.ok) { /* servidor anterior: todavia pide los 4 numeros del telefono */ if (/ltimos 4/.test(j.error || '')) { var c = document.getElementById('egP4b'); if (c) c.hidden = false; else { forgotForm(email); document.getElementById('egP4b').hidden = false; return; } } errEl.textContent = j.error || 'No se pudo enviar.'; return; }
+    emailCodeScreen(email, 'reset');
   }
 
   async function instructorForm() {
@@ -503,7 +513,7 @@
     }
     releaseSession();
     if (location.hash === '#instructor') { instructorForm(); return; }
-    if (!vcodeFromLink()) welcomeScreen();
+    if (!vcodeFromLink() && !sigueDondeIba()) welcomeScreen();
   }
   if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
 

@@ -1008,6 +1008,42 @@
     }, 850);
   }
 
+  /* === Agregar la academia a la pantalla de inicio: primer paso al crear la cuenta === */
+  var INSTEV = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); INSTEV = e; var b = document.getElementById('ipUno'); if (b) b.hidden = false; });
+  function instPaso() {
+    var s = getSession(), u = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), and = /Android/i.test(u);
+    if (!s || !s.token || s.role !== 'student' || (!ios && !and)) return;
+    var solo = false; try { solo = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+    var K1 = 'eaeInst_' + (s.uid || 'x'), v = null; try { v = localStorage.getItem(K1); } catch (e) {}
+    /* la llave del curso, para que no lo pida dos veces */
+    var marca = function (x) { try { localStorage.setItem(K1, x); localStorage.setItem('eaeAcademy1_inst', x); } catch (e) {} };
+    if (solo) { marca('solo'); return; }
+    if (v && !/^later:/.test(v)) return;
+    if (v && Date.now() - (+v.slice(6) || 0) < 864e5) return;
+    if (document.getElementById('eaeInstPaso')) return;
+    var red = /Instagram/.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/.test(u) ? 'Facebook' : /musical_ly|TikTok|Bytedance/i.test(u) ? 'TikTok' : /WhatsApp/.test(u) ? 'WhatsApp' : /GSA\//.test(u) ? 'Google' : /; wv\)/.test(u) ? 'otra aplicación' : '';
+    var cromo = ios && /CriOS|FxiOS|EdgiOS/.test(u), W = 'academia.elaprendizelectrico.com', nav = ios ? 'Safari' : 'Chrome';
+    var IC = { com: '<svg viewBox="0 0 40 40"><path d="M12 17v15h16V17M20 25V6M14 12l6-6 6 6" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>', mas: '<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" rx="7" fill="none" stroke="#0f172a" stroke-width="3"/><path d="M20 14v12M14 20h12" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>', ok: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#16a34a"/><path d="M13 20l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>', pun: '<svg viewBox="0 0 40 40"><g fill="#0f172a"><circle cx="20" cy="9" r="3.4"/><circle cx="20" cy="20" r="3.4"/><circle cx="20" cy="31" r="3.4"/></g></svg>' };
+    var P = ios ? [[IC.com, 'Toca <b>Compartir</b>', cromo ? 'Está arriba, junto a la dirección' : 'Está abajo. Si no lo ves, toca primero los tres puntos (•••)'], [IC.mas, 'Toca <b>Agregar a inicio</b>', 'Baja un poco en la lista para encontrarlo'], [IC.ok, 'Toca <b>Agregar</b>', 'Listo: queda el ícono ⚡ en tu teléfono']]
+      : [[IC.pun, 'Toca los <b>tres puntos</b>', 'Están arriba a la derecha'], [IC.mas, 'Toca <b>Instalar app</b>', 'O “Agregar a la pantalla principal”'], [IC.ok, 'Toca <b>Instalar</b>', 'Listo: queda el ícono ⚡ en tu teléfono']];
+    var d = document.createElement('div'); d.id = 'eaeInstPaso'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.innerHTML = '<div class="ip"><img class="ip-i" src="icono-192.png" alt=""><h2>Agrega la academia a tu teléfono</h2><p class="ip-s">Así entras con un toque, como cualquier aplicación.</p>' +
+      (red ? '<div class="ip-w"><b>Abriste la academia dentro de ' + red + '.</b> Desde aquí no se puede agregar. Ábrela en ' + nav + ' y entra con tu correo y tu contraseña.<div class="ip-r"><a class="btn-pri" href="' + (ios ? 'x-safari-https://' + W + '/' : 'intent://' + W + '/#Intent;scheme=https;package=com.android.chrome;end') + '">Abrir en ' + nav + '</a><button type="button" data-ip="copia">Copiar enlace</button></div></div>' : '') +
+      '<button type="button" class="ip-u" id="ipUno"' + (INSTEV ? '' : ' hidden') + '>Instalar con un toque</button>' +
+      '<ol>' + P.map(function (x, i) { return '<li><i>' + (i + 1) + '</i>' + x[0] + '<span>' + x[1] + '<small>' + x[2] + '</small></span></li>'; }).join('') + '</ol>' +
+      '<p class="ip-n">Al abrir el ícono por primera vez, entra con <b>tu correo y tu contraseña</b>. Tu avance sigue igual.</p>' +
+      '<button type="button" class="ip-ok" data-ip="ya">Ya la agregué</button><button type="button" class="ip-l" data-ip="luego">Hacerlo después</button></div>';
+    document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
+    var fin = function (x) { marca(x); d.remove(); document.documentElement.style.overflow = ''; };
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ip],#ipUno'); if (!b) return;
+      if (b.id === 'ipUno') { if (INSTEV) { INSTEV.prompt(); INSTEV.userChoice.then(function (r) { INSTEV = null; if (r && r.outcome === 'accepted') fin(String(Date.now())); else b.hidden = true; }); } return; }
+      if (b.dataset.ip === 'copia') { var L = 'https://' + W + '/', bien = function () { b.textContent = '✓ Copiado'; }; if (navigator.clipboard) navigator.clipboard.writeText(L).then(bien, function () { prompt('Copia este enlace:', L); }); else prompt('Copia este enlace:', L); return; }
+      fin(b.dataset.ip === 'ya' ? String(Date.now()) : 'later:' + Date.now());
+    });
+  }
+
   function bootHub() {
     var loader = document.getElementById('eaeLoad');
     if (loader) loader.remove();
@@ -1025,7 +1061,7 @@
     }
     /* sin cuenta: primero la bienvenida (Soy nuevo / Ya tengo cuenta). Con sesion, directo a los cursos */
     var ses = getSession();
-    showInitialSplash((ses && ses.token) || h === '#hub' ? renderHub : launchBridgeLogin);
+    showInitialSplash((ses && ses.token) || h === '#hub' ? function () { renderHub(); instPaso(); } : launchBridgeLogin);
   }
 
   window.EAE_HUB = {
