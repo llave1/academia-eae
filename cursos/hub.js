@@ -1023,7 +1023,9 @@
       goCourse(h.slice(1));
       return;
     }
-    showInitialSplash(renderHub);
+    /* sin cuenta: primero la bienvenida (Soy nuevo / Ya tengo cuenta). Con sesion, directo a los cursos */
+    var ses = getSession();
+    showInitialSplash((ses && ses.token) || h === '#hub' ? renderHub : launchBridgeLogin);
   }
 
   window.EAE_HUB = {
