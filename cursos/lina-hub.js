@@ -21,6 +21,10 @@
     ac: null,
     vad: null,
     audio: null,
+    player: null,
+    playerOk: false,
+    streamAbort: null,
+    voiceAbort: null,
     seqTok: 0,
     prevQ: '',
     greeted: false
@@ -125,44 +129,214 @@
     return d;
   }
 
+  var SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function getPlayer() {
+    if (!S.player) { S.player = new Audio(); S.player.preload = 'auto'; }
+    return S.player;
+  }
+  function unlockPlayer() {
+    if (S.playerOk) return;
+    try {
+      var a = getPlayer();
+      if (S.talking && !a.paused) return;
+      a.muted = false; a.src = SILENT_WAV;
+      var p = a.play();
+      if (p && p.then) p.then(function () { S.playerOk = true; }).catch(function () {});
+      else S.playerOk = true;
+    } catch (e) {}
+  }
+  ['touchend', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (!S.playerOk) unlockPlayer(); }, { capture: true, passive: true });
+  });
+
   function stopVoice() {
     S.seqTok++;
     S.talking = false;
-    try { if (S.audio) { S.audio.pause(); S.audio.src = ''; S.audio = null; } } catch (e) {}
+    try { if (S.voiceAbort) { S.voiceAbort.abort(); S.voiceAbort = null; } } catch (e) {}
+    try {
+      if (S.audio) {
+        S.audio._stop = 1;
+        S.audio.onended = S.audio.onerror = S.audio.onplay = null;
+        S.audio.pause();
+        try { S.audio.currentTime = 0; } catch (e2) {}
+        S.audio.src = '';
+        S.audio = null;
+      }
+    } catch (e) {}
+    try {
+      if (S.player) {
+        S.player._stop = 1;
+        S.player.onended = S.player.onerror = S.player.onplay = null;
+        S.player.pause();
+        try { S.player.currentTime = 0; } catch (e2) {}
+        S.player.src = '';
+      }
+    } catch (e) {}
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
     ui();
   }
 
-  async function playSalome(text) {
-    if (!S.voiceOn || !text) return;
-    var tok = getTok();
-    if (!tok) return;
-    stopVoice();
-    var myTok = ++S.seqTok;
+  function killAllOnHide() {
+    try { if (S.streamAbort) { S.streamAbort.abort(); S.streamAbort = null; } } catch (e) {}
+    try { stopVoice(); } catch (e) {}
+    try { if (S.vad) stopMic(true); } catch (e) {}
+    try { releaseStream(); } catch (e) {}
+    try { resetMic(null, true); } catch (e) {}
+  }
+
+  async function fetchSentenceAudio(sentence, tok, signal) {
     try {
-      var r = await fetch(LINA_BASE + '/voz', {
+      var r = await fetch(LINA_BASE + '/voz/mp3', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
-        body: JSON.stringify({ t: text })
+        body: JSON.stringify({ t: sentence }),
+        signal: signal
       });
-      var j = await r.json().catch(function () { return {}; });
-      if (!j.ok || !j.h || myTok !== S.seqTok) return;
-      var n = j.n || 1;
-      S.talking = true;
-      ui();
-      for (var i = 0; i < n; i++) {
-        if (myTok !== S.seqTok) break;
-        await new Promise(function (resolve) {
-          var a = new Audio(LINA_BASE + '/voz/' + j.h + '/' + i + '.mp3');
-          S.audio = a;
-          a.onended = resolve;
-          a.onerror = resolve;
-          var p = a.play();
-          if (p && p.catch) p.catch(resolve);
-        });
+      var ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (r.ok && ct.indexOf('audio/') === 0) {
+        var blob = await r.blob();
+        if (blob && blob.size > 100) return { url: URL.createObjectURL(blob), isBlob: true };
       }
+    } catch (e) {
+      if (e && e.name === 'AbortError') return null;
+    }
+    // Respaldo compatible con /voz + /voz/:h/0.mp3
+    try {
+      var r2 = await fetch(LINA_BASE + '/voz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ t: sentence }),
+        signal: signal
+      });
+      var j = await r2.json().catch(function () { return {}; });
+      if (j.ok && j.h) return { url: LINA_BASE + '/voz/' + j.h + '/0.mp3', isBlob: false };
     } catch (e) {}
-    if (myTok === S.seqTok) { S.talking = false; ui(); }
+    return null;
+  }
+
+  function createVoiceQueue() {
+    stopVoice();
+    var myTok = ++S.seqTok;
+    var ac = new AbortController();
+    S.voiceAbort = ac;
+    var tok = getTok();
+    var queue = [];
+    var playing = false;
+    var finished = false;
+    var doneResolve = null;
+    var donePromise = new Promise(function (res) { doneResolve = res; });
+
+    function alive() { return myTok === S.seqTok && S.voiceOn && !document.hidden; }
+    function maybeFinish() {
+      if (!playing && finished && queue.length === 0) {
+        if (myTok === S.seqTok) { S.talking = false; ui(); }
+        if (doneResolve) { doneResolve(); doneResolve = null; }
+      }
+    }
+    async function drain() {
+      if (playing) return;
+      playing = true;
+      while (queue.length > 0 && alive()) {
+        var item = queue.shift();
+        var media = null;
+        try { media = await item.promise; } catch (e) {}
+        if (!media || !media.url || !alive()) {
+          if (media && media.isBlob) { try { URL.revokeObjectURL(media.url); } catch (e) {} }
+          if (!alive()) break;
+          continue;
+        }
+        await new Promise(function (resolve) {
+          if (!alive()) { resolve(); return; }
+          var a = getPlayer();
+          a._stop = 0;
+          a.onended = a.onerror = a.onplay = null;
+          try { a.pause(); } catch (e) {}
+          a.src = media.url;
+          S.audio = a;
+          var done = false;
+          function fin() { if (!done) { done = true; resolve(); } }
+          a.onplay = function () { if (alive()) { S.talking = true; ui(); } };
+          a.onended = fin;
+          a.onerror = fin;
+          (function chk() { setTimeout(function () { if (done) return; if (!alive() || a._stop) { try { a.pause(); } catch (e) {} fin(); return; } chk(); }, 250); })();
+          S.talking = true; ui();
+          var p = a.play();
+          if (p && p.catch) p.catch(fin);
+        });
+        if (media.isBlob) { try { URL.revokeObjectURL(media.url); } catch (e) {} }
+      }
+      playing = false;
+      if (queue.length > 0 && alive()) drain();
+      else maybeFinish();
+    }
+
+    return {
+      enqueue: function (sentence) {
+        if (!alive() || !tok) return;
+        var clean = String(sentence || '').replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+        if (clean.length < 2) return;
+        var p = fetchSentenceAudio(clean, tok, ac.signal);
+        queue.push({ text: clean, promise: p });
+        if (!playing) drain();
+      },
+      finish: function () {
+        finished = true;
+        if (!alive()) {
+          if (doneResolve) { doneResolve(); doneResolve = null; }
+          return donePromise;
+        }
+        maybeFinish();
+        return donePromise;
+      },
+      cancel: function () {
+        queue.length = 0;
+        finished = true;
+        try { ac.abort(); } catch (e) {}
+        if (doneResolve) { doneResolve(); doneResolve = null; }
+      }
+    };
+  }
+
+  function extractReadySentences(buf) {
+    var ready = [];
+    while (buf) {
+      var m = buf.match(/^([\s\S]*?[.!?…]+["”’)]*)(?:\s+|$)/);
+      if (m && m[1].trim().length >= 25) {
+        ready.push(m[1].trim());
+        buf = buf.slice(m[0].length);
+        continue;
+      }
+      if (buf.length >= 120) {
+        var cut = -1;
+        for (var i = Math.min(buf.length - 1, 140); i >= 45; i--) {
+          var ch = buf[i];
+          if (ch === ',' || ch === ';' || ch === ':') { cut = i + 1; break; }
+        }
+        if (cut < 0) cut = buf.lastIndexOf(' ', 120);
+        if (cut > 30) {
+          ready.push(buf.slice(0, cut).trim());
+          buf = buf.slice(cut).trimStart();
+          continue;
+        }
+      }
+      break;
+    }
+    return { ready: ready, rest: buf };
+  }
+
+  async function playSalome(text) {
+    if (!S.voiceOn || !text) return;
+    var vq = createVoiceQueue();
+    var parts = String(text).replace(/\s+/g, ' ').trim().match(/[^.!?…]+[.!?…]*["”’)]*\s*/g) || [text];
+    var acc = '';
+    parts.forEach(function (f) {
+      f = f.trim();
+      if (!f) return;
+      if (acc && (acc.length < 28 || f.length < 28) && acc.length + f.length < 220) acc += ' ' + f;
+      else { if (acc) vq.enqueue(acc); acc = f; }
+    });
+    if (acc) vq.enqueue(acc);
+    await vq.finish();
   }
 
   // ===== Micrófono iOS Safari + Desktop/Android blindado =====
@@ -202,6 +376,13 @@
         data[i] = a + (b - a) * f;
       }
     }
+    // Recortar silencio muerto al final (>0.4s tras la última voz real) para subir más rápido en iPhone sin perder palabras
+    var lastSig = -1;
+    for (var s = data.length - 1; s >= 0; s--) { if (Math.abs(data[s]) > 0.004) { lastSig = s; break; } }
+    if (lastSig > 0) {
+      var trimmedLen = Math.min(data.length, lastSig + Math.floor(outRate * 0.45));
+      if (trimmedLen >= Math.floor(outRate * 0.35) && trimmedLen < data.length) data = data.subarray(0, trimmedLen);
+    }
     var n2 = data.length, buf = new ArrayBuffer(44 + n2 * 2), dv = new DataView(buf);
     var ws = function (off, str) { for (var k = 0; k < str.length; k++) dv.setUint8(off + k, str.charCodeAt(k)); };
     ws(0, 'RIFF'); dv.setUint32(4, 36 + n2 * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
@@ -233,12 +414,18 @@
   }
   function startMR(stream) {
     if (typeof MediaRecorder === 'undefined') throw new Error('MediaRecorder no disponible');
-    var mime = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm'].find(function (m) {
+    var prefs = IS_IOS
+      ? ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm']
+      : ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+    var mime = prefs.find(function (m) {
       try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
     }) || '';
     var rec;
-    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-    catch (e) { rec = new MediaRecorder(stream); }
+    try { rec = new MediaRecorder(stream, Object.assign({ audioBitsPerSecond: 24000 }, mime ? { mimeType: mime } : {})); }
+    catch (e) {
+      try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+      catch (e2) { rec = new MediaRecorder(stream); }
+    }
     var st = { kind: 'mr', rec: rec, mime: mime, chunks: [], cancel: false };
     rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) st.chunks.push(e.data); };
     rec.onerror = function () { resetMic(st, true); addMsg('ai', 'La grabación se cortó. Toca 🎤 para intentarlo otra vez o escribe tu pregunta.'); };
@@ -385,37 +572,113 @@
       addMsg('ai', 'Inicia sesión en la academia para que pueda responderte con el contenido de los 6 cursos, cariño.');
       return;
     }
+    try { if (S.streamAbort) { S.streamAbort.abort(); S.streamAbort = null; } } catch (e) {}
     stopVoice();
+    unlockPlayer();
     S.busy = true; ui();
-    var waitEl = addMsg('ai', 'Pensando…');
+    var msgEl = addMsg('ai', 'Pensando…');
     var cx = getCtx();
     var extraCtx = [];
     if (cx.pageText) extraCtx.push({ ref: cx.loc + (cx.pageTitle ? ' · ' + cx.pageTitle : ''), texto: cx.pageText.slice(0, 1100) });
+    var ac = new AbortController();
+    S.streamAbort = ac;
+    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
+    var vq = S.voiceOn ? createVoiceQueue() : null;
+    var fullText = '';
+    var pending = '';
+    var doneData = null;
+
     try {
-      var r = await fetch(LINA_BASE + '/cerebro', {
+      var r = await fetch(LINA_BASE + '/cerebro-stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
-        body: JSON.stringify({ q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, modoVoz: !!modoVoz })
+        body: JSON.stringify(payload),
+        signal: ac.signal
       });
-      var j = await r.json().catch(function () { return {}; });
-      S.busy = false;
-      if (waitEl) waitEl.remove();
-      if (j.ok && j.text) {
-        S.prevQ = q;
-        addMsg('ai', j.text, j.fuente || '');
-        ui();
-        if (S.voiceOn) playSalome(j.text);
+      var ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (r.ok && ct.indexOf('text/event-stream') === 0 && r.body && typeof r.body.getReader === 'function') {
+        var reader = r.body.getReader();
+        var dec = new TextDecoder();
+        var sseBuf = '';
+        var evName = '';
+        var msgsBox = document.getElementById('elhMsgs');
+        while (true) {
+          var chunk = await reader.read();
+          if (chunk.done) break;
+          sseBuf += dec.decode(chunk.value, { stream: true });
+          var lines = sseBuf.split('\n');
+          sseBuf = lines.pop() || '';
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].replace(/\r$/, '');
+            if (line.indexOf('event:') === 0) { evName = line.slice(6).trim(); continue; }
+            if (line.indexOf('data:') !== 0) continue;
+            var dStr = line.slice(5).trim();
+            if (!dStr) continue;
+            var d = null;
+            try { d = JSON.parse(dStr); } catch (e) { continue; }
+            if (evName === 'delta' && d && typeof d.t === 'string') {
+              fullText += d.t;
+              pending += d.t;
+              if (msgEl) msgEl.textContent = fullText;
+              if (msgsBox) msgsBox.scrollTop = msgsBox.scrollHeight;
+              if (vq) {
+                var ex = extractReadySentences(pending);
+                pending = ex.rest;
+                for (var k = 0; k < ex.ready.length; k++) vq.enqueue(ex.ready[k]);
+              }
+            } else if (evName === 'done') {
+              doneData = d;
+            }
+          }
+        }
       } else {
+        doneData = await r.json().catch(function () { return {}; });
+        if (doneData && doneData.ok && doneData.text) {
+          fullText = doneData.text;
+          pending = doneData.text;
+          if (msgEl) msgEl.textContent = fullText;
+        }
+      }
+      if (S.streamAbort === ac) S.streamAbort = null;
+      S.busy = false;
+      if (doneData && doneData.ok && (doneData.text || fullText)) {
+        var finalText = String(doneData.text || fullText).trim();
+        S.prevQ = q;
+        if (msgEl) {
+          msgEl.textContent = finalText;
+          if (doneData.fuente) {
+            var sm = document.createElement('small');
+            sm.textContent = '📘 ' + doneData.fuente;
+            msgEl.appendChild(sm);
+          }
+        }
+        var msgsBox2 = document.getElementById('elhMsgs');
+        if (msgsBox2) msgsBox2.scrollTop = msgsBox2.scrollHeight;
+        ui();
+        if (vq) {
+          if (pending.trim()) vq.enqueue(pending.trim());
+          await vq.finish();
+        }
         S.conv = false; ui();
-        var msg = j.code === 'unauthorized' ? 'Tu sesión venció. Vuelve a entrar para hablar conmigo.'
-          : j.code === 'sin_contenido' ? 'Esa pregunta aún no la tengo exacta en el material de los cursos, cariño. Ya se la anoté a Jesús para agregarla.'
-          : (j.error || 'No pude responder ahora, cariño. Intenta de nuevo en un momento.');
-        addMsg('ai', msg);
+      } else {
+        if (vq) vq.cancel();
+        stopVoice();
+        S.conv = false; ui();
+        var code = doneData && doneData.code;
+        var errMsg = code === 'unauthorized' ? 'Tu sesión venció. Vuelve a entrar para hablar conmigo.'
+          : code === 'sin_contenido' ? 'Esa pregunta aún no la tengo exacta en el material de los cursos, cariño. Ya se la anoté a Jesús para agregarla.'
+          : ((doneData && doneData.error) || 'No pude responder ahora, cariño. Intenta de nuevo en un momento.');
+        if (msgEl) msgEl.textContent = errMsg;
       }
     } catch (e) {
+      if (S.streamAbort === ac) S.streamAbort = null;
+      if (vq) vq.cancel();
       S.busy = false; S.conv = false; ui();
-      if (waitEl) waitEl.remove();
-      addMsg('ai', 'Sin conexión con Lina ahora mismo. Intenta otra vez.');
+      if (e && e.name === 'AbortError') {
+        if (msgEl && !fullText) msgEl.remove();
+        return;
+      }
+      if (msgEl) msgEl.textContent = 'Sin conexión con Lina ahora mismo. Intenta otra vez.';
     }
   }
 
@@ -488,14 +751,16 @@
       S.open = false;
       box.hidden = true;
       fab.hidden = false;
-      stopVoice();
-      if (S.vad) stopMic(true);
-      resetMic(null, true);
+      killAllOnHide();
     }
 
     fab.onclick = openLina;
     document.getElementById('elhClose').onclick = closeLina;
-    document.getElementById('elhEnd').onclick = function () { stopVoice(); if (S.vad) stopMic(true); resetMic(null, true); };
+    document.getElementById('elhEnd').onclick = killAllOnHide;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) killAllOnHide(); });
+    window.addEventListener('pagehide', killAllOnHide);
+    window.addEventListener('beforeunload', killAllOnHide);
+    document.addEventListener('freeze', killAllOnHide);
     document.getElementById('elhVoz').onclick = function () { S.voiceOn = !S.voiceOn; if (!S.voiceOn) stopVoice(); ui(); };
     document.getElementById('elhMic').onclick = toggleMic;
     document.getElementById('elhForm').onsubmit = function (e) {
