@@ -219,6 +219,7 @@
 
   /* === HUB ULTRA-LIMPIO DE 6 CURSOS === */
   function renderHub() {
+    window.EAE_LINA_CTX = { curso: 'hub', loc: 'Hub Principal (6 cursos)', pageTitle: '', pageText: '' };
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
     root.style.display = '';
@@ -797,6 +798,10 @@
       else if (st.view === 'mod') content = renderModuleTimeline();
       else content = renderHome();
 
+      var _cidMap = { planos_res: 'curso-2', 'planos-residenciales': 'curso-2', planos: 'curso-3', 'planos-industriales': 'curso-3', datacenters: 'curso-4', foreman: 'curso-5', licencia_usa: 'curso-6', 'licencia-usa': 'curso-6' };
+      var _curPg = (st.view === 'step' && modPages[st.modIdx] && modPages[st.modIdx][st.stepIdx]) ? modPages[st.modIdx][st.stepIdx] : null;
+      var _curMod = cfg.modules[st.modIdx];
+      window.EAE_LINA_CTX = { curso: _cidMap[cfg.id] || 'hub', loc: cfg.title + (_curMod && (st.view === 'mod' || st.view === 'step') ? ' › Módulo ' + _curMod.num + ' · ' + _curMod.title : ''), pageTitle: _curPg ? (_curPg.title || '') : '', pageText: _curPg ? String(_curPg.body || _curPg.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1100) : '' };
       root.innerHTML = renderHeader() + content + renderBottomNav();
 
       document.getElementById('c1BackBtn').addEventListener('click', function () {

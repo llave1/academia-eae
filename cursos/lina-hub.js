@@ -1,0 +1,515 @@
+/* Lina IA en el Hub y Cursos 2–6 · El Aprendiz Eléctrico Academy
+   Misma interfaz moderna (#0f172a navy + #facc15 gold), voz Salomé en vivo y micrófono iOS Safari blindado. */
+(function () {
+  'use strict';
+  if (window.__EAE_LINA_HUB_LOADED) return;
+  window.__EAE_LINA_HUB_LOADED = true;
+
+  var LINA_BASE = 'https://lina-ia.eae-aprendiz.workers.dev';
+  var API_BASE = 'https://academia-eae-api.eae-aprendiz.workers.dev';
+  var SK = 'eaeBridge2_session';
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var S = {
+    open: false,
+    busy: false,
+    listening: false,
+    talking: false,
+    conv: false,
+    voiceOn: true,
+    stream: null,
+    ac: null,
+    vad: null,
+    audio: null,
+    seqTok: 0,
+    prevQ: '',
+    greeted: false
+  };
+
+  function getTok() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SK) || 'null');
+      return (s && s.token) ? s.token : '';
+    } catch (e) { return ''; }
+  }
+
+  function getCtx() {
+    var c = window.EAE_LINA_CTX || {};
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    var curso = c.curso || (h === 'planos-residenciales' ? 'curso-2'
+      : (h === 'planos' || h === 'planos-industriales') ? 'curso-3'
+      : h === 'datacenters' ? 'curso-4'
+      : h === 'foreman' ? 'curso-5'
+      : h === 'licencia-usa' ? 'curso-6' : 'hub');
+    return {
+      curso: curso,
+      loc: c.loc || (curso === 'hub' ? 'Hub Principal (6 cursos)' : curso),
+      pageTitle: c.pageTitle || '',
+      pageText: c.pageText || ''
+    };
+  }
+
+  function injectStyles() {
+    if (document.getElementById('eaeLinaHubCss')) return;
+    var st = document.createElement('style');
+    st.id = 'eaeLinaHubCss';
+    st.textContent = [
+      '#eaeLinaFab{position:fixed;right:14px;bottom:84px;z-index:99980;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;background:#0f172a;color:#facc15;border:2px solid #facc15;box-shadow:0 8px 24px rgba(15,23,42,.38);cursor:pointer;font:700 14px/1 system-ui,-apple-system,sans-serif}',
+      '#eaeLinaFab img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #facc15}',
+      '#eaeLinaFab:active{transform:scale(.96)}',
+      '#eaeLinaBox{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:0}',
+      '#eaeLinaBox[hidden]{display:none!important}',
+      '.elh-card{width:100%;max-width:560px;height:min(88vh,700px);background:#0f172a;color:#f8fafc;border-radius:20px 20px 0 0;border:1px solid rgba(250,204,21,.28);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.45)}',
+      '@media(min-width:640px){#eaeLinaBox{align-items:center;padding:16px}.elh-card{border-radius:20px;height:min(82vh,680px)}}',
+      '.elh-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0b1222;border-bottom:1px solid rgba(148,163,184,.18)}',
+      '.elh-hd img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex:none}',
+      '.elh-hd-t{flex:1;min-width:0}',
+      '.elh-hd-t b{display:block;font-size:15px;color:#fff}',
+      '.elh-st{font-size:12px;color:#facc15;display:inline-flex;align-items:center;gap:6px}',
+      '.elh-wave{display:none;align-items:center;gap:2px;height:12px}',
+      '.elh-wave i{display:block;width:3px;height:6px;background:#38bdf8;border-radius:2px;animation:elhW .7s ease-in-out infinite}',
+      '.elh-wave i:nth-child(2){animation-delay:.15s}.elh-wave i:nth-child(3){animation-delay:.3s}',
+      '#eaeLinaBox.listening .elh-wave,#eaeLinaBox.talking .elh-wave{display:inline-flex}',
+      '@keyframes elhW{0%,100%{height:4px}50%{height:12px}}',
+      '.elh-btn{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}',
+      '.elh-end{background:#dc2626;color:#fff;border-color:#dc2626}',
+      '.elh-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}',
+      '.elh-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}',
+      '.elh-m.ai{align-self:flex-start;background:#1e293b;color:#f1f5f9;border:1px solid rgba(148,163,184,.18)}',
+      '.elh-m.me{align-self:flex-end;background:#facc15;color:#0f172a;font-weight:600}',
+      '.elh-m small{display:block;margin-top:6px;font-size:11.5px;color:#94a3b8}',
+      '.elh-sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}',
+      '.elh-sugs button{background:#132242;color:#facc15;border:1px solid rgba(250,204,21,.35);border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}',
+      '.elh-ft{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b1222;border-top:1px solid rgba(148,163,184,.18)}',
+      '.elh-inp{flex:1;background:#1e293b;color:#fff;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:10px 12px;font-size:15px;outline:none}',
+      '.elh-inp:focus{border-color:#facc15}',
+      '.elh-mic{width:44px;height:44px;border-radius:50%;border:2px solid #facc15;background:#1e293b;color:#facc15;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}',
+      '.elh-mic.rec{background:#22c55e;border-color:#86efac;color:#0f172a;box-shadow:0 0 0 6px rgba(34,197,94,.28)}',
+      '.elh-send{height:44px;padding:0 14px;border-radius:12px;border:none;background:#facc15;color:#0f172a;font-weight:800;font-size:14px;cursor:pointer;flex:none}'
+    ].join('');
+    document.head.appendChild(st);
+  }
+
+  function ui() {
+    var box = document.getElementById('eaeLinaBox');
+    if (!box) return;
+    box.classList.toggle('listening', !!S.listening);
+    box.classList.toggle('talking', !!S.talking);
+    box.classList.toggle('busy', !!S.busy);
+    var st = document.getElementById('elhSt');
+    if (st) st.textContent = S.talking ? 'Hablando…' : S.listening ? 'Escuchando…' : S.busy ? 'Pensando…' : 'Lista';
+    var end = document.getElementById('elhEnd');
+    if (end) end.hidden = !(S.conv || S.listening || S.talking);
+    var mic = document.getElementById('elhMic');
+    if (mic) {
+      mic.classList.toggle('rec', !!S.listening);
+      mic.textContent = S.listening ? '⏹️' : '🎤';
+    }
+    var vz = document.getElementById('elhVoz');
+    if (vz) vz.textContent = S.voiceOn ? '🔊' : '🔇';
+  }
+
+  function addMsg(who, text, src) {
+    var msgs = document.getElementById('elhMsgs');
+    if (!msgs) return null;
+    var d = document.createElement('div');
+    d.className = 'elh-m ' + who;
+    d.textContent = text;
+    if (src) {
+      var sm = document.createElement('small');
+      sm.textContent = '📘 ' + src;
+      d.appendChild(sm);
+    }
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+    return d;
+  }
+
+  function stopVoice() {
+    S.seqTok++;
+    S.talking = false;
+    try { if (S.audio) { S.audio.pause(); S.audio.src = ''; S.audio = null; } } catch (e) {}
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+    ui();
+  }
+
+  async function playSalome(text) {
+    if (!S.voiceOn || !text) return;
+    var tok = getTok();
+    if (!tok) return;
+    stopVoice();
+    var myTok = ++S.seqTok;
+    try {
+      var r = await fetch(LINA_BASE + '/voz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ t: text })
+      });
+      var j = await r.json().catch(function () { return {}; });
+      if (!j.ok || !j.h || myTok !== S.seqTok) return;
+      var n = j.n || 1;
+      S.talking = true;
+      ui();
+      for (var i = 0; i < n; i++) {
+        if (myTok !== S.seqTok) break;
+        await new Promise(function (resolve) {
+          var a = new Audio(LINA_BASE + '/voz/' + j.h + '/' + i + '.mp3');
+          S.audio = a;
+          a.onended = resolve;
+          a.onerror = resolve;
+          var p = a.play();
+          if (p && p.catch) p.catch(resolve);
+        });
+      }
+    } catch (e) {}
+    if (myTok === S.seqTok) { S.talking = false; ui(); }
+  }
+
+  // ===== Micrófono iOS Safari + Desktop/Android blindado =====
+  function unlockAC() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!S.ac || S.ac.state === 'closed') S.ac = new AC();
+      if (S.ac.state !== 'running') { var p = S.ac.resume(); if (p && p.catch) p.catch(function () {}); }
+      return S.ac;
+    } catch (e) { return null; }
+  }
+  function releaseStream() {
+    try { if (S.stream) { S.stream.getTracks().forEach(function (t) { t.stop(); }); S.stream = null; } } catch (e) {}
+  }
+  function resetMic(st, endConv) {
+    if (st) { clearInterval(st.vadIv); clearTimeout(st.maxT); clearTimeout(st.fbT); st.vadIv = st.maxT = st.fbT = null; }
+    if (!st || S.vad === st) S.vad = null;
+    S.listening = false;
+    S.busy = false;
+    if (endConv !== false) S.conv = false;
+    releaseStream();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    ui();
+  }
+  function encodeWav(chunks, inRate) {
+    var outRate = 16000, len = 0;
+    chunks.forEach(function (c) { len += c.length; });
+    var all = new Float32Array(len), o = 0;
+    chunks.forEach(function (c) { all.set(c, o); o += c.length; });
+    var data = all;
+    if (inRate && inRate !== outRate) {
+      var ratio = inRate / outRate, n = Math.max(1, Math.floor(all.length / ratio));
+      data = new Float32Array(n);
+      for (var i = 0; i < n; i++) {
+        var x = i * ratio, j = Math.floor(x), f = x - j, a = all[j] || 0, b = (j + 1 < all.length) ? all[j + 1] : a;
+        data[i] = a + (b - a) * f;
+      }
+    }
+    var n2 = data.length, buf = new ArrayBuffer(44 + n2 * 2), dv = new DataView(buf);
+    var ws = function (off, str) { for (var k = 0; k < str.length; k++) dv.setUint8(off + k, str.charCodeAt(k)); };
+    ws(0, 'RIFF'); dv.setUint32(4, 36 + n2 * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, outRate, true); dv.setUint32(28, outRate * 2, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, n2 * 2, true);
+    for (var m = 0; m < n2; m++) {
+      var v = Math.max(-1, Math.min(1, data[m]));
+      dv.setInt16(44 + m * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+    }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  function startWav(stream) {
+    var ctx = unlockAC();
+    if (!ctx || !ctx.createScriptProcessor) throw new Error('AudioContext no disponible');
+    var src = ctx.createMediaStreamSource(stream);
+    var proc = ctx.createScriptProcessor(4096, 1, 1);
+    var mute = ctx.createGain(); mute.gain.value = 0.0001;
+    var st = { kind: 'wav', ctx: ctx, src: src, proc: proc, mute: mute, pcm: [], rate: ctx.sampleRate || 48000, cancel: false, done: false, lvl: 0, lvlT: 0 };
+    proc.onaudioprocess = function (e) {
+      if (st.done || st.cancel) return;
+      var d = e.inputBuffer.getChannelData(0);
+      st.pcm.push(new Float32Array(d));
+      var q = 0; for (var i = 0; i < d.length; i += 2) q += d[i] * d[i];
+      st.lvl = Math.sqrt(q / (d.length / 2)); st.lvlT = Date.now();
+    };
+    src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    return st;
+  }
+  function startMR(stream) {
+    if (typeof MediaRecorder === 'undefined') throw new Error('MediaRecorder no disponible');
+    var mime = ['audio/mp4', 'audio/mp4;codecs=mp4a.40.2', 'audio/webm;codecs=opus', 'audio/webm'].find(function (m) {
+      try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; }
+    }) || '';
+    var rec;
+    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e) { rec = new MediaRecorder(stream); }
+    var st = { kind: 'mr', rec: rec, mime: mime, chunks: [], cancel: false };
+    rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) st.chunks.push(e.data); };
+    rec.onerror = function () { resetMic(st, true); addMsg('ai', 'La grabación se cortó. Toca 🎤 para intentarlo otra vez o escribe tu pregunta.'); };
+    rec.onstop = function () { afterStop(st, new Blob(st.chunks, { type: mime || rec.mimeType || 'audio/webm' })); };
+    try { rec.start(250); } catch (e) { rec.start(); }
+    return st;
+  }
+  function stopMic(cancel) {
+    var st = S.vad;
+    if (!st) { resetMic(null, true); return; }
+    st.cancel = !!cancel;
+    clearInterval(st.vadIv); clearTimeout(st.maxT); clearTimeout(st.fbT);
+    if (st.kind === 'wav') {
+      if (st.done) return;
+      st.done = true; S.vad = null;
+      try { st.proc.onaudioprocess = null; st.proc.disconnect(); st.src.disconnect(); st.mute.disconnect(); } catch (e) {}
+      afterStop(st, st.pcm.length ? encodeWav(st.pcm, st.rate) : new Blob([], { type: 'audio/wav' }));
+      return;
+    }
+    S.vad = null;
+    try {
+      if (st.rec && st.rec.state !== 'inactive') {
+        try { if (typeof st.rec.requestData === 'function') st.rec.requestData(); } catch (e) {}
+        st.rec.stop();
+        return;
+      }
+    } catch (e) {}
+    afterStop(st, new Blob(st.chunks || [], { type: st.mime || 'audio/webm' }));
+  }
+  async function afterStop(st, blob) {
+    if (st.cancel) { resetMic(st, true); return; }
+    if (!blob || blob.size < 400) {
+      resetMic(st, true);
+      addMsg('ai', 'No se capturó audio (' + (blob ? blob.size : 0) + ' bytes). Toca 🎤, habla y luego toca ⏹️ para enviar, o escribe tu pregunta.');
+      return;
+    }
+    resetMic(st, false);
+    S.busy = true; ui();
+    try {
+      var tok = getTok();
+      var h = { 'Content-Type': blob.type || 'audio/wav' };
+      if (tok) h.Authorization = 'Bearer ' + tok;
+      var r = await fetch(API_BASE + '/api/lina/stt', { method: 'POST', headers: h, body: blob });
+      var j = await r.json().catch(function () { return {}; });
+      S.busy = false;
+      if (!r.ok || !j.ok || !String(j.text || '').trim()) {
+        S.conv = false; ui();
+        addMsg('ai', r.status === 401 ? 'Tu sesión venció. Vuelve a entrar para hablar conmigo.' : 'No entendí lo que dijiste. Toca 🎤 otra vez o escribe tu pregunta.');
+        return;
+      }
+      ui();
+      askLina(String(j.text).trim(), true);
+    } catch (e) {
+      S.busy = false; S.conv = false; ui();
+      addMsg('ai', 'No pude enviar tu voz. Revisa tu conexión y toca 🎤 otra vez.');
+    }
+  }
+  function attachAutoStop(st, stream) {
+    if (IS_IOS && st.kind === 'mr') return;
+    var ctx = null, src = null, an = null, buf = null;
+    if (st.kind !== 'wav') {
+      ctx = unlockAC(); if (!ctx) return;
+      try { src = ctx.createMediaStreamSource(stream); an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an); buf = new Uint8Array(an.fftSize); } catch (e) { return; }
+    }
+    var hasData = function () { return st.kind === 'wav' ? st.pcm.length > 0 : st.chunks.some(function (c) { return c && c.size > 0; }); };
+    var t0 = Date.now(), floor = null, spoke = false, lastV = t0, live = 0;
+    st.vadIv = setInterval(function () {
+      if (S.vad !== st) { clearInterval(st.vadIv); try { src && src.disconnect(); } catch (e) {} return; }
+      var el = Date.now() - t0, r = null;
+      if (st.kind === 'wav') { if (st.lvlT && Date.now() - st.lvlT <= 1500) r = st.lvl || 0; }
+      else if (ctx.state === 'running') {
+        an.getByteTimeDomainData(buf);
+        var q = 0; for (var i = 0; i < buf.length; i++) { var v = (buf[i] - 128) / 128; q += v * v; }
+        r = Math.sqrt(q / buf.length);
+      }
+      if (r == null) return;
+      live++;
+      if (floor == null) floor = r; else if (r < floor) floor = floor * 0.7 + r * 0.3; else floor += (r - floor) * (spoke ? 0.004 : 0.02);
+      var thr = Math.max(0.012, floor * 2.4 + 0.004);
+      if (live < 4) return;
+      if (r > thr) { spoke = true; lastV = Date.now(); }
+      if (spoke && Date.now() - lastV >= 3000 && el > 1200 && hasData()) {
+        clearInterval(st.vadIv); try { src && src.disconnect(); } catch (e) {}
+        stopMic(false);
+      } else if (!spoke && el >= 10000) {
+        clearInterval(st.vadIv); try { src && src.disconnect(); } catch (e) {}
+        stopMic(true);
+      }
+    }, 100);
+  }
+  async function toggleMic() {
+    if (S.vad) { stopMic(false); return; }
+    if (!getTok()) { addMsg('ai', 'Inicia sesión en tu cuenta de la academia para hablar conmigo por voz o chat, cariño.'); return; }
+    stopVoice();
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    unlockAC();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      addMsg('ai', 'Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.');
+      return;
+    }
+    var p;
+    try { p = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { p = Promise.reject(e); }
+    p = p.catch(function (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError')) throw e;
+      return navigator.mediaDevices.getUserMedia({ audio: true });
+    });
+    S.conv = true;
+    try { S.stream = await p; }
+    catch (e) {
+      resetMic(null, true);
+      addMsg('ai', 'No pude abrir el micrófono. Permite el acceso en tu navegador o escribe tu pregunta.');
+      return;
+    }
+    var st = null;
+    if (IS_IOS) {
+      try { st = startWav(S.stream); } catch (e) { try { st = startMR(S.stream); } catch (e2) {} }
+    } else {
+      try { st = startMR(S.stream); } catch (e) { try { st = startWav(S.stream); } catch (e2) {} }
+    }
+    if (!st) { resetMic(null, true); addMsg('ai', 'No pude iniciar la grabación. Escribe tu pregunta abajo.'); return; }
+    S.vad = st;
+    if (IS_IOS && st.kind === 'wav' && typeof MediaRecorder !== 'undefined') {
+      st.fbT = setTimeout(function () {
+        if (S.vad === st && !st.done && st.pcm.length === 0 && S.stream) {
+          try { st.proc.onaudioprocess = null; st.proc.disconnect(); st.src.disconnect(); st.mute.disconnect(); } catch (e) {}
+          clearInterval(st.vadIv); clearTimeout(st.maxT);
+          try { var mr = startMR(S.stream); S.vad = mr; mr.maxT = setTimeout(function () { stopMic(false); }, 60000); } catch (e) {}
+        }
+      }, 700);
+    }
+    attachAutoStop(st, S.stream);
+    S.listening = true;
+    st.maxT = setTimeout(function () { stopMic(false); }, 60000);
+    ui();
+  }
+
+  async function askLina(q, modoVoz) {
+    q = String(q || '').trim();
+    if (!q || S.busy) return;
+    var tok = getTok();
+    addMsg('me', q);
+    if (!tok) {
+      addMsg('ai', 'Inicia sesión en la academia para que pueda responderte con el contenido de los 6 cursos, cariño.');
+      return;
+    }
+    stopVoice();
+    S.busy = true; ui();
+    var waitEl = addMsg('ai', 'Pensando…');
+    var cx = getCtx();
+    var extraCtx = [];
+    if (cx.pageText) extraCtx.push({ ref: cx.loc + (cx.pageTitle ? ' · ' + cx.pageTitle : ''), texto: cx.pageText.slice(0, 1100) });
+    try {
+      var r = await fetch(LINA_BASE + '/cerebro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok },
+        body: JSON.stringify({ q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, modoVoz: !!modoVoz })
+      });
+      var j = await r.json().catch(function () { return {}; });
+      S.busy = false;
+      if (waitEl) waitEl.remove();
+      if (j.ok && j.text) {
+        S.prevQ = q;
+        addMsg('ai', j.text, j.fuente || '');
+        ui();
+        if (S.voiceOn) playSalome(j.text);
+      } else {
+        S.conv = false; ui();
+        var msg = j.code === 'unauthorized' ? 'Tu sesión venció. Vuelve a entrar para hablar conmigo.'
+          : j.code === 'sin_contenido' ? 'Esa pregunta aún no la tengo exacta en el material de los cursos, cariño. Ya se la anoté a Jesús para agregarla.'
+          : (j.error || 'No pude responder ahora, cariño. Intenta de nuevo en un momento.');
+        addMsg('ai', msg);
+      }
+    } catch (e) {
+      S.busy = false; S.conv = false; ui();
+      if (waitEl) waitEl.remove();
+      addMsg('ai', 'Sin conexión con Lina ahora mismo. Intenta otra vez.');
+    }
+  }
+
+  function sugChips() {
+    var cx = getCtx();
+    var map = {
+      'hub': ['¿Cuáles son los 6 cursos de la academia?', '¿Qué exige NEC 210.8 sobre GFCI?', '¿Qué es un Data Center Tier IV?', '¿Qué es LOTO en OSHA?'],
+      'curso-2': ['¿Qué cable lleva un servicio residencial de 200A?', '¿Cómo se calcula Box Fill en NEC 314.16?', '¿Dónde exige NEC 210.8 protección GFCI?'],
+      'curso-3': ['¿Cuáles son los colores de fase en 277/480V?', '¿Qué porcentaje permite Conduit Fill con 3+ cables?', '¿Cómo se dimensiona el conductor de un motor en NEC 430?'],
+      'curso-4': ['¿Cuál es la diferencia entre Tier III y Tier IV?', '¿Cómo se calcula el PUE en un Data Center?', '¿Qué cadena va de Utility hasta los Racks IT?'],
+      'curso-5': ['¿Cuáles son los 6 pasos de LOTO OSHA 1910.147?', '¿Qué es el Performance Factor de un Foreman?', '¿Qué incluye un 3-Week Look-Ahead?'],
+      'curso-6': ['¿Cómo funciona la regla de oro NEC 90.3?', '¿Cuáles son las licencias NCBEEC de North Carolina?', '¿Cómo se aplica la estrategia de 3 pasadas en el examen NEC?']
+    };
+    return map[cx.curso] || map.hub;
+  }
+
+  function mount() {
+    if (document.getElementById('linabox') || document.getElementById('eaeLinaFab')) return;
+    injectStyles();
+    var fab = document.createElement('button');
+    fab.id = 'eaeLinaFab';
+    fab.type = 'button';
+    fab.setAttribute('aria-label', 'Abrir a Lina, tutora eléctrica');
+    fab.innerHTML = '<img src="fotos/lina_cara.webp" alt="Lina"><span>Lina</span>';
+    document.body.appendChild(fab);
+
+    var box = document.createElement('div');
+    box.id = 'eaeLinaBox';
+    box.hidden = true;
+    box.innerHTML =
+      '<div class="elh-card" role="dialog" aria-label="Lina IA">' +
+      '<div class="elh-hd">' +
+      '<img src="fotos/lina_cara.webp" alt="Lina">' +
+      '<div class="elh-hd-t"><b>Lina · Tutora EAE (6 Cursos)</b><span class="elh-st"><span id="elhSt">Lista</span><span class="elh-wave"><i></i><i></i><i></i></span></span></div>' +
+      '<button type="button" class="elh-btn elh-end" id="elhEnd" hidden>Terminar voz</button>' +
+      '<button type="button" class="elh-btn" id="elhVoz" aria-label="Voz">🔊</button>' +
+      '<button type="button" class="elh-btn" id="elhClose" aria-label="Cerrar">✕</button>' +
+      '</div>' +
+      '<div class="elh-msgs" id="elhMsgs"></div>' +
+      '<form class="elh-ft" id="elhForm">' +
+      '<button type="button" class="elh-mic" id="elhMic" aria-label="Hablar con Lina">🎤</button>' +
+      '<input class="elh-inp" id="elhInp" type="text" placeholder="Pregúntale a Lina sobre los 6 cursos…" autocomplete="off">' +
+      '<button type="submit" class="elh-send">Enviar</button>' +
+      '</form>' +
+      '</div>';
+    document.body.appendChild(box);
+
+    function openLina() {
+      S.open = true;
+      box.hidden = false;
+      fab.hidden = true;
+      if (!S.greeted) {
+        S.greeted = true;
+        var cx = getCtx();
+        addMsg('ai', '¡Hola, cariño! Soy Lina, conectada a los 6 cursos de El Aprendiz Eléctrico Academy (Electricidad, Planos Residenciales, Planos Industriales, Data Centers, Foreman y Licencia EE. UU.). Estás en: ' + cx.loc + '. Pregúntame por texto o toca 🎤 para hablar.');
+        var wrap = document.createElement('div');
+        wrap.className = 'elh-sugs';
+        sugChips().forEach(function (q) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = q;
+          b.onclick = function () { wrap.remove(); askLina(q, false); };
+          wrap.appendChild(b);
+        });
+        document.getElementById('elhMsgs').appendChild(wrap);
+      }
+      ui();
+    }
+    function closeLina() {
+      S.open = false;
+      box.hidden = true;
+      fab.hidden = false;
+      stopVoice();
+      if (S.vad) stopMic(true);
+      resetMic(null, true);
+    }
+
+    fab.onclick = openLina;
+    document.getElementById('elhClose').onclick = closeLina;
+    document.getElementById('elhEnd').onclick = function () { stopVoice(); if (S.vad) stopMic(true); resetMic(null, true); };
+    document.getElementById('elhVoz').onclick = function () { S.voiceOn = !S.voiceOn; if (!S.voiceOn) stopVoice(); ui(); };
+    document.getElementById('elhMic').onclick = toggleMic;
+    document.getElementById('elhForm').onsubmit = function (e) {
+      e.preventDefault();
+      var inp = document.getElementById('elhInp');
+      var q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askLina(q, false);
+    };
+    box.addEventListener('click', function (e) { if (e.target === box) closeLina(); });
+  }
+
+  window.EAE_LINA_HUB = { mount: mount, setCtx: function (ctx) { window.EAE_LINA_CTX = ctx || {}; } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
