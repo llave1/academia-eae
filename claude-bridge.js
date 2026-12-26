@@ -326,8 +326,8 @@
   function emailCodeScreen(email, purpose, name, autoCode) {
     var reg = purpose === 'reg';
     var pv = lsGet('eaePend', null); lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: pv && pv.email === email && pv.purpose === purpose && Date.now() - pv.at < 9e5 ? pv.at : Date.now() });
-    var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') +
-      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>' +
+    var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') + (reg ? '' : '<p class="egbig">Revisa tu correo</p><p>Te enviamos una <b>contraseña temporal</b> de 6 números a <b>' + esc(email) + '</b>. Escríbela aquí y crea tu contraseña nueva.</p>') + (!reg ? '' :
+      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>') +
       '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
       '<button class="sec egpaste" id="egPaste" type="button">📧 Abrir mi correo</button><p class="egmut" style="margin:6px 0 0;text-align:center">En el mensaje toca <b>«Confirmar mi correo»</b>.</p>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
@@ -419,7 +419,7 @@
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
       if (!pw.value) { errEl.textContent = 'Escribe tu contraseña.'; return; }
       btn.disabled = true; btn.textContent = 'Entrando…'; var j;
-      try { j = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email, password: pw.value } }); } catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
+      try { j = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email, password: (/^\s*eae[a-z]{2}-\d{4}[\s.]*$/i.test(pw.value) ? 'Eae' + pw.value.trim().replace(/[\s.]+$/, '').slice(3).toUpperCase() : pw.value) } }); } catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = 'Entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'no_password') { errEl.textContent = 'Te falta crear tu contraseña.'; var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-crea', '1'); l.textContent = 'Crear mi contraseña'; l.onclick = function () { enviaClave(email, l, errEl, 'Crear mi contraseña'); }; errEl.after(l); } return; }
       if (j.mustChange) { passwordScreen(j.ticket, 'temp'); return; }
@@ -431,17 +431,17 @@
     btn.onclick = go; wireEnter(g, go);
   }
   function forgotForm(pre) {
-    var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Escribe tu correo. Te enviamos un <b>código</b> y con él creas tu contraseña nueva.</p>' +
+    var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Escribe tu correo. Te enviamos una <b>contraseña temporal</b>. La pones aquí y creas la nueva.</p>' +
       '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<div id="egP4b" hidden><label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="4" placeholder="••••"></div>' +
-      '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Enviar código a mi correo</button>' +
+      '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Enviar contraseña temporal</button>' +
       '<div class="egfoot"><button class="lnk" id="egBack" type="button">‹ Volver a entrar</button></div>');
     var m = g.querySelector('#egMail'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo'); if (pre) m.value = pre;
     g.querySelector('#egBack').onclick = function () { loginForm(norm(m.value)); };
     var go = function () {
       var email = norm(m.value); errEl.textContent = '';
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
-      enviaClave(email, btn, errEl, 'Enviar código a mi correo');
+      enviaClave(email, btn, errEl, 'Enviar contraseña temporal');
     };
     btn.onclick = go; wireEnter(g, go);
   }
