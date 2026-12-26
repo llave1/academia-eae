@@ -186,7 +186,9 @@
     }
   }
 
-  function openCourse1() {
+  /* curso: '' = completo · 'elec' = Electricidad basica · 'emt' = Doblado de EMT. Sin decir nada, sigue en el que estaba */
+  function openCourse1(curso) {
+    try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); } } catch (e) {}
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
     try { sessionStorage.setItem('eaeEnC1', '1'); } catch (e) {}
@@ -249,6 +251,12 @@
       { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
       { id: 'c6', title: 'Preparación para la Licencia', desc: 'Práctica del NEC para el examen de tu estado.', sub: '6 módulos', pct: p6, action: 'licencia-usa', beta: true, color: '#4ade80', ico: 'M10 9h28v22H10zM16 16h16M16 22h10M29 31v10l4-3 4 3V31' }
     ];
+    /* separacion en dos cursos: por ahora solo la ve el instructor */
+    if (admin) {
+      var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
+      courses.splice(1, 0, { id: 'c1a', title: 'Electricidad básica (nuevo)', desc: 'Electricidad, OSHA, cinta métrica, herramientas y materiales.', sub: '7 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: true, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+        { id: 'c1b', title: 'Doblado de EMT (nuevo)', desc: 'Todos los dobleces, los videos y los simuladores, con su examen.', sub: '3 módulos', pct: pl('eaeEmtPct'), action: 'openEmt', beta: true, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' });
+    }
     function tarjeta(c, grande) {
       var locked = c.beta && !admin, pct = Math.round(c.pct || 0);
       return '<button type="button" class="hc' + (grande ? ' big' : '') + (locked ? ' lk' : '') + '" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
@@ -278,7 +286,8 @@
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-act');
         var isBeta = btn.getAttribute('data-beta') === '1';
-        if (act === 'open1') { openCourse1(); return; }
+        if (act === 'open1') { openCourse1(''); return; }
+        if ((act === 'openElec' || act === 'openEmt') && isInstructor()) { openCourse1(act === 'openEmt' ? 'emt' : 'elec'); return; }
         if (isBeta && !isInstructor()) {
           showBetaNotice(btn.getAttribute('data-title'));
           return;
@@ -1055,7 +1064,7 @@
     if (h === '#instructor') { launchBridgeLogin(); return; }
     if (h === '#curso1') {
       try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
-      openCourse1();
+      openCourse1('');
       return;
     }
     if (['#planos-residenciales', '#planos-industriales', '#planos', '#datacenters', '#foreman', '#licencia-usa'].indexOf(h) !== -1) {
