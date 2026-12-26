@@ -254,8 +254,8 @@
     /* separacion en dos cursos: por ahora solo la ve el instructor */
     if (admin) {
       var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
-      courses.splice(1, 0, { id: 'c1a', title: 'Electricidad básica (nuevo)', desc: 'Electricidad, OSHA, cinta métrica y herramientas.', sub: '6 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: true, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
-        { id: 'c1b', title: 'Tubería y doblado de EMT (nuevo)', desc: 'Materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '4 módulos', pct: pl('eaeEmtPct'), action: 'openEmt', beta: true, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' });
+      courses.splice(1, 0, { id: 'c1a', title: 'Electricidad básica (nuevo)', desc: 'Desde cero: teoría, seguridad, herramientas, cables, panel, luces y tu primer trabajo.', sub: '21 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: true, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+        { id: 'c1b', title: 'Tubería y doblado de EMT (nuevo)', desc: 'Materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '4 módulos y examen', pct: pl('eaeEmtPct'), action: 'openEmt', beta: true, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' });
     }
     function tarjeta(c, grande) {
       var locked = c.beta && !admin, pct = Math.round(c.pct || 0);
