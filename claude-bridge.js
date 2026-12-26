@@ -211,7 +211,7 @@
     '#eaeGate label{margin-top:8px}#eaeGate input,#eaeGate select{padding:10px 12px}#eaeGate .egerr{margin:4px 0 0}#eaeGate .egerr:empty{min-height:0}#eaeGate button.pri{margin-top:12px;min-height:50px}#eaeGate .egwel .pri,#eaeGate .egwel .sec{min-height:60px;font-size:18px;margin-top:14px}#eaeGate .egwel .egmin{font-size:15px;margin-top:16px}#eaeGate button.pri:hover,#eaeGate button.sec:hover{filter:brightness(1.08)}#eaeGate button:focus-visible,#eaeGate input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}}' +
     '@media (min-width:900px) and (max-height:620px){#eaeGate .egpc li:nth-child(n+4){display:none}}';
   var esPC = function () { try { return matchMedia('(min-width:900px)').matches && !/iPhone|iPad|Android/i.test(navigator.userAgent); } catch (e) { return false; } };
-  var PCPANEL = '<aside class="egpc"><p class="egpill">ACADEMIA EN ESPAÑOL</p><h1>Aprende el oficio<br>de <em>electricista</em></h1><p class="egl">Paso a paso. Estudia aquí en tu computadora y sigue en tu teléfono con la misma cuenta.</p><ul>' +
+  var PCPANEL = '<aside class="egpc"><p class="egpill">ACADEMIA EN ESPAÑOL</p><h1>Aprende el oficio<br>de <em>electricista</em></h1><p class="egl">Clases cortas, práctica en simuladores y las palabras en inglés que se usan en la obra.</p><ul>' +
     '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Electricidad básica, OSHA y herramientas</li>' +
     '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v9a7 7 0 0 0 7 7h9"/><path d="M8 4v9a3 3 0 0 0 3 3h9"/></svg>Cinta métrica y doblado de EMT</li>' +
     '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9a3 3 0 0 1 3 3v7"/><rect x="2" y="4" width="5" height="6" rx="1"/><rect x="12" y="16" width="8" height="5" rx="1"/></svg>Materiales por su nombre en inglés</li>' +
@@ -244,7 +244,7 @@
   function tabs(active) {
     return '<div class="egtabs" role="tablist"><button type="button" role="tab" id="egTabNew" class="' + (active === 'new' ? 'on' : '') + '">Soy nuevo</button><button type="button" role="tab" id="egTabCode" class="' + (active === 'code' ? 'on' : '') + '">Ya tengo cuenta</button></div>';
   }
-  function wireTabs(g) { g.querySelector('#egTabNew').onclick = newStudentForm; g.querySelector('#egTabCode').onclick = loginForm; }
+  function wireTabs(g) { g.querySelector('#egTabNew').onclick = newStudentForm; g.querySelector('#egTabCode').onclick = function () { loginForm(); }; }
   function netErr(e) { return 'No pudimos conectar. Revisa tu internet e intenta otra vez.'; }
 
   // Guarda nombre y correo en el avance local para que la app no vuelva a pedirlos.
@@ -426,6 +426,7 @@
     setTimeout(function () { try { p1.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
   function loginForm(pre) {
+    if (typeof pre !== 'string') pre = '';
     var g = openGate(tabs('code') + '<p>Escribe tu correo y tu contraseña.</p>' +
       '<label for="egMail">Correo</label><input id="egMail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="egeye" aria-label="Mostrar contraseña">👁</button></div>' +
@@ -456,6 +457,7 @@
     btn.onclick = go; wireEnter(g, go);
   }
   function forgotForm(pre) {
+    if (typeof pre !== 'string') pre = '';
     var g = openGate('<p class="egbig">Recupera tu contraseña</p><p>Escribe tu correo. Te enviamos una <b>contraseña temporal</b>. La pones aquí y creas la nueva.</p>' +
       '<label for="egMail">Tu correo</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<div id="egP4b" hidden><label for="egP4">Últimos 4 números de tu teléfono</label><input id="egP4" class="code" type="text" inputmode="numeric" pattern="[0-9]*" data-n="4" placeholder="••••"></div>' +
