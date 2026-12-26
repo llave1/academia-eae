@@ -195,7 +195,25 @@
     '#eaeGate .egpw{position:relative}#eaeGate .egpw input{padding-right:48px}#eaeGate .egeye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;min-height:40px;min-width:40px;cursor:pointer;filter:grayscale(1) brightness(2)}#eaeGate .egfoot .lnk{display:block;margin:8px auto}' +
     '#eaeGate .egchk{margin:4px 0;font-size:14px;color:#94a3b8}#eaeGate .egpl{color:#94a3b8!important}#eaeGate .egchk.ok{color:#16a34a;font-weight:700}' +
     '#eaeGate .egkeep{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:14px 0 4px;color:#e2e8f0}#eaeGate .egkeep input{width:22px;height:22px;accent-color:#16a34a;margin:0}#eaeGate .egpaste{width:100%;margin-top:8px}#eaeGate #egInst{display:none!important}.eaeTmp{margin-top:8px;padding:10px;border-radius:10px;background:#fef9c3;color:#0f172a}.eaeTmp b{display:block;font-size:24px;letter-spacing:2px;margin:4px 0}.eaeTmp .row{display:flex;gap:8px;flex-wrap:wrap}.eaeTmp a,.eaeTmp button{padding:8px 12px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}';
-  function injectCss() { if (document.getElementById('eaeBridgeCss')) return; var s = document.createElement('style'); s.id = 'eaeBridgeCss'; s.textContent = CSS + CSS2; (document.head || document.documentElement).appendChild(s); }
+  /* Computadora: la entrada ocupa toda la pantalla, con la academia a la izquierda y el registro a la derecha. En el teléfono no cambia nada */
+  var CSS3 = '#eaeGate .egpc{display:none}@media (min-width:900px){' +
+    '#eaeGate,#eaeGate:has(.egwel){padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(430px,.85fr);align-items:stretch;background:#0f172a}' +
+    '#eaeGate .egpc{display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2vh,26px);padding:clamp(14px,3vh,56px) clamp(32px,5vw,96px);background:linear-gradient(160deg,#12306e,#0a1838 70%);border-right:1px solid #1e3a6b;height:100vh;position:sticky;top:0;overflow:hidden;box-sizing:border-box}' +
+    '#eaeGate .egpc .egpcb{width:min(100%,64vh);max-width:720px;height:auto;aspect-ratio:1200/534;object-fit:cover;border-radius:20px;border:1px solid #2a4a85;display:block}' +
+    '#eaeGate .egpc h1{font:400 clamp(32px,3.2vw,60px)/1.06 Anton,Impact,sans-serif;color:#facc15;margin:0;max-width:720px}' +
+    '#eaeGate .egpc p{font-size:clamp(16px,1.25vw,20px);line-height:1.5;color:#dbe4f3;margin:0;max-width:640px}' +
+    '#eaeGate .egpc .egpts{max-width:720px;gap:12px;margin:0}#eaeGate .egpc .egpts li{padding:14px 16px;gap:12px}#eaeGate .egpc .egpts span{font-size:28px}#eaeGate .egpc .egpts b{font-size:16px}' +
+    '#eaeGate .egpc .eglina{margin:0;gap:16px}#eaeGate .egpc .eglf{width:72px;height:72px}#eaeGate .egpc .eglina p{font-size:17px}' +
+    '#eaeGate .eg,#eaeGate .eg:has(.egwel){align-self:center;justify-self:center;margin:16px;width:calc(100% - 64px);max-width:460px;padding:24px 28px;border-radius:22px;background:#131b2e;border:1px solid #24314d;box-sizing:border-box}' +
+    '#eaeGate .eg:has(.egwel) .eglogo{display:flex;margin-bottom:22px}#eaeGate .egwel .egbanw,#eaeGate .egwel .egpts,#eaeGate .egwel .eglina,#eaeGate .egwel .egsub{display:none}' +
+    '#eaeGate .egwel .egbig{font-size:0;text-align:left;margin:0 0 6px}#eaeGate .egwel .egbig:after{content:"Bienvenido a la academia";font-size:32px}' +
+    '#eaeGate label{margin-top:8px}#eaeGate input,#eaeGate select{padding:10px 12px}#eaeGate .egerr{margin:4px 0 0}#eaeGate .egerr:empty{min-height:0}#eaeGate button.pri{margin-top:12px;min-height:50px}#eaeGate .egwel .pri,#eaeGate .egwel .sec{min-height:60px;font-size:18px;margin-top:14px}#eaeGate .egwel .egmin{font-size:15px;margin-top:16px}#eaeGate button.pri:hover,#eaeGate button.sec:hover{filter:brightness(1.08)}#eaeGate button:focus-visible,#eaeGate input:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}}' +
+    '@media (min-width:900px) and (max-height:640px){#eaeGate .egpc .eglina{display:none}#eaeGate .egpc .egpcb{width:min(100%,56vh)}}';
+  var esPC = function () { try { return matchMedia('(min-width:900px)').matches && !/iPhone|iPad|Android/i.test(navigator.userAgent); } catch (e) { return false; } };
+  var PCPANEL = '<aside class="egpc"><img class="egpcb" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534"><h1>Aprende el oficio de electricista</h1><p>Paso a paso y en español. Estudia aquí en tu computadora y sigue en tu teléfono con la misma cuenta.</p>' +
+    '<ul class="egpts"><li><span>🔌</span><b>Electricidad, OSHA y herramientas</b></li><li><span>📏</span><b>Cinta métrica y doblado de EMT</b></li><li><span>🗣️</span><b>Materiales por su nombre en inglés</b></li><li><span>🎓</span><b>Certificado al terminar</b></li></ul>' +
+    '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara.webp" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div></aside>';
+  function injectCss() { if (document.getElementById('eaeBridgeCss')) return; var s = document.createElement('style'); s.id = 'eaeBridgeCss'; s.textContent = CSS + CSS2 + CSS3; (document.head || document.documentElement).appendChild(s); }
   function gate() { return document.getElementById('eaeGate'); }
   function closeGate() { if (window.EAE_SHELL && session) { location.reload(); return; } var g = gate(); if (g) g.remove(); document.documentElement.style.overflow = ''; addSalir(); }
   /* Cuadros de código: al pegar, busca los números dentro de todo lo que se copió del correo */
@@ -205,15 +223,16 @@
   function openGate(inner) {
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
-    g.innerHTML = '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>';
+    if (esPC()) inner = inner.replace(/abierta en este teléfono/g, 'abierta en esta computadora').replace(/desde cualquier teléfono/g, 'desde cualquier teléfono o computadora');
+    g.innerHTML = PCPANEL + '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>';
     try { wireMailFix(g); } catch (e) {}
     return g;
   }
   function addSalir() {
     if (document.getElementById('eaeSalir') || !session) return;
     var b = document.createElement('button'); b.id = 'eaeSalir'; b.type = 'button'; b.textContent = session.role === 'instructor' ? '⎋ Salir (instructor)' : '⎋ Salir';
-    b.title = 'Cerrar sesión en este teléfono';
-    b.onclick = function () { if (confirm('¿Cerrar sesión en este teléfono? Tu avance queda guardado en la nube.')) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.hash = ''; location.reload(); } };
+    b.title = 'Cerrar sesión';
+    b.onclick = function () { if (confirm('¿Cerrar sesión aquí? Tu avance queda guardado en la nube.')) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.hash = ''; location.reload(); } };
     document.body.appendChild(b);
   }
   function tabs(active) {

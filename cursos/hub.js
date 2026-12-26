@@ -68,7 +68,9 @@
     var p = lsGet('eaeAcademy1', null);
     if (!p || typeof p !== 'object') return 0;
     var done = Array.isArray(p.done) ? p.done.length : (p.done ? Object.keys(p.done).length : 0);
-    return Math.min(100, Math.round((done / 36) * 100));
+    var g = Number(localStorage.getItem('eaeC1Pct')) || 0; /* el mismo numero que muestra el curso */
+    var m = Array.isArray(p.done) ? done : (p.done ? Object.keys(p.done).filter(function (k) { return k !== 'videos' && p.done[k]; }).length : 0);
+    return Math.min(100, Math.max(g, Math.round((m / 8) * 100)));
   }
 
   function mountZoomLightbox(innerHtml, caption, isSvg) {
@@ -151,7 +153,8 @@
   function injectCourse1BackButton(html) {
     var noSplash = '<style id="eaeNoDupSplash">#splash,.splash,#splashScreen,.splash-screen,[id*="splash" i],[class*="splash" i]{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;}</style>';
     var snippet =
-      '<style>#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}body.lina-open #eaeHubBackC1,#linabox:not([hidden]) ~ #eaeHubBackC1{display:none!important}</style>' +
+      '<style>#eaeHubBackC1[hidden]{display:none!important}#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}body.lina-open #eaeHubBackC1,#linabox:not([hidden]) ~ #eaeHubBackC1{display:none!important}</style>' +
+      '<script>(function(){function v(){var b=document.getElementById("eaeHubBackC1");if(b)b.hidden=!/^(#?|#inicio)$/.test(location.hash)}addEventListener("hashchange",v);addEventListener("load",v);setTimeout(v,0)})()<\/script>' +
       '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">‹ Cursos</button>';
     var out = html;
     if (out.indexOf('</head>') !== -1) out = out.replace('</head>', noSplash + '</head>');
@@ -186,6 +189,7 @@
   function openCourse1() {
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
+    try { sessionStorage.setItem('eaeEnC1', '1'); } catch (e) {}
     var root = document.getElementById('eaeHubRoot');
     if (root) {
       root.innerHTML =
@@ -264,7 +268,7 @@
       '<main class="cwrap hub2">' +
       '<img class="hub-ban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
-      '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono.</p>' +
+      '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono o tu computadora.</p>' +
       tarjeta(courses[0], true) +
       '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
       courses.slice(1).map(function (c) { return tarjeta(c, true); }).join('') +
@@ -1059,6 +1063,11 @@
       goCourse(h.slice(1));
       return;
     }
+    /* recargó en medio de una lección: vuelve a esa misma lección */
+    try {
+      if (h === '#hub') sessionStorage.removeItem('eaeEnC1');
+      else if (h && sessionStorage.getItem('eaeEnC1') && getSession() && getSession().token && !/^#(vcode|verificar|panel)/.test(h)) { sessionStorage.setItem('eaeSplashDone', '1'); openCourse1(); return; }
+    } catch (e) {}
     /* sin cuenta: primero la bienvenida (Soy nuevo / Ya tengo cuenta). Con sesion, directo a los cursos */
     var ses = getSession();
     showInitialSplash((ses && ses.token) || h === '#hub' ? function () { renderHub(); instPaso(); } : launchBridgeLogin);
