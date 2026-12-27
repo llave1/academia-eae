@@ -281,7 +281,7 @@ export default {
       const bin = Uint8Array.from(atob(r.b), c => c.charCodeAt(0));
       return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
     }
-    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, kb: 6, openrouter: false });
+    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 7, openrouter: false });
 
     // 1) Solo alumnos con sesión válida de la academia
     const auth = req.headers.get('Authorization') || '';
