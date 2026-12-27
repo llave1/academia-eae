@@ -503,8 +503,9 @@
     try { st = await api('/api/instructor/status', { auth: false }); } catch (e) { g.querySelector('#egLoad').textContent = netErr(e); return; }
     var first = !(st && st.configured);
     g = openGate('<p><b>Acceso de instructor (Oficina)</b></p>' +
-      (first ? '<p>Primera vez: <b>crea tu PIN privado de instructor</b> (4 a 6 números). Queda guardado de forma segura en la nube, así puedes entrar desde tu iPhone o tu computadora.</p>' : '<p>Escribe tu PIN privado de instructor.</p>') +
-      '<label for="egIPin">' + (first ? 'Nuevo PIN de instructor' : 'PIN de instructor') + '</label><input id="egIPin" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="' + (first ? 'new-password' : 'current-password') + '" placeholder="••••">' +
+      (first ? '<p>Primera vez: <b>crea tu PIN privado de instructor</b> (4 a 6 números). Queda guardado de forma segura en la nube, así puedes entrar desde tu iPhone o tu computadora.</p>' : '<p>Escribe tu PIN o tu contraseña de instructor.</p>') +
+      '<label for="egIPin">' + (first ? 'Nuevo PIN de instructor' : 'PIN o contraseña de instructor') + '</label><input id="egIPin" ' + (first ? 'class="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" ' : 'maxlength="100" ') + 'type="password" autocomplete="' + (first ? 'new-password' : 'current-password') + '" placeholder="••••">' +
+      (first ? '' : '<div id="egCodB" hidden><label for="egCod">Código que te llegó a Telegram</label><input id="egCod" class="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div>') +
       (first ? '<label for="egIPin2">Repite el PIN</label><input id="egIPin2" class="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="••••">' : '') +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">' + (first ? 'Crear PIN y entrar a la Oficina' : 'Entrar a la Oficina') + '</button>' +
@@ -513,14 +514,15 @@
     var go = async function () {
       var pin = String(g.querySelector('#egIPin').value || '').trim();
       errEl.textContent = '';
-      if (!/^\d{4,6}$/.test(pin)) { errEl.textContent = 'El PIN debe tener de 4 a 6 números.'; return; }
+      if (first ? !/^\d{4,6}$/.test(pin) : pin.length < 4) { errEl.textContent = first ? 'El PIN debe tener de 4 a 6 números.' : 'Escribe tu PIN o tu contraseña.'; return; }
       if (first) { var p2 = String(g.querySelector('#egIPin2').value || '').trim(); if (p2 !== pin) { errEl.textContent = 'Los dos PIN no son iguales.'; return; } }
       btn.disabled = true;
       var j;
-      try { j = await api(first ? '/api/instructor/setup' : '/api/instructor/login', { method: 'POST', auth: false, body: { pin: pin } }); }
+      try { j = await api(first ? '/api/instructor/setup' : '/api/instructor/login', { method: 'POST', auth: false, body: { pin: pin, equipo: lsGet('eaeInstEquipo', ''), codigo: String((g.querySelector('#egCod') || {}).value || '') } }); }
       catch (e) { btn.disabled = false; errEl.textContent = netErr(e); return; }
       btn.disabled = false;
-      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'not_configured') setTimeout(instructorForm, 1200); return; }
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'need_code') { var cb = g.querySelector('#egCodB'), ci = g.querySelector('#egCod'); if (cb) { cb.hidden = false; ci.value = ''; setTimeout(function () { ci.focus(); }, 60); } } if (j.code === 'not_configured') setTimeout(instructorForm, 1200); return; }
+      if (j.equipo) lsSet('eaeInstEquipo', j.equipo);
       saveSession({ role: 'instructor', token: j.token, uid: 'instructor', email: '' });
       location.hash = '#panel'; location.reload();
     };
