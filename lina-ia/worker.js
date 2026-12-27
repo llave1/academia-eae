@@ -281,7 +281,7 @@ export default {
       const bin = Uint8Array.from(atob(r.b), c => c.charCodeAt(0));
       return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
     }
-    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 7, openrouter: false });
+    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 8, openrouter: false });
 
     // 1) Solo alumnos con sesión válida de la academia
     const auth = req.headers.get('Authorization') || '';
@@ -565,7 +565,7 @@ async function buscarSentido(env, q, cursoId) {
   const ir = (async () => {
     const e = await env.AI.run('@cf/baai/bge-m3', { text: [q.slice(0, 500)] });
     const m = await env.VEC.query(e.data[0], { topK: 12, returnMetadata: 'all' });
-    const cu = String(cursoId || '').slice(0, 4), L = (m.matches || []).filter(x => x.score > 0.5).map(x => { const c = String(x.metadata && x.metadata.c || ''); return { id: +x.id, sc: x.score + (c.startsWith(cu) ? 0.06 : /^(elec|emt)\||^nec$/.test(c) ? 0.04 : 0) }; }).sort((a, b) => b.sc - a.sc).slice(0, 4);
+    const cu = String(cursoId || '').slice(0, 4), L = (m.matches || []).filter(x => x.score > 0.5).map(x => { const c = String(x.metadata && x.metadata.c || ''); return { id: +x.id, sc: x.score + (c.startsWith(cu) ? 0.06 : c === 'gral' ? 0.07 : /^(elec|emt)\||^nec$/.test(c) ? 0.04 : 0) }; }).sort((a, b) => b.sc - a.sc).slice(0, 4);
     if (!L.length) return [];
     const rows = (await env.DB.prepare('SELECT id, curso_id, ref, texto FROM lina_kb WHERE curso_id<>\'viejo\' AND id IN (' + L.map(() => '?').join() + ')').bind(...L.map(x => x.id)).all()).results || [];
     return L.map(x => rows.find(w => w.id === x.id)).filter(Boolean).map(w => ({ ref: w.ref, texto: String(w.texto || '').slice(0, 1300), ruta: rutaDe(w.curso_id, w.ref) }));
@@ -593,7 +593,7 @@ async function buscarCursosD1(env, q, cursoId, prev, loc) {
   const runMatch = async (matchExpr, limit) => {
     try {
       const sql = `SELECT k.id, k.curso_id, k.ref, k.texto,
-        (bm25(lina_kb_fts, 1.0, 2.0, 3.0, 1.0) - CASE WHEN k.curso_id LIKE ? || '%' THEN 3.0 WHEN k.curso_id LIKE 'elec|%' OR k.curso_id LIKE 'emt|%' OR k.curso_id='nec' THEN 2.0 ELSE 0 END) AS sc
+        (bm25(lina_kb_fts, 1.0, 2.0, 3.0, 1.0) - CASE WHEN k.curso_id LIKE ? || '%' THEN 3.0 WHEN k.curso_id LIKE 'elec|%' OR k.curso_id LIKE 'emt|%' OR k.curso_id='nec' THEN 2.0 WHEN k.curso_id='gral' THEN 3.0 ELSE 0 END) AS sc
         FROM lina_kb_fts JOIN lina_kb k ON k.id = lina_kb_fts.rowid
         WHERE lina_kb_fts MATCH ? AND k.curso_id <> 'viejo'
         ORDER BY sc ASC LIMIT ?`;
@@ -672,7 +672,7 @@ function inventados(text, base) {
 /* solo se guarda una pregunta que se entiende sola: ni saludos, ni ruido del microfono, ni «eso» o «esa parte» */
 function guardable(qn) { const k = claves(qn); if (k.size < 2 || qn.split(' ').length > 32) return false; if (/\b(eso|esto|esa|ese|esos|esas|ahi|alla|anterior|me escuchas|suscrib\w*|como estas|que tal|enlace|link|otra vez|no me)\b/.test(qn)) return false; return true; }
 const SALUDO = /^\s*[¡¿]*(hola|buen[oa]s( d[ií]as| tardes| noches)?|qu[eé] tal|c[oó]mo est[aá]s|qu[eé] m[aá]s|oye|hey|saludos|qu[eé] haces|c[oó]mo te va)[\s,!¡?¿.]*(lina|cari[nñ]o|c[oó]mo est[aá]s|qu[eé] tal|qu[eé] haces|c[oó]mo te va|qu[eé] m[aá]s|todo bien)?[\s,!¡?¿.]*(c[oó]mo est[aá]s|todo bien)?[\s!?.]*$/i;
-const MAPA = 'La academia tiene dos cursos. «Electricidad Básica»: ¿Qué es la electricidad?, Seguridad en la obra, Herramientas y materiales, Medidas y matemáticas (tape measure), Cables, panel y ground, Aparatos (receptacles y switches), Bajo voltaje, y Buscar fallas. «Doblado de Tubo EMT»: Conceptos de EMT, Materiales y herramientas, Doblado (stub-up, back-to-back, offset, kick, saddles) y Más del EMT. Además: calculadora de dobleces, simulador, inglés de obra, el Libro del NEC 2023 explicado (165 artículos y sus tablas), examen, prácticas con fotos y certificado.';
+const MAPA = 'Misión de la academia: la creó Jesús Moreno para que helpers y aprendices hispanos en Estados Unidos, y quien empieza desde cero, lleguen a la obra preparados, seguros y con confianza, en español y con los nombres en inglés. Certificado: módulos, examen final, prueba práctica y firma de Jesús; se verifica en verify.elaprendizelectrico.com; no es licencia. La academia tiene dos cursos. «Electricidad Básica»: ¿Qué es la electricidad?, Seguridad en la obra, Herramientas y materiales, Medidas y matemáticas (tape measure), Cables, panel y ground, Aparatos (receptacles y switches), Bajo voltaje, y Buscar fallas. «Doblado de Tubo EMT»: Conceptos de EMT, Materiales y herramientas, Doblado (stub-up, back-to-back, offset, kick, saddles) y Más del EMT. Además: calculadora de dobleces, simulador, inglés de obra, el Libro del NEC 2023 explicado (165 artículos y sus tablas), examen, prácticas con fotos y certificado.';
 /* ===== Calculadora de Lina: la cuenta la hace el programa, no la inteligencia artificial. Mismos valores del curso y de la calculadora de la academia ===== */
 const CN = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, quince: 15, veinte: 20, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, cien: 100 };
 const CMT = { 10: [6, 1 / 16], 22.5: [2.6, 3 / 16], 30: [2, 1 / 4], 45: [1.4, 3 / 8], 60: [1.2, 1 / 2] }, CTU = { '1/2': 5, '3/4': 6, '1': 8 };
@@ -765,7 +765,7 @@ async function prepararCerebro(env, call, b) {
     if (bk) { await env.DB.prepare('UPDATE lina_banco SET veces=veces+1 WHERE id=?').bind(bk.id).run(); return { instant: { ok: true, text: bk.respuesta, fuente: bk.fuente || '', voz: bk.voz || '', banco: true, auto: bk.auto } }; }
     if (pr && pr.estado === 'rechazada') { await anotar(env, { q, qn, loc, motivo: 'sin_contenido' }); return { instant: { ok: false, code: 'sin_contenido' } }; }
   }
-  const k = 'v7|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
+  const k = 'v8|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
   const pre = await call('pre', { tipo: 'q', k: archivo || !solo ? '' : k });
   if (pre.cache) { const c = JSON.parse(pre.cache); return { instant: { ok: true, ...c, cache: true } }; }
   if (pre.agotado) { await guardar({ motivo: 'agotado' }); return { instant: { ok: false, code: 'agotado' } }; }
@@ -784,7 +784,7 @@ async function prepararCerebro(env, call, b) {
     '2. [número]: preguntan algo técnico y un fragmento lo explica. Usa solo lo que dicen los fragmentos, con tus palabras y un ejemplo de la obra si ayuda. Puedes hacer la cuenta si el fragmento trae la regla: si hay una «CUENTA EXACTA YA HECHA», usa esos resultados tal cual y explícala paso a paso, sin cambiar ni un número. Si haces otra, escribe cada cuenta completa con sus números y el signo igual, por ejemplo 6 × 2 = 12, y revísala antes de escribirla. Si es del NEC, di el número de artículo que aparece en el fragmento y aclara que son resúmenes de la academia basados en la edición 2023. Nunca inventes artículos del NEC, medidas, números, nombres ni pasos.\n' +
     '3. [ACLARAR]: no se entiende o falta un dato, ni mirando la conversación. Haz UNA pregunta corta con dos opciones concretas.\n' +
     '4. [NO ESTA]: úsalo poco. Se entiende, pero ningún fragmento lo explica y pide un dato que no debes dar de memoria (un artículo o una tabla del código, una medida, una capacidad, un precio, un dato de la academia). Dilo con naturalidad en una o dos frases y ofrece el tema más cercano.\n' +
-    '   [GENERAL]: ningún fragmento lo explica, pero es de electricidad, del oficio o de la obra y tú lo sabes: historia y origen de las cosas (quién inventó qué, cómo surgió el EMT, Edison y Tesla, el NEC), ciencia, cómo funciona un equipo, tipos de trabajo, energía solar, motores, curiosidades, inglés de obra, cómo hablarle al jefe o prepararse para una entrevista. Contéstalo de verdad y completo, como una maestra que sabe mucho; NO digas que no está en el curso ni que no tienes la información. Si un nombre o una fecha no lo sabes con seguridad, dilo así («más o menos», «se cree que») o cuéntalo sin ese dato, pero nunca lo inventes.\n' +
+    '   [GENERAL]: revisa primero los fragmentos «Guía de la academia»: si uno lo explica, usa ese y su número. Si ninguno lo explica, pero es de electricidad, del oficio o de la obra y tú lo sabes: historia y origen de las cosas (quién inventó qué, cómo surgió el EMT, Edison y Tesla, el NEC), ciencia, cómo funciona un equipo, tipos de trabajo, energía solar, motores, curiosidades, inglés de obra, cómo hablarle al jefe o prepararse para una entrevista. Contéstalo de verdad y completo, como una maestra que sabe mucho; NO digas que no está en el curso ni que no tienes la información. Si un nombre o una fecha no lo sabes con seguridad, dilo así («más o menos», «se cree que») o cuéntalo sin ese dato, pero nunca lo inventes.\n' +
     '   En [GENERAL] no des de memoria artículos del código, medidas para instalar, amperajes ni precios: para eso usa los fragmentos o [NO ESTA].\n' +
     '5. Si pide que le expliques otra vez o dice que no entendió, NO repitas lo mismo: usa otras palabras o una comparación de la vida diaria.\n' +
     '6. Antes de contestar, piensa qué quiso decir de verdad: junta lo que ya hablaron, la pantalla donde está y cómo suenan las palabras. Contesta primero la respuesta directa y después el porqué. Si se equivocó en algo, corrígelo con cariño y dile por qué. Si pide una pregunta de práctica, hazle UNA sobre los fragmentos y espera; cuando conteste, dile si acertó y explícale.\n' +
