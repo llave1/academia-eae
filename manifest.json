@@ -1,7 +1,7 @@
 {
   "name": "Academia El Aprendiz Eléctrico",
   "short_name": "Academia EAE",
-  "description": "Aprende el oficio de electricista desde tu teléfono, en español: 9 módulos, simuladores, voz y certificado.",
+  "description": "Aprende el oficio de electricista desde tu teléfono, en español: Electricidad básica y Doblado de EMT, con simuladores, voz y certificado.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",

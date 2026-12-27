@@ -137,7 +137,7 @@
       '<div class="short-card" style="max-width:360px;width:92%;text-align:center">' +
       '<div style="font-size:38px;margin-bottom:6px">🔒</div>' +
       '<h2 style="font-size:24px;margin-bottom:8px">' + esc(courseTitle || 'Curso en BETA') + '</h2>' +
-      '<p style="margin:0 0 14px;color:#334155"><b>Curso en versión BETA — disponible próximamente.</b><br>Mientras tanto, continúa avanzando en el Curso de Electricidad.</p>' +
+      '<p style="margin:0 0 14px;color:#334155"><b>Curso en versión BETA — disponible próximamente.</b><br>Mientras tanto, sigue con Electricidad básica o Doblado de EMT.</p>' +
       '<button type="button" class="btn-pri" id="eaeBetaOk" style="width:100%">Entendido</button>' +
       '</div>';
     ov.addEventListener('click', function (e) {
@@ -186,7 +186,7 @@
     }
   }
 
-  /* curso: '' = completo · 'elec' = Electricidad basica · 'emt' = Doblado de EMT. Sin decir nada, sigue en el que estaba */
+  /* el curso anterior (completo) se retiro el 27-12-2026 · 'elec' = Electricidad basica · 'emt' = Doblado de EMT. Sin decir nada, sigue en el que estaba */
   function openCourse1(curso) {
     try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); } } catch (e) {}
     var s = getSession();
@@ -197,7 +197,7 @@
       root.innerHTML =
         '<div style="min-height:100vh;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center">' +
         '<img src="icono-192.png" alt="" style="width:76px;height:76px;border-radius:18px">' +
-        '<p id="eaeC1LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo Curso de Electricidad…</p>' +
+        '<p id="eaeC1LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo tu curso…</p>' +
         '<button type="button" class="hback" onclick="window.EAE_HUB.goHub()">‹ Cursos</button></div>';
     }
     function mostrar(h) { document.open(); document.write(injectCourse1BackButton(h)); document.close(); }
@@ -225,7 +225,7 @@
 
   /* === HUB ULTRA-LIMPIO DE 6 CURSOS === */
   function renderHub() {
-    window.EAE_LINA_CTX = { curso: 'hub', loc: 'Hub Principal (6 cursos)', pageTitle: '', pageText: '' };
+    window.EAE_LINA_CTX = { curso: 'hub', loc: 'Hub Principal', pageTitle: '', pageText: '' };
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
     root.style.display = '';
@@ -243,24 +243,20 @@
     var p6 = getCoursePct('licencia_usa', 6);
 
     p2 = (function () { try { return Math.max(0, Math.min(100, Number(localStorage.getItem('eaePlanosPct')) || 0)); } catch (e) { return 0; } })();
+    var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
     var courses = [
-      { id: 'c1', title: 'Curso de Electricidad', desc: 'Electricidad básica, OSHA, herramientas, materiales y doblado de EMT.', sub: '9 módulos', pct: p1, action: 'open1', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c1a', title: 'Electricidad básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos, examen y certificado', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c1b', title: 'Tubería y doblado de EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos, examen y certificado', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
       { id: 'c2', title: 'Planos e Instalaciones Residenciales', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos y examen', pct: p2, action: 'planos-residenciales', beta: true, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
       { id: 'c3', title: 'Planos Industriales y Comerciales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
       { id: 'c4', title: 'Data Centers', desc: 'Del utility al rack: UPS, PDU, busway y cooling.', sub: '7 módulos', pct: p4, action: 'datacenters', beta: true, color: '#22d3ee', ico: 'M12 8h24v9H12zM12 20h24v9H12zM12 32h24v9H12zM17 12.500h.1M17 24.500h.1M17 36.500h.1M24 12.500h8M24 24.500h8M24 36.500h8' },
       { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
       { id: 'c6', title: 'Preparación para la Licencia', desc: 'Práctica del NEC para el examen de tu estado.', sub: '6 módulos', pct: p6, action: 'licencia-usa', beta: true, color: '#4ade80', ico: 'M10 9h28v22H10zM16 16h16M16 22h10M29 31v10l4-3 4 3V31' }
     ];
-    /* separacion en dos cursos: por ahora solo la ve el instructor */
-    if (admin) {
-      var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
-      courses.splice(1, 0, { id: 'c1a', title: 'Electricidad básica (nuevo)', desc: 'Desde cero: teoría, seguridad, herramientas, cables, panel, luces y tu primer trabajo.', sub: '21 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: true, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
-        { id: 'c1b', title: 'Tubería y doblado de EMT (nuevo)', desc: 'Materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '4 módulos y examen', pct: pl('eaeEmtPct'), action: 'openEmt', beta: true, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' });
-    }
     function tarjeta(c, grande) {
       var locked = c.beta && !admin, pct = Math.round(c.pct || 0);
       return '<button type="button" class="hc' + (grande ? ' big' : '') + (locked ? ' lk' : '') + '" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
-        '<svg class="hc-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<svg class="hc-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1a' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<span class="hc-t"><b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span>' +
         (locked ? '<em>' + esc(c.sub) + '</em>' : '<span class="hc-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><em>' + esc(c.sub) + ' · ' + pct + '%</em>') + '</span>' +
         (grande ? '<span class="hc-go' + (locked ? ' no' : '') + '">' + (locked ? '🔒 Próximamente' : (pct ? 'Continuar' : 'Empezar') + ' ▶') + '</span>' : '<span class="hc-c" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>') + '</button>';
@@ -277,17 +273,16 @@
       '<img class="hub-ban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
       '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono o tu computadora.</p>' +
-      tarjeta(courses[0], true) +
+      tarjeta(courses[0], true) + tarjeta(courses[1], true) +
       '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
-      courses.slice(1).map(function (c) { return tarjeta(c, true); }).join('') +
+      courses.slice(2).map(function (c) { return tarjeta(c, true); }).join('') +
       '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-act');
         var isBeta = btn.getAttribute('data-beta') === '1';
-        if (act === 'open1') { openCourse1(''); return; }
-        if ((act === 'openElec' || act === 'openEmt') && isInstructor()) { openCourse1(act === 'openEmt' ? 'emt' : 'elec'); return; }
+        if (act === 'openElec' || act === 'openEmt') { openCourse1(act === 'openEmt' ? 'emt' : 'elec'); return; }
         if (isBeta && !isInstructor()) {
           showBetaNotice(btn.getAttribute('data-title'));
           return;
