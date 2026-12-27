@@ -1274,3 +1274,24 @@ header.top .top-in {
 #eaeInstPaso .ip-w { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 16px; padding: 12px; margin: 0 0 12px; text-align: left; font-size: 15px; line-height: 1.4; }
 #eaeInstPaso .ip-r { display: flex; gap: 8px; margin-top: 10px; }
 #eaeInstPaso .ip-r > * { flex: 1; min-height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 0; background: #0f172a; color: #fff; font-weight: 800; font-size: 14.5px; text-decoration: none; padding: 6px; }
+
+/* inicio sencillo: una fila por curso (27-12-2026) */
+#eaeHubRoot.hub-mode .hub2 { padding-top: 26px; padding-bottom: 110px; max-width: 620px; }
+.hub2 .hub-title { margin: 0 0 18px !important; }
+.hub2 .hf { display: flex; align-items: center; gap: 15px; width: 100%; min-height: 84px; text-align: left; background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-radius: 20px; padding: 14px 16px; margin: 0 0 12px; font-family: Montserrat, system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, border-color .12s; }
+.hub2 .hf:active { transform: scale(.985); }
+.hub2 .hf:hover, .hub2 .hf:focus-visible { border-color: #facc15; outline: none; }
+.hub2 .hf-i { flex: none; width: 52px; height: 52px; background: #0f172a; border-radius: 15px; padding: 9px; }
+.hub2 .hf-t { flex: 1; min-width: 0; display: block; }
+.hub2 .hf-t b { display: block; font-weight: 800; font-size: 18px; line-height: 1.25; }
+.hub2 .hf-t small { display: block; font-size: 14px; font-weight: 600; color: #64748b; margin-top: 3px; }
+.hub2 .hf-p { display: block; height: 5px; background: #e2e8f0; border-radius: 9px; overflow: hidden; margin-top: 9px; }
+.hub2 .hf-p i { display: block; height: 100%; background: #facc15; border-radius: 9px; }
+.hub2 .hf-c { flex: none; width: 22px; height: 22px; color: #94a3b8; }
+.hub2 .hf-pro { margin: 16px 4px 0; font: 600 14px Montserrat, system-ui, sans-serif; color: #64748b; }
+.hub2 .hf-mas { margin-top: 20px; }
+.hub2 .hf-mas summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px; font: 800 15px Montserrat, system-ui, sans-serif; color: #475569; cursor: pointer; list-style: none; }
+.hub2 .hf-mas summary::-webkit-details-marker { display: none; }
+.hub2 .hf-mas summary::after { content: '▾'; margin-left: auto; font-size: 18px; }
+.hub2 .hf-mas[open] summary::after { content: '▴'; }
+.hub2 .hf-mas summary span { font-size: 12px; font-weight: 700; color: #64748b; background: #f1f5f9; border-radius: 99px; padding: 4px 10px; }

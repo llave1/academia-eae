@@ -245,21 +245,22 @@
     p2 = (function () { try { return Math.max(0, Math.min(100, Number(localStorage.getItem('eaePlanosPct')) || 0)); } catch (e) { return 0; } })();
     var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
     var courses = [
-      { id: 'c1a', title: 'Electricidad Básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos, examen, práctica y certificado', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
-      { id: 'c1b', title: 'Doblado de Tubo EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos, examen, práctica y certificado', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
-      { id: 'c2', title: 'Lectura de Planos Eléctricos', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos, casa en 3D, tablet y examen', pct: p2, action: 'planos-residenciales', beta: false, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
-      { id: 'c3', title: 'Lectura de Planos Industriales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
+      { id: 'c1a', title: 'Electricidad Básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c1b', title: 'Doblado de Tubo EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
+      { id: 'c2', title: 'Planos Residenciales', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos', pct: p2, action: 'planos-residenciales', beta: false, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
+      { id: 'c3', title: 'Planos Industriales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
       { id: 'c4', title: 'Data Centers', desc: 'Del utility al rack: UPS, PDU, busway y cooling.', sub: '7 módulos', pct: p4, action: 'datacenters', beta: true, color: '#22d3ee', ico: 'M12 8h24v9H12zM12 20h24v9H12zM12 32h24v9H12zM17 12.500h.1M17 24.500h.1M17 36.500h.1M24 12.500h8M24 24.500h8M24 36.500h8' },
       { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
       { id: 'c6', title: 'Preparación para la Licencia', desc: 'Práctica del NEC para el examen de tu estado.', sub: '6 módulos', pct: p6, action: 'licencia-usa', beta: true, color: '#4ade80', ico: 'M10 9h28v22H10zM16 16h16M16 22h10M29 31v10l4-3 4 3V31' }
     ];
-    function tarjeta(c, grande) {
-      var locked = c.beta && !admin, pct = Math.round(c.pct || 0);
-      return '<button type="button" class="hc' + (grande ? ' big' : '') + (locked ? ' lk' : '') + '" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
-        '<svg class="hc-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1a' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<span class="hc-t"><b>' + esc(c.title) + '</b><span>' + esc(c.desc) + '</span>' +
-        (locked ? '<em>' + esc(c.sub) + '</em>' : '<span class="hc-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><em>' + esc(c.sub) + ' · ' + pct + '%</em>') + '</span>' +
-        (grande ? '<span class="hc-go' + (locked ? ' no' : '') + '">' + (locked ? '🔒 Próximamente' : (pct ? 'Continuar' : 'Empezar') + ' ▶') + '</span>' : '<span class="hc-c" aria-hidden="true">' + (locked ? '🔒' : '›') + '</span>') + '</button>';
+    /* inicio sencillo (Jesús, 27-12-2026): sin portada, una fila corta por curso */
+    function fila(c) {
+      var pct = Math.round(c.pct || 0);
+      return '<button type="button" class="hf" style="--hc:' + c.color + '" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="' + (c.beta ? '1' : '0') + '">' +
+        '<svg class="hf-i" viewBox="0 0 48 48" aria-hidden="true"><path d="' + c.ico + '" fill="' + (c.id === 'c1a' ? c.color : 'none') + '" stroke="' + c.color + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<span class="hf-t"><b>' + esc(c.title) + '</b><small>' + esc(c.sub) + (pct ? ' · ' + pct + '%' : '') + '</small>' +
+        (pct ? '<span class="hf-p"><i style="width:' + pct + '%"></i></span>' : '') + '</span>' +
+        '<svg class="hf-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     }
     root.innerHTML =
       '<header class="top"><div class="top-in">' +
@@ -270,12 +271,11 @@
         : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
       '</div></header>' +
       '<main class="cwrap hub2">' +
-      '<img class="hub-ban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
-      '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono o tu computadora.</p>' +
-      tarjeta(courses[0], true) + tarjeta(courses[1], true) + tarjeta(courses[2], true) +
-      '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
-      courses.slice(3, admin ? 9 : 4).map(function (c) { return tarjeta(c, true); }).join('') +
+      courses.slice(0, 3).map(fila).join('') +
+      (admin
+        ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>'
+        : '<p class="hf-pro">Próximamente: ' + esc(courses[3].title) + '</p>') +
       '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
