@@ -246,7 +246,6 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const path = new URL(req.url).pathname;
     // Voz de Lina: trozos de audio ya grabados con Dora. Público (es solo la voz); el nombre es una huella del texto.
-    if (path === '/voz/prueba' && req.method === 'GET') { console.log('VOZ {"h":"e0e0e0e0e0e0e0e0","t":"Hola, cariño. Aprieta el set screw connector."}'); return out({ ok: true }); } // solo para comprobar que la computadora escucha
     const mv = path.match(/^\/voz\/([0-9a-f]{16})(?:\/(\d{1,2})\.mp3)?$/);
     if (mv && req.method === 'GET') {
       if (!env.DB) return out({ ok: false }, 503);
