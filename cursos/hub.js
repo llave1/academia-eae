@@ -236,7 +236,7 @@
     var s = getSession();
     var admin = isInstructor();
     var p1 = getCourse1Pct();
-    var p2 = getCoursePct('planos_res', 6);
+    var p2 = 0; try { p2 = +localStorage.getItem('eaePlanosPct') || 0; } catch (e) {}
     var p3 = getCoursePct('planos', 8);
     var p4 = getCoursePct('datacenters', 7);
     var p5 = getCoursePct('foreman', 8);
@@ -247,7 +247,7 @@
     var courses = [
       { id: 'c1a', title: 'Electricidad Básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos, examen, práctica y certificado', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
       { id: 'c1b', title: 'Doblado de Tubo EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos, examen, práctica y certificado', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
-      { id: 'c2', title: 'Lectura de Planos Eléctricos', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos y examen', pct: p2, action: 'planos-residenciales', beta: true, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
+      { id: 'c2', title: 'Lectura de Planos Eléctricos', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos, casa en 3D, tablet y examen', pct: p2, action: 'planos-residenciales', beta: false, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
       { id: 'c3', title: 'Lectura de Planos Industriales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
       { id: 'c4', title: 'Data Centers', desc: 'Del utility al rack: UPS, PDU, busway y cooling.', sub: '7 módulos', pct: p4, action: 'datacenters', beta: true, color: '#22d3ee', ico: 'M12 8h24v9H12zM12 20h24v9H12zM12 32h24v9H12zM17 12.500h.1M17 24.500h.1M17 36.500h.1M24 12.500h8M24 24.500h8M24 36.500h8' },
       { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
@@ -273,9 +273,9 @@
       '<img class="hub-ban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534">' +
       '<h1 class="hub-title">Elige tu curso</h1>' +
       '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono o tu computadora.</p>' +
-      tarjeta(courses[0], true) + tarjeta(courses[1], true) +
+      tarjeta(courses[0], true) + tarjeta(courses[1], true) + tarjeta(courses[2], true) +
       '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
-      courses.slice(2, admin ? 9 : 4).map(function (c) { return tarjeta(c, true); }).join('') +
+      courses.slice(3, admin ? 9 : 4).map(function (c) { return tarjeta(c, true); }).join('') +
       '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
@@ -979,7 +979,7 @@
   function goCourse(id) {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
-    if (!isInstructor()) {
+    if (!isInstructor() && id !== 'planos-residenciales') {
       renderHub();
       showBetaNotice('Curso en BETA');
       return;
