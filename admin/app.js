@@ -32,8 +32,8 @@ function colMap(j){var o={};(j&&j.docs||[]).forEach(function(d){o[d.id]=d.data||
 async function load(quiet){
   if(!quiet)$('#main').innerHTML='<p class="empty">Cargando…</p>';
   try{
-    var r=await Promise.all([api('/api/instructor/students'),api('/api/db/col?name=progress'),api('/api/db/col?name=msjal'),api('/api/db/col?name=msjin'),api('/api/db/doc?path=acceso/lista'),api('/api/instructor/mailcount')]);
-    D.st=(r[0].students||[]);D.prog=colMap(r[1]);D.msjal=colMap(r[2]);D.msjin=colMap(r[3]);D.lista=(r[4]&&r[4].data)||{};D.mail=r[5]&&r[5].ok?r[5]:null;
+    var r=await Promise.all([api('/api/instructor/students'),api('/api/db/col?name=progress'),api('/api/db/col?name=msjal'),api('/api/db/col?name=msjin'),api('/api/db/doc?path=acceso/lista'),api('/api/instructor/mailcount'),api('/api/db/col?name=agenda')]);
+    D.st=(r[0].students||[]);D.prog=colMap(r[1]);D.msjal=colMap(r[2]);D.msjin=colMap(r[3]);D.lista=(r[4]&&r[4].data)||{};D.mail=r[5]&&r[5].ok?r[5]:null;D.ag=colMap(r[6]);
   }catch(e){if(e.message!=='auth')$('#main').innerHTML='<p class="empty">No pudimos conectar. Toca ⟳ para intentar otra vez.</p>';return}
   badge();route();cLoad().then(function(){badge();if(/^#?(inicio)?$/.test(location.hash))vInicio()}).catch(function(){});linaLoad().then(function(){if((location.hash||'').indexOf('#lina')===0)vLina();else if(V==='inicio'&&!location.hash.replace('#inicio',''))route()}).catch(function(){});
 }
@@ -53,19 +53,19 @@ function lastOf(doc){var m=doc&&doc.m;return m&&m.length?m[m.length-1]:null}
 function unread(uid){var a=lastOf(D.msjal[uid]),b=lastOf(D.msjin[uid]);return !!a&&(!b||(+a.t>+b.t))}
 function unreadN(){return Object.keys(D.msjal).filter(unread).length}
 function num(q,n){var b=$(q);if(b){b.textContent=n;b.classList.toggle('hide',!n)}}
-function badge(){num('#nbm',unreadN());num('#nbc',CT.man?cFotos().length+cPend().filter(function(x){return x.ok}).length:0)}
+function badge(){num('#nbm',unreadN());num('#nbx',(LN?LN.pend.length:0)+clases().length);num('#nbc',CT.man?cFotos().length+cPend().filter(function(x){return x.ok}).length:0)}
 function status(s){if(!s.active)return ['Desactivado','tr'];if(!s.has_pw)return ['Sin contraseña','ta'];var l=lastSeen(s);if(Date.now()-(+s.created_at||0)<7*DAY)return ['Nuevo','tb'];if(!l||Date.now()-l>7*DAY)return ['Sin entrar','ta'];return ['Activo','tg']}
 function head(t,sub,back){$('#tt').textContent=t;$('#ts').textContent=sub||'';$('#bk').classList.toggle('hide',!back);document.title=t+' · Academia EAE'}
 
 function go(v,arg){V=v;location.hash=arg?v+'/'+arg:v}
 window.addEventListener('hashchange',route);
-$('#bk').onclick=function(){var v=(location.hash||'').slice(1).split('/')[0];go({ficha:'alumnos',chat:'mensajes',certificados:'certificados',lina:'mas',avisos:'mas',ajustes:'mas'}[v]||'inicio')};
+$('#bk').onclick=function(){var v=(location.hash||'').slice(1).split('/')[0];go({ficha:'alumnos',chat:'mensajes',certificados:'certificados',lina:'mas',avisos:'mas',ajustes:'mas',clases:'mas'}[v]||'inicio')};
 $('#rf').onclick=function(){load()};
 var tgj=$('#tgj');if(tgj)tgj.onclick=function(){go('ajustes')};
 document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
 function route(){
   var h=(location.hash||'#inicio').slice(1),p=h.split('/'),v=p[0]||'inicio';
-  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===(v==='ficha'?'alumnos':v==='chat'?'mensajes':v)||b.dataset.v==='mas'&&/^(lina|avisos|ajustes)$/.test(v))});
+  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===(v==='ficha'?'alumnos':v==='chat'?'mensajes':v)||b.dataset.v==='mas'&&/^(lina|avisos|ajustes|clases)$/.test(v))});
   var c=$('.cmp');if(c)c.remove();
   window.scrollTo(0,0);
   if(v==='alumnos')return vAlumnos();
@@ -76,6 +76,7 @@ function route(){
   if(v==='avisos')return vAvisos();
   if(v==='certificados')return p[1]&&p[1].indexOf('foto-')===0?vFoto(decodeURIComponent(p[1].slice(5))):p[1]?vCertUno(decodeURIComponent(p[1])):vCert();
   if(v==='mas')return vMas();
+  if(v==='clases')return vClases();
   if(v==='ajustes')return vAjustes();
   return vInicio();
 }
@@ -88,6 +89,7 @@ function vInicio(){
   var al='',pl=function(n,u,m){return n+' '+(n===1?u:m)};
   if(fo)al+=fila('y','cam',pl(fo,'práctica por revisar','prácticas por revisar'),'Mira las fotos y aprueba','certificados?t=firmar');
   if(P)al+=fila('y','cap',pl(P,'certificado por firmar','certificados por firmar'),'Ya aprobaron todo','certificados?t=firmar');
+  var cl=clases().length;if(cl)al+=fila('g','users',pl(cl,'clase en vivo pedida','clases en vivo pedidas'),'Confirma el día y la hora','clases');
   if(un)al+=fila('b','chat',pl(un,'mensaje nuevo','mensajes nuevos'),'Esperan tu respuesta','mensajes');
   if(sinpw.length)al+=fila('a','key',pl(sinpw.length,'alumno sin contraseña','alumnos sin contraseña'),'No han terminado su registro','alumnos?f=sinpw');
   if(dorm.length)al+=fila('r','sleep',pl(dorm.length,'alumno sin entrar','alumnos sin entrar'),'Más de 7 días','alumnos?f=dorm');
@@ -102,8 +104,14 @@ function vInicio(){
    '<h3>Actividad reciente</h3><div class="list">'+(rec||'<p class="empty">Todavía no hay alumnos.</p>')+'</div>';
   bindRows();var pcd=$('#pcard');if(pcd)pcd.onclick=function(){pushOn()};bindGo()}
 function bindGo(){document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go.split('?');if(g[1]){var q=g[1].split('=');if(q[0]==='f')FIL=q[1];else CT.tab=q[1]}go(g[0])}})}
+/* clases en vivo que piden los alumnos: pendientes hasta marcarlas como atendidas */
+function clases(todas){return Object.keys(D.ag||{}).map(function(u){return {u:u,a:D.ag[u],s:stu(u)}}).filter(function(x){return x.s&&x.a&&x.a.at&&(todas||+x.a.at>(+x.a.vista||0))}).sort(function(p,q){return +q.a.at-+p.a.at})}
+function vClases(){head('Clases pedidas','Práctica en vivo contigo',1);var L=clases(1),MD={p:'Presencial en Charlotte',v:'En línea por Zoom'};
+  $('#main').innerHTML=L.map(function(x){var a=x.a,nu=+a.at>(+a.vista||0),wa=waNum(x.s.phone),nom=String(x.s.name||'').split(' ')[0],tx='Hola '+nom+', recibí tu solicitud de clase en vivo de la Academia El Aprendiz Eléctrico. ¿Te queda bien este día y hora?';return '<div class="card"><div class="cu"><div><b>'+esc(x.s.name)+'</b><span class="tag '+(nu?'ta':'tg')+'">'+(nu?'Nueva':'Atendida')+'</span></div></div><div class="rowi"><span>Cómo</span><b>'+esc(MD[a.modo]||'Sin escoger')+'</b></div><div class="rowi"><span>Estado</span><b>'+esc(a.estado||'—')+'</b></div><div class="rowi"><span>Días</span><b>'+esc((Array.isArray(a.dias)?a.dias:[]).join(', ')||'—')+'</b></div><div class="rowi"><span>Hora</span><b>'+esc(a.turno||'—')+'</b></div>'+(a.nota?'<div class="rowi"><span>Nota</span><b>'+esc(a.nota)+'</b></div>':'')+'<div class="rowi"><span>La pidió</span><b>'+esc(ago(+a.at))+'</b></div><div class="btns" style="margin-top:12px">'+(wa?'<a class="btn bg" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent(tx)+'">'+I('phone')+'WhatsApp</a>':'<button type="button" class="btn bl" data-cm="'+esc(x.u)+'">'+I('chat')+'Mensaje</button>')+(nu?'<button type="button" class="btn by" data-ca="'+esc(x.u)+'">'+I('ok')+'Atendida</button>':'<button type="button" class="btn bl" data-cf="'+esc(x.u)+'">'+I('user')+'Ver ficha</button>')+'</div></div>'}).join('')||'<div class="list"><p class="empty">Nadie ha pedido clase todavía.</p></div>';
+  document.querySelectorAll('[data-cm]').forEach(function(b){b.onclick=function(){go('chat',encodeURIComponent(b.dataset.cm))}});document.querySelectorAll('[data-cf]').forEach(function(b){b.onclick=function(){go('ficha',encodeURIComponent(b.dataset.cf))}});
+  document.querySelectorAll('[data-ca]').forEach(function(b){b.onclick=async function(){var u=b.dataset.ca;b.disabled=true;try{var v=Date.now();await dput(encodeURIComponent('agenda/'+u),Object.assign({},D.ag[u],{vista:v}));D.ag[u].vista=v;badge();vClases();toast('Marcada como atendida')}catch(e){b.disabled=false;toast('No se pudo guardar.')}}})}
 function fila(c,ic,t,s,to,n){return '<button type="button" class="li" data-go="'+to+'"><span class="ic '+c+'">'+I(ic)+'</span><span class="n"><b>'+esc(t)+'</b><small>'+esc(s)+'</small></span>'+(n?'<i class="nn">'+n+'</i>':'')+I('go')+'</button>'}
-function vMas(){head('Más','');$('#main').innerHTML='<div class="list">'+fila('b','brain','Lina','Preguntas, respuestas y voz','lina',LN&&LN.pend.length)+fila('y','mega','Avisos y clases','Publicar para todos','avisos')+fila('a','gear','Ajustes','Seguridad, avisos y correos','ajustes')+'</div><h3>Abrir</h3><div class="list"><a class="li" href="../"><span class="ic g">'+I('link')+'</span><span class="n"><b>App de los alumnos</b></span>'+I('go')+'</a><a class="li" href="../#instructor"><span class="ic g">'+I('link')+'</span><span class="n"><b>Oficina completa</b></span>'+I('go')+'</a></div>';bindGo()}
+function vMas(){head('Más','');$('#main').innerHTML='<div class="list">'+fila('b','brain','Lina','Preguntas, respuestas y voz','lina',LN&&LN.pend.length)+fila('g','users','Clases pedidas','Práctica en vivo contigo','clases',clases().length)+fila('y','mega','Avisos y clases','Publicar para todos','avisos')+fila('a','gear','Ajustes','Seguridad, avisos y correos','ajustes')+'</div><h3>Abrir</h3><div class="list"><a class="li" href="../"><span class="ic g">'+I('link')+'</span><span class="n"><b>App de los alumnos</b></span>'+I('go')+'</a><a class="li" href="../#instructor"><span class="ic g">'+I('link')+'</span><span class="n"><b>Oficina completa</b></span>'+I('go')+'</a></div>';bindGo()}
 function row(s){var st=status(s),k=curso(s),l=lastSeen(s),sub=k.n?k.c[1]+' · '+k.n+' de '+k.N:'Sin empezar';
   return '<div class="strow"><button class="st" data-uid="'+esc(s.uid)+'"><span class="av" style="background:'+(s.active?col(s):'#94a3b8')+'">'+esc(ini(s.name))+'</span><span class="n"><b>'+esc(s.name||s.email)+'</b><small>'+esc(sub)+'</small><small class="l2">'+(st[0]==='Activo'?'':'<span class="tag '+st[1]+'">'+st[0]+'</span>')+(l?'Entró '+esc(ago(l)):'Registrado '+esc(ago(+s.created_at)))+'</small></span></button><button class="stm" data-m="'+esc(s.uid)+'" aria-label="Opciones de '+esc(s.name)+'">'+I('more')+'</button></div>'}
 function bindRows(){document.querySelectorAll('.st[data-uid]').forEach(function(b){b.onclick=function(){go('ficha',encodeURIComponent(b.dataset.uid))}});document.querySelectorAll('.stm[data-m]').forEach(function(b){b.onclick=function(e){e.stopPropagation();stMenu(b.dataset.m)}})}
@@ -193,7 +201,7 @@ function vFicha(uid){
 var LINA='https://lina-ia.eae-aprendiz.workers.dev/cerebro/admin',LN=null,LT='ban',LERR='';
 function linaApi(b){return fetch(LINA,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(S&&S.token||'')},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 async function linaLoad(){try{var j=await linaApi({op:'lista'});if(j.ok){['pend','banco','resp','l'].forEach(function(k){if(k==='pend'&&!Array.isArray(j[k]))j[k]=[]});LN=j;LERR=''}else LERR=j.error||'No pude abrir las preguntas de Lina.'}catch(e){LERR='No pude conectar con Lina. Toca ⟳.'}
-  var n=LN?LN.pend.length:0;num('#nbl',n);num('#nbx',n)}
+  var n=LN?LN.pend.length:0;num('#nbl',n);badge()}
 function vLina(){
   head('Lina','Todo automático',1);
   if(!LN){$('#main').innerHTML='<p class="empty">'+esc(LERR||'Cargando…')+'</p>';return}
