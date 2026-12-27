@@ -281,7 +281,7 @@ export default {
       const bin = Uint8Array.from(atob(r.b), c => c.charCodeAt(0));
       return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
     }
-    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 8, openrouter: false });
+    if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 9, openrouter: false });
 
     // 1) Solo alumnos con sesión válida de la academia
     const auth = req.headers.get('Authorization') || '';
@@ -686,6 +686,28 @@ function cNorm(q) { // «8 y media» → 8.5, «tres cuartos» → 3/4, «1 1/2�
 }
 const cV = x => { const m = /^(\d+)\/(\d+)$/.exec(x); return m ? m[1] / m[2] : +x; }, CNUM = '(\\d+\\/\\d+|\\d+(?:\\.\\d+)?)';
 const cUno = (t, re) => { const m = new RegExp(re.replace(/N/g, CNUM)).exec(t); return m ? cV(m[1]) : null; };
+/* tablas para lo avanzado: motores trifasicos (430.250), EMT al 40 % y areas THHN (cap. 9), breakers estandar (240.6) */
+const CMOT = { 460: { .5: 1.1, .75: 1.6, 1: 2.1, 1.5: 3, 2: 3.4, 3: 4.8, 5: 7.6, 7.5: 11, 10: 14, 15: 21, 20: 27, 25: 34, 30: 40, 40: 52, 50: 65, 60: 77, 75: 96, 100: 124 }, 230: { .5: 2.2, .75: 3.2, 1: 4.2, 1.5: 6, 2: 6.8, 3: 9.6, 5: 15.2, 7.5: 22, 10: 28, 15: 42, 20: 54, 25: 68, 30: 80, 40: 104, 50: 130, 60: 154, 75: 192, 100: 248 }, 208: { .5: 2.4, .75: 3.5, 1: 4.6, 1.5: 6.6, 2: 7.5, 3: 10.6, 5: 16.7, 7.5: 24.2, 10: 30.8, 15: 46.2, 20: 59.4, 25: 74.8, 30: 88, 40: 114, 50: 143 } };
+const CE40 = [['1/2', .122], ['3/4', .213], ['1', .346], ['1 1/4', .598], ['1 1/2', .814], ['2', 1.342], ['2 1/2', 2.343], ['3', 3.538], ['3 1/2', 4.618], ['4', 5.901]], CTH = { '14': .0097, '12': .0133, '10': .0211, '8': .0366, '6': .0507, '4': .0824, '3': .0973, '2': .1158, '1': .1562, '1/0': .1855, '2/0': .2223, '3/0': .2679, '4/0': .3237, '250': .397, '300': .4608, '350': .5242, '500': .7073 }, CBR = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200];
+const cBr = a => CBR.find(b => b >= a - 1e-9);
+function calcAvanzado(q) {
+  const t = cNorm(String(q).replace(/(\d)\/0\b/g, '$1cero')).replace(/\bkilo ?(volt)? ?amperes?\b|\bkilo ?va\b/g, 'kva').replace(/\bkilo ?(watts?|vatios?|guats?)\b|\bkw\b/g, 'kw'), F = [], n1 = re => cUno(t, re);
+  const tri = /trifasic|three ?-?phase|3 ?-?phase|3 fases|3 ph/.test(t), V = n1('\\bN\\s*(?:v|volts?|voltios|voltaje|vac)\\b') || n1('\\b(120|208|230|240|277|460|480|600)\\b'), f1 = x => +x.toFixed(1);
+  const kva = n1('\\bN\\s*kva\\b'), kw = n1('\\bN\\s*kw\\b'), hp = n1('\\bN\\s*(?:hp|caballos?|horse ?power)');
+  if (kva && V) { const I = tri ? kva * 1000 / (1.732 * V) : kva * 1000 / V; F.push('Transformer o carga de ' + kva + ' kVA ' + (tri ? 'three-phase' : 'single-phase') + ' a ' + V + ' V. Corriente = ' + (tri ? kva * 1000 + ' ÷ (1.732 × ' + V + ')' : kva * 1000 + ' ÷ ' + V) + ' = ' + f1(I) + ' A.'); }
+  else if (kw && V && !hp) { const I = tri ? kw * 1000 / (1.732 * V) : kw * 1000 / V; F.push('Carga de ' + kw + ' kW ' + (tri ? 'three-phase' : 'single-phase') + ' a ' + V + ' V (power factor 1). Corriente = ' + (tri ? kw * 1000 + ' ÷ (1.732 × ' + V + ')' : kw * 1000 + ' ÷ ' + V) + ' = ' + f1(I) + ' A. Si es continua, × 1.25 = ' + f1(I * 1.25) + ' A.'); }
+  if (hp && tri) { const v = V >= 440 ? 460 : V >= 220 && V <= 250 ? 230 : V === 208 ? 208 : null, I = v && CMOT[v][hp]; if (I) F.push('Motor three-phase de ' + hp + ' HP a ' + V + ' V. Corriente de la tabla 430.250: ' + I + ' A (se usa la tabla, no la placa). Wire: ' + I + ' × 1.25 = ' + +(I * 1.25).toFixed(2) + ' A como mínimo (430.22). Breaker inverse time: hasta 250 % = ' + f1(I * 2.5) + ' A (430.52); si no cae en tamaño estándar se puede usar el siguiente, ' + cBr(I * 2.5) + ' A. El overload se ajusta con la corriente de la placa.'); }
+  // breaker para una carga en watts
+  const W = n1('\\bN\\s*(?:w|watts?|vatios|wats?|guats?)\\b'); if (W && V && /breaker|calibre|wire|cable/.test(t)) { const I = W / V, C = I * 1.25, b = cBr(C), w = b <= 15 ? 14 : b <= 20 ? 12 : b <= 30 ? 10 : b <= 50 ? 8 : 6; F.push('Carga de ' + W + ' W a ' + V + ' V: ' + W + ' ÷ ' + V + ' = ' + +I.toFixed(2) + ' A. Tratada como continua (water heater, calefacción o 3 horas o más): × 1.25 = ' + +C.toFixed(2) + ' A. Breaker estándar siguiente: ' + b + ' A, con wire de copper ' + w + ' AWG (revisa la placa del equipo).'); }
+  // derating
+  const nc = n1('\\bN\\s*(?:cables?|wires?|alambres?|conductor(?:es)?|hots?)'); if (nc >= 4 && /ampacity|corriente|derat|pierde|baja|capacidad|ajuste/.test(t) && /tubo|conduit|emt|raceway/.test(t)) { const p = nc <= 6 ? 80 : nc <= 9 ? 70 : nc <= 20 ? 50 : nc <= 30 ? 45 : nc <= 40 ? 40 : 35; F.push('Con ' + nc + ' wires que llevan corriente en el mismo conduit, cada uno queda al ' + p + ' % de su ampacity: pierde el ' + (100 - p) + ' % (tabla 310.15(C)(1): 4 a 6 = 80 %, 7 a 9 = 70 %, 10 a 20 = 50 %, 21 a 30 = 45 %). El ground no cuenta; el neutral de cargas no lineales sí. Con THHN se empieza desde la columna de 90 °C.'); }
+  // tamano de conduit para wires grandes
+  if (/tamano|que tubo|que emt|de cuanto|caben|cabe|que conduit/.test(t) && /tubo|emt|conduit/.test(t)) { const t2 = t.replace(/\b(\d)cero\b/g, '$1/0'), G = [...t2.matchAll(/\b(\d{1,2})\s*(?:cables?|wires?|alambres?|conductores?|thhn)\s*(?:de |del |numero |calibre |awg |thhn |#)*(\d\/0|250|300|350|500|14|12|10|8|6|4|3|2|1)\b/g)].map(m => [+m[1], m[2]]).filter(g => CTH[g[1]]); if (G.length) { const gr = /ground|tierra/.test(t2), gM = /(?:ground|tierra)\s*(?:de |del |numero |#)*(14|12|10|8|6|4|3|2|1)\b/.exec(t2), big = G[0][1], gA = gM ? gM[1] : gr ? ({ '14': '14', '12': '12', '10': '10', '8': '10', '6': '10', '4': '8', '3': '8', '2': '6', '1': '6', '1/0': '6', '2/0': '6', '3/0': '6', '4/0': '4', '250': '4', '300': '4', '350': '3', '500': '3' })[big] : null; let A = G.reduce((a, g) => a + g[0] * CTH[g[1]], 0), tot = G.reduce((a, g) => a + g[0], 0); if (gA) { A += CTH[gA]; tot++; } if (tot >= 3 && (G.length > 1 || !/^(14|12|10)$/.test(big) || gA)) { const c = CE40.find(e => e[1] >= A); F.push('Conduit fill: ' + G.map(g => g[0] + ' THHN ' + g[1] + ' = ' + g[0] + ' × ' + CTH[g[1]] + ' = ' + +(g[0] * CTH[g[1]]).toFixed(4)).join('; ') + (gA ? '; ground ' + gA + ' AWG = ' + CTH[gA] + (gM ? '' : ' (tamaño típico; confírmalo con 250.122)') : '') + '. Total: ' + A.toFixed(4) + ' pulgadas cuadradas. ' + (c ? 'El EMT más pequeño que lo permite al 40 % es de ' + c[0] + '″ (' + c[1] + ' pulgadas cuadradas).' : 'No cabe en EMT de 4″.')); } } }
+  // casa: carga general
+  const ft = n1('\\bN\\s*(?:pies cuadrados|pies2|square ?feet|sq ?ft|ft2)'); if (ft && /casa|vivienda|carga|service|servicio/.test(t)) { const g = ft * 3, T = g + 4500, d = T <= 3000 ? T : 3000 + (T - 3000) * .35; F.push('Carga general de una casa de ' + ft + ' pies cuadrados, método estándar: iluminación ' + ft + ' × 3 VA = ' + g + ' VA; dos circuitos de cocina = 3000 VA; laundry = 1500 VA; total ' + T + ' VA. Con demand factor: los primeros 3000 al 100 % y el resto (' + (T - 3000) + ') al 35 % = ' + Math.round(d) + ' VA. A 240 V son ' + f1(d / 240) + ' A. FALTA sumar aparte estufa, secadora, water heater, aire o calefacción y otros equipos fijos para saber el service.'); }
+  const kh = n1('\\bN\\s*(?:horas?|hrs?)\\b'); if (W && kh && /cuesta|gasta|consume|recibo|kwh/.test(t)) F.push('Consumo: ' + W + ' W × ' + kh + ' horas ÷ 1000 = ' + +(W * kh / 1000).toFixed(2) + ' kWh. Se multiplica por el precio del kWh de tu recibo.');
+  return F;
+}
 function calcular(q) {
   const t = cNorm(q), F = [], ref = 'Calculadora de la academia';
   const emt = /\b(0\.75|3\/4)\b/.test(t) ? '3/4' : /\b1\/2\b(?! grados)/.test(t) ? '1/2' : /\b(emt|tubo|conduit|tubo emt) (de )?1\b/.test(t) ? '1' : '';
@@ -709,7 +731,7 @@ function calcular(q) {
   }
   // caida de voltaje
   const V = cUno(t, '\\bN\\s*(?:v|volts?|voltios|voltaje|vac)\\b') || cUno(t, '\\b(?:en|a|de) (120|208|240|277|480)\\b'), I = cUno(t, '\\bN\\s*(?:a|amps?|amper\\w*)\\b(?! \\d)'), P = cUno(t, '\\bN\\s*(?:pies|ft|feet|foot)\\b');
-  if (/ca[i]da|voltage drop|drop/.test(t) && A && CCM[A] && I && P) { const vd = 2 * 12.9 * I * P / CCM[A], v = V || 120; F.push('Caída de voltage, una fase, copper ' + A + ' AWG, ' + I + ' A, ' + P + ' pies de ida, ' + v + ' V: 2 × 12.9 × ' + I + ' × ' + P + ' ÷ ' + CCM[A] + ' = ' + vd.toFixed(2) + ' V. Porcentaje: ' + (vd / v * 100).toFixed(1) + ' %. ' + (vd / v <= .03 ? 'Está bien: 3 % o menos es lo que se recomienda.' : 'Pasa del 3 % recomendado: conviene un wire más grueso.' + (() => { const g = [10, 8, 6, 4].find(k => k < A && 2 * 12.9 * I * P / CCM[k] / v <= .03); return g ? ' Con ' + g + ' AWG baja a ' + (2 * 12.9 * I * P / CCM[g] / v * 100).toFixed(1) + ' %.' : ''; })())); }
+  if (A && CCM[A] && I && P) { const vd = 2 * 12.9 * I * P / CCM[A], v = V || 120; F.push('Caída de voltage, una fase, copper ' + A + ' AWG, ' + I + ' A, ' + P + ' pies de ida, ' + v + ' V: 2 × 12.9 × ' + I + ' × ' + P + ' ÷ ' + CCM[A] + ' = ' + vd.toFixed(2) + ' V. Porcentaje: ' + (vd / v * 100).toFixed(1) + ' %. ' + (vd / v <= .03 ? 'Está bien: 3 % o menos es lo que se recomienda.' : 'Pasa del 3 % recomendado: conviene un wire más grueso.' + (() => { const g = [10, 8, 6, 4].find(k => k < A && 2 * 12.9 * I * P / CCM[k] / v <= .03); return g ? ' Con ' + g + ' AWG baja a ' + (2 * 12.9 * I * P / CCM[g] / v * 100).toFixed(1) + ' %.' : ''; })())); }
   // box fill
   if (/\b(caja|box)\b/.test(t) && A && CVOL[A] && /cabe|box fill|llen|volumen|grande|tamano/.test(t) && !/tubo|conduit|emt/.test(t)) {
     const n = cUno(t, '\\bN\\s*(?:cables?|wires?|alambres?|hots?|conductor(?:es)?)') || 0, neu = cUno(t, '\\bN\\s*neutra\\w*') || 0, dv = (cUno(t, '\\bN\\s*(?:outlets?|receptac\\w*|switch\\w*|devices?|contactos?|apagador\\w*|dimmers?)') || (/\b(outlet|receptac|switch|device|dimmer|contacto|apagador)/.test(t) ? 1 : 0)), g = /ground|tierra/.test(t) ? 1 : 0, cl = /clamp/.test(t) ? 1 : 0;
@@ -729,6 +751,7 @@ function calcular(q) {
     else if ((br || I) && vv && /watt|vatio|guat|\bwats?\b/.test(t)) { const a = br || I; F.push('Watts = volts × amps: ' + vv + ' × ' + a + ' = ' + vv * a + ' W como máximo. Para una carga continua (3 horas o más) se usa el 80 %: ' + a + ' × 0.8 = ' + +(a * .8).toFixed(2) + ' A, que son ' + +(vv * a * .8).toFixed(1) + ' W.'); }
   }
   // offset ya cubierto; pulgadas a decimal
+  { const Z = calcAvanzado(q); if (Z.length) { F.length = 0; F.push(...Z); } }
   return F.length ? { ref, texto: 'CUENTA EXACTA YA HECHA para lo que pregunta el alumno. ' + F.join(' ') } : null;
 }
 async function prepararCerebro(env, call, b) {
@@ -765,7 +788,7 @@ async function prepararCerebro(env, call, b) {
     if (bk) { await env.DB.prepare('UPDATE lina_banco SET veces=veces+1 WHERE id=?').bind(bk.id).run(); return { instant: { ok: true, text: bk.respuesta, fuente: bk.fuente || '', voz: bk.voz || '', banco: true, auto: bk.auto } }; }
     if (pr && pr.estado === 'rechazada') { await anotar(env, { q, qn, loc, motivo: 'sin_contenido' }); return { instant: { ok: false, code: 'sin_contenido' } }; }
   }
-  const k = 'v8|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
+  const k = 'v9|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
   const pre = await call('pre', { tipo: 'q', k: archivo || !solo ? '' : k });
   if (pre.cache) { const c = JSON.parse(pre.cache); return { instant: { ok: true, ...c, cache: true } }; }
   if (pre.agotado) { await guardar({ motivo: 'agotado' }); return { instant: { ok: false, code: 'agotado' } }; }
@@ -787,7 +810,7 @@ async function prepararCerebro(env, call, b) {
     '   [GENERAL]: revisa primero los fragmentos «Guía de la academia»: si uno lo explica, usa ese y su número. Si ninguno lo explica, pero es de electricidad, del oficio o de la obra y tú lo sabes: historia y origen de las cosas (quién inventó qué, cómo surgió el EMT, Edison y Tesla, el NEC), ciencia, cómo funciona un equipo, tipos de trabajo, energía solar, motores, curiosidades, inglés de obra, cómo hablarle al jefe o prepararse para una entrevista. Contéstalo de verdad y completo, como una maestra que sabe mucho; NO digas que no está en el curso ni que no tienes la información. Si un nombre o una fecha no lo sabes con seguridad, dilo así («más o menos», «se cree que») o cuéntalo sin ese dato, pero nunca lo inventes.\n' +
     '   En [GENERAL] no des de memoria artículos del código, medidas para instalar, amperajes ni precios: para eso usa los fragmentos o [NO ESTA].\n' +
     '5. Si pide que le expliques otra vez o dice que no entendió, NO repitas lo mismo: usa otras palabras o una comparación de la vida diaria.\n' +
-    '6. Antes de contestar, piensa qué quiso decir de verdad: junta lo que ya hablaron, la pantalla donde está y cómo suenan las palabras. Contesta primero la respuesta directa y después el porqué. Si se equivocó en algo, corrígelo con cariño y dile por qué. Si pide una pregunta de práctica, hazle UNA sobre los fragmentos y espera; cuando conteste, dile si acertó y explícale.\n' +
+    '6. Antes de contestar, piensa qué quiso decir de verdad: junta lo que ya hablaron, la pantalla donde está y cómo suenan las palabras. Contesta primero la respuesta directa y después el porqué. Si se equivocó en algo, corrígelo con cariño y dile por qué. Si te cuenta una falla con síntomas o lecturas, razona como un electricista con experiencia: di primero la causa más probable según ESOS datos, después cómo comprobarla paso a paso sin peligro, y qué otra causa podría ser. Si te corrige y tiene razón, reconócelo; si no la tiene, explícale con respeto. Si pide una pregunta de práctica, hazle UNA sobre los fragmentos y espera; cuando conteste, dile si acertó y explícale.\n' +
     '7. A veces, no siempre, termina con una pregunta corta para ver si entendió o para seguir.\n' +
     'ESTILO: español sencillo. Tuteas siempre (tú, nunca usted). Dices «cariño» una sola vez en casi todas las respuestas. Los nombres de herramientas, materiales y cables van en inglés, como en los fragmentos (bender, set-screw connector, wire). Texto plano, sin asteriscos ni títulos. Medidas en fracciones de pulgada. ' + (modoVoz && !largo ? 'Te están escuchando en voz alta: 2 o 3 frases cortas, hasta 55 palabras, sin listas.' : pidePasos ? 'Pide una explicación o un cálculo: paso a paso y completo, hasta unas 160 palabras.' : 'Respuesta de 2 a 5 frases, hasta unas 80 palabras.') + '\n' +
     'Nunca digas «Curso 1», «Módulo 4» ni números de módulo: di el nombre de la lección. Muchos preguntan por micrófono y las palabras en inglés llegan mal escritas; entiéndelas por el sonido y el contexto (ocha = OSHA, nep = NEC, hoxes = offsets, breiquer = breaker, estobop = stub-up, low nuts = locknuts, gay switch = 3-way switch). Si la entiendes, contesta de una vez usando el nombre correcto, sin regañar ni corregir la pronunciación.\n' + MAPA + '\n' +
@@ -799,12 +822,13 @@ async function prepararCerebro(env, call, b) {
   return { modelo: (pre.neu || 0) > AHORRO ? LIGERO : CEREBRO, q, qn, largo, dep, solo, hist, loc, prev, ctx, archivo, k, guardar, nada, base, messages, max: largo ? 560 : cuenta ? 420 : 320, exacta: (exactos.find(h => /^nec/.test(h.ruta)) || {}).ruta };
 }
 
+const sinFrag = x => String(x).replace(/\b(el|en el|los|en los|del|de los) fragmentos?(?: \[?\d+\]?)?(?: del curso)?/gi, (m, a) => /^en/i.test(a) ? 'en el curso' : /^de/i.test(a) ? 'del curso' : 'el curso');
 async function validarCerebro(env, call, prep, rawText, modelo, neu) {
   const clean = String(rawText || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\*\*?/g, '').replace(/^#+\s*/gm, '').trim();
   if (!clean || /^NO_ESTA/.test(clean)) return await prep.nada();
   const et = clean.match(/^\s*\[\s*([^\]\n]{1,24})\]\s*/), mf = clean.match(/\n?\s*Fuente:\s*(.+)\s*$/i);
   const cita = et ? (/^\d+/.test(et[1]) ? et[1].match(/^\d+/)[0] : et[1].trim()) : mf ? mf[1].replace(/^\[(\d+)\].*/, '$1').trim() : '';
-  const text = clean.replace(/^\s*\[\s*[^\]\n]{1,24}\]\s*/, '').replace(/\n?\s*Fuente:[\s\S]*$/i, '').replace(/\s*\[\d+\]/g, '').trim();
+  const text = sinFrag(clean).replace(/^\s*\[\s*[^\]\n]{1,24}\]\s*/, '').replace(/\n?\s*Fuente:[\s\S]*$/i, '').replace(/\s*\[\d+\]/g, '').trim();
   if (!text) return await prep.nada();
   /* conversar, aclarar o decir que no esta: vale si no trae datos tecnicos inventados. No se guarda en el banco */
   if (/^\W*general/i.test(cita)) { const lg = prep.base + ' ' + prep.q + ' ' + prep.loc + ' ' + prep.hist.map(m => m.content).join(' ') + ' 911 811 12 24 48 100 110 115 120 127 208 220 230 240 277 347 480 600 50 60 3 4 2 1', iv = inventados(text, lg).filter(n => !/^(1[5-9]|20)\d\d$|^\d{1,2}$/.test(n) || /(nec|osha|art[ií]culo|awg|amp|\ba\b|volt|\bv\b|pulgad|pies|grados|°|″|\$)/i.test(text.slice(Math.max(0, text.indexOf(n) - 14), text.indexOf(n) + n.length + 12))); if (!iv.length) { await prep.guardar({ motivo: 'sin_contenido', propuesta: text, fuente: 'Conocimiento general', aviso: 'Lina la contestó con conocimiento general: no está en el curso' }); return { ok: true, text, fuente: '', charla: true, general: true, modelo, neu: Math.round((neu || 0) * 10) / 10 }; } }
@@ -904,7 +928,7 @@ async function cerebroStream(env, call, b, cors, ctx) {
       }
     };
     const emitClean = async (s) => {
-      const c = s.replace(/\*\*?/g, '').replace(/^#+\s*/gm, '').replace(/\s*\[\d+\]/g, '');
+      const c = sinFrag(s).replace(/\*\*?/g, '').replace(/^#+\s*/gm, '').replace(/\s*\[\d+\]/g, '');
       if (!c) return;
       emitted += c.length;
       await sendEv('delta', { t: c });

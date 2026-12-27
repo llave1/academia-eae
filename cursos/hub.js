@@ -245,10 +245,10 @@
     p2 = (function () { try { return Math.max(0, Math.min(100, Number(localStorage.getItem('eaePlanosPct')) || 0)); } catch (e) { return 0; } })();
     var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
     var courses = [
-      { id: 'c1a', title: 'Electricidad básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos, examen, práctica y certificado', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
-      { id: 'c1b', title: 'Tubería y doblado de EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos, examen, práctica y certificado', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
-      { id: 'c2', title: 'Planos e Instalaciones Residenciales', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos y examen', pct: p2, action: 'planos-residenciales', beta: true, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
-      { id: 'c3', title: 'Planos Industriales y Comerciales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
+      { id: 'c1a', title: 'Electricidad Básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos, examen, práctica y certificado', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c1b', title: 'Doblado de Tubo EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos, examen, práctica y certificado', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
+      { id: 'c2', title: 'Lectura de Planos Eléctricos', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos y examen', pct: p2, action: 'planos-residenciales', beta: true, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
+      { id: 'c3', title: 'Lectura de Planos Industriales', desc: 'Power plan, lighting plan, one-line y schedules.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
       { id: 'c4', title: 'Data Centers', desc: 'Del utility al rack: UPS, PDU, busway y cooling.', sub: '7 módulos', pct: p4, action: 'datacenters', beta: true, color: '#22d3ee', ico: 'M12 8h24v9H12zM12 20h24v9H12zM12 32h24v9H12zM17 12.500h.1M17 24.500h.1M17 36.500h.1M24 12.500h8M24 24.500h8M24 36.500h8' },
       { id: 'c5', title: 'Electrical Foreman', desc: 'Dirige cuadrillas, planea la obra y habla con el cliente.', sub: '8 módulos', pct: p5, action: 'foreman', beta: true, color: '#fb923c', ico: 'M9 31h30M12 31v-4a12 12 0 0 1 24 0v4M20 16v8M28 16v8M12 37h24' },
       { id: 'c6', title: 'Preparación para la Licencia', desc: 'Práctica del NEC para el examen de tu estado.', sub: '6 módulos', pct: p6, action: 'licencia-usa', beta: true, color: '#4ade80', ico: 'M10 9h28v22H10zM16 16h16M16 22h10M29 31v10l4-3 4 3V31' }
@@ -275,7 +275,7 @@
       '<p class="hub-sub">Aprende el oficio en español, desde tu teléfono o tu computadora.</p>' +
       tarjeta(courses[0], true) + tarjeta(courses[1], true) +
       '<h2 class="hub-h2">' + (admin ? 'En preparación' : 'Próximamente') + (admin ? '<span>Solo los ves tú</span>' : '') + '</h2>' +
-      courses.slice(2).map(function (c) { return tarjeta(c, true); }).join('') +
+      courses.slice(2, admin ? 9 : 4).map(function (c) { return tarjeta(c, true); }).join('') +
       '</main>';
 
     root.querySelectorAll('[data-act]').forEach(function (btn) {
@@ -987,6 +987,13 @@
     if (location.hash !== '#' + id) {
       try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = '#' + id; }
     }
+    /* los cursos en preparacion solo se bajan cuando el instructor los abre */
+    if (id !== 'planos-residenciales' && !window.EAE_COURSE_LICENCIA) {
+      root.innerHTML = '<p style="padding:60px 20px;text-align:center;font-weight:700">Abriendo…</p>';
+      var FL = ['blueprints-svg', 'interactivos', 'v12-sims', 'v13-pro', 'v13-bim', 'v14-pro', 'planos', 'datacenters', 'foreman', 'licencia-usa'];
+      (function sig(i) { if (i >= FL.length) { goCourse(id); return; } var e = document.createElement('script'); e.src = 'cursos/' + FL[i] + '.js?v=18'; e.onload = function () { sig(i + 1); }; e.onerror = function () { renderHub(); }; document.body.appendChild(e); })(0);
+      return;
+    }
     if (id === 'planos-residenciales') openPlanos(root);
     else if ((id === 'planos-industriales' || id === 'planos') && window.EAE_COURSE_PLANOS) window.EAE_COURSE_PLANOS.mount(root);
     else if (id === 'datacenters' && window.EAE_COURSE_DC) window.EAE_COURSE_DC.mount(root);
@@ -1059,8 +1066,8 @@
     if (h === '#instructor') { launchBridgeLogin(); return; }
     if (h === '#curso1') {
       try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
-      openCourse1('');
-      return;
+      try { history.replaceState(null, '', '#hub'); } catch (e) {}
+      h = '#hub';
     }
     if (['#planos-residenciales', '#planos-industriales', '#planos', '#datacenters', '#foreman', '#licencia-usa'].indexOf(h) !== -1) {
       try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
