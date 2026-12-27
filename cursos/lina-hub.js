@@ -702,7 +702,7 @@
     fab.id = 'eaeLinaFab';
     fab.type = 'button';
     fab.setAttribute('aria-label', 'Abrir a Lina, tutora eléctrica');
-    fab.innerHTML = '<img src="fotos/lina_cara.webp" alt="Lina"><span>Lina</span>';
+    fab.innerHTML = '<img src="fotos/lina2_cara.webp" alt="Lina"><span>Lina</span>';
     document.body.appendChild(fab);
 
     var box = document.createElement('div');
@@ -711,7 +711,7 @@
     box.innerHTML =
       '<div class="elh-card" role="dialog" aria-label="Lina IA">' +
       '<div class="elh-hd">' +
-      '<img src="fotos/lina_cara.webp" alt="Lina">' +
+      '<img src="fotos/lina2_cara.webp" alt="Lina">' +
       '<div class="elh-hd-t"><b>Lina · Tutora EAE (6 Cursos)</b><span class="elh-st"><span id="elhSt">Lista</span><span class="elh-wave"><i></i><i></i><i></i></span></span></div>' +
       '<button type="button" class="elh-btn elh-end" id="elhEnd" hidden>Terminar voz</button>' +
       '<button type="button" class="elh-btn" id="elhVoz" aria-label="Voz">🔊</button>' +
