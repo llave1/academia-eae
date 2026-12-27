@@ -230,7 +230,7 @@ const CURSO_ALIAS = {
 const normCursoId = (raw) => /^(elec|emt)$/.test(String(raw)) ? raw + '|' : CURSO_ALIAS[String(raw || '').toLowerCase().trim()] || 'curso-1';
 const MAPA_CURSOS_KB = 'Mapa oficial de El Aprendiz Eléctrico Academy (6 cursos, 100% normas de EE. UU.: NEC, NEMA, ANSI, NFPA, OSHA, 60 Hz, AWG): ' +
   '1) Electricidad básica (abierto): 8 módulos (Electricidad y circuitos; Seguridad en la obra; Herramientas y multímetro; Medidas y matemáticas; Cables, panel y ground; Switches, receptacles y luces; Motores, solar, EV y bajo voltaje; Fallas, código y tu trabajo), examen final de 30 preguntas y práctica con 4 fotos para el certificado. 1b) Tubería y doblado de EMT (abierto): Conceptos, Materiales, Simulador de doblado, Corrige, calcula e instala, examen de 15 preguntas y práctica con 3 fotos. ' +
-  '2) Curso 2 · Lectura de Planos Residenciales EE. UU. (en BETA): 6 módulos (planos residenciales NEC 120/240V, Panel 200A, símbolos y escalas, circuitos ramales, GFCI/AFCI, Box Fill 314.16, Rough-in y Trim-out). ' +
+  '2) Curso 2 · Planos e Instalaciones Residenciales EE. UU. (ABIERTO a los estudiantes): 7 módulos y examen final, con una casa de práctica en 2D, 3D y realidad virtual, tablet de planos y juego de planos en PDF. Todavía no entrega certificado. ' +
   '3) Curso 3 · Lectura de Planos Industriales EE. UU. (en BETA): 8 módulos (sets comerciales/industriales, 120/208V y 277/480V, Power Plans, Panel Schedules, One-Line y Riser Diagrams, Switchgear, motores/VFD/PLC con NFPA 79, Fire Alarm NFPA 72, telecom TIA-568, coordinación MEP y RFIs). ' +
   '4) Curso 4 · Infraestructura Eléctrica para Data Centers (en BETA): 7 módulos (Tiers I–IV Uptime Institute, redundancia N/N+1/2N/2N+1, Utility, Switchgear, ATS, Generadores, UPS 0 ms, PDU, RPP, Busway, enfriamiento ASHRAE TC 9.9, Hot/Cold Aisle, PUE, NFPA 75/76/2001, BMS/DCIM y Commissioning Cx Niveles 1–5). ' +
   '5) Curso 5 · Electrical Foreman — Líder Eléctrico EE. UU. (en BETA): 8 módulos (liderazgo de cuadrilla, OSHA 1926 Subpart K, LOTO 1910.147, NFPA 70E y Arc Flash, 3-Week Look-Ahead, Performance Factor, RFIs, T&M Tickets, Change Orders, Daily Logs, QA/QC y Punch List). ' +
@@ -789,7 +789,7 @@ async function prepararCerebro(env, call, b) {
     if (bk) { await env.DB.prepare('UPDATE lina_banco SET veces=veces+1 WHERE id=?').bind(bk.id).run(); const ge = bk.fuente === GENERAL, wi = /^Wikipedia/.test(bk.fuente || ''); return { instant: { ok: true, text: bk.respuesta, fuente: ge ? '' : bk.fuente || '', voz: bk.voz || '', banco: !ge, auto: bk.auto, ...(ge ? { charla: true, general: true } : wi ? { charla: true, investigado: true } : {}) } }; }
     if (pr && pr.estado === 'rechazada') { await anotar(env, { q, qn, loc, motivo: 'sin_contenido' }); return { instant: { ok: false, code: 'sin_contenido' } }; }
   }
-  const k = 'v12|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
+  const k = 'v13|' + qn + '|' + (largo ? 1 : 0), guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
   const pre = await call('pre', { tipo: 'q', k: archivo || !solo ? '' : k });
   if (pre.cache) { const c = JSON.parse(pre.cache); return { instant: { ok: true, ...c, cache: true } }; }
   if (pre.agotado) { await guardar({ motivo: 'agotado' }); return { instant: { ok: false, code: 'agotado' } }; }
