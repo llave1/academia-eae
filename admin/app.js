@@ -53,7 +53,7 @@ function lastOf(doc){var m=doc&&doc.m;return m&&m.length?m[m.length-1]:null}
 function unread(uid){var a=lastOf(D.msjal[uid]),b=lastOf(D.msjin[uid]);return !!a&&(!b||(+a.t>+b.t))}
 function unreadN(){return Object.keys(D.msjal).filter(unread).length}
 function num(q,n){var b=$(q);if(b){b.textContent=n;b.classList.toggle('hide',!n)}}
-function badge(){num('#nbm',unreadN());num('#nbx',(LN?LN.pend.length:0)+clases().length);num('#nbc',CT.man?cFotos().length+cPend().filter(function(x){return x.ok}).length:0)}
+function badge(){num('#nbm',unreadN());num('#nbx',clases().length);num('#nbc',CT.man?cFotos().length+cPend().filter(function(x){return x.ok}).length:0)}
 function status(s){if(!s.active)return ['Desactivado','tr'];if(!s.has_pw)return ['Sin contraseña','ta'];var l=lastSeen(s);if(Date.now()-(+s.created_at||0)<7*DAY)return ['Nuevo','tb'];if(!l||Date.now()-l>7*DAY)return ['Sin entrar','ta'];return ['Activo','tg']}
 function head(t,sub,back){$('#tt').textContent=t;$('#ts').textContent=sub||'';$('#bk').classList.toggle('hide',!back);document.title=t+' · Academia EAE'}
 
@@ -95,7 +95,6 @@ function vInicio(){
   if(un)al+=fila('b','chat',pl(un,'mensaje nuevo','mensajes nuevos'),'Esperan tu respuesta','mensajes');
   if(sinpw.length)al+=fila('a','key',pl(sinpw.length,'alumno sin contraseña','alumnos sin contraseña'),'No han terminado su registro','alumnos?f=sinpw');
   if(dorm.length)al+=fila('r','sleep',pl(dorm.length,'alumno sin entrar','alumnos sin entrar'),'Más de 7 días','alumnos?f=dorm');
-  if(LN&&LN.pend.length)al+=fila('b','brain',pl(LN.pend.length,'pregunta sin respuesta','preguntas sin respuesta'),'Se las hicieron a Lina','lina');
   if(pushState()==='off')al+='<button class="li" id="pcard"><span class="ic a">'+I('bell')+'</span><span class="n"><b>Activa los avisos</b><small>Entérate al momento</small></span>'+I('go')+'</button>';
   var N=RNG,t0=hoy.getTime(),ini=t0-(N-1)*DAY,ant=ini-N*DAY,en=function(t,x,y){t=+t||0;return t>=x&&t<y},fin1=t0+DAY,days=[];
   for(var i=N-1;i>=0;i--){var x=t0-i*DAY;days.push({d:new Date(x),n:D.st.filter(function(s){return en(s.created_at,x,x+DAY)}).length})}
@@ -105,25 +104,12 @@ function vInicio(){
   var cta=function(L,x,y){return L.filter(function(t){return en(t,x,y)}).length},nv=D.st.map(function(s){return +s.created_at||0});
   var kp=function(t,n,p,to){var d=p==null?null:n-p;return '<button type="button" class="kp" data-go="'+to+'"><span>'+t+'</span><b>'+n+'</b>'+(d==null?'<em>&nbsp;</em>':'<em class="'+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'+'+d+' que antes':d<0?d+' que antes':'Igual que antes')+'</em>')+'</button>'};
   var est=act.filter(function(s){return lastSeen(s)>=ini}).length,ini7=N<=7;
-  /* el camino: cuantos llegan a cada paso y donde se quedan */
-  var emp=act.filter(function(s){return CUR.some(function(c){return pc(s,c)>0})}),mit=act.filter(function(s){return CUR.some(function(c){return pc(s,c)>=c[2].length/2})}),apr=act.filter(paso),cer=act.filter(function(s){return ['elec','emt'].some(function(k){var e=(CT.ex[s.uid]||{})[k],q=e&&e.code&&CT.pub[e.code];return q&&!q.revoked&&q.issued})});
-  var CA=[['Se registraron',act.length],['Terminaron un módulo',emp.length],['Van por la mitad',mit.length],['Aprobaron el examen',apr.length],['Tienen certificado',cer.length]],pe=-1,pd=0;for(i=1;i<CA.length;i++){var q0=CA[i-1][1]-CA[i][1];if(q0>pd){pd=q0;pe=i}}
-  var cam=CA.map(function(x,i){var p=act.length?Math.round(x[1]/act.length*100):0;return '<div class="em'+(i===pe?' pe':'')+'"><div><span>'+x[0]+'</span><b>'+x[1]+'<small>'+p+'%</small></b></div><i style="width:'+Math.max(2,p)+'%"></i></div>'}).join('')+(pe>0?'<p class="emn">Donde más se quedan: antes de «'+CA[pe][0].toLowerCase()+'» ('+pl(pd,'alumno','alumnos')+').</p>':'');
-  /* a quien conviene escribirle hoy */
-  var ay=act.filter(function(s){var l=lastSeen(s),c=+s.created_at||0;return !paso(s)&&((l&&now-l>4*DAY)||(!l&&now-c>2*DAY))}).sort(function(a,b){var e=function(s){return CUR.reduce(function(m,c){return Math.max(m,pc(s,c)/c[2].length)},0)};return e(b)-e(a)}).slice(0,4);
-  var ayH=ay.map(function(s){var k=curso(s),l=lastSeen(s),wa=waNum(s.phone),nom=String(s.name||'').split(' ')[0],tx='Hola '+nom+', soy Jesús, de la Academia El Aprendiz Eléctrico. ¿Cómo vas con el curso? Si algo no te queda claro, dime y te ayudo.';return '<div class="ayr"><button type="button" class="ayn" data-uid="'+esc(s.uid)+'"><span class="av" style="background:'+col(s)+'">'+esc(ini_(s.name))+'</span><span class="n"><b>'+esc(s.name||s.email)+'</b><small>'+(k.n?esc(k.c[1])+' · '+k.n+' de '+k.N:'Sin empezar')+' · '+(l?'entró '+esc(ago(l)):'nunca entró')+'</small></span></button>'+(wa?'<a class="ayw" target="_blank" rel="noopener" aria-label="Escribirle por WhatsApp a '+esc(nom)+'" href="https://wa.me/'+wa+'?text='+encodeURIComponent(tx)+'">'+I('phone')+'</a>':'<button type="button" class="ayw" aria-label="Mandarle un mensaje" data-cm="'+esc(s.uid)+'">'+I('chat')+'</button>')+'</div>'}).join('');
-  var rec=D.st.slice().sort(function(a,b){return lastSeen(b)-lastSeen(a)}).slice(0,5).map(row).join('');
   var qk=function(ic,t,to){return '<button type="button" data-go="'+to+'"><span>'+I(ic)+'</span>'+t+'</button>'};
   $('#main').innerHTML='<section class="hero"><div class="ht"><div><span>Alumnos activos</span><b>'+act.length+'</b></div><div class="rng" role="group" aria-label="Periodo">'+[[7,'7 días'],[30,'30 días']].map(function(x){return '<button type="button" data-rng="'+x[0]+'" aria-pressed="'+(N===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div><p class="spt">Registros por día</p><div class="spark'+(ini7?'':' mes')+'" role="img" aria-label="Registros por día en los últimos '+N+' días">'+days.map(function(x,i){return '<span><i class="'+(x.n?'':'z')+'" style="height:calc((100% - 22px) * '+(x.n?(.18+x.n/mx*.82).toFixed(2):.06)+')"></i>'+(ini7?'<small>'+'DLMMJVS'[x.d.getDay()]+'</small>':i%7===1?'<small>'+x.d.getDate()+'</small>':'<small></small>')+'</span>'}).join('')+'</div></section>'+
    '<div class="kps">'+kp('Nuevos',cta(nv,ini,fin1),cta(nv,ant,ini),'alumnos?f=nuevos')+kp('Estudiaron',est,null,'alumnos?f=todos')+kp('Aprobaron examen',cta(exF,ini,fin1),cta(exF,ant,ini),'alumnos?f=fin')+kp('Certificados',cta(ceF,ini,fin1),cta(ceF,ant,ini),'certificados?t=emitidos')+'</div>'+
    '<div class="qks">'+qk('users','Alumnos','alumnos')+qk('mega','Avisar','avisos')+qk('cap','Certificar','certificados?t=crear')+qk('brain','Lina','lina')+'</div>'+
-   '<div class="cols"><section><h3>Por hacer</h3><div class="list">'+(al||'<div class="li ok1"><span class="ic g">'+I('ok')+'</span><span class="n"><b>Todo al día</b><small>No tienes nada pendiente</small></span></div>')+'</div></section>'+
-   '<section><h3>El camino de tus alumnos</h3><div class="card">'+cam+'</div></section></div>'+
-   '<div class="cols">'+(ayH?'<section><h3>Escríbeles hoy</h3><div class="list ayl">'+ayH+'</div></section>':'')+
-   '<section><h3>Avance por curso</h3><div class="card">'+CUR.map(function(c){var E=act.filter(function(s){return pc(s,c)>0}),t=E.length?Math.round(E.reduce(function(a,s){return a+pc(s,c)/c[2].length},0)/E.length*100):0,ap=act.filter(function(s){var x=(CT.ex[s.uid]||{})[c[0]];return x&&x.code}).length;return '<div class="cu"><div><b>'+c[1]+'</b><span>'+t+'%</span></div><div class="bar"><i style="width:'+t+'%"></i></div><small>'+pl(E.length,'alumno estudiando','alumnos estudiando')+' · '+pl(ap,'aprobó','aprobaron')+'</small></div>'}).join('')+'</div></section></div>'+
-   '<h3>Actividad reciente</h3><div class="list">'+(rec||'<p class="empty">Todavía no hay alumnos.</p>')+'</div>';
+   '<div class="cols"><section><h3>Por hacer</h3><div class="list">'+(al||'<div class="li ok1"><span class="ic g">'+I('ok')+'</span><span class="n"><b>Todo al día</b><small>No tienes nada pendiente</small></span></div>')+'</div></section>'+'</div>';
   document.querySelectorAll('[data-rng]').forEach(function(b){b.onclick=function(){RNG=+b.dataset.rng;try{localStorage.setItem('eaeAdmRng',RNG)}catch(e){}vInicio()}});
-  document.querySelectorAll('.ayn').forEach(function(b){b.onclick=function(){go('ficha',encodeURIComponent(b.dataset.uid))}});document.querySelectorAll('.ayl [data-cm]').forEach(function(b){b.onclick=function(){go('chat',encodeURIComponent(b.dataset.cm))}});
   bindRows();var pcd=$('#pcard');if(pcd)pcd.onclick=function(){pushOn()};bindGo()}
 function bindGo(){document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){var g=b.dataset.go.split('?');if(g[1]){var q=g[1].split('=');if(q[0]==='f')FIL=q[1];else CT.tab=q[1]}go(g[0])}})}
 /* clases en vivo que piden los alumnos: pendientes hasta marcarlas como atendidas */
@@ -151,11 +137,18 @@ async function delStu(s){var pr=String(s.name||s.email).trim().split(/\s+/)[0];i
   var j;try{j=await api('/api/instructor/student-delete',{method:'POST',body:{email:s.email}})}catch(e){toast('Sin conexión');return false}
   if(!j.ok){toast(j.error||'No se pudo eliminar.');return false}D.st=D.st.filter(function(x){return x.email!==s.email});toast('Alumno eliminado');if(V==='ficha')go('alumnos');else route();return true}
 
+/* resumen de avance: vive en Alumnos, cerrado, para quien lo quiera ver */
+function resuAl(){var act=D.st.filter(function(s){return s.active}),i,pl=function(n,u,m){return n+' '+(n===1?u:m)};if(!act.length)return '';
+  /* el camino: cuantos llegan a cada paso y donde se quedan */
+  var emp=act.filter(function(s){return CUR.some(function(c){return pc(s,c)>0})}),mit=act.filter(function(s){return CUR.some(function(c){return pc(s,c)>=c[2].length/2})}),apr=act.filter(paso),cer=act.filter(function(s){return ['elec','emt'].some(function(k){var e=(CT.ex[s.uid]||{})[k],q=e&&e.code&&CT.pub[e.code];return q&&!q.revoked&&q.issued})});
+  var CA=[['Se registraron',act.length],['Terminaron un módulo',emp.length],['Van por la mitad',mit.length],['Aprobaron el examen',apr.length],['Tienen certificado',cer.length]],pe=-1,pd=0;for(i=1;i<CA.length;i++){var q0=CA[i-1][1]-CA[i][1];if(q0>pd){pd=q0;pe=i}}
+  var cam=CA.map(function(x,i){var p=act.length?Math.round(x[1]/act.length*100):0;return '<div class="em'+(i===pe?' pe':'')+'"><div><span>'+x[0]+'</span><b>'+x[1]+'<small>'+p+'%</small></b></div><i style="width:'+Math.max(2,p)+'%"></i></div>'}).join('')+(pe>0?'<p class="emn">Donde más se quedan: antes de «'+CA[pe][0].toLowerCase()+'» ('+pl(pd,'alumno','alumnos')+').</p>':'');
+  return '<details class="dt" style="margin:0 0 12px"><summary>Resumen de avance</summary><div style="padding:0 0 14px">'+cam+'<h3 style="margin:18px 0 8px">Avance por curso</h3>'+CUR.map(function(c){var E=act.filter(function(s){return pc(s,c)>0}),t=E.length?Math.round(E.reduce(function(a,s){return a+pc(s,c)/c[2].length},0)/E.length*100):0,ap=act.filter(function(s){var x=(CT.ex[s.uid]||{})[c[0]];return x&&x.code}).length;return '<div class="cu"><div><b>'+c[1]+'</b><span>'+t+'%</span></div><div class="bar"><i style="width:'+t+'%"></i></div><small>'+pl(E.length,'alumno estudiando','alumnos estudiando')+' · '+pl(ap,'aprobó','aprobaron')+'</small></div>'}).join('')+'</div></details>'}
 function vAlumnos(){
   var act=D.st.filter(function(s){return s.active}).length;
   head('Alumnos',act+' activos · '+(D.st.length-act)+' desactivados');
   var F=[['todos','Todos'],['nuevos','Nuevos'],['dorm','Sin entrar'],['sinpw','Sin contraseña'],['fin','Aprobaron'],['off','Desactivados']];
-  $('#main').innerHTML='<div id="bulk"></div><input class="srch" id="q" type="search" placeholder="Buscar por nombre, correo o teléfono" value="'+esc(Q)+'"><div class="chips">'+F.map(function(f){return '<button data-f="'+f[0]+'" class="'+(FIL===f[0]?'on':'')+'">'+f[1]+'</button>'}).join('')+'</div><div id="lst"></div>';
+  $('#main').innerHTML='<div id="bulk"></div><input class="srch" id="q" type="search" placeholder="Buscar por nombre, correo o teléfono" value="'+esc(Q)+'"><div class="chips">'+F.map(function(f){return '<button data-f="'+f[0]+'" class="'+(FIL===f[0]?'on':'')+'">'+f[1]+'</button>'}).join('')+'</div>'+resuAl()+'<div id="lst"></div>';
   function draw(){var now=Date.now(),q=Q.toLowerCase().replace(/\s+/g,' ').trim(),qd=q.replace(/\D/g,'');
     var L=D.st.filter(function(s){
       if(FIL==='nuevos'&&!(now-(+s.created_at||0)<7*DAY))return false;
