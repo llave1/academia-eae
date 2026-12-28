@@ -1295,3 +1295,40 @@ header.top .top-in {
 .hub2 .hf-mas summary::after { content: '▾'; margin-left: auto; font-size: 18px; }
 .hub2 .hf-mas[open] summary::after { content: '▴'; }
 .hub2 .hf-mas summary span { font-size: 12px; font-weight: 700; color: #64748b; background: #f1f5f9; border-radius: 99px; padding: 4px 10px; }
+
+/* catalogo de cursos (27-12-2026) */
+#eaeHubRoot.hub-mode .hub2.cat { max-width: 1080px; }
+.cat .hub-title { margin: 0 0 6px !important; }
+.cat .cx-s { margin: 0 0 18px; font: 500 16px/1.45 Montserrat, system-ui, sans-serif; color: #475569; }
+.cat .cx-h { margin: 36px 0 4px !important; font: 800 20px/1.25 Montserrat, system-ui, sans-serif; color: #0f172a; }
+.cat .hub-title + .cx-g { margin-top: 16px; }
+.cat .cx-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
+.cat .cx { min-width: 0; }
+.cat .cx-a { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; overflow: hidden; background: #fff; color: #0f172a; border: 1px solid #dbe3ec; border-radius: 16px; font-family: Montserrat, system-ui, sans-serif; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.cat .cx-a:hover { box-shadow: 0 10px 26px rgba(15, 23, 42, .13); }
+.cat .cx-a:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.cat .cx-c { position: relative; display: block; height: 132px; background: #0b1a33; border-bottom: 4px solid var(--hc); }
+.cat .cx-c svg { width: 100%; height: 100%; display: block; }
+.cat .cx-k { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #0f172a; padding: 8px; }
+.cat .cx-k.ok { background: #16a34a; color: #fff; }
+.cat .cx-b { display: flex; flex-direction: column; flex: 1; padding: 16px; }
+.cat .cx-b > b { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.cat .cx-d { font-size: 15px; line-height: 1.45; color: #475569; margin: 6px 0 12px; }
+.cat .cx-m { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 14px; font-weight: 700; color: #334155; margin: auto 0 14px; }
+.cat .cx-m span + span::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #94a3b8; margin: 0 9px; vertical-align: middle; }
+.cat .cx-p { display: block; height: 8px; border-radius: 9px; background: #e2e8f0; overflow: hidden; }
+.cat .cx-p i { display: block; height: 100%; background: var(--hc); border-radius: 9px; }
+.cat .cx-n { font-size: 14px; font-weight: 700; color: #334155; margin: 6px 0 14px; }
+.cat .cx-go { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; background: #facc15; color: #0f172a; font-weight: 800; font-size: 17px; }
+.cat .cx.fin .cx-go { background: #0f172a; color: #fff; }
+.cat .cx.lk .cx-go { background: #eef2f7; color: #475569; }
+.cat .cx.lk .cx-c > svg { opacity: .38; filter: grayscale(.7); }
+@media (min-width: 720px) { .cat .uno .cx-a { flex-direction: row; } .cat .uno .cx-c { flex: 0 0 42%; height: auto; min-height: 230px; border-bottom: 0; border-right: 4px solid var(--hc); } .cat .uno .cx-b { padding: 24px; } .cat .uno .cx-b > b { font-size: 25px; } }
+.cx-av { position: fixed; inset: 0; z-index: 99980; background: rgba(8, 15, 32, .66); display: flex; align-items: flex-end; justify-content: center; padding: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+.cx-av > div { width: 100%; max-width: 440px; background: #fff; color: #0f172a; border-radius: 20px; padding: 22px 18px 14px; font-family: Montserrat, system-ui, sans-serif; }
+.cx-av h2 { font: 800 21px/1.25 Montserrat, system-ui, sans-serif; margin: 0 0 8px; color: #0f172a; }
+.cx-av p { font-size: 16px; line-height: 1.5; color: #334155; margin: 0 0 18px; }
+.cx-av button { display: block; width: 100%; min-height: 52px; border: 0; border-radius: 12px; font: 800 17px Montserrat, system-ui, sans-serif; cursor: pointer; }
+.cx-av .si { background: #facc15; color: #0f172a; }
+.cx-av .no { background: none; color: #475569; font-weight: 700; margin-top: 4px; }
+@media (min-width: 720px) { .cx-av { align-items: center; } }
