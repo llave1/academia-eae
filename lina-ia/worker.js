@@ -125,9 +125,10 @@ function secMsGec(nowMs = Date.now()) {
 
 /* GB-243: voz Salomé generada al vuelo dentro del Worker (Edge TTS, $0). Ya no espera a la PC de Jesús. */
 /* voces gratis que se pueden pedir con «v»; sin «v» sigue la de siempre */
+const VOZ_LINA = 'valentina', VOZ_REEMPLAZO = 'salome'; // la escogio Jesus el 28-12-2026
 const VOCES = { salome: ['es-CO-SalomeNeural', '+6%'], valentina: ['es-UY-ValentinaNeural', '+6%'] };
 async function edgeSalome(text, v) {
-  const [vz, rt] = VOCES[v] || VOCES.salome, lg = /^es/.test(vz) ? vz.slice(0, 5) : 'es-MX';
+  const [vz, rt] = VOCES[v] || VOCES[VOZ_LINA], lg = /^es/.test(vz) ? vz.slice(0, 5) : 'es-MX';
   const cid = crypto.randomUUID().replace(/-/g, '');
   const url = 'https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=' + cid + '&Sec-MS-GEC=' + secMsGec() + '&Sec-MS-GEC-Version=2-143.0.3650.75';
   const resp = await fetch(url, { headers: { Upgrade: 'websocket', 'Origin': 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0', 'Pragma': 'no-cache', 'Cache-Control': 'no-cache', 'Cookie': 'muid=' + crypto.randomUUID().replace(/-/g, '').toUpperCase() + ';' } });
@@ -162,7 +163,7 @@ async function edgeSalome(text, v) {
   return out;
 }
 function b64enc(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x2000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x2000)); return btoa(s); }
-async function huellaVoz(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sal3|' + t)); return [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function huellaVoz(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '|' + t)); return [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); }
 function limpiarVoz(t) { return String(t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 1500); }
 // Genera y guarda en D1. Devuelve cantidad de trozos.
 function partirVoz(texto, max = 200) {
@@ -180,17 +181,17 @@ function partirVoz(texto, max = 200) {
 }
 async function salome(env, t, v) {
   if (v && VOCES[v]) return edgeSalome(t, v);
-  if (env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) {
+  if (VOZ_LINA === 'salome' && env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) {
     try {
       const esc = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
       const r = await fetch('https://' + env.AZURE_SPEECH_REGION + '.tts.speech.microsoft.com/cognitiveservices/v1', { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'academia-eae' }, body: "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='es-CO'><voice name='es-CO-SalomeNeural'><prosody rate='+6%'>" + esc + '</prosody></voice></speak>' });
       if (r.ok) { const a = new Uint8Array(await r.arrayBuffer()); if (a.length > 200) return a; }
     } catch (e) {}
   }
-  /* Salomé manda; si no contesta en 4 s o falla, entra Valentina para que Lina nunca se quede muda. Ese audio no se guarda */
+  /* si la voz de Lina no contesta en 4 s o falla, entra la de reemplazo para que Lina nunca se quede muda. Ese audio no se guarda */
   const a = edgeSalome(t), r = await Promise.race([a.catch(() => null), new Promise(x => setTimeout(() => x(null), 4000))]);
   if (r) return r;
-  const b = edgeSalome(t, 'valentina').then(x => { x.repuesto = 1; return x; });
+  const b = edgeSalome(t, VOZ_REEMPLAZO).then(x => { x.repuesto = 1; return x; });
   return Promise.any([a, b]);
 }
 async function grabarSalome(env, h, t) {
@@ -1102,7 +1103,7 @@ async function charla(env, call, b) {
 // Pide que la computadora de Jesús grabe un texto con la voz de Lina. Si ya está grabado, contesta de una vez.
 async function pideVoz(env, call, b) {
   const t = String(b.t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 1500); if (t.length < 2) return { ok: false, code: 'bad_request' };
-  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('sal3|' + t)), h = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '|' + t)), h = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
   let r = await env.DB.prepare('SELECT COUNT(*) hay, MAX(n) n FROM lina_voz WHERE h=?').bind(h).first();
   if (r.hay && r.hay >= r.n) return { ok: true, h, hay: r.hay, n: r.n, vivo: true };
   const pre = await call('pre', { tipo: 'voz' }); if (!pre.ok) return { ok: false, code: 'limite' };

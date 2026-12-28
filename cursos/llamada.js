@@ -103,7 +103,7 @@
     try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { if (C === c) c.luz = l; else l.release(); }).catch(function () {}); } catch (e) {}
     c.ini = Date.now(); c.rel = setInterval(function () { var s = Math.floor((Date.now() - c.ini) / 1000); el.querySelector('.t').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); if (s * 1000 > MAXIMO) cuelga('Ya llevamos 15 minutos. Llámame otra vez cuando quieras.'); }, 500);
     /* saludo y frases ya grabadas: suenan al instante, sin pedirlas al servidor */
-    var trae = function (n) { return fetch('audio/llamada/' + n + '.mp3').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { return b && new Promise(function (s) { c.ac.decodeAudioData(b, s, function () { s(null); }); }); }).catch(function () { return null; }); };
+    var trae = function (n) { return fetch('audio/llamada/' + n + '.mp3?v=val').then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { return b && new Promise(function (s) { c.ac.decodeAudioData(b, s, function () { s(null); }); }); }).catch(function () { return null; }); };
 c.listas = {}; TIPOS.forEach(function (k) { trae(k).then(function (b) { if (b) c.listas[k] = b; }); });
     var v = ++c.v, h = habla(c, v), s0 = await trae(0); if (C !== c || c.v !== v) return; if (s0) { est(c, 'habla'); sub(c, 'Dime, cariño, te escucho.'); await suena(c, s0, v); } else { h.di('Dime, cariño, te escucho.'); await h.fin(); } if (C === c && c.v === v) { sub(c, 'Habla normal. Si quieres interrumpirme, toca mi foto.'); oye(c); }
   }
