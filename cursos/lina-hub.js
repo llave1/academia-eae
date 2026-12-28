@@ -59,6 +59,7 @@
     var st = document.createElement('style');
     st.id = 'eaeLinaHubCss';
     st.textContent = [
+      '.elh-hd:has(#elhEnd:not([hidden])) .elh-st{display:none}',
       '#eaeLinaFab{position:fixed;right:14px;bottom:84px;z-index:99980;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;background:#0f172a;color:#facc15;border:2px solid #facc15;box-shadow:0 8px 24px rgba(15,23,42,.38);cursor:pointer;font:700 14px/1 system-ui,-apple-system,sans-serif}',
       '#eaeLinaFab img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #facc15}',
       '#eaeLinaFab:active{transform:scale(.96)}',
@@ -581,7 +582,8 @@
     if (cx.pageText) extraCtx.push({ ref: cx.loc + (cx.pageTitle ? ' · ' + cx.pageTitle : ''), texto: cx.pageText.slice(0, 1100) });
     var ac = new AbortController();
     S.streamAbort = ac;
-    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), nombre: (function () { try { return JSON.parse(localStorage.getItem('eaeBridge2_session') || '{}').name || ''; } catch (e) { return ''; } })(), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
+    var tj = window.EAE_TARJETA ? window.EAE_TARJETA(q, S.prevQ, (S.hist[S.hist.length - 1] || {}).content) : null;
+    var payload = { q: q, img: tj && !tj.url ? tj.t : '', enlace: tj && tj.url ? tj.t + ' (' + tj.nota + ')' : '', curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), nombre: (function () { try { return JSON.parse(localStorage.getItem('eaeBridge2_session') || '{}').name || ''; } catch (e) { return ''; } })(), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
     var vq = S.voiceOn ? createVoiceQueue() : null;
     var fullText = '';
     var pending = '';
@@ -650,6 +652,7 @@
             sm.textContent = '📘 ' + doneData.fuente;
             msgEl.appendChild(sm);
           }
+          if (tj) msgEl.appendChild(window.EAE_TARJETA_EL(tj));
         }
         var msgsBox2 = document.getElementById('elhMsgs');
         if (msgsBox2) msgsBox2.scrollTop = msgsBox2.scrollHeight;
