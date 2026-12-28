@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=53';
+      b.src = 'claude-bridge.js?v=54';
       document.body.appendChild(b);
     }
   }
@@ -421,7 +421,7 @@
       var tab = function (k, t) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>'; };
       var no = String(leeCurso1().nombre || (s && s.name) || '').trim().split(/\s+/)[0];
       return (jefe ? '' : '<button type="button" class="cx-vivo" data-abre="clases" data-tab="vivo" hidden><i aria-hidden="true"></i><span><b>Jesús está en vivo ahora</b><small>Entra a la clase</small></span><u>Entrar</u></button>') + (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">Mis cursos</h1><div class="cx-tabs" role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
-        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>'
+        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>' + (jefe ? '' : '<div class="cx-wa"><img src="fotos/instructor-eae.webp" width="64" height="64" alt=""><p><b>¿Tienes una duda?</b>Pregúntale a Jesús, tu instructor.</p><a href="https://wa.me/17042740016?text=' + encodeURIComponent('Hola Jesús, soy alumno de la academia y tengo una duda.') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg>Escribir por WhatsApp</a></div>')
           : '<div class="cx-v"><p>' + (f === 'prog' ? 'Todavía no has empezado un curso.' : 'Aquí aparecen los cursos que termines.') + '</p><button type="button" data-f="todos">Ver todos los cursos</button></div>') +
         (admin && f === 'todos' ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>' : '');
     }
@@ -463,7 +463,7 @@
       '<button type="button" class="hbtn hub-tema" id="hubTema"></button>' +
       (s
         ? '<button type="button" class="hbtn" id="hubLogout">Salir</button>'
-        : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
+        : '<button type="button" class="hbtn" id="hubLogin">Entrar</button>') +
       '</div></header>' +
       '<main class="cwrap hub2 cat' + (window.__hubYa === (window.__hubV || '') + (window.__hubF || '') ? '' : ' entra') + '">' + (jefe ? '<div class="cx-ver' + (admin ? '' : ' on') + '"><span>' + (admin ? 'Entraste como instructor' : 'Estás viendo la academia como alumno') + '</span><button type="button" id="hubVer">' + (admin ? 'Ver como alumno' : 'Volver a instructor') + '</button></div>' : '') + (VI === 'logros' ? logros() : VI === 'herr' ? herramientas() : VI === 'cuenta' ? cuenta() : misCursos()) + '</main>' +
       '<nav class="hub-nav" aria-label="Menú">' + [

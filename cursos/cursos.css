@@ -1448,3 +1448,11 @@ body:has(.hub-carga) #eaeLinaFab { display: none; }
 .cx-ab svg{width:20px;height:20px;flex:none;margin-top:1px}
 .cx-ab b{color:var(--azul)}
 [data-theme=dark] .cx-ab b{color:#f1f5f9!important}
+/* hablar con Jesus por WhatsApp, al final de Mis cursos (28-12-2026) */
+.cx-wa{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 8px;padding:16px;border-radius:20px;background:#fff;border:1px solid var(--borde)}
+.cx-wa img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.cx-wa p{margin:0;flex:1 1 170px;font-size:16px;line-height:1.4;color:var(--texto2)}
+.cx-wa p b{display:block;font-size:18px;color:var(--azul)}
+.cx-wa a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:14px;background:#0f7a43;color:#fff;font-weight:800;font-size:16px;text-decoration:none;flex:1 1 210px}
+[data-theme=dark] .cx-wa{background:#131b2e;border-color:#26324a}
+[data-theme=dark] .cx-wa p{color:#cbd5e1}[data-theme=dark] .cx-wa p b{color:#f1f5f9!important}
