@@ -509,9 +509,9 @@
     if (lg) lg.addEventListener('click', launchBridgeLogin);
     var lo = document.getElementById('hubLogout');
     if (lo) lo.addEventListener('click', function () {
-      try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); } catch (e) {}
-      borrarCursoCache();
-      renderHub();
+      avisoCurso('¿Quieres salir?', 'Tu avance queda guardado. Para volver vas a necesitar ' + (jefe ? 'tu PIN' : 'tu correo y tu contraseña') + '.', 'Quedarme', function () {}, 'Salir de mi cuenta');
+      var n = document.querySelector('#eaeCxAviso .no');
+      if (n) n.addEventListener('click', function () { try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); } catch (e) {} borrarCursoCache(); renderHub(); });
     });
     window.scrollTo(0, 0);
   }
@@ -1280,7 +1280,10 @@
     var loader = document.getElementById('eaeLoad');
     if (loader) loader.remove();
     var h = (location.hash || '').toLowerCase();
-    if (h === '#instructor') { launchBridgeLogin(); return; }
+    /* el boton del correo manda siempre: aunque haya otra sesion abierta, se termina el registro y se crea la contraseña */
+    if (h === '#instructor' || /^#vcode-/.test(h)) { launchBridgeLogin(); return; }
+    /* pide al telefono que no borre la sesion guardada */
+    try { if (getSession() && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
     if (h === '#curso1') {
       try { sessionStorage.setItem('eaeSplashDone', '1'); } catch (e) {}
       try { history.replaceState(null, '', '#hub'); } catch (e) {}

@@ -21,8 +21,8 @@
   function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 0; j <= n; j++) d[0][j] = j;
     for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
     return d[m][n]; }
-  function mailFix(e, escribe) { e = norm(e); var at = e.lastIndexOf('@'); if (at < 1) return ''; var u = e.slice(0, at), dm = e.slice(at + 1); if (!dm || MAILD.indexOf(dm) >= 0) return ''; var pre = MAILD.filter(function (k) { return k.indexOf(dm) === 0; }); if (escribe && (pre.length || !/\.[a-z]{2,}$/.test(dm))) return ''; if (pre.length) return u + '@' + pre[0];
-    var best = '', bd = 9; MAILD.forEach(function (k) { var x = lev(dm, k); if (x < bd) { bd = x; best = k; } });
+  function mailFix(e, escribe) { e = norm(e); var at = e.lastIndexOf('@'); if (at < 1) return ''; var u = e.slice(0, at), dm = e.slice(at + 1); if (!dm || MAILD.indexOf(dm) >= 0) return ''; var pre = MAILD.filter(function (k) { return k.indexOf(dm) === 0; }); if (escribe && (pre.length || !/\.[a-z]{2,}$/.test(dm))) return ''; if (pre.length) return u + '@' + pre[0]; if (dm.length > 4) { var fin = MAILD.filter(function (k) { return k.length - dm.length <= 3 && k.slice(-dm.length) === dm; }); if (fin.length) return u + '@' + fin[0]; }
+    var best = '', bd = 9; MAILD.forEach(function (k) { var x = lev(dm, k) + (/^(gmail|hotmail|outlook|yahoo|icloud)\.com$/.test(k) ? 0 : 1); if (x < bd) { bd = x; best = k; } });
     var base = dm.replace(/\.(con|cmo|ocm|vom|xom|om|co|cm|comm|coom)$/, '.com'); if (base !== dm && MAILD.indexOf(base) >= 0) return u + '@' + base;
     if (bd <= 2 && best) return u + '@' + best; if (!/\./.test(dm)) { MAILD.forEach(function (k) { if (!best || k.split('.')[0] === dm) best = k; }); if (lev(dm, best.split('.')[0]) <= 2) return u + '@' + best; }
     return ''; }
@@ -363,13 +363,15 @@
     g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;
   }
   function wireEnter(g, go) { g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); }); }
+  /* abierta desde el icono de la pantalla de inicio: en iPhone el boton del correo abre Safari, que es otra memoria */
+  function enIcono() { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
   function emailCodeScreen(email, purpose, name, autoCode) {
     var reg = purpose === 'reg';
     var pv = lsGet('eaePend', null); lsSet('eaePend', { email: email, purpose: purpose, name: name || '', at: pv && pv.email === email && pv.purpose === purpose && Date.now() - pv.at < 9e5 ? pv.at : Date.now() });
     var g = openGate((reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i></i></div><p class="egpl">Paso 2 de 3 · Confirma tu correo</p>' : '<p class="egpl">Recuperar contraseña</p>') + (reg ? '' : '<p class="egbig">Revisa tu correo</p><p>Te enviamos una <b>contraseña temporal</b> de 6 números a <b>' + esc(email) + '</b>. Escríbela aquí y crea tu contraseña nueva.</p>') + (!reg ? '' :
-      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>') +
+      '<p class="egbig">Revisa tu correo 📩</p><p>Te enviamos un mensaje a <b>' + esc(email) + '</b>. ' + (enIcono() ? 'Ábrelo, copia el <b>código de 6 números</b> y escríbelo aquí:' : 'Ábrelo y toca <b>«Confirmar mi correo»</b>, o escribe aquí el código de 6 números:') + '' + (reg ? '<br><button class="egchg" id="egChg" type="button">¿Está mal tu correo? Cámbialo</button>' : '') + '</p>') +
       '<input id="egCodeIn" class="code egcode6" type="text" inputmode="numeric" pattern="[0-9]*" data-n="6" autocomplete="one-time-code" placeholder="••••••">' +
-      '<button class="sec egpaste" id="egPaste" type="button">📧 Abrir mi correo</button><p class="egmut" style="margin:6px 0 0;text-align:center">En el mensaje toca <b>«Confirmar mi correo»</b>.</p>' +
+      '<button class="sec egpaste" id="egPaste" type="button">📧 Abrir mi correo</button>' + (enIcono() ? '<p class="egmut" style="margin:6px 0 0;text-align:center">Después vuelve a esta pantalla con el código.</p>' : '<p class="egmut" style="margin:6px 0 0;text-align:center">En el mensaje toca <b>«Confirmar mi correo»</b>.</p>') +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Confirmar</button>' +
       '<div class="egnote">¿No te llegó? Mira en <b>Spam</b> o <b>Promociones</b>.<br><button class="lnk" id="egRes" type="button" disabled>Reenviar código</button></div>' +
@@ -462,7 +464,7 @@
       btn.disabled = true; btn.textContent = 'Entrando…'; var j;
       try { j = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email, password: (/^\s*eae[a-z]{2}-\d{4}[\s.]*$/i.test(pw.value) ? 'Eae' + pw.value.trim().replace(/[\s.]+$/, '').slice(3).toUpperCase() : pw.value) } }); } catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = 'Entrar';
-      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; if (j.code === 'no_password') { errEl.textContent = 'Te falta crear tu contraseña.'; var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-crea', '1'); l.textContent = 'Crear mi contraseña'; l.onclick = function () { enviaClave(email, l, errEl, 'Crear mi contraseña'); }; errEl.after(l); } return; }
+      if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; faltaCuenta(j, email, errEl); if (j.code === 'no_password') { errEl.textContent = 'Te falta crear tu contraseña.'; var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-crea', '1'); l.textContent = 'Crear mi contraseña'; l.onclick = function () { enviaClave(email, l, errEl, 'Crear mi contraseña'); }; errEl.after(l); } return; }
       if (j.mustChange) { passwordScreen(j.ticket, 'temp'); return; }
       saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
       try { sessionStorage.setItem('eaeAlive', '1'); } catch (e) {}
@@ -487,12 +489,19 @@
     };
     btn.onclick = go; wireEnter(g, go);
   }
+  /* correo sin cuenta: casi siempre es un registro que quedó a medias; se termina de una vez */
+  function faltaCuenta(j, email, errEl) {
+    document.querySelectorAll('[data-falta]').forEach(function (e) { e.remove(); });
+    if (!/No encontramos ese correo/.test(j.error || '')) return;
+    errEl.textContent = 'Ese correo todavía no tiene cuenta. Si empezaste el registro y no creaste tu contraseña, termínalo aquí.';
+    var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-falta', '1'); l.textContent = 'Terminar mi registro'; l.onclick = function () { LASTREG = Object.assign({}, LASTREG || {}, { email: email }); newStudentForm(); }; errEl.after(l);
+  }
   /* manda el código para crear la contraseña: la olvidó o nunca la terminó de crear */
   async function enviaClave(email, btn, errEl, txt) {
     btn.disabled = true; btn.textContent = 'Enviando…'; var j;
     try { j = await api('/api/auth/forgot', { method: 'POST', auth: false, body: { email: email, phone4: (document.getElementById('egP4') || {}).value || '' } }); } catch (e) { btn.disabled = false; btn.textContent = txt; errEl.textContent = netErr(e); return; }
     btn.disabled = false; btn.textContent = txt;
-    if (!j.ok) { /* servidor anterior: todavia pide los 4 numeros del telefono */ if (/ltimos 4/.test(j.error || '')) { var c = document.getElementById('egP4b'); if (c) c.hidden = false; else { forgotForm(email); document.getElementById('egP4b').hidden = false; return; } } errEl.textContent = j.error || 'No se pudo enviar.'; return; }
+    if (!j.ok) { /* servidor anterior: todavia pide los 4 numeros del telefono */ if (/ltimos 4/.test(j.error || '')) { var c = document.getElementById('egP4b'); if (c) c.hidden = false; else { forgotForm(email); document.getElementById('egP4b').hidden = false; return; } } errEl.textContent = j.error || 'No se pudo enviar.'; faltaCuenta(j, email, errEl); return; }
     emailCodeScreen(email, 'reset');
   }
 
@@ -544,6 +553,7 @@
     g.querySelector('#egOkv').onclick = welcomeScreen; return true;
   }
   function boot() {
+    if (/^#vcode-\d{6}/.test(location.hash || '')) { releaseSession(); if (vcodeFromLink()) return; }
     if (session && session.keep === false) { var alive = false; try { alive = !!sessionStorage.getItem('eaeAlive'); } catch (e) {} if (!alive) { saveSession(null); } }
     if (session) {
       // Comprueba que la sesión siga siendo válida (alumno desactivado = cerrar sesión).
