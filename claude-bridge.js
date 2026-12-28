@@ -241,7 +241,7 @@
   document.addEventListener('paste', function (e) { var i = e.target; if (!i || !i.matches || !i.matches('#eaeGate input[data-n]')) return; var t = ''; try { t = (e.clipboardData || window.clipboardData).getData('text'); } catch (x) {} if (!t) return; e.preventDefault(); i.value = digitsOf(t, +i.dataset.n); i.dispatchEvent(new Event('input', { bubbles: true })); }, true);
   document.addEventListener('input', function (e) { var i = e.target; if (!i || !i.matches || !i.matches('#eaeGate input[data-n]')) return; var n = +i.dataset.n, v = i.value; if (/\D/.test(v) || v.length > n) { var c = digitsOf(v, n); if (c !== v) i.value = c; } }, true);
   function openGate(inner) {
-    injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
+    injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Entrar a la academia'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
     if (esPC()) inner = inner.replace(/abierta en este teléfono/g, 'abierta en esta computadora').replace(/desde cualquier teléfono/g, 'desde cualquier teléfono o computadora');
     g.innerHTML = (/class="egwel"/.test(inner) ? PLN : '') + PCPANEL + '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>' + (/class="egwel"/.test(inner) ? PLB : '');
@@ -355,10 +355,10 @@
 
   // ===== Registro nuevo: código por correo + contraseña (20-12-2026) =====
   function welcomeScreen() {
-    var g = openGate('<div class="egwel"><div class="egbanw"><img class="egban" src="fotos/portada-eae6.webp" alt="El Aprendiz Eléctrico" width="1200" height="534"></div>' +
+    var g = openGate('<div class="egwel"><div class="egbanw"><img class="egban" src="fotos/portada-eae6.webp" srcset="fotos/portada-eae6-720.webp 720w, fotos/portada-eae6.webp 1200w" sizes="94vw" alt="El Aprendiz Eléctrico" width="1200" height="534"></div>' +
       '<p class="egbig">Aprende el oficio de electricista</p><p class="egsub">Cursos en español para la obra en EE.\u00a0UU.<br>Con simuladores, examen y certificado.</p>' +
       '<ul class="egpts egcur" aria-label="Cursos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Electricidad Básica</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v9a8 8 0 0 0 8 8h9"/><path d="M8 3v9a4 4 0 0 0 4 4h9"/></svg><b>Doblado de Tubo EMT</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h7M11 4v9M15 20v-6h5"/></svg><b>Lectura de Planos Residenciales</b><em>Disponible</em></li><li class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h6v17z"/><path d="M7 18h2M12 18h2M17 18h1"/></svg><b>Lectura de Planos Industriales</b><em>Próximamente</em></li></ul>' +
-      '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara.webp" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
+      '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara_192.webp" width="64" height="64" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
       '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Registro en menos de 1 minuto ⏱</p></div>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;

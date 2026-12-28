@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=49';
+      b.src = 'claude-bridge.js?v=50';
       document.body.appendChild(b);
     }
   }
