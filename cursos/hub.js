@@ -198,6 +198,7 @@
     return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
   }
   function openCourse1(curso, pagina) {
+    if (pagina !== 'Tu bienvenida') { try { sessionStorage.removeItem('eaeBienv'); } catch (e) {} }
     try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); } } catch (e) {}
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
@@ -238,9 +239,19 @@
     var s = getSession(); if (!s) return; try { if (s.role !== 'instructor') sessionStorage.setItem('eaeVencio', s.email || ''); localStorage.removeItem(SK); } catch (e) {}
     borrarCursoCache(); launchBridgeLogin();
   }
+  /* alumno nuevo: la bienvenida sale sola al abrir la academia, una sola vez, despues del aviso de agregar a inicio */
+  function bienvenida(e) {
+    if (e.bv !== false || isInstructor()) return false; var P = lsGet('eaeAcademy1', {}) || {}, n = 0;
+    try { if (P.bv || localStorage.getItem('eaeAcademy1_bienv')) return false; n = +sessionStorage.getItem('eaeBienvN') || 0; } catch (x) { return false; }
+    if (n >= 2) return false;
+    if (document.getElementById('eaeInstPaso')) { setTimeout(function () { if (document.querySelector('.cat')) bienvenida(e); }, 700); return false; }
+    if (!document.querySelector('.cat')) return false;
+    try { sessionStorage.setItem('eaeBienvN', String(n + 1)); sessionStorage.setItem('eaeBienv', '1'); sessionStorage.removeItem('eaeFuera'); history.replaceState(null, '', '#inicio'); } catch (x) {}
+    openCourse1('elec', 'Tu bienvenida'); return true;
+  }
   /* el instructor puede ver todo como lo ve un alumno */
   function comoAlumno() { try { return localStorage.getItem('eaeAsStu') === '1'; } catch (e) { return false; } }
-  function traeCurso1() { window.__c1ok = 1; llamaCurso1().then(function (e) { if (!e || !e.ok) return; var a = JSON.stringify(leeCurso1()); guardaCurso1(e); if (JSON.stringify(leeCurso1()) !== a && document.querySelector('.cat')) renderHub(); }); setTimeout(function () { window.__c1ok = 0; }, 4000); }
+  function traeCurso1() { window.__c1ok = 1; llamaCurso1().then(function (e) { if (!e || !e.ok) return; if (bienvenida(e)) return; var a = JSON.stringify(leeCurso1()); guardaCurso1(e); if (JSON.stringify(leeCurso1()) !== a && document.querySelector('.cat')) renderHub(); }); setTimeout(function () { window.__c1ok = 0; }, 4000); }
   function pideCurso1(k) { return llamaCurso1({ method: 'POST', body: JSON.stringify({ curso: k }) }).then(function (e) { return e && e.activo !== undefined ? (guardaCurso1(Object.assign({}, e, { ok: true })), e) : e; }); }
   function marcaFoco() { document.querySelectorAll('[data-foco]').forEach(function (e) { e.removeAttribute('data-foco'); }); var a = document.activeElement; if (a && a.setAttribute && a !== document.body) a.setAttribute('data-foco', ''); }
   function escCierra(o) { var de = document.querySelector('[data-foco]'); function f(e) { if (!o.isConnected) { document.removeEventListener('keydown', f); return; } if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', f); if (de) de.focus(); } } document.addEventListener('keydown', f); }
@@ -306,9 +317,9 @@
     var act = null, EST = jefe ? { libre: true } : leeCurso1();
     /* [nivel, clave, horas, módulos, lo que ganas] */
     var NV = {
-      openElec: ['Desde cero', 'elec', 23, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
-      openEmt: ['Desde cero', 'emt', 11, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
-      'planos-residenciales': ['Intermedio', 'planos', 14, ['Planos y símbolos', 'Electricidad y seguridad', 'Switches y lights', 'Receptacles y protección', 'Panel, service y conduit', 'Low voltage', 'Del plano a la inspección']]
+      openElec: ['Desde cero', 'elec', 16, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
+      openEmt: ['Desde cero', 'emt', 8, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
+      'planos-residenciales': ['Intermedio', 'planos', 13, ['Planos y símbolos', 'Electricidad y seguridad', 'Switches y lights', 'Receptacles y protección', 'Panel, service y conduit', 'Low voltage', 'Del plano a la inspección']]
     };
     var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
     var OKI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
