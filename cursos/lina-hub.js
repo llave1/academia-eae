@@ -47,7 +47,7 @@
       : h === 'licencia-usa' ? 'curso-6' : 'hub');
     return {
       curso: curso,
-      loc: c.loc || (curso === 'hub' ? 'Hub Principal (6 cursos)' : curso),
+      loc: c.loc || (curso === 'hub' ? 'Mis cursos' : curso),
       pageTitle: c.pageTitle || '',
       pageText: c.pageText || ''
     };
@@ -61,39 +61,36 @@
       '#eaeLinaFab{position:fixed;right:14px;bottom:84px;z-index:99980;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 7px;border-radius:999px;background:#0f172a;color:#facc15;border:2px solid #facc15;box-shadow:0 8px 24px rgba(15,23,42,.38);cursor:pointer;font:700 14px/1 system-ui,-apple-system,sans-serif}',
       '#eaeLinaFab img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #facc15}',
       '#eaeLinaFab:active{transform:scale(.96)}',
-      '#eaeLinaBox{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:0}',
-      '#eaeLinaBox[hidden]{display:none!important}',
-      '.elh-card{width:100%;max-width:560px;height:min(88vh,700px);background:#0f172a;color:#f8fafc;border-radius:20px 20px 0 0;border:1px solid rgba(250,204,21,.28);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 40px rgba(0,0,0,.45)}',
-      '@media(min-width:640px){#eaeLinaBox{align-items:center;padding:16px}.elh-card{border-radius:20px;height:min(82vh,680px)}}',
-      '.elh-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0b1222;border-bottom:1px solid rgba(148,163,184,.18)}',
-      '.elh-hd img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #facc15;flex:none}',
-      '.elh-hd-t{flex:1;min-width:0}',
-      '.elh-hd-t b{display:block;font-size:15px;color:#fff}',
-      '.elh-st{font-size:12px;color:#facc15;display:inline-flex;align-items:center;gap:6px}',
-      '.elh-wave{display:none;align-items:center;gap:2px;height:12px}',
-      '.elh-wave i{display:block;width:3px;height:6px;background:#38bdf8;border-radius:2px;animation:elhW .7s ease-in-out infinite}',
-      '.elh-wave i:nth-child(2){animation-delay:.15s}.elh-wave i:nth-child(3){animation-delay:.3s}',
-      '#eaeLinaBox.listening .elh-wave,#eaeLinaBox.talking .elh-wave{display:inline-flex}',
-      '@keyframes elhW{0%,100%{height:4px}50%{height:12px}}',
-      '.elh-btn{background:#1e293b;color:#e2e8f0;border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}',
-      '.elh-end{background:#dc2626;color:#fff;border-color:#dc2626}',
-      '.elh-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}',
-      '.elh-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}',
-      '.elh-m.ai{align-self:flex-start;background:#1e293b;color:#f1f5f9;border:1px solid rgba(148,163,184,.18)}',
-      '.elh-m.me{align-self:flex-end;background:#facc15;color:#0f172a;font-weight:600}',
-      '.elh-m small{display:block;margin-top:6px;font-size:11.5px;color:#94a3b8}',
-      '.elh-sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}',
-      '.elh-sugs button{background:#132242;color:#facc15;border:1px solid rgba(250,204,21,.35);border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer}',
-      '.elh-ft{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b1222;border-top:1px solid rgba(148,163,184,.18)}',
-      '.elh-inp{flex:1;background:#1e293b;color:#fff;border:1px solid rgba(148,163,184,.28);border-radius:12px;padding:10px 12px;font-size:15px;outline:none}',
-      '.elh-inp:focus{border-color:#facc15}',
-      '.elh-mic{width:44px;height:44px;border-radius:50%;border:2px solid #facc15;background:#1e293b;color:#facc15;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}',
-      '.elh-mic.rec{background:#22c55e;border-color:#86efac;color:#0f172a;box-shadow:0 0 0 6px rgba(34,197,94,.28)}',
-      '.elh-send{height:44px;padding:0 14px;border-radius:12px;border:none;background:#facc15;color:#0f172a;font-weight:800;font-size:14px;cursor:pointer;flex:none}'
+      "#eaeLinaBox{--b:#fff;--t:#0f172a;--m:#475569;--l:#e2e8f0;--c:#f1f5f9;position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.6);display:flex;align-items:flex-end;justify-content:center}",
+      "[data-theme=dark] #eaeLinaBox{--b:#0f172a;--t:#f1f5f9;--m:#b6c2d4;--l:#2c3d5e;--c:#1b2742}",
+      "#eaeLinaBox[hidden]{display:none!important}",
+      ".elh-card{width:100%;max-width:560px;height:100%;height:100dvh;background:var(--b);color:var(--t);display:flex;flex-direction:column;overflow:hidden;font-family:Montserrat,system-ui,sans-serif}",
+      "@media(min-width:640px){#eaeLinaBox{align-items:center;padding:16px}.elh-card{border-radius:22px;height:min(86vh,760px)}}",
+      ".elh-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid var(--l)}",
+      ".elh-hd img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#facc15;border:2px solid #facc15;flex:none}",
+      ".elh-hd-t{flex:1;min-width:0}.elh-hd-t b{display:block;font-size:18px;font-weight:800;line-height:1.2}",
+      ".elh-st{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--m)}.elh-st::before{content:'';width:9px;height:9px;border-radius:50%;background:#16a34a}#eaeLinaBox.busy .elh-st::before{background:#facc15}#eaeLinaBox.listening .elh-st::before{background:#dc2626}",
+      ".elh-wave{display:none;align-items:center;gap:2px;height:12px}.elh-wave i{display:block;width:3px;height:6px;background:#facc15;border-radius:2px;animation:elhW .7s ease-in-out infinite}.elh-wave i:nth-child(2){animation-delay:.15s}.elh-wave i:nth-child(3){animation-delay:.3s}#eaeLinaBox.listening .elh-wave,#eaeLinaBox.talking .elh-wave{display:inline-flex}@keyframes elhW{0%,100%{height:4px}50%{height:12px}}",
+      ".elh-card button{font-family:inherit;cursor:pointer}.elh-btn{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--c);color:var(--t)}.elh-btn svg,.elh-mic svg,.elh-sugs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#elhClose{background:#facc15;color:#0f172a}",
+      ".elh-end{width:auto;padding:0 14px;border-radius:23px;background:#dc2626;color:#fff;font-weight:700;font-size:14px}.elh-btn[hidden]{display:none}",
+      ".elh-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}",
+      ".elh-ini{margin:auto 0 0;text-align:center;padding:20px 0 14px}.elh-ini img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#facc15}.elh-ini h2{margin:14px 0 2px;font:800 28px/1.2 Montserrat,system-ui,sans-serif;color:var(--t)}.elh-ini p{margin:0;font-size:18px;color:var(--m)}",
+      ".elh-sugs{display:grid;gap:9px;margin:0 0 auto}.elh-sugs button{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;text-align:left;background:var(--b);color:var(--t);border:1px solid var(--l);border-radius:20px}.elh-sugs svg{flex:none;color:#b45309}[data-theme=dark] .elh-sugs svg{color:#facc15}.elh-sugs b{display:block;font-size:15.5px;line-height:1.3}.elh-sugs small{display:block;margin-top:2px;font-size:14px;color:var(--m)}",
+      ".elh-m{max-width:88%;padding:12px 15px;border-radius:18px;font-size:16.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}.elh-m.ai{align-self:flex-start;background:var(--c);color:var(--t);border-bottom-left-radius:6px}.elh-m.me{align-self:flex-end;background:#facc15;color:#0f172a;font-weight:600;border-bottom-right-radius:6px}.elh-m small{display:block;margin-top:6px;font-size:13px;color:var(--m)}",
+      ".elh-ft{display:flex;align-items:center;gap:8px;margin:8px 12px calc(10px + env(safe-area-inset-bottom));padding:7px 7px 7px 20px;background:var(--c);border:1px solid #94a3b8;border-radius:40px}.elh-ft:focus-within{border-color:#facc15}",
+      ".elh-inp{flex:1;min-width:0;height:52px;padding:0;border:0;background:none;color:var(--t);font:500 17px Montserrat,system-ui,sans-serif;outline:none}.elh-inp::placeholder{color:var(--m);opacity:1}",
+      ".elh-mic,.elh-send{width:56px;height:56px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#facc15;color:#0f172a}.elh-send svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.elh-mic.rec{background:#dc2626;color:#fff;box-shadow:0 0 0 7px rgba(220,38,38,.22)}.elh-ft .elh-send{display:none}.elh-ft.tx .elh-send{display:grid}.elh-ft.tx .elh-mic{display:none}",
+      "#eaeLinaBox button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}@media (prefers-reduced-motion:reduce){.elh-wave i{animation:none}}"
     ].join('');
     document.head.appendChild(st);
   }
 
+  var IC = {
+    mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>',
+    para: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>',
+    voz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>',
+    muda: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></svg>'
+  };
   function ui() {
     var box = document.getElementById('eaeLinaBox');
     if (!box) return;
@@ -107,15 +104,16 @@
     var mic = document.getElementById('elhMic');
     if (mic) {
       mic.classList.toggle('rec', !!S.listening);
-      mic.textContent = S.listening ? '⏹️' : '🎤';
+      var mi = S.listening ? 'para' : 'mic'; if (mic.dataset.i !== mi) { mic.dataset.i = mi; mic.innerHTML = IC[mi]; }
     }
     var vz = document.getElementById('elhVoz');
-    if (vz) vz.textContent = S.voiceOn ? '🔊' : '🔇';
+    if (vz) { vz.innerHTML = S.voiceOn ? IC.voz : IC.muda; vz.setAttribute('aria-label', S.voiceOn ? 'Quitar la voz' : 'Poner la voz'); }
   }
 
   function addMsg(who, text, src) {
     var msgs = document.getElementById('elhMsgs');
     if (!msgs) return null;
+    msgs.querySelectorAll('.elh-ini,.elh-sugs').forEach(function (e) { e.remove(); });
     var d = document.createElement('div');
     d.className = 'elh-m ' + who;
     d.textContent = text;
@@ -569,7 +567,7 @@
     var tok = getTok();
     addMsg('me', q);
     if (!tok) {
-      addMsg('ai', 'Inicia sesión en la academia para que pueda responderte con el contenido de los 6 cursos, cariño.');
+      addMsg('ai', 'Inicia sesión en la academia para que pueda responderte con el contenido de tus cursos, cariño.');
       return;
     }
     try { if (S.streamAbort) { S.streamAbort.abort(); S.streamAbort = null; } } catch (e) {}
@@ -682,18 +680,18 @@
     }
   }
 
+  /* [titulo, detalle, pregunta, dibujo] */
   function sugChips() {
-    var cx = getCtx();
-    var map = {
-      'hub': ['¿Cuáles son los 6 cursos de la academia?', '¿Qué exige NEC 210.8 sobre GFCI?', '¿Qué es un Data Center Tier IV?', '¿Qué es LOTO en OSHA?'],
-      'curso-2': ['¿Qué cable lleva un servicio residencial de 200A?', '¿Cómo se calcula Box Fill en NEC 314.16?', '¿Dónde exige NEC 210.8 protección GFCI?'],
-      'curso-3': ['¿Cuáles son los colores de fase en 277/480V?', '¿Qué porcentaje permite Conduit Fill con 3+ cables?', '¿Cómo se dimensiona el conductor de un motor en NEC 430?'],
-      'curso-4': ['¿Cuál es la diferencia entre Tier III y Tier IV?', '¿Cómo se calcula el PUE en un Data Center?', '¿Qué cadena va de Utility hasta los Racks IT?'],
-      'curso-5': ['¿Cuáles son los 6 pasos de LOTO OSHA 1910.147?', '¿Qué es el Performance Factor de un Foreman?', '¿Qué incluye un 3-Week Look-Ahead?'],
-      'curso-6': ['¿Cómo funciona la regla de oro NEC 90.3?', '¿Cuáles son las licencias NCBEEC de North Carolina?', '¿Cómo se aplica la estrategia de 3 pasadas en el examen NEC?']
+    var c = getCtx().curso, P = {
+      curso: ['¿Con qué curso empiezo?', 'Te digo según lo que ya sabes', '¿Con qué curso empiezo si apenas entro a la obra?', '<path d="M4 5.500C6 4.500 9 4.500 12 6.500c3-2 6-2 8-1v13c-2-1-5-1-8 1-3-2-6-2-8-1zM12 6.500v13"/>'],
+      doblez: ['Una medida de doblado', 'Ej.: offset de 6″ a 30°', '¿Cómo hago un offset de 6 pulgadas a 30 grados?', '<path d="M4 20L20 4M7 17l2 2M10 14l1.500 1.500M13 11l2 2M16 8l1.500 1.500"/>'],
+      ingles: ['¿Cómo se dice en inglés?', 'Ej.: pásame el nivel', '¿Cómo se dice en inglés: pásame el nivel?', '<path d="M4 5h16v11H9l-5 4zM9 13l2.500-5.500L14 13"/>'],
+      sim: ['Un símbolo del plano', 'Ej.: el círculo con dos líneas', '¿Qué significa en el plano un círculo con dos líneas?', '<circle cx="12" cy="12" r="6"/><path d="M10 4v16M14 4v16"/>'],
+      gfci: ['¿Dónde va GFCI?', 'Cocina, baño, afuera', '¿Dónde pide el NEC protección GFCI en una casa?', '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 8v3M14 8v3M10 15h4"/>']
     };
-    return map[cx.curso] || map.hub;
+    return c === 'curso-2' ? [P.sim, P.gfci, P.ingles] : [P.curso, P.doblez, P.ingles];
   }
+  function nombre() { try { return String((JSON.parse(localStorage.getItem(SK) || 'null') || {}).name || '').trim().split(/\s+/)[0].slice(0, 20); } catch (e) { return ''; } }
 
   function mount() {
     if (document.getElementById('linabox') || document.getElementById('eaeLinaFab')) return;
@@ -709,21 +707,14 @@
     box.id = 'eaeLinaBox';
     box.hidden = true;
     box.innerHTML =
-      '<div class="elh-card" role="dialog" aria-label="Lina IA">' +
-      '<div class="elh-hd">' +
-      '<img src="fotos/lina2_cara.webp" alt="Lina">' +
-      '<div class="elh-hd-t"><b>Lina · Tutora EAE (6 Cursos)</b><span class="elh-st"><span id="elhSt">Lista</span><span class="elh-wave"><i></i><i></i><i></i></span></span></div>' +
-      '<button type="button" class="elh-btn elh-end" id="elhEnd" hidden>Terminar voz</button>' +
-      '<button type="button" class="elh-btn" id="elhVoz" aria-label="Voz">🔊</button>' +
-      '<button type="button" class="elh-btn" id="elhClose" aria-label="Cerrar">✕</button>' +
-      '</div>' +
-      '<div class="elh-msgs" id="elhMsgs"></div>' +
-      '<form class="elh-ft" id="elhForm">' +
-      '<button type="button" class="elh-mic" id="elhMic" aria-label="Hablar con Lina">🎤</button>' +
-      '<input class="elh-inp" id="elhInp" type="text" placeholder="Pregúntale a Lina sobre los 6 cursos…" autocomplete="off">' +
-      '<button type="submit" class="elh-send">Enviar</button>' +
-      '</form>' +
-      '</div>';
+      '<div class="elh-card" role="dialog" aria-modal="true" aria-label="Lina, tu tutora">' +
+      '<div class="elh-hd"><img src="fotos/lina2_b_base.webp" alt=""><div class="elh-hd-t"><b>Lina</b><span class="elh-st"><span id="elhSt">Lista</span><span class="elh-wave"><i></i><i></i><i></i></span></span></div>' +
+      '<button type="button" class="elh-btn elh-end" id="elhEnd" hidden>Terminar</button>' +
+      '<button type="button" class="elh-btn" id="elhVoz"></button>' +
+      '<button type="button" class="elh-btn" id="elhClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<div class="elh-msgs" id="elhMsgs" aria-live="polite"></div>' +
+      '<form class="elh-ft" id="elhForm"><input class="elh-inp" id="elhInp" type="text" placeholder="Pregúntale a Lina" aria-label="Tu pregunta" autocomplete="off" maxlength="600">' +
+      '<button type="button" class="elh-mic" id="elhMic" aria-label="Hablar con Lina"></button><button type="submit" class="elh-send" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form></div>';
     document.body.appendChild(box);
 
     function openLina() {
@@ -732,15 +723,18 @@
       fab.hidden = true;
       if (!S.greeted) {
         S.greeted = true;
-        var cx = getCtx();
-        addMsg('ai', '¡Hola, cariño! Soy Lina, conectada a los 6 cursos de El Aprendiz Eléctrico Academy (Electricidad, Planos Residenciales, Planos Industriales, Data Centers, Foreman y Licencia EE. UU.). Estás en: ' + cx.loc + '. Pregúntame por texto o toca 🎤 para hablar.');
+        var no = nombre(), mb = document.getElementById('elhMsgs'), ini = document.createElement('div');
+        ini.className = 'elh-ini';
+        ini.innerHTML = '<img src="fotos/lina2_b_base.webp" alt=""><h2></h2><p>¿En qué te ayudo?</p>';
+        ini.querySelector('h2').textContent = no ? 'Hola, ' + no : 'Hola';
+        mb.appendChild(ini);
         var wrap = document.createElement('div');
         wrap.className = 'elh-sugs';
         sugChips().forEach(function (q) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.textContent = q;
-          b.onclick = function () { wrap.remove(); askLina(q, false); };
+          b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + q[3] + '</svg><span><b>' + q[0] + '</b><small>' + q[1] + '</small></span>';
+          b.onclick = function () { askLina(q[2], false); };
           wrap.appendChild(b);
         });
         document.getElementById('elhMsgs').appendChild(wrap);
@@ -768,10 +762,12 @@
       var inp = document.getElementById('elhInp');
       var q = inp.value.trim();
       if (!q) return;
-      inp.value = '';
+      inp.value = ''; document.getElementById('elhForm').classList.remove('tx');
       askLina(q, false);
     };
+    document.getElementById('elhInp').addEventListener('input', function () { document.getElementById('elhForm').classList.toggle('tx', !!this.value.trim()); });
     box.addEventListener('click', function (e) { if (e.target === box) closeLina(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) closeLina(); });
   }
 
   window.EAE_LINA_HUB = { mount: mount, setCtx: function (ctx) { window.EAE_LINA_CTX = ctx || {}; } };

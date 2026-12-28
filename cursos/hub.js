@@ -271,7 +271,7 @@
   /* === HUB ULTRA-LIMPIO DE 6 CURSOS === */
   function renderHub() {
     try { var hv = sessionStorage.getItem('eaeHubV'); window.__hubV = /^(logros|herr|cuenta)$/.test(hv) ? hv : ''; } catch (e) {}
-    window.EAE_LINA_CTX = { curso: 'hub', loc: 'Hub Principal', pageTitle: '', pageText: '' };
+    window.EAE_LINA_CTX = { curso: 'hub', loc: 'Mis cursos', pageTitle: '', pageText: '' };
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
     root.style.display = '';

@@ -21,13 +21,13 @@
   function lev(a, b) { var m = a.length, n = b.length, d = [], i, j; for (i = 0; i <= m; i++) d[i] = [i]; for (j = 0; j <= n; j++) d[0][j] = j;
     for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) { d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
     return d[m][n]; }
-  function mailFix(e) { e = norm(e); var at = e.lastIndexOf('@'); if (at < 1) return ''; var u = e.slice(0, at), dm = e.slice(at + 1); if (!dm || MAILD.indexOf(dm) >= 0) return '';
+  function mailFix(e, escribe) { e = norm(e); var at = e.lastIndexOf('@'); if (at < 1) return ''; var u = e.slice(0, at), dm = e.slice(at + 1); if (!dm || MAILD.indexOf(dm) >= 0) return ''; var pre = MAILD.filter(function (k) { return k.indexOf(dm) === 0; }); if (escribe && (pre.length || !/\.[a-z]{2,}$/.test(dm))) return ''; if (pre.length) return u + '@' + pre[0];
     var best = '', bd = 9; MAILD.forEach(function (k) { var x = lev(dm, k); if (x < bd) { bd = x; best = k; } });
     var base = dm.replace(/\.(con|cmo|ocm|vom|xom|om|co|cm|comm|coom)$/, '.com'); if (base !== dm && MAILD.indexOf(base) >= 0) return u + '@' + base;
     if (bd <= 2 && best) return u + '@' + best; if (!/\./.test(dm)) { MAILD.forEach(function (k) { if (!best || k.split('.')[0] === dm) best = k; }); if (lev(dm, best.split('.')[0]) <= 2) return u + '@' + best; }
     return ''; }
   function wireMailFix(g) { var m = g.querySelector('#egMail'); if (!m) return; var s = document.createElement('div'); s.className = 'egfix'; s.hidden = true; m.insertAdjacentElement('afterend', s);
-    var chk = function () { var f = mailFix(m.value); if (!f) { s.hidden = true; s.dataset.f = ''; return; } s.hidden = false; if (s.dataset.f === f) return; s.dataset.f = f; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; var bt = s.querySelector('button'); bt.addEventListener('pointerdown', function (e) { e.preventDefault(); }); bt.onclick = function () { m.value = f; s.hidden = true; s.dataset.f = ''; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
+    var chk = function (ev) { var f = mailFix(m.value, ev && ev.type === 'input'); if (!f) { s.hidden = true; s.dataset.f = ''; return; } s.hidden = false; if (s.dataset.f === f) return; s.dataset.f = f; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; var bt = s.querySelector('button'); bt.addEventListener('pointerdown', function (e) { e.preventDefault(); }); bt.onclick = function () { m.value = f; s.hidden = true; s.dataset.f = ''; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
     m.addEventListener('input', chk); m.addEventListener('blur', chk); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
