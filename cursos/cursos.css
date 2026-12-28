@@ -1430,3 +1430,11 @@ body:has(.hub-carga) #eaeLinaFab { display: none; }
 
 /* logo redondo EAE en la esquina de Mis cursos */
 .brand-btn .bolt.lgr{width:44px;height:44px;border-radius:50%;display:block}
+/* barra de arriba con rayos (28-12-2026): solo aqui; "Mis cursos" queda limpio */
+#eaeHubRoot.hub-mode header.top{background:url(../fotos/rayo-barra.webp) no-repeat right max(52px,calc(50% - 330px)) center/auto 100%,linear-gradient(100deg,#0b1430,#12275c 62%,#0b1430)}
+.brand-btn .bolt.lgr{width:56px;height:56px}
+#eaeHubRoot.hub-mode .brand-btn{gap:10px;min-width:0}
+#eaeHubRoot.hub-mode .brand-btn .bt{font-size:17px;line-height:1.1;padding-left:11px;border-left:3px solid #facc15;white-space:nowrap;text-shadow:0 1px 6px #0b1430}
+#eaeHubRoot.hub-mode .brand-btn .bt span{font-size:18px}
+#eaeHubRoot.hub-mode header.top .hbtn{background:rgba(11,20,48,.82)}
+@media (max-width:374px){.brand-btn .bolt.lgr{width:46px;height:46px}#eaeHubRoot.hub-mode .brand-btn .bt{font-size:14px;padding-left:8px}#eaeHubRoot.hub-mode .brand-btn .bt span{font-size:15px}#eaeHubRoot.hub-mode .brand-btn{gap:8px}}
