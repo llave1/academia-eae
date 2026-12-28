@@ -156,7 +156,11 @@
       '<style>#eaeHubBackC1[hidden]{display:none!important}#eaeHubBackC1{position:fixed;bottom:78px;right:12px;z-index:99999;background:#facc15;color:#0f172a;border:2px solid #0f172a;border-radius:999px;padding:8px 14px;font:800 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35)}body.lina-open #eaeHubBackC1,#linabox:not([hidden]) ~ #eaeHubBackC1{display:none!important}</style>' +
       '<script>(function(){function v(){var b=document.getElementById("eaeHubBackC1");if(b)b.hidden=!/^(#?|#inicio)$/.test(location.hash)}addEventListener("hashchange",v);addEventListener("load",v);setTimeout(v,0);function q(){var b=document.getElementById("eaeHubBackC1"),r=document.getElementById("ruta");if(b&&r&&b.nextElementSibling!==r){b.style.cssText="position:static;display:inline-block;margin:20px 0 0;padding:10px 16px;box-shadow:none;border:0;font-size:15px";r.parentNode.insertBefore(b,r)}}addEventListener("load",q);setTimeout(q,300)})()<\/script>' +
       '<button id="eaeHubBackC1" type="button" onclick="location.href=location.pathname+\'#hub\';location.reload();">‹ Cursos</button>';
-    var out = html;
+    /* la portada del curso se queda puesta hasta que el curso termina de armarse: nada de pantalla en blanco */
+    var tm = document.documentElement.dataset.theme === 'dark', cg = document.querySelector('.hub-carga-in');
+    var tapa = '<div id="eaeTapa" style="position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px 16px;box-sizing:border-box;background:' + (tm ? '#0b1220' : '#f8fafc') + '"><style>#eaeTapa img{display:block;width:100%;height:auto;border-radius:20px}#eaeTapa h1{margin:18px 0 0;font:400 27px/1.2 Anton,Montserrat,sans-serif;color:' + (tm ? '#f1f5f9' : '#0f172a') + '}#eaeTapa p{margin:6px 0 16px;font:600 16px Montserrat,sans-serif;color:' + (tm ? '#b6c2d4' : '#475569') + '}#eaeTapa span{display:block;height:8px;border-radius:8px;background:' + (tm ? '#2c3d5e' : '#e2e8f0') + ';overflow:hidden}#eaeTapa i{display:block;width:70%;height:100%;border-radius:8px;background:#facc15}#eaeTapa button{visibility:hidden;min-height:48px;margin-top:14px}</style><div style="width:100%;max-width:420px;text-align:center">' + (cg ? cg.innerHTML : '') + '</div></div>' +
+      '<script>(function(){var t=Date.now(),k=setInterval(function(){var v=document.querySelector(".view.on"),l=document.querySelector("#ptb .ptc-go")||(v&&v.id!=="v-inicio");if(l||Date.now()-t>9000){clearInterval(k);var e=document.getElementById("eaeTapa");if(e)e.remove()}},50)})()<\/script>';
+    var out = html.replace(/<body([^>]*)>/i, function (m) { return m + tapa; });
     if (out.indexOf('</head>') !== -1) out = out.replace('</head>', noSplash + '</head>');
     else out = noSplash + out;
     return out.indexOf('</body>') !== -1 ? out.replace('</body>', snippet + '</body>') : (out + snippet);
@@ -202,7 +206,7 @@
     if (root) {
       root.innerHTML = cargaCurso(curso || (function () { try { return sessionStorage.getItem('eaeCurso'); } catch (e) { return ''; } })(), 'eaeC1LoadT', pagina); temaHub();
     }
-    function mostrar(h) { document.open(); document.write(injectCourse1BackButton(h)); document.close(); }
+    function mostrar(h) { var o = injectCourse1BackButton(h); document.open(); document.write(o); document.close(); }
     function guardado() { return window.caches ? caches.open(CK).then(function (c) { return c.match(CU); }) : Promise.resolve(null); }
     guardado().catch(function () { return null; }).then(function (m) {
       var tag = m && m.headers.get('X-Tag');
@@ -303,7 +307,7 @@
     /* [nivel, clave, horas, módulos, lo que ganas] */
     var NV = {
       openElec: ['Desde cero', 'elec', 23, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
-      openEmt: ['Desde cero', 'emt', 6, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
+      openEmt: ['Desde cero', 'emt', 11, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
       'planos-residenciales': ['Intermedio', 'planos', 14, ['Planos y símbolos', 'Electricidad y seguridad', 'Switches y lights', 'Receptacles y protección', 'Panel, service y conduit', 'Low voltage', 'Del plano a la inspección']]
     };
     var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
