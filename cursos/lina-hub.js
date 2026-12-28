@@ -71,7 +71,7 @@
       ".elh-hd-t{flex:1;min-width:0}.elh-hd-t b{display:block;font-size:18px;font-weight:800;line-height:1.2}",
       ".elh-st{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--m)}.elh-st::before{content:'';width:9px;height:9px;border-radius:50%;background:#16a34a}#eaeLinaBox.busy .elh-st::before{background:#facc15}#eaeLinaBox.listening .elh-st::before{background:#dc2626}",
       ".elh-wave{display:none;align-items:center;gap:2px;height:12px}.elh-wave i{display:block;width:3px;height:6px;background:#facc15;border-radius:2px;animation:elhW .7s ease-in-out infinite}.elh-wave i:nth-child(2){animation-delay:.15s}.elh-wave i:nth-child(3){animation-delay:.3s}#eaeLinaBox.listening .elh-wave,#eaeLinaBox.talking .elh-wave{display:inline-flex}@keyframes elhW{0%,100%{height:4px}50%{height:12px}}",
-      ".elh-card button{font-family:inherit;cursor:pointer}.elh-btn{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--c);color:var(--t)}.elh-btn svg,.elh-mic svg,.elh-sugs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#elhClose{background:#facc15;color:#0f172a}",
+      ".elh-card button{font-family:inherit;cursor:pointer}.elh-btn{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--c);color:var(--t)}.elh-btn svg,.elh-mic svg,.elh-sugs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#elhClose{background:#facc15;color:#0f172a}#elhTel{background:#15803d;color:#fff}",
       ".elh-end{width:auto;padding:0 14px;border-radius:23px;background:#dc2626;color:#fff;font-weight:700;font-size:14px}.elh-btn[hidden]{display:none}",
       ".elh-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}",
       ".elh-ini{margin:auto 0 0;text-align:center;padding:20px 0 14px}.elh-ini img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#facc15}.elh-ini h2{margin:14px 0 2px;font:800 28px/1.2 Montserrat,system-ui,sans-serif;color:var(--t)}.elh-ini p{margin:0;font-size:18px;color:var(--m)}",
@@ -710,6 +710,7 @@
       '<div class="elh-card" role="dialog" aria-modal="true" aria-label="Lina, tu tutora">' +
       '<div class="elh-hd"><img src="fotos/lina2_b_base.webp" alt=""><div class="elh-hd-t"><b>Lina</b><span class="elh-st"><span id="elhSt">Lista</span><span class="elh-wave"><i></i><i></i><i></i></span></span></div>' +
       '<button type="button" class="elh-btn elh-end" id="elhEnd" hidden>Terminar</button>' +
+      '<button type="button" class="elh-btn" id="elhTel" aria-label="Llamar a Lina" title="Llamar a Lina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h3.500l1.800 4.700-2.300 1.600a12 12 0 0 0 6.200 6.200l1.600-2.300 4.700 1.800V19a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.700 2 2 0 0 1 5 3.500Z"/></svg></button>' +
       '<button type="button" class="elh-btn" id="elhVoz"></button>' +
       '<button type="button" class="elh-btn" id="elhClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<div class="elh-msgs" id="elhMsgs" aria-live="polite"></div>' +
@@ -751,6 +752,7 @@
     fab.onclick = openLina;
     document.getElementById('elhClose').onclick = closeLina;
     document.getElementById('elhEnd').onclick = killAllOnHide;
+    document.getElementById('elhTel').onclick = function () { killAllOnHide(); if (window.EAE_LLAMADA) { var c = getCtx(); window.EAE_LLAMADA.abrir({ curso: c.curso, loc: c.loc }); } };
     document.addEventListener('visibilitychange', function () { if (document.hidden) killAllOnHide(); });
     window.addEventListener('pagehide', killAllOnHide);
     window.addEventListener('beforeunload', killAllOnHide);
