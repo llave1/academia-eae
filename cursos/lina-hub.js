@@ -27,6 +27,7 @@
     voiceAbort: null,
     seqTok: 0,
     prevQ: '',
+    hist: [], guardado: 0,
     greeted: false
   };
 
@@ -580,7 +581,7 @@
     if (cx.pageText) extraCtx.push({ ref: cx.loc + (cx.pageTitle ? ' · ' + cx.pageTitle : ''), texto: cx.pageText.slice(0, 1100) });
     var ac = new AbortController();
     S.streamAbort = ac;
-    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
+    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
     var vq = S.voiceOn ? createVoiceQueue() : null;
     var fullText = '';
     var pending = '';
@@ -641,7 +642,7 @@
       S.busy = false;
       if (doneData && doneData.ok && (doneData.text || fullText)) {
         var finalText = String(doneData.text || fullText).trim();
-        S.prevQ = q;
+        S.prevQ = q; if (finalText) S.hist.push({ role: 'user', content: q.slice(0, 400) }, { role: 'assistant', content: finalText.slice(0, 420) });
         if (msgEl) {
           msgEl.textContent = finalText;
           if (doneData.fuente) {
@@ -742,7 +743,10 @@
       }
       ui();
     }
+    /* al cerrar deja anotado lo que estudiaron, para seguir la proxima vez */
+    function recuerda() { if (S.hist.length - S.guardado < 4) return; S.guardado = S.hist.length; try { fetch(LINA_BASE + '/memoria', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getTok() }, body: JSON.stringify({ op: 'guarda', hist: S.hist.slice(-16) }) }).catch(function () {}); } catch (e) {} }
     function closeLina() {
+      recuerda();
       S.open = false;
       box.hidden = true;
       fab.hidden = false;
