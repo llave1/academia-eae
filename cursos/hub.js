@@ -197,9 +197,9 @@
     var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales', ind: 'Planos Comerciales e Industriales' };
     return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
   }
-  function openCourse1(curso, pagina) {
+  function openCourse1(curso, pagina, prueba) {
     if (pagina !== 'Tu bienvenida') { try { sessionStorage.removeItem('eaeBienv'); } catch (e) {} }
-    try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); } } catch (e) {}
+    try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); if (prueba) sessionStorage.setItem('eaePrueba', prueba); else sessionStorage.removeItem('eaePrueba'); } } catch (e) {}
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
     try { sessionStorage.setItem('eaeEnC1', '1'); } catch (e) {}
@@ -330,8 +330,11 @@
     var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
     var OKI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     function estado(c) { var k = NV[c.action][1]; if (EST.libre) return 'libre'; if (EST.fin && EST.fin[k]) return 'fin'; if (EST.activo === k) return 'act'; return EST.activo ? 'lk' : 'libre'; }
+    var NOM = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales' };
+    /* ruta recomendada: solo mientras escoge curso */
+    function ruta(k, st) { if (jefe || st !== 'libre' || EST.libre) return ''; var O = ['elec', 'emt', 'planos'], F = EST.fin || {}, n = O.filter(function (x) { return !F[x]; })[0]; return '<span class="cx-ru' + (k === n ? ' uno' : '') + '">' + (k === n ? (F.elec || F.emt || F.planos ? 'Te toca este' : 'Empieza por aquí') : 'Curso ' + (O.indexOf(k) + 1) + ' de la ruta') + '</span>'; }
     function datos(c) { var k = NV[c.action]; return '<span class="cx-m"><span>' + k[0] + '</span><span>' + k[2] + ' horas</span><span>' + esc(c.sub) + '</span></span>'; }
-    function boton(st, pct) { return st === 'fin' ? 'Repasar curso' : st === 'lk' ? 'Cerrado por ahora' : pct ? 'Continuar' : 'Comenzar curso'; }
+    function boton(st, pct, k) { return st === 'fin' ? 'Repasar curso' : st === 'lk' ? (EST.cambia ? 'Cambiar a este curso' : (((EST.mods || {})[k] || [])[0] ? 'Repasar el módulo 1' : 'Probar el módulo 1')) : pct && (st === 'act' || EST.libre) ? 'Continuar' : 'Comenzar curso'; }
     function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp" srcset="fotos/portada-' + k + '-640.webp 640w, fotos/portada-' + k + '-1280.webp 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
     function sigue(c, st, pct) {
       var k = NV[c.action], n = PX[k[1]];
@@ -339,16 +342,16 @@
       return '<p class="cx-si"><b>Sigue:</b> ' + (k[3][n] ? 'Módulo ' + (n + 1) + ' · ' + esc(k[3][n]) : 'Examen final') + '</p>';
     }
     function CourseCard(c, i) {
-      var st = estado(c), pct = st === 'fin' ? 100 : Math.min(99, Math.round(c.pct || 0)), k = NV[c.action];
+      var st = estado(c), pct = st === 'fin' ? 100 : st === 'act' || EST.libre ? Math.min(99, Math.round(c.pct || 0)) : 0, k = NV[c.action];
       var at = ' data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="0" data-st="' + st + '" data-k="' + k[1] + '"';
       return '<article class="cx ' + st + '" style="--i:' + i + '">' +
         '<div class="cx-c">' + portada(k[1], i) +
         (st === 'lk' ? '<i class="cx-k">' + LOCK + '</i>' : st === 'fin' ? '<i class="cx-k ok">' + OKI + '</i>' : '') + '</div>' +
-        '<div class="cx-b"><h2>' + esc(c.title) + '</h2><p class="cx-d">' + esc(c.desc) + '</p>' + datos(c) +
+        '<div class="cx-b">' + ruta(k[1], st) + '<h2>' + esc(c.title) + '</h2><p class="cx-d">' + esc(c.desc) + '</p>' + datos(c) +
         '<div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="44" height="44" alt=""><span>' + (CE[k[1]] ? 'Certificado e insignia listos' : st === 'fin' ? 'Insignia ganada' : 'Certificado e insignia') + '</span></div>' +
-        sigue(c, st, pct) +
+        sigue(c, st, pct) + (st === 'lk' ? '<p class="cx-ab">' + LOCK + '<span>Se abre cuando termines <b>' + NOM[EST.activo] + '</b>.' + (c.pct > 0 ? ' Lo que ya hiciste está guardado.' : '') + '</span></p>' : '') +
         (st === 'act' || st === 'fin' || pct ? '<div class="cx-n"><span class="cx-p" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></span>' + pct + '%</div>' : '') +
-        '<button type="button" class="cx-go"' + at + '>' + boton(st, pct) + '</button>' +
+        '<button type="button" class="cx-go"' + at + '>' + boton(st, pct, k[1]) + '</button>' +
         '<button type="button" class="cx-te" data-temario="' + c.action + '">Ver temario</button></div></article>';
     }
     function pronto(c, i) {
@@ -356,8 +359,8 @@
     }
     function temario(c) {
       var k = NV[c.action], o = document.getElementById('eaeCxAviso'); if (o) o.remove(); marcaFoco(); o = document.createElement('div'); o.id = 'eaeCxAviso'; o.className = 'cx-av te'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Temario de ' + c.title);
-      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor-eae.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
-      o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si && estado(c) !== 'lk') { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
+      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor-eae.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + boton(estado(c), Math.round(c.pct || 0), k[1]) + '</button><button type="button" class="no">Cerrar</button></div>';
+      o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si) { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
       document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true }); escCierra(o);
     }
     var VI = window.__hubV || 'cursos';
@@ -413,7 +416,7 @@
     /* diseño de Jesús (27-12-2026): Mis cursos con pestañas y barra de abajo */
     function misCursos() {
       var f = window.__hubF || 'todos', L = courses.slice(0, 3), O = { act: 0, libre: 1, fin: 2, lk: 3 };
-      var va = function (c) { var st = estado(c), p = c.pct || 0; return f === 'todos' || (f === 'prog' ? st === 'act' || (st === 'libre' && p > 0 && p < 100) : st === 'fin' || (st === 'libre' && p >= 100)); };
+      var va = function (c) { var st = estado(c), p = c.pct || 0; return f === 'todos' || (f === 'prog' ? st === 'act' || (EST.libre && p > 0 && p < 100) : st === 'fin' || (st === 'libre' && p >= 100)); };
       var V = L.filter(va).map(function (c, i) { return [c, i]; }).sort(function (a, b) { return O[estado(a[0])] - O[estado(b[0])] || a[1] - b[1]; }).map(function (x) { return x[0]; });
       var tab = function (k, t) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>'; };
       var no = String(leeCurso1().nombre || (s && s.name) || '').trim().split(/\s+/)[0];
@@ -496,9 +499,9 @@
           var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales' }, ti = btn.getAttribute('data-title');
           if (jefe || EST.libre || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
           var toma = function () { return pideCurso1(k).then(function (r) { if (!getSession()) return; if (!r) { avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); return; } if (r.ok === false) { renderHub(); return; } abre(); }); };
-          if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { window.__hubF = 'todos'; try { sessionStorage.removeItem('eaeHubV'); } catch (e) {} renderHub(); var b = root.querySelector('.cx-go[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
+          if (st === 'lk' && !EST.cambia) { avisoCurso('Prueba el módulo 1', 'Vas bien con <b>' + T[EST.activo] + '</b>: termínalo y se te abre el curso completo de <b>' + esc(ti) + '</b>. Mientras tanto, puedes ver su primer módulo. Tu avance queda guardado.', 'Abrir el módulo 1', function () { if (act === 'planos-residenciales') openPlanos(root, '/api/planos?prueba=1'); else openCourse1(k, '', EST.activo); }, 'Seguir con mi curso'); return; }
           if (st === 'lk') { avisoCurso('¿Cambiar de curso?', 'Estás en <b>' + T[EST.activo] + '</b>. Todavía puedes cambiar porque no has terminado su segundo módulo. Lo que hiciste se guarda.', 'Cambiar a ' + esc(ti), toma, 'Quedarme donde estoy'); return; }
-          avisoCurso('Vas a comenzar ' + esc(ti), 'Los otros cursos se cierran hasta que lo termines. Si te equivocas, puedes cambiar antes de terminar el segundo módulo.', 'Comenzar curso', toma, 'Ver los otros');
+          avisoCurso('Vas a comenzar ' + esc(ti), (k !== 'elec' && !(EST.fin && EST.fin.elec) ? 'Si eres nuevo, te recomiendo empezar por <b>Electricidad Básica</b>: ahí están los fundamentos y la seguridad. ' : '') + 'Vas un curso a la vez: cuando lo termines se abre el siguiente. Puedes cambiar antes de terminar su segundo módulo, y tu avance queda guardado.', 'Comenzar curso', toma, 'Ver los otros');
           return;
         }
         if (isBeta && !isInstructor()) {
@@ -1189,7 +1192,7 @@
   function openPlanos(root, ruta) {
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
-    root.innerHTML = cargaCurso(ruta ? 'ind' : 'planos', 'eaeC2LoadT'); temaHub();
+    root.innerHTML = cargaCurso(/-ind/.test(ruta || '') ? 'ind' : 'planos', 'eaeC2LoadT'); temaHub();
     fetch(API + (ruta || '/api/planos'), { headers: { Authorization: 'Bearer ' + s.token }, cache: 'no-store' }).then(function (r) {
       if (r.status === 401) { sesionVencida(); return; }
       if (r.status === 409) { window.__c1ok = 0; goHub(); return; }

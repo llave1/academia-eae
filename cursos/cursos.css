@@ -1438,3 +1438,13 @@ body:has(.hub-carga) #eaeLinaFab { display: none; }
 #eaeHubRoot.hub-mode .brand-btn .bt span{font-size:18px}
 #eaeHubRoot.hub-mode header.top .hbtn{background:rgba(11,20,48,.82)}
 @media (max-width:374px){.brand-btn .bolt.lgr{width:46px;height:46px}#eaeHubRoot.hub-mode .brand-btn .bt{font-size:14px;padding-left:8px}#eaeHubRoot.hub-mode .brand-btn .bt span{font-size:15px}#eaeHubRoot.hub-mode .brand-btn{gap:8px}}
+/* ruta recomendada y curso cerrado (28-12-2026): sin porcentaje, dice que lo abre */
+.cx-ru{align-self:flex-start;width:fit-content;margin:0 0 8px;padding:7px 12px;border-radius:999px;background:#e8edf5;color:#1e3a8a;font:700 14px/1 Montserrat,sans-serif}
+.cx-ru.uno{background:#15803d;color:#fff}
+[data-theme=dark] .cx-ru:not(.uno){background:#1e293b;color:#cbd5e1}
+.cx.lk .cx-go{background:transparent!important;color:var(--azul)!important;border:2px solid var(--azul)!important}
+[data-theme=dark] .cx.lk .cx-go{color:#f1f5f9!important;border-color:#64748b!important}
+.cx-ab{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-size:15px;line-height:1.4;font-weight:600;color:var(--texto2)}
+.cx-ab svg{width:20px;height:20px;flex:none;margin-top:1px}
+.cx-ab b{color:var(--azul)}
+[data-theme=dark] .cx-ab b{color:#f1f5f9!important}
