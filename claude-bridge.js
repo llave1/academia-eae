@@ -557,6 +557,8 @@
     }
     releaseSession();
     if (location.hash === '#instructor') { instructorForm(); return; }
+    var ven = null; try { ven = sessionStorage.getItem('eaeVencio'); sessionStorage.removeItem('eaeVencio'); } catch (e) {}
+    if (ven !== null) { loginForm(ven); var ev = document.getElementById('egErr'); if (ev) ev.textContent = 'Tu sesión venció. Escribe tu contraseña para seguir donde ibas.'; return; }
     if (!vcodeFromLink() && !sigueDondeIba()) welcomeScreen();
   }
   if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);

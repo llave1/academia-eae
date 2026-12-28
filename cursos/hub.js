@@ -163,6 +163,7 @@
   }
 
   function launchBridgeLogin() {
+    document.documentElement.dataset.theme = 'light'; document.documentElement.style.colorScheme = 'light';
     var root = document.getElementById('eaeHubRoot');
     if (root) root.style.display = 'none';
     var pub = document.getElementById('eaePub');
@@ -187,18 +188,19 @@
   }
 
   /* el curso anterior (completo) se retiro el 27-12-2026 · 'elec' = Electricidad basica · 'emt' = Doblado de EMT. Sin decir nada, sigue en el que estaba */
-  function openCourse1(curso) {
+  /* mientras baja el curso se ve su portada, no una pantalla vacía */
+  function cargaCurso(k, id, pagina) {
+    var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales', ind: 'Planos Comerciales e Industriales' };
+    return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
+  }
+  function openCourse1(curso, pagina) {
     try { if (typeof curso === 'string') { if (curso) sessionStorage.setItem('eaeCurso', curso); else sessionStorage.removeItem('eaeCurso'); } } catch (e) {}
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
     try { sessionStorage.setItem('eaeEnC1', '1'); } catch (e) {}
     var root = document.getElementById('eaeHubRoot');
     if (root) {
-      root.innerHTML =
-        '<div style="min-height:100vh;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center">' +
-        '<img src="icono-192.png" alt="" style="width:76px;height:76px;border-radius:18px">' +
-        '<p id="eaeC1LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo tu curso…</p>' +
-        '<button type="button" class="hback" onclick="window.EAE_HUB.goHub()">‹ Cursos</button></div>';
+      root.innerHTML = cargaCurso(curso || (function () { try { return sessionStorage.getItem('eaeCurso'); } catch (e) { return ''; } })(), 'eaeC1LoadT', pagina); temaHub();
     }
     function mostrar(h) { document.open(); document.write(injectCourse1BackButton(h)); document.close(); }
     function guardado() { return window.caches ? caches.open(CK).then(function (c) { return c.match(CU); }) : Promise.resolve(null); }
@@ -207,7 +209,7 @@
       var hd = { Authorization: 'Bearer ' + s.token };
       if (tag) hd['If-None-Match'] = tag;
       return fetch(API + '/api/app', { headers: hd, cache: 'no-store' }).then(function (r) {
-        if (r.status === 401 || r.status === 403) { try { localStorage.removeItem(SK); } catch (e) {} borrarCursoCache(); launchBridgeLogin(); return; }
+        if (r.status === 401 || r.status === 403) { sesionVencida(); return; }
         if (r.status === 304 && m) return m.text().then(mostrar);
         if (!r.ok) throw new Error('http ' + r.status);
         var et = r.headers.get('ETag') || '';
@@ -226,7 +228,14 @@
   /* un curso a la vez: el servidor dice cuál está activo, cuáles terminó y si todavía puede cambiar */
   function leeCurso1() { var s = getSession(), e = lsGet('eaeCurso1', null); return s && e && e.uid === (s.uid || '') ? e : {}; }
   function guardaCurso1(e) { var s = getSession(); if (e && e.ok && s) { e.uid = s.uid || ''; try { localStorage.setItem('eaeCurso1', JSON.stringify(e)); } catch (x) {} } return e; }
-  function llamaCurso1(op) { var s = getSession(); if (!s || !s.token) return Promise.resolve(null); op = op || {}; op.cache = 'no-store'; op.headers = { Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json' }; return fetch(API + '/api/curso', op).then(function (r) { return r.json(); }).catch(function () { return null; }); }
+  function llamaCurso1(op) { var s = getSession(); if (!s || !s.token) return Promise.resolve(null); op = op || {}; op.cache = 'no-store'; op.headers = { Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json' }; return fetch(API + '/api/curso', op).then(function (r) { if (r.status === 401) { sesionVencida(); return null; } return r.json(); }).catch(function () { return null; }); }
+  /* la sesion ya no sirve (vencio, cambio de contraseña o acceso cerrado): se dice y se pide entrar otra vez */
+  function sesionVencida() {
+    var s = getSession(); if (!s) return; try { if (s.role !== 'instructor') sessionStorage.setItem('eaeVencio', s.email || ''); localStorage.removeItem(SK); } catch (e) {}
+    borrarCursoCache(); launchBridgeLogin();
+  }
+  /* el instructor puede ver todo como lo ve un alumno */
+  function comoAlumno() { try { return localStorage.getItem('eaeAsStu') === '1'; } catch (e) { return false; } }
   function traeCurso1() { window.__c1ok = 1; llamaCurso1().then(function (e) { if (!e || !e.ok) return; var a = JSON.stringify(leeCurso1()); guardaCurso1(e); if (JSON.stringify(leeCurso1()) !== a && document.querySelector('.cat')) renderHub(); }); setTimeout(function () { window.__c1ok = 0; }, 4000); }
   function pideCurso1(k) { return llamaCurso1({ method: 'POST', body: JSON.stringify({ curso: k }) }).then(function (e) { return e && e.activo !== undefined ? (guardaCurso1(Object.assign({}, e, { ok: true })), e) : e; }); }
   function marcaFoco() { document.querySelectorAll('[data-foco]').forEach(function (e) { e.removeAttribute('data-foco'); }); var a = document.activeElement; if (a && a.setAttribute && a !== document.body) a.setAttribute('data-foco', ''); }
@@ -238,8 +247,26 @@
     document.body.appendChild(o); o.querySelector('.si').focus({ preventScroll: true }); escCierra(o);
   }
 
+  /* === modo dia o noche: el mismo horario del sol y la misma eleccion que usan los cursos === */
+  function temaSol(d){d=d||new Date();let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+   const C={'America/New_York':[35.2,-80.8],'America/Detroit':[42.3,-83],'America/Indiana':[39.8,-86.2],'America/Kentucky':[38.2,-85.8],'America/Chicago':[32.8,-96.8],'America/Denver':[39.7,-105],'America/Boise':[43.6,-116.2],'America/Phoenix':[33.4,-112],'America/Los_Angeles':[34,-118.2],'America/Anchorage':[61.2,-149.9],'Pacific/Honolulu':[21.3,-157.9],'America/Puerto_Rico':[18.4,-66.1]};
+   const k=Object.keys(C).find(x=>z.indexOf(x)===0);const off=d.getTimezoneOffset();const [la,lo]=k?C[k]:[35,-(off/60-(d.getMonth()>2&&d.getMonth()<10?1:0))*15];
+   const r=Math.PI/180,n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1);
+   const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+   const de=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+   const c=Math.cos(90.833*r)/(Math.cos(la*r)*Math.cos(de))-Math.tan(la*r)*Math.tan(de);const ha=Math.acos(Math.max(-1,Math.min(1,c)))/r;
+   return [(720-4*(lo+ha)-eq-off)/60,(720-4*(lo-ha)-eq-off)/60]}
+  function temaDia(d){d=d||new Date();const h=d.getHours()+d.getMinutes()/60;let s;try{s=temaSol(d)}catch(e){s=[7,18]}if(!(s[0]>0&&s[1]<24))s=[7,18];return h>=s[0]&&h<s[1]}
+  function temaAuto(){return temaDia()?'light':'dark'}
+  function temaSlot(){const d=new Date(),dia=temaDia(d);if(!dia&&d.getHours()<12)d.setDate(d.getDate()-1);return d.toDateString()+(dia?'d':'n')}
+  function temaGuard(){let t=null;try{t=localStorage.getItem('eaeTema')}catch(e){}if(!t||t==='auto')return temaAuto();const p=t.split('|');return p[1]!==temaSlot()?temaAuto():p[0]}
+  function temaHub() { var r = document.documentElement, t = document.querySelector('.cat,.hub-carga') ? temaGuard() : 'light'; if (r.dataset.theme !== t) { r.dataset.theme = t; r.style.colorScheme = t; } var b = document.getElementById('hubTema'); if (b) { b.textContent = t === 'dark' ? '🌙' : '☀️'; b.setAttribute('aria-label', t === 'dark' ? 'Cambiar a modo día' : 'Cambiar a modo noche'); } }
+  setInterval(function () { if (document.querySelector('.cat')) temaHub(); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && document.querySelector('.cat')) temaHub(); });
+
   /* === HUB ULTRA-LIMPIO DE 6 CURSOS === */
   function renderHub() {
+    try { var hv = sessionStorage.getItem('eaeHubV'); window.__hubV = /^(logros|herr|cuenta)$/.test(hv) ? hv : ''; } catch (e) {}
     window.EAE_LINA_CTX = { curso: 'hub', loc: 'Hub Principal', pageTitle: '', pageText: '' };
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
@@ -249,7 +276,7 @@
     if (pub) pub.style.display = 'none';
 
     var s = getSession();
-    var admin = isInstructor();
+    var jefe = isInstructor(), admin = jefe && !comoAlumno();
     var p1 = getCourse1Pct();
     var p2 = 0; try { p2 = +localStorage.getItem('eaePlanosPct') || 0; } catch (e) {}
     var p3 = 0; try { p3 = +localStorage.getItem('eaePlanosIndPct') || 0; } catch (e) {}
@@ -272,7 +299,7 @@
     var AV = admin ? {} : (leeCurso1().av || {}), CE = admin ? {} : (leeCurso1().cert || {}), PX = admin ? {} : (leeCurso1().prox || {}), KA = { openElec: 'elec', openEmt: 'emt', 'planos-residenciales': 'planos' };
     courses.forEach(function (c) { var k = KA[c.action]; if (k) c.pct = Math.max(c.pct || 0, Math.min(100, +AV[k] || 0)); });
     /* catalogo (Jesús, 27-12-2026): portada, nivel y avance por curso; un curso a la vez */
-    var act = null, EST = admin ? { libre: true } : leeCurso1();
+    var act = null, EST = jefe ? { libre: true } : leeCurso1();
     /* [nivel, clave, horas, módulos, lo que ganas] */
     var NV = {
       openElec: ['Desde cero', 'elec', 23, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
@@ -308,9 +335,50 @@
     }
     function temario(c) {
       var k = NV[c.action], o = document.getElementById('eaeCxAviso'); if (o) o.remove(); marcaFoco(); o = document.createElement('div'); o.id = 'eaeCxAviso'; o.className = 'cx-av te'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Temario de ' + c.title);
-      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
+      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
       o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si && estado(c) !== 'lk') { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
       document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true }); escCierra(o);
+    }
+    var VI = window.__hubV || 'cursos';
+    /* lo que es de toda la academia vive afuera; cada fila abre su pagina y el Atras vuelve aqui */
+    function filaU(d) {
+      var t = '<svg viewBox="0 0 24 24" aria-hidden="true">' + d.i + '</svg><span class="hu-t"><b>' + d.t + '</b>' + (d.s ? '<small>' + d.s + '</small>' : '') + '</span>' + (d.n ? '<b class="hub-n hu-n" data-n="' + d.n + '" hidden></b>' : '') + '<svg class="hu-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+      return d.u ? '<a class="hu" href="' + d.u + '" target="_blank" rel="noopener">' + t + '</a>' : '<button type="button" class="hu" data-abre="' + d.h + '"' + (d.tab ? ' data-tab="' + d.tab + '"' : '') + '>' + t + '</button>';
+    }
+    function herramientas() {
+      return '<h1 class="hub-title">Herramientas</h1><h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
+        { h: 'ingles', t: 'Inglés de obra', s: 'Oye la frase, dila tú y Lina te corrige', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' },
+        { h: 'buscar', t: 'Diccionario de obra', s: 'Busca en inglés o español y escúchalo', i: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>' }
+      ].map(filaU).join('') + '</div><h2 class="hu-h">Para trabajar</h2><div class="hu-g">' + [
+        { h: 'nec', t: 'Libro del NEC', s: 'Artículos y tablas explicados en español', i: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a1 1 0 0 0-1 1M14 20a2 2 0 0 1 2-2h4V4"/>' },
+        { h: 'calc', t: 'Calculadora de dobleces', s: 'Marcas, shrink y deduct para tubo EMT', i: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.1M12 12h.1M15.500 12h.1M8.500 16h.1M12 16h.1M15.500 16h.1"/>' },
+        { h: 'staffing', t: 'Examen de empresas', s: 'Lo que te preguntan para contratarte, en inglés', i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10h7M8.500 14h7M8.500 17.500h4"/>' }
+      ].map(filaU).join('') + '</div>';
+    }
+    function cuenta() {
+      return '<h1 class="hub-title">Mi cuenta</h1>' + (s ? '<p class="cx-s">' + esc(s.name || leeCurso1().nombre || (jefe ? 'Instructor' : '')) + (s.email ? '<br>' + esc(s.email) : '') + '</p>' : '') +
+        '<h2 class="hu-h">Tu instructor</h2><div class="hu-g">' + [
+        { h: 'clases', tab: 'msg', n: 'msj', t: 'Mensajes con Jesús', s: 'Pregunta tus dudas o manda una foto', i: '<path d="M4 5h16v11H9l-5 4z"/>' },
+        { h: 'clases', tab: 'vivo', n: 'vivo', t: 'Clases en vivo', s: 'Entra a la reunión', i: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.500l6-3v9l-6-3z"/>' },
+        { h: 'clases', tab: 'avisos', n: 'avi', t: 'Avisos', s: 'Noticias de la academia', i: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' },
+        { u: 'https://wa.me/17042740016?text=' + encodeURIComponent('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Escríbele directo', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' }
+      ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
+        { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
+        { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
+        { u: 'https://elaprendizelectrico.com/privacy.html', t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
+      ].map(filaU).join('') + '</div>';
+    }
+    /* mensajes, avisos y clase en vivo sin ver (los mismos datos que usa el curso) */
+    function nuevos() {
+      if (!s || !s.token || jefe) return;
+      var pide = function (p) { return fetch(API + '/api/db/doc?path=' + encodeURIComponent(p), { headers: { Authorization: 'Bearer ' + s.token }, cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && (j.data || (j.doc && j.doc.data) || null); }).catch(function () { return null; }); };
+      Promise.all([pide('msjin/' + s.uid), pide('acceso/lista')]).then(function (R) {
+        var P = lsGet('eaeAcademy1', {}) || {}, v = 0; try { v = +localStorage.getItem('eae_avisos_visto') || 0; } catch (e) {}
+        var L = R[1] || {}, vi = L.vivo, N = { msj: ((R[0] && R[0].m) || []).filter(function (m) { return (m.t || 0) > (P.msgSeen || 0); }).length, avi: (L.avisos || []).filter(function (a) { return a && a.id && (a.at || 0) > v; }).length, vivo: vi && vi.url && vi.on && Date.now() - (vi.at || 0) < 144e5 ? 1 : 0 };
+        var z = root.querySelector('.cx-vivo'); if (z) z.hidden = !N.vivo;
+        var t = N.msj + N.avi + N.vivo, b = root.querySelector('.hub-nav .hub-n'); if (b) { b.hidden = !t; b.textContent = t; }
+        root.querySelectorAll('.hu-n').forEach(function (e) { var n = N[e.getAttribute('data-n')]; e.hidden = !n; e.textContent = e.getAttribute('data-n') === 'vivo' ? '¡Ahora!' : n; });
+      });
     }
     /* celebra una sola vez cada curso que pasa a terminado (la primera vez en este telefono solo toma nota) */
     function festeja() {
@@ -318,7 +386,7 @@
       try { localStorage.setItem('eaeFinV', JSON.stringify(F)); } catch (e) { return; }
       if (!V) return; var k = F.filter(function (x) { return V.indexOf(x) < 0; })[0]; if (!k) return;
       var c = courses.filter(function (x) { return KA[x.action] === k; })[0];
-      avisoCurso('¡Terminaste ' + esc(c.title) + '!', 'Ganaste la insignia. Sigue con tu práctica para recibir el certificado.', 'Ver mis logros', function () { window.__hubV = 'logros'; renderHub(); }, 'Cerrar');
+      avisoCurso('¡Terminaste ' + esc(c.title) + '!', 'Ganaste la insignia. Sigue con tu práctica para recibir el certificado.', 'Ver mis logros', function () { try { sessionStorage.setItem('eaeHubV', 'logros'); } catch (e) {} renderHub(); }, 'Cerrar');
       var o = document.getElementById('eaeCxAviso'); if (o) { o.className += ' fi'; o.firstChild.insertAdjacentHTML('afterbegin', '<img src="admin/insignia-' + k + '.webp" width="120" height="120" alt="">'); }
     }
     /* diseño de Jesús (27-12-2026): Mis cursos con pestañas y barra de abajo */
@@ -328,16 +396,31 @@
       var V = L.filter(va).map(function (c, i) { return [c, i]; }).sort(function (a, b) { return O[estado(a[0])] - O[estado(b[0])] || a[1] - b[1]; }).map(function (x) { return x[0]; });
       var tab = function (k, t) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>'; };
       var no = String(leeCurso1().nombre || (s && s.name) || '').trim().split(/\s+/)[0];
-      return (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">Mis cursos</h1><div class="cx-tabs" role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
+      return (jefe ? '' : '<button type="button" class="cx-vivo" data-abre="clases" data-tab="vivo" hidden><i aria-hidden="true"></i><span><b>Jesús está en vivo ahora</b><small>Entra a la clase</small></span><u>Entrar</u></button>') + (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">Mis cursos</h1><div class="cx-tabs" role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
         (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>'
           : '<div class="cx-v"><p>' + (f === 'prog' ? 'Todavía no has empezado un curso.' : 'Aquí aparecen los cursos que termines.') + '</p><button type="button" data-f="todos">Ver todos los cursos</button></div>') +
         (admin && f === 'todos' ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>' : '');
     }
+    /* tarjeta en ingles con lo que ya termino, para mostrarsela al jefe */
+    var MO = jefe ? null : leeCurso1().mods;
+    function tarjeton() {
+      if (jefe || !s) return ''; var n = MO ? [].concat(MO.elec, MO.emt, MO.planos).filter(Boolean).length : 0;
+      return '<section class="tf"><div><h2>Tu tarjeta para el foreman</h2><p>' + (n ? 'Una imagen en inglés con lo que ya terminaste. Mándasela a tu jefe.' : 'Termina tu primer módulo y te la hago en inglés para tu jefe.') + '</p></div>' + (n ? '<button type="button" id="hubTarjeta">Crear mi tarjeta</button>' : '') + '</section>';
+    }
+    function abreTarjeta(b) {
+      b.disabled = true; b.textContent = 'Creando…'; var fin = function () { b.disabled = false; b.textContent = 'Crear mi tarjeta'; };
+      var ya = window.eaeTarjeta ? Promise.resolve() : new Promise(function (r, j) { var e = document.createElement('script'); e.src = 'cursos/tarjeta.js?v=1'; e.onload = r; e.onerror = j; document.head.appendChild(e); });
+      ya.then(function () { return window.eaeTarjeta({ nombre: String(s.name || leeCurso1().nombre || 'Student').trim().slice(0, 60), hechos: MO, fin: EST.fin || {}, cert: CE }); }).then(function (c) { return new Promise(function (r) { c.toBlob(function (B) { r(B); }, 'image/png'); }); }).then(function (B) {
+        fin(); var F = new File([B], 'training-record.png', { type: 'image/png' }), u = URL.createObjectURL(B), pu = !!(navigator.canShare && navigator.canShare({ files: [F] }));
+        avisoCurso('Tu tarjeta', '<img class="tf-i" src="' + u + '" alt="Tarjeta en inglés con tus módulos terminados">', pu ? 'Compartir' : 'Descargar', function () { if (pu) navigator.share({ files: [F] }).catch(function () {}); else { var a = document.createElement('a'); a.href = u; a.download = 'training-record.png'; a.click(); } }, 'Cerrar');
+        var o = document.getElementById('eaeCxAviso'); if (o) o.className += ' tf-o';
+      }).catch(function () { fin(); avisoCurso('No se pudo crear', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); });
+    }
     function logros() {
       var L = courses.slice(0, 3), n = L.filter(function (c) { return estado(c) === 'fin'; }).length;
-      return '<h1 class="hub-title">Mis logros</h1><p class="cx-s">' + (n ? 'Llevas ' + n + ' de 3 insignias.' : 'Aprueba el examen final de un curso y ganas su insignia.') + '</p><div class="lg-g">' + L.map(function (c) {
+      return '<h1 class="hub-title">Mis logros</h1><p class="cx-s">' + (n ? 'Llevas ' + n + ' de 3 insignias.' : 'Aprueba el examen final de un curso y ganas su insignia.') + '</p>' + tarjeton() + '<div class="lg-g">' + L.map(function (c) {
         var k = NV[c.action], fin = estado(c) === 'fin', p = Math.round(c.pct || 0);
-        return '<article class="lg' + (fin ? ' ok' : '') + '"><img src="admin/insignia-' + k[1] + '.webp" width="96" height="96" alt=""><div><h2>' + esc(c.title) + '</h2><p>' + (CE[k[1]] ? 'Insignia y certificado listos' : fin ? 'Insignia ganada. Te falta la práctica para el certificado.' : p ? 'Vas en ' + p + '%' : 'Sin empezar') + '</p>' + (fin ? '<button type="button" data-cert="' + k[1] + '">' + (CE[k[1]] ? 'Ver mi certificado' : 'Ver qué me falta') + '</button>' : '') + '</div></article>';
+        return '<article class="lg' + (fin ? ' ok' : '') + '"><img src="admin/insignia-' + k[1] + '.webp" width="96" height="96" alt=""><div><h2>' + esc(c.title) + '</h2><p>' + (CE[k[1]] ? 'Insignia y certificado listos' : fin ? 'Insignia ganada. Te falta la práctica para el certificado.' : p ? 'Vas en ' + p + '%' : 'Sin empezar') + '</p>' + (fin ? '<button type="button" data-cert="' + k[1] + '">' + (CE[k[1]] ? 'Ver mi certificado' : 'Ver qué me falta') + '</button>' : '') + (k[1] !== 'planos' && (p || fin) ? '<button type="button" class="lg-m" data-abre="avance" data-cu="' + k[1] + '">Mis medallas</button>' : '') + '</div></article>';
       }).join('') + '</div>';
     }
     /* inicio sencillo (Jesús, 27-12-2026): sin portada, una fila corta por curso */
@@ -353,20 +436,34 @@
       '<header class="top"><div class="top-in">' +
       '<button type="button" class="brand-btn" data-go-hub>' + BOLT_SVG +
       '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
+      '<button type="button" class="hbtn hub-tema" id="hubTema"></button>' +
       (s
         ? '<button type="button" class="hbtn" id="hubLogout">Salir</button>'
         : '<button type="button" class="hbtn" id="hubLogin">Entrar con cuenta</button>') +
       '</div></header>' +
-      '<main class="cwrap hub2 cat' + (window.__hubYa === (window.__hubV || '') + (window.__hubF || '') ? '' : ' entra') + '">' + (window.__hubV === 'logros' ? logros() : misCursos()) + '</main>' +
-      '<nav class="hub-nav" aria-label="Menú">' +
-      '<button type="button" data-v="cursos"' + (window.__hubV === 'logros' ? '' : ' aria-current="page"') + '><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8.500C13.500 6.300 10 5.500 4 5.500v19c6 0 9.500.8 12 3 2.500-2.200 6-3 12-3v-19c-6 0-9.500.8-12 3zM16 8.500v19"/></svg><span>Cursos</span></button>' +
-      '<button type="button" data-v="logros"' + (window.__hubV === 'logros' ? ' aria-current="page"' : '') + '><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.500" r="9.500"/><path d="M16 7.800l1.500 3 3.300.5-2.400 2.300.6 3.300-3-1.600-3 1.600.6-3.300-2.400-2.300 3.300-.5zM10 20l-3.500 7 4-.5 2 3.500 3.500-8M22 20l3.500 7-4-.5-2 3.500-3.500-8"/></svg><span>Logros</span></button>' +
-      '<button type="button" data-v="lina"><img src="fotos/lina2_cara.webp" alt=""><span>Lina</span></button></nav>';
+      '<main class="cwrap hub2 cat' + (window.__hubYa === (window.__hubV || '') + (window.__hubF || '') ? '' : ' entra') + '">' + (jefe ? '<div class="cx-ver' + (admin ? '' : ' on') + '"><span>' + (admin ? 'Entraste como instructor' : 'Estás viendo la academia como alumno') + '</span><button type="button" id="hubVer">' + (admin ? 'Ver como alumno' : 'Volver a instructor') + '</button></div>' : '') + (VI === 'logros' ? logros() : VI === 'herr' ? herramientas() : VI === 'cuenta' ? cuenta() : misCursos()) + '</main>' +
+      '<nav class="hub-nav" aria-label="Menú">' + [
+        ['cursos', 'Cursos', '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8.500C13.500 6.300 10 5.500 4 5.500v19c6 0 9.500.8 12 3 2.500-2.200 6-3 12-3v-19c-6 0-9.500.8-12 3zM16 8.500v19"/></svg>'],
+        ['logros', 'Logros', '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.500" r="9.500"/><path d="M16 7.800l1.500 3 3.300.5-2.400 2.300.6 3.300-3-1.600-3 1.600.6-3.300-2.400-2.300 3.300-.5zM10 20l-3.500 7 4-.5 2 3.500 3.500-8M22 20l3.500 7-4-.5-2 3.500-3.500-8"/></svg>'],
+        ['herr', 'Herramientas', '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.500 5.500a7 7 0 0 0-6.800 9L5 23.200a2.700 2.700 0 0 0 3.800 3.800l8.700-8.700a7 7 0 0 0 9-6.800l-.3-2.200-4 4-3.600-.9-.9-3.600 4-4z"/></svg>'],
+        ['lina', 'Lina', '<img src="fotos/lina2_cara.webp" alt="">'],
+        ['cuenta', 'Mi cuenta', '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="6"/><path d="M4.500 27.500c1.500-6 6-8.500 11.500-8.500s10 2.500 11.500 8.500"/></svg>']
+      ].map(function (b) { return '<button type="button" data-v="' + b[0] + '"' + (VI === b[0] ? ' aria-current="page"' : '') + '>' + b[2] + '<span>' + b[1] + '</span>' + (b[0] === 'cuenta' ? '<b class="hub-n" hidden></b>' : '') + '</button>'; }).join('') + '</nav>';
 
+    temaHub();
+    document.getElementById('hubTema').addEventListener('click', function () { try { localStorage.setItem('eaeTema', (temaGuard() === 'dark' ? 'light' : 'dark') + '|' + temaSlot()); } catch (e) {} temaHub(); });
     window.__hubYa = (window.__hubV || '') + (window.__hubF || '');
     if (!admin) festeja();
     root.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { window.__hubF = b.getAttribute('data-f'); renderHub(); }); });
-    root.querySelectorAll('.hub-nav [data-v]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); if (v === 'lina') { var l = document.getElementById('eaeLinaFab'); if (l) l.click(); return; } window.__hubV = v; renderHub(); }); });
+    root.querySelectorAll('.hub-nav [data-v]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); if (v === 'lina') { var l = document.getElementById('eaeLinaFab'); if (l) l.click(); return; } try { sessionStorage.setItem('eaeHubV', v); } catch (e) {} renderHub(); }); });
+    root.querySelectorAll('[data-abre]').forEach(function (b) { b.addEventListener('click', function () {
+      if (!s || !s.token) { launchBridgeLogin(); return; }
+      var h = b.getAttribute('data-abre'), k = b.getAttribute('data-cu') || (h === 'calc' ? 'emt' : EST.activo === 'emt' ? 'emt' : 'elec');
+      try { sessionStorage.setItem('eaeFuera', h); if (b.getAttribute('data-tab')) sessionStorage.setItem('eaeClTab', b.getAttribute('data-tab')); history.replaceState(null, '', '#' + h); } catch (e) {}
+      openCourse1(k, { nec: 'Libro del NEC', calc: 'Calculadora de dobleces', staffing: 'Examen de empresas', ingles: 'Inglés de obra', buscar: 'Diccionario de obra', perfil: 'Mi perfil', clases: 'Mensajes y clases', avance: 'Mis medallas' }[h]);
+    }); });
+    { var tb = document.getElementById('hubTarjeta'); if (tb) tb.addEventListener('click', function () { abreTarjeta(tb); }); }
+    nuevos();
     root.querySelectorAll('[data-cert]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-cert'); if (k === 'planos') { goCourse('planos-residenciales'); return; } try { history.replaceState(null, '', '#certificado'); } catch (e) {} openCourse1(k); }); });
     root.querySelectorAll('[data-temario]').forEach(function (b) { b.addEventListener('click', function () { temario(courses.filter(function (c) { return c.action === b.getAttribute('data-temario'); })[0]); }); });
     root.querySelectorAll('[data-act]').forEach(function (btn) {
@@ -376,9 +473,9 @@
         var st = btn.getAttribute('data-st'), k = btn.getAttribute('data-k'), abre = function () { if (act === 'openElec' || act === 'openEmt') { var kk = act === 'openEmt' ? 'emt' : 'elec', sg = ''; try { sg = localStorage.getItem('eaeSig_' + kk) || ''; } catch (e) {} if (st === 'act' && !admin && /^[a-z0-9]+(\/\d+)?$/.test(sg)) { try { history.replaceState(null, '', '#' + sg); } catch (e) {} } openCourse1(kk); } else goCourse(act); };
         if (k) {
           var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales' }, ti = btn.getAttribute('data-title');
-          if (admin || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
-          var toma = function () { return pideCurso1(k).then(function (r) { if (r && r.ok === false) { renderHub(); return; } abre(); }); };
-          if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { window.__hubF = 'todos'; renderHub(); var b = root.querySelector('.cx-go[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
+          if (jefe || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
+          var toma = function () { return pideCurso1(k).then(function (r) { if (!getSession()) return; if (!r) { avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); return; } if (r.ok === false) { renderHub(); return; } abre(); }); };
+          if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { window.__hubF = 'todos'; try { sessionStorage.removeItem('eaeHubV'); } catch (e) {} renderHub(); var b = root.querySelector('.cx-go[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
           if (st === 'lk') { avisoCurso('¿Cambiar de curso?', 'Estás en <b>' + T[EST.activo] + '</b>. Todavía puedes cambiar porque no has terminado su primer módulo. Lo que hiciste se guarda.', 'Cambiar a ' + esc(ti), toma, 'Quedarme donde estoy'); return; }
           avisoCurso('Vas a comenzar ' + esc(ti), 'Los otros cursos se cierran hasta que lo termines. Si te equivocas, puedes cambiar antes de terminar el primer módulo.', 'Comenzar curso', toma, 'Ver los otros');
           return;
@@ -390,7 +487,9 @@
         goCourse(act);
       });
     });
-    if (s && s.token && !admin && !window.__c1ok) traeCurso1();
+    if (s && s.token && !jefe && !window.__c1ok) traeCurso1();
+    var vr = document.getElementById('hubVer');
+    if (vr) vr.addEventListener('click', function () { try { if (comoAlumno()) localStorage.removeItem('eaeAsStu'); else localStorage.setItem('eaeAsStu', '1'); } catch (e) {} renderHub(); });
     var lg = document.getElementById('hubLogin');
     if (lg) lg.addEventListener('click', launchBridgeLogin);
     var lo = document.getElementById('hubLogout');
@@ -1069,9 +1168,9 @@
   function openPlanos(root, ruta) {
     var s = getSession();
     if (!s || !s.token) { launchBridgeLogin(); return; }
-    root.innerHTML = '<div style="min-height:100vh;background:#0f172a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center"><img src="icono-192.png" alt="" style="width:76px;height:76px;border-radius:18px"><p id="eaeC2LoadT" style="margin:0;font-weight:700;color:#cbd5e1">Abriendo Lectura de Planos…</p><button type="button" class="hback" onclick="window.EAE_HUB.goHub()">‹ Cursos</button></div>';
+    root.innerHTML = cargaCurso(ruta ? 'ind' : 'planos', 'eaeC2LoadT'); temaHub();
     fetch(API + (ruta || '/api/planos'), { headers: { Authorization: 'Bearer ' + s.token }, cache: 'no-store' }).then(function (r) {
-      if (r.status === 401) { launchBridgeLogin(); return; }
+      if (r.status === 401) { sesionVencida(); return; }
       if (r.status === 409) { window.__c1ok = 0; goHub(); return; }
       if (!r.ok) throw new Error('http ' + r.status);
       return r.text().then(function (h) { try { history.replaceState(null, '', location.pathname + '#'); } catch (e) {} document.open(); document.write(h); document.close(); });
