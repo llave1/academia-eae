@@ -164,7 +164,7 @@
   /* ======================= Pantalla de acceso ======================= */
   var CSS = '#eaeGate{position:fixed;inset:0;z-index:2147483000;background:#0f172a;color:#eef2f7;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 14px 24px;font:16px/1.5 Montserrat,system-ui,sans-serif;-webkit-overflow-scrolling:touch}' +
     '#eaeGate .eg{width:100%;max-width:430px;background:#131b2e;border:1px solid #24314d;border-radius:18px;padding:18px 16px;margin-top:2vh;box-shadow:0 10px 40px rgba(0,0,0,.35)}' +
-    '#eaeGate .eglogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}#eaeGate .eglogo img{width:46px;height:46px;border-radius:12px}' +
+    '#eaeGate .eglogo{display:flex;align-items:center;gap:10px;margin-bottom:12px}#eaeGate .eglogo img{width:56px;height:56px;border-radius:50%}#eaeGate button,#eaeGate input,#eaeGate select{font-family:Montserrat,system-ui,sans-serif}#eaeGate .egh{font:400 27px/1.12 Anton,sans-serif;color:#fff;margin:4px 0 4px}#eaeGate .egh+p{margin:0 0 6px;color:#cbd5e1}#eaeGate .egeye svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:#cbd5e1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#eaeGate .egeye[aria-pressed="true"] .no{display:none}#eaeGate .egmas{margin:14px 0 0;border:1px solid #334155;border-radius:14px}#eaeGate .egmas summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:700;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:10px}#eaeGate .egmas summary::-webkit-details-marker{display:none}#eaeGate .egmas summary:after{content:"+";color:#facc15;font-size:22px;line-height:1}#eaeGate .egmas[open] summary:after{content:"–"}#eaeGate .egmas>div{padding:0 14px 14px}#eaeGate .egseg{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;color:#cbd5e1;font-size:14.5px;line-height:1.45}#eaeGate .egseg svg{flex:none;width:20px;height:20px;margin-top:1px;fill:none;stroke:#4ade80;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#eaeGate .egseg a{color:#93c5fd}' +
     '#eaeGate h2{font:400 28px/1.05 Anton,Impact,sans-serif;color:#facc15;margin:0}#eaeGate p{margin:.3em 0 .8em;color:#cbd5e1}' +
     '#eaeGate .egtabs{display:flex;gap:6px;background:#0b1222;border-radius:12px;padding:4px;margin-bottom:12px}' +
     '#eaeGate .egtabs button{flex:1;min-height:46px;border:0;border-radius:9px;background:transparent;color:#cbd5e1;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer}' +
@@ -194,7 +194,7 @@
     '#eaeGate .eg:has(.egwel){padding:12px 14px 12px}#eaeGate:has(.egwel){padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}#eaeGate .egbanw{margin:0 0 8px}#eaeGate .egwel .egban{max-height:22vh;object-fit:cover}#eaeGate .egwel .egbig{font-size:clamp(22px,6.4vw,28px);margin:0 0 4px}#eaeGate .egwel .egsub{font-size:13px;line-height:1.35;margin:0 0 8px}#eaeGate .egpts{gap:6px;margin:0 0 8px}#eaeGate .egpts li{flex-direction:row;justify-content:flex-start;text-align:left;gap:8px;padding:8px 8px}#eaeGate .egpts span{font-size:22px}#eaeGate .egpts b{font-size:12.5px;line-height:1.25}#eaeGate .eglina{margin:0 0 4px;gap:10px}#eaeGate .eglf{width:56px;height:56px;border-width:3px}#eaeGate .eglf i{font-size:11px;padding:0 8px;bottom:-6px}#eaeGate .eglina p{font-size:14px}#eaeGate .egwel .pri,#eaeGate .egwel .sec{min-height:48px;font-size:16px;margin-top:8px}#eaeGate .egmin{margin:8px 0 0;font-size:12.5px}#eaeGate .eg:has(.egwel) .egfoot{margin-top:4px}' +
     '#eaeGate .egcode6{font-size:34px!important;letter-spacing:12px;text-align:center;font-weight:900}' +
     '#eaeGate .egnote{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:12px 0 4px;color:#cbd5e1}#eaeGate .egnote .lnk:disabled{opacity:.55}' +
-    '#eaeGate .egpw{position:relative}#eaeGate .egpw input{padding-right:48px}#eaeGate .egeye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;min-height:40px;min-width:40px;cursor:pointer;filter:grayscale(1) brightness(2)}#eaeGate .egfoot .lnk{display:block;margin:8px auto}' +
+    '#eaeGate .egpw{position:relative}#eaeGate .egpw input{padding-right:48px}#eaeGate .egeye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;min-height:40px;min-width:40px;cursor:pointer;padding:0}#eaeGate .egfoot .lnk{display:block;margin:8px auto}' +
     '#eaeGate .egchk{margin:4px 0;font-size:14px;color:#94a3b8}#eaeGate .egpl{color:#94a3b8!important}#eaeGate .egchk.ok{color:#16a34a;font-weight:700}' +
     '#eaeGate .egkeep{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:14px 0 4px;color:#e2e8f0}#eaeGate .egkeep input{width:22px;height:22px;accent-color:#16a34a;margin:0}#eaeGate .egpaste{width:100%;margin-top:8px}#eaeGate #egInst{display:none!important}.eaeTmp{margin-top:8px;padding:10px;border-radius:10px;background:#fef9c3;color:#0f172a}.eaeTmp b{display:block;font-size:24px;letter-spacing:2px;margin:4px 0}.eaeTmp .row{display:flex;gap:8px;flex-wrap:wrap}.eaeTmp a,.eaeTmp button{padding:8px 12px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}';
   /* Computadora: la entrada ocupa toda la pantalla, con la academia a la izquierda y el registro a la derecha. En el teléfono no cambia nada */
@@ -244,7 +244,7 @@
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Entrar a la academia'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
     if (esPC()) inner = inner.replace(/abierta en este teléfono/g, 'abierta en esta computadora').replace(/desde cualquier teléfono/g, 'desde cualquier teléfono o computadora');
-    g.innerHTML = (/class="egwel"/.test(inner) ? PLN : '') + PCPANEL + '<div class="eg"><div class="eglogo"><img src="icono-192.png" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>' + (/class="egwel"/.test(inner) ? PLB : '');
+    g.innerHTML = (/class="egwel"/.test(inner) ? PLN : '') + PCPANEL + '<div class="eg"><div class="eglogo"><img src="fotos/logo-redondo3.webp" width="56" height="56" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '</div>' + (/class="egwel"/.test(inner) ? PLB : '');
     g.scrollTop = 0;
     g.onclick = function (e) { var a = e.target.closest && e.target.closest('[data-ir],[data-pl]'); if (!a) return; e.preventDefault(); if (a.dataset.pl) { g.scrollTop = 0; if (a.dataset.pl === 'nuevo') newStudentForm(); else loginForm(); return; } var t = document.getElementById('pl-' + a.dataset.ir); if (t) g.scrollTo({ top: t.offsetTop - 62, behavior: 'smooth' }); };
     try { wireMailFix(g); } catch (e) {}
@@ -268,17 +268,20 @@
     try { var p = JSON.parse(localStorage.getItem(K.prog) || 'null'); if (!p || typeof p.xp !== 'number') p = { xp: 0, done: {} }; if (name) p.alias = String(name).slice(0, 60); if (email) p.email = norm(email); localStorage.setItem(K.prog, JSON.stringify(p)); } catch (e) {}
   }
 
+  var OJO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="no" d="M4 4l16 16"/></svg>';
+  function marcaOjo(g, ve) { var b = g.querySelector('.egeye'); b.setAttribute('aria-pressed', ve ? 'true' : 'false'); b.setAttribute('aria-label', ve ? 'Ocultar contraseña' : 'Mostrar contraseña'); }
+  var SEGURO = '<p class="egseg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8.500-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15 10.300"/></svg><span>Es gratis y no pedimos tarjeta. Tus datos solo los ve tu instructor. <a href="https://elaprendizelectrico.com/privacy.html?lang=es" target="_blank" rel="noopener">Privacidad</a> y <a href="https://elaprendizelectrico.com/terms.html?lang=es" target="_blank" rel="noopener">términos</a></span></p>';
   var LASTREG = null;
   function newStudentForm() {
-    var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><p>Crea tu cuenta. Te enviaremos un <b>código a tu correo</b> para confirmarlo.</p>' +
+    var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><h3 class="egh">Crea tu cuenta gratis</h3><p>Con tu nombre y tu correo es suficiente.</p>' +
       '<label for="egName">Tu nombre o apodo</label><input id="egName" autocomplete="given-name" maxlength="60" placeholder="Ej.: Juan o Juancho">' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egTel">Número de teléfono <small class="egmut">(opcional)</small></label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
+      '<details class="egmas"' + (LASTREG && (LASTREG.phone || LASTREG.ref) ? ' open' : '') + '><summary>Más datos, si quieres</summary><div><label for="egTel">Número de teléfono <small class="egmut">(opcional)</small></label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
       '<label for="egRef">¿Cómo nos conociste? <small class="egmut">(opcional)</small></label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
-      '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div>' +
+      '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div></div></details>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
       '<button class="pri" id="egGo" type="button">Continuar</button>' +
-      '<p class="egmut" style="margin-top:10px">Tu nombre, correo y teléfono solo los ve tu instructor.</p>' +
+      '<p class="egmut" style="margin:10px 0 0;text-align:center">Te enviamos un código a tu correo para confirmarlo.</p>' + SEGURO +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     wireTabs(g);
     var errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
@@ -359,7 +362,7 @@
       '<p class="egbig">Aprende el oficio de electricista</p><p class="egsub">Cursos en español para la obra en EE.\u00a0UU.<br>Con simuladores, examen y certificado.</p>' +
       '<ul class="egpts egcur" aria-label="Cursos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Electricidad Básica</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v9a8 8 0 0 0 8 8h9"/><path d="M8 3v9a4 4 0 0 0 4 4h9"/></svg><b>Doblado de Tubo EMT</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h7M11 4v9M15 20v-6h5"/></svg><b>Lectura de Planos Residenciales</b><em>Disponible</em></li><li class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h6v17z"/><path d="M7 18h2M12 18h2M17 18h1"/></svg><b>Lectura de Planos Industriales</b><em>Próximamente</em></li></ul>' +
       '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara_192.webp" width="64" height="64" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
-      '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Registro en menos de 1 minuto ⏱</p></div>' +
+      '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Gratis para empezar, sin tarjeta</p></div>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;
   }
@@ -417,14 +420,14 @@
     var head = reg ? '<div class="egstep"><i class="on"></i><i class="on"></i><i class="on"></i></div><p class="egpl">Paso 3 de 3 · Tu contraseña</p>' : '';
     var title = reg ? 'Crea tu contraseña' : purpose === 'reset' ? 'Crea tu contraseña nueva' : purpose === 'temp' ? 'Cambia tu contraseña temporal' : 'Crea tu contraseña';
     var g = openGate(head + '<p class="egbig">' + title + '</p><p>Desde ahora entras con <b>tu correo y esta contraseña</b>, desde cualquier teléfono.</p>' +
-      '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="new-password" maxlength="100" placeholder="Mínimo 8 caracteres"><button type="button" class="egeye" aria-label="Mostrar contraseña">👁</button></div>' +
+      '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="new-password" maxlength="100" placeholder="Mínimo 8 caracteres"><button type="button" class="egeye" aria-label="Mostrar contraseña" aria-pressed="false">' + OJO + '</button></div>' +
       '<p class="egchk" id="egC1">○ Mínimo 8 caracteres</p><p class="egchk" id="egC2">○ Letras y al menos un número</p>' +
       '<label for="egPw2">Repite tu contraseña</label><input id="egPw2" type="password" autocomplete="new-password" maxlength="100">' +
       '<p class="egchk" id="egC3">○ Las dos son iguales</p>' +
       '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">' + (reg ? 'Crear mi cuenta' : 'Guardar y entrar') + '</button>');
     var p1 = g.querySelector('#egPw'), p2 = g.querySelector('#egPw2'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
-    g.querySelector('.egeye').onclick = function () { var sh = p1.type === 'password'; p1.type = p2.type = sh ? 'text' : 'password'; };
+    g.querySelector('.egeye').onclick = function () { var sh = p1.type === 'password'; p1.type = p2.type = sh ? 'text' : 'password'; marcaOjo(g, sh); };
     var ok = function () { var a = p1.value, c1 = a.length >= 8, c2 = /\d/.test(a) && /[A-Za-zÁÉÍÓÚáéíóúÑñ]/.test(a), c3 = a && a === p2.value;
       [['#egC1', c1, 'Mínimo 8 caracteres'], ['#egC2', c2, 'Letras y al menos un número'], ['#egC3', c3, 'Las dos son iguales']].forEach(function (x) { var el = g.querySelector(x[0]); el.textContent = (x[1] ? '✓ ' : '○ ') + x[2]; el.classList.toggle('ok', !!x[1]); });
       return c1 && c2 && c3; };
@@ -445,9 +448,9 @@
   }
   function loginForm(pre) {
     if (typeof pre !== 'string') pre = ''; if (!pre) pre = lsGet('eaeUltCorreo', '') || '';
-    var g = openGate(tabs('code') + (/iPhone|iPad/.test(navigator.userAgent) && !enIcono() ? '<p class="egmut">¿Ya habías entrado? Abre la academia desde su <b>ícono</b> en tu pantalla: ahí tu sesión sigue abierta.</p>' : '') + '<p>Escribe tu correo y tu contraseña.</p>' +
+    var g = openGate(tabs('code') + '<h3 class="egh">Qué bueno verte</h3>' + (/iPhone|iPad/.test(navigator.userAgent) && !enIcono() ? '<p class="egmut">¿Ya habías entrado? Abre la academia desde su <b>ícono</b> en tu pantalla: ahí tu sesión sigue abierta.</p>' : '') + '<p>Entra con tu correo y tu contraseña, y sigue donde ibas.</p>' +
       '<label for="egMail">Correo</label><input id="egMail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="egeye" aria-label="Mostrar contraseña">👁</button></div>' +
+      '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="egeye" aria-label="Mostrar contraseña" aria-pressed="false">' + OJO + '</button></div>' +
       '<div style="text-align:right"><button class="lnk" id="egForgot" type="button">¿Olvidaste tu contraseña?</button></div>' +
       '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Entrar</button>' +
@@ -455,7 +458,7 @@
     wireTabs(g);
     var m = g.querySelector('#egMail'), pw = g.querySelector('#egPw'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     if (pre) m.value = pre;
-    g.querySelector('.egeye').onclick = function () { pw.type = pw.type === 'password' ? 'text' : 'password'; };
+    g.querySelector('.egeye').onclick = function () { pw.type = pw.type === 'password' ? 'text' : 'password'; marcaOjo(g, pw.type === 'text'); };
     g.querySelector('#egForgot').onclick = function () { forgotForm(norm(m.value)); };
     g.querySelector('#egInst').onclick = instructorForm;
     var go = async function () {

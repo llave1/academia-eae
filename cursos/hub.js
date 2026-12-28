@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=51';
+      b.src = 'claude-bridge.js?v=52';
       document.body.appendChild(b);
     }
   }
@@ -449,7 +449,7 @@
     }
     root.innerHTML =
       '<header class="top"><div class="top-in">' +
-      '<button type="button" class="brand-btn" data-go-hub><img class="bolt lgr" src="fotos/logo-redondo.webp" width="44" height="44" alt="">' +
+      '<button type="button" class="brand-btn" data-go-hub><img class="bolt lgr" src="fotos/logo-redondo3.webp" width="44" height="44" alt="">' +
       '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
       '<button type="button" class="hbtn hub-tema" id="hubTema"></button>' +
       (s
