@@ -29,7 +29,14 @@
   function wireMailFix(g) { var m = g.querySelector('#egMail'); if (!m) return; var s = document.createElement('div'); s.className = 'egfix'; s.hidden = true; m.insertAdjacentElement('afterend', s);
     /* el error de escritura se corrige solo al salir del campo; si no era eso, se deshace con un toque */
     var arregla = function () { var v = norm(m.value), f = mailFix(v); if (!f || s.dataset.no === v) { if (norm(m.value) !== s.dataset.f) s.hidden = true; return; } m.value = f; s.dataset.f = f; s.hidden = false; s.innerHTML = '✓ Corregimos tu correo: <b>' + esc(f) + '</b> <button type="button" class="egfixb">No, dejar como estaba</button>'; s.querySelector('button').onclick = function () { s.dataset.no = v; m.value = v; s.hidden = true; }; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; };
-    m._arregla = arregla; m.addEventListener('blur', arregla); m.addEventListener('change', arregla); m.addEventListener('input', function () { if (norm(m.value) !== s.dataset.f) s.hidden = true; }); }
+    m._arregla = arregla; m.addEventListener('blur', arregla); m.addEventListener('change', arregla); m.addEventListener('input', function () { if (norm(m.value) !== s.dataset.f) s.hidden = true; sugiere(); });
+    /* reconoce el correo mientras se escribe: primero los que ya entraron en este telefono, completos; si es nuevo, ofrece la terminacion */
+    var o = document.createElement('div'); o.className = 'egsug'; o.hidden = true; s.insertAdjacentElement('beforebegin', o);
+    var usa = function (e) { m.value = e; o.hidden = true; s.hidden = true; var p = g.querySelector('#egPw'); if (p) p.focus(); };
+    var parecido = function (v) { var u = v.split('@')[0]; return misCorreos().filter(function (e) { if (e === v || u.length < 3) return false; var l = e.split('@')[0], n = u.length > 7 ? 2 : u.length > 4 ? 1 : 0; return e.indexOf(v) === 0 || l.indexOf(u) === 0 || lev(u, l) <= n || lev(u, l.slice(0, u.length)) <= n; }); };
+    var sugiere = function () { var v = norm(m.value), L = parecido(v), h = ''; if (L.length) h = '<span>Tu correo es:</span>' + L.slice(0, 3).map(function (e) { return '<button type="button" class="yo" data-e="' + esc(e) + '">' + esc(e) + '</button>'; }).join(''); else { var at = v.indexOf('@'), u = at < 0 ? v : v.slice(0, at), d = at < 0 ? '' : v.slice(at + 1); if (u.length > 2 && MAILD.indexOf(d) < 0) { var D = MAILD.slice(0, 5).filter(function (k) { return k.indexOf(d) === 0; }); if (D.length) h = D.map(function (k) { return '<button type="button" data-e="' + esc(u + '@' + k) + '">@' + k + '</button>'; }).join(''); } } o.innerHTML = h; o.hidden = !h; };
+    o.onpointerdown = function (e) { e.preventDefault(); }; o.onclick = function (e) { var b = e.target.closest('button'); if (b) usa(b.dataset.e); };
+    m.addEventListener('blur', function () { var v = norm(m.value), L = parecido(v); if (!/@[^@]+\.[a-z]{2,}$/.test(v) && L.length === 1) { m.value = L[0]; s.dataset.f = L[0]; s.hidden = false; s.innerHTML = '✓ Tu correo es <b>' + esc(L[0]) + '</b>'; o.hidden = true; } }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
 
@@ -38,7 +45,12 @@
   if (session && !session.token) session = null;
   var sessionWaiters = [];
   function eaeCambiaCuenta(uid,email){/* cada alumno con lo suyo: si en este telefono entra otra cuenta, el avance y las marcas de la anterior se guardan aparte y no pasan a la nueva */try{if(!uid)return;var D='eaeDuenoDatos',G='eaeGuard:',prev=localStorage.getItem(D),p=null;if(prev===uid)return;try{p=JSON.parse(localStorage.getItem('eaeAcademy1')||'null')}catch(e){}var n=function(x){return String(x||'').trim().toLowerCase()};if(!prev&&(uid==='instructor'||(p&&p.email&&email&&n(p.email)===n(email)))){localStorage.setItem(D,uid);return}var de=prev||n(p&&p.email)||'antes',R=/^(eaeAcademy1|eaeElecPct|eaeEmtPct|eaeSig_|eaeFinV|eaeCurso1|eaeC1Pct|eaePrac|eaeDiaObra|eaeFalla|eaePlano|eaeStf|eaeAsStu|eae_lncongr|eae_lnlast|eae_iv_|eae_nec_lib|eae_avisos_visto|eae_kitlista|eae_ppecl)/,K=Object.keys(localStorage),i,k;for(i=0;i<K.length;i++){k=K[i];if(R.test(k)){try{localStorage.setItem(G+de+':'+k,localStorage.getItem(k))}catch(e){}localStorage.removeItem(k)}}for(i=0;i<K.length;i++){k=K[i];if(k.indexOf(G+uid+':')===0||(email&&k.indexOf(G+n(email)+':')===0)){localStorage.setItem(k.slice(k.indexOf(':',G.length)+1),localStorage.getItem(k));localStorage.removeItem(k)}}localStorage.setItem(D,uid)}catch(e){}}
-  function saveSession(s) { session = s; if (s && s.uid) eaeCambiaCuenta(s.uid, s.email); if (s) { lsSet(K.sess, s); if (s.email && s.keep !== false) lsSet('eaeUltCorreo', s.email); } else { try { localStorage.removeItem(K.sess); } catch (e) {} } }
+  function saveSession(s) { session = s; if (s && s.uid) eaeCambiaCuenta(s.uid, s.email); if (s) { lsSet(K.sess, s); if (s.email && s.keep !== false) { lsSet('eaeUltCorreo', s.email); lsSet('eaeCorreos', [s.email].concat(misCorreos().filter(function (e) { return e !== s.email; })).slice(0, 5)); } try { localStorage.removeItem('eaeSalio'); } catch (e) {} respalda('guarda'); } else { try { localStorage.removeItem(K.sess); } catch (e) {} lsSet('eaeSalio', 1); respalda('sale'); } }
+  /* la sesion y los correos usados en este telefono tienen copia en una galleta del sitio: el iPhone no la borra a los 7 dias */
+  window.EAE_SALE = function () { lsSet('eaeSalio', 1); respalda('sale'); };
+  function misCorreos() { var L = lsGet('eaeCorreos', []), u = lsGet('eaeUltCorreo', ''); L = Array.isArray(L) ? L.slice() : []; if (u && L.indexOf(u) < 0) L.unshift(u); return L; }
+  function respalda(a) { if (!/elaprendizelectrico\.com$/.test(location.hostname) && !window.__pruebaSesion) return Promise.resolve({}); if (a === 'guarda' && (!session || session.role !== 'student' || session.keep === false)) return Promise.resolve({});
+    return fetch('/sesion', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: a, s: a === 'guarda' ? session : undefined, c: misCorreos() }) }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
   function releaseSession() { sessionWaiters.splice(0).forEach(function (f) { f(session); }); }
 
   function api(path, opts) {
@@ -176,7 +188,7 @@
     '#eaeGate button.pri[disabled]{opacity:.6}' +
     '#eaeGate button.sec{width:100%;margin-top:10px;min-height:50px;border:1px solid #334155;border-radius:12px;background:#1e293b;color:#fff;font-weight:800;font-size:16px;cursor:pointer}' +
     '#eaeGate button.lnk{background:none;border:0;color:#93c5fd;text-decoration:underline;font-size:14px;cursor:pointer;padding:8px 0}' +
-    '#eaeGate .egfix{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#422006;color:#fde68a;font-size:15px;line-height:1.4}#eaeGate .egfix b{color:#fff;word-break:break-all}#eaeGate .egfixb{display:block;margin-top:8px;width:100%;padding:10px;border:0;border-radius:8px;background:#facc15;color:#0f172a;font:inherit;font-weight:800}#eaeGate .egchg{display:inline-block;margin-top:6px;padding:0;border:0;background:none;color:#facc15;font:inherit;font-weight:700;text-decoration:underline}' +
+    '#eaeGate .egsug{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;font-size:15px;font-weight:700;color:#cbd5e1}#eaeGate .egsug[hidden]{display:none}#eaeGate .egsug span{width:100%}#eaeGate .egsug button{width:auto;min-height:44px;margin:0;padding:8px 14px;border-radius:12px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font:700 15px Montserrat,system-ui,sans-serif}#eaeGate .egsug .yo{width:100%;text-align:left;overflow-wrap:anywhere;background:#14532d;border-color:#22c55e;font-size:16px}#eaeGate .egfix{margin:6px 0 0;padding:10px 12px;border-radius:10px;background:#14532d;color:#dcfce7;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#eaeGate .egfix b{color:#fff;word-break:break-all}#eaeGate .egfixb{display:block;margin-top:8px;width:100%;padding:10px;border:0;border-radius:8px;background:#facc15;color:#0f172a;font:inherit;font-weight:800}#eaeGate .egchg{display:inline-block;margin-top:6px;padding:0;border:0;background:none;color:#facc15;font:inherit;font-weight:700;text-decoration:underline}' +
     '#eaeGate .eg:has(.egwel){overflow:hidden}#eaeGate .eg:has(.egwel) .eglogo{display:none}#eaeGate .egwel .egban{display:block;width:calc(100% + 32px);max-width:none;margin:-18px -16px 14px;height:auto;aspect-ratio:1200/534;object-fit:cover}#eaeGate .egwel .egbig{margin-bottom:4px}#eaeGate .egsub{color:#cbd5e1;margin:0 0 12px}#eaeGate .egpts{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#eaeGate .egpts li{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0f172a;border:1px solid #24314d;border-radius:12px;padding:10px 8px;text-align:center}#eaeGate .egpts span{font-size:22px;line-height:1}#eaeGate .egpts b{font-size:13px;font-weight:700;line-height:1.3}#eaeGate .eglina{display:flex;align-items:center;gap:10px;margin:0 0 14px}#eaeGate .eglina img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fde68a;flex:none}#eaeGate .eglina p{margin:0;font-size:14px;color:#cbd5e1;text-align:left}' +
     '#eaeGate .egerr{color:#fca5a5;font-weight:700;min-height:1.2em;margin:8px 0 0}#eaeGate .egmut{font-size:13px;color:#94a3b8}' +
     '#eaeGate .egfoot{display:flex;justify-content:center;align-items:center;margin-top:12px}' +
@@ -196,7 +208,7 @@
     '#eaeGate .egnote{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin:12px 0 4px;color:#cbd5e1}#eaeGate .egnote .lnk:disabled{opacity:.55}' +
     '#eaeGate .egpw{position:relative}#eaeGate .egpw input{padding-right:48px}#eaeGate .egeye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;min-height:40px;min-width:40px;cursor:pointer;padding:0}#eaeGate .egfoot .lnk{display:block;margin:8px auto}' +
     '#eaeGate .egchk{margin:4px 0;font-size:14px;color:#94a3b8}#eaeGate .egpl{color:#94a3b8!important}#eaeGate .egchk.ok{color:#16a34a;font-weight:700}' +
-    '#eaeGate .egkeep{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:14px 0 4px;color:#e2e8f0}#eaeGate .egkeep input{width:22px;height:22px;accent-color:#16a34a;margin:0}#eaeGate .egpaste{width:100%;margin-top:8px}#eaeGate #egInst{display:none!important}.eaeTmp{margin-top:8px;padding:10px;border-radius:10px;background:#fef9c3;color:#0f172a}.eaeTmp b{display:block;font-size:24px;letter-spacing:2px;margin:4px 0}.eaeTmp .row{display:flex;gap:8px;flex-wrap:wrap}.eaeTmp a,.eaeTmp button{padding:8px 12px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}';
+    '#eaeGate .egpaste{width:100%;margin-top:8px}#eaeGate #egInst{display:none!important}.eaeTmp{margin-top:8px;padding:10px;border-radius:10px;background:#fef9c3;color:#0f172a}.eaeTmp b{display:block;font-size:24px;letter-spacing:2px;margin:4px 0}.eaeTmp .row{display:flex;gap:8px;flex-wrap:wrap}.eaeTmp a,.eaeTmp button{padding:8px 12px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:700;text-decoration:none}';
   /* Computadora: la entrada ocupa toda la pantalla, con la academia a la izquierda y el registro a la derecha. En el teléfono no cambia nada */
   var CSS3 = '#eaeGate .egpc{display:none}@media (min-width:900px){' +
     '#eaeGate,#eaeGate:has(.egwel){padding:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(440px,.8fr);align-items:stretch;background:#081226}' +
@@ -424,7 +436,6 @@
       '<p class="egchk" id="egC1">○ Mínimo 8 caracteres</p><p class="egchk" id="egC2">○ Letras y al menos un número</p>' +
       '<label for="egPw2">Repite tu contraseña</label><input id="egPw2" type="password" autocomplete="new-password" maxlength="100">' +
       '<p class="egchk" id="egC3">○ Las dos son iguales</p>' +
-      '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">' + (reg ? 'Crear mi cuenta' : 'Guardar y entrar') + '</button>');
     var p1 = g.querySelector('#egPw'), p2 = g.querySelector('#egPw2'), errEl = g.querySelector('#egErr'), btn = g.querySelector('#egGo');
     g.querySelector('.egeye').onclick = function () { var sh = p1.type === 'password'; p1.type = p2.type = sh ? 'text' : 'password'; marcaOjo(g, sh); };
@@ -438,7 +449,7 @@
       try { j = await api('/api/auth/password', { method: 'POST', auth: false, body: { ticket: ticket, password: p1.value } }); } catch (e) { btn.disabled = false; btn.textContent = 'Intentar otra vez'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = reg ? 'Crear mi cuenta' : 'Guardar y entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo guardar.'; if (j.__status === 401) { olvidaPaso(); var v = document.createElement('button'); v.type = 'button'; v.className = 'sec'; v.textContent = 'Pedir otro código'; v.onclick = function () { forgotForm(''); }; errEl.after(v); } return; }
-      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
+      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: true });
       try { sessionStorage.setItem('eaeAlive', '1'); localStorage.removeItem('eaePend'); } catch (e) {}
       primeProgress(j.student.name, j.student.email);
       location.hash = ''; location.reload();
@@ -452,7 +463,6 @@
       '<label for="egMail">Correo</label><input id="egMail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="egeye" aria-label="Mostrar contraseña" aria-pressed="false">' + OJO + '</button></div>' +
       '<div style="text-align:right"><button class="lnk" id="egForgot" type="button">¿Olvidaste tu contraseña?</button></div>' +
-      '<label class="egkeep"><input type="checkbox" id="egKeep" checked> Mantener la sesión abierta en este teléfono</label>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p><button class="pri" id="egGo" type="button">Entrar</button>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
     wireTabs(g);
@@ -469,8 +479,9 @@
       try { j = await api('/api/auth/login', { method: 'POST', auth: false, body: { email: email, password: (/^\s*eae[a-z]{2}-\d{4}[\s.]*$/i.test(pw.value) ? 'Eae' + pw.value.trim().replace(/[\s.]+$/, '').slice(3).toUpperCase() : pw.value) } }); } catch (e) { btn.disabled = false; btn.textContent = 'Entrar'; errEl.textContent = netErr(e); return; }
       btn.disabled = false; btn.textContent = 'Entrar';
       if (!j.ok) { errEl.textContent = j.error || 'No se pudo entrar.'; faltaCuenta(j, email, errEl); if (j.code === 'no_password') { errEl.textContent = 'Te falta crear tu contraseña.'; var l = document.createElement('button'); l.type = 'button'; l.className = 'pri'; l.setAttribute('data-crea', '1'); l.textContent = 'Crear mi contraseña'; l.onclick = function () { enviaClave(email, l, errEl, 'Crear mi contraseña'); }; errEl.after(l); } return; }
+      if (j.corregido) { m.value = j.corregido; errEl.style.color = '#4ade80'; errEl.textContent = 'Tu correo es ' + j.corregido + '. Ya lo guardamos.'; await new Promise(function (r) { setTimeout(r, 2600); }); }
       if (j.mustChange) { passwordScreen(j.ticket, 'temp'); return; }
-      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: g.querySelector('#egKeep').checked });
+      saveSession({ role: 'student', token: j.token, uid: j.student.uid, email: j.student.email, name: j.student.name, phone: j.student.phone, referrer: j.student.referrer, keep: true });
       try { sessionStorage.setItem('eaeAlive', '1'); } catch (e) {}
       primeProgress(j.student.name, j.student.email);
       location.hash = ''; location.reload();
@@ -563,8 +574,10 @@
       // Comprueba que la sesión siga siendo válida (alumno desactivado = cerrar sesión).
       addSalir();
       api('/api/me').then(function (j) {
-        if (j.__status === 401) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.reload(); }
+        if (j.__status === 401) { saveSession(null); try { localStorage.removeItem(K.prog); } catch (e) {} location.reload(); return; }
+        if (j.ok && j.token && session) { session.token = j.token; lsSet(K.sess, session); } respalda('guarda');
       }).catch(function () {});
+      try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
       releaseSession();
       if (session.role === 'instructor') { refreshStudents(); startOfficeEnhancer(); }
       return;
@@ -575,7 +588,10 @@
     if (ven !== null) { loginForm(ven); var ev = document.getElementById('egErr'); if (ev) ev.textContent = 'Tu sesión venció. Escribe tu contraseña para seguir donde ibas.'; return; }
     if (!vcodeFromLink() && !sigueDondeIba()) { if (lsGet('eaeUltCorreo', '')) loginForm(); else welcomeScreen(); }
   }
-  if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+  /* sin sesion en el navegador: antes de pedir la contraseña se busca la copia */
+  function arranca() { try { if (sessionStorage.getItem('eaeVencio') !== null) { lsSet('eaeSalio', 1); respalda('sale'); } } catch (e) {} if (session || /^#vcode-/.test(location.hash || '')) return boot(); var ya = 0, sigue = function () { if (!ya) { ya = 1; boot(); } }; setTimeout(sigue, 2500);
+    respalda('lee').then(function (d) { if (ya) return; if (d && Array.isArray(d.c)) { var L = misCorreos(); lsSet('eaeCorreos', L.concat(d.c.filter(function (e) { return typeof e === 'string' && L.indexOf(e) < 0; })).slice(0, 5)); if (!lsGet('eaeUltCorreo', '') && d.c[0]) lsSet('eaeUltCorreo', d.c[0]); } if (!lsGet('eaeSalio', 0) && d && d.s && d.s.token && d.s.uid) { ya = 1; saveSession(d.s); location.reload(); return; } sigue(); }); }
+  if (document.body) arranca(); else document.addEventListener('DOMContentLoaded', arranca);
 
   /* ======================= Oficina: teléfono, recomendación y activar/desactivar ======================= */
   var STUDENTS = null;

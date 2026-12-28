@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=52';
+      b.src = 'claude-bridge.js?v=53';
       document.body.appendChild(b);
     }
   }
@@ -234,6 +234,12 @@
   function leeCurso1() { var s = getSession(), e = lsGet('eaeCurso1', null); return s && e && e.uid === (s.uid || '') ? e : {}; }
   function guardaCurso1(e) { var s = getSession(); if (e && e.ok && s) { e.uid = s.uid || ''; try { localStorage.setItem('eaeCurso1', JSON.stringify(e)); } catch (x) {} } return e; }
   function llamaCurso1(op) { var s = getSession(); if (!s || !s.token) return Promise.resolve(null); op = op || {}; op.cache = 'no-store'; op.headers = { Authorization: 'Bearer ' + s.token, 'Content-Type': 'application/json' }; return fetch(API + '/api/curso', op).then(function (r) { if (r.status === 401) { sesionVencida(); return null; } return r.json(); }).catch(function () { return null; }); }
+  /* al abrir: la sesion se renueva sola y queda con copia en la galleta del sitio (el iPhone borra lo demas a los 7 dias) */
+  function respaldoSesion(a) {
+    try { if (a === 'sale') localStorage.setItem('eaeSalio', '1'); if (!/elaprendizelectrico\.com$/.test(location.hostname) && !window.__pruebaSesion) return; var s = getSession(); if (a === 'guarda' && (!s || !s.uid || s.role !== 'student' || s.keep === false)) return; var c = []; try { c = JSON.parse(localStorage.getItem('eaeCorreos') || '[]'); } catch (e) {} if (s && s.email && c.indexOf(s.email) < 0) { c.unshift(s.email); localStorage.setItem('eaeCorreos', JSON.stringify(c.slice(0, 5))); }
+      fetch('/sesion', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a: a, s: a === 'guarda' ? s : undefined, c: c.slice(0, 5) }) }).catch(function () {}); } catch (e) {}
+  }
+  setTimeout(function () { var s = getSession(); if (!s || s.role !== 'student') return; fetch(API + '/api/me', { cache: 'no-store', headers: { Authorization: 'Bearer ' + s.token } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { var n = getSession(); if (!j || !j.ok || !n || n.token !== s.token) return; if (j.token) { n.token = j.token; localStorage.setItem(SK, JSON.stringify(n)); } respaldoSesion('guarda'); }).catch(function () {}); try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }, 1500);
   /* la sesion ya no sirve (vencio, cambio de contraseña o acceso cerrado): se dice y se pide entrar otra vez */
   function sesionVencida() {
     var s = getSession(); if (!s) return; try { if (s.role !== 'instructor') sessionStorage.setItem('eaeVencio', s.email || ''); localStorage.removeItem(SK); } catch (e) {}
@@ -511,7 +517,7 @@
     if (lo) lo.addEventListener('click', function () {
       avisoCurso('¿Quieres salir?', 'Tu avance queda guardado. Para volver vas a necesitar ' + (jefe ? 'tu PIN' : 'tu correo y tu contraseña') + '.', 'Quedarme', function () {}, 'Salir de mi cuenta');
       var n = document.querySelector('#eaeCxAviso .no');
-      if (n) n.addEventListener('click', function () { try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); } catch (e) {} borrarCursoCache(); renderHub(); });
+      if (n) n.addEventListener('click', function () { try { localStorage.removeItem(SK); sessionStorage.removeItem('eaeAlive'); respaldoSesion('sale'); } catch (e) {} borrarCursoCache(); renderHub(); });
     });
     window.scrollTo(0, 0);
   }
