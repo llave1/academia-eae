@@ -124,7 +124,10 @@ function secMsGec(nowMs = Date.now()) {
 
 
 /* GB-243: voz Salomé generada al vuelo dentro del Worker (Edge TTS, $0). Ya no espera a la PC de Jesús. */
-async function edgeSalome(text) {
+/* voces gratis que se pueden pedir con «v»; sin «v» sigue la de siempre */
+const VOCES = { salome: ['es-CO-SalomeNeural', '+6%'], valentina: ['es-UY-ValentinaNeural', '+6%'] };
+async function edgeSalome(text, v) {
+  const [vz, rt] = VOCES[v] || VOCES.salome, lg = /^es/.test(vz) ? vz.slice(0, 5) : 'es-MX';
   const cid = crypto.randomUUID().replace(/-/g, '');
   const url = 'https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=6A5AA1D4EAFF4E9FB37E23D68491D6F4&ConnectionId=' + cid + '&Sec-MS-GEC=' + secMsGec() + '&Sec-MS-GEC-Version=2-143.0.3650.75';
   const resp = await fetch(url, { headers: { Upgrade: 'websocket', 'Origin': 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0', 'Pragma': 'no-cache', 'Cache-Control': 'no-cache', 'Cookie': 'muid=' + crypto.randomUUID().replace(/-/g, '').toUpperCase() + ';' } });
@@ -149,7 +152,7 @@ async function edgeSalome(text) {
   const date = new Date().toUTCString();
   ws.send('X-Timestamp:' + date + '\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
   const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
-  const ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='es-CO'><voice name='es-CO-SalomeNeural'><prosody pitch='+0Hz' rate='+6%' volume='+0%'>" + esc + "</prosody></voice></speak>";
+  const ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='" + lg + "'><voice name='" + vz + "'><prosody pitch='+0Hz' rate='" + rt + "' volume='+0%'>" + esc + "</prosody></voice></speak>";
   ws.send('X-RequestId:' + cid + '\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:' + date + 'Z\r\nPath:ssml\r\n\r\n' + ssml);
   const why = await done;
   try { ws.close(); } catch (e) {}
@@ -175,7 +178,8 @@ function partirVoz(texto, max = 200) {
   if (act) partes.push(act);
   return partes.length ? partes : [texto];
 }
-async function salome(env, t) {
+async function salome(env, t, v) {
+  if (v && VOCES[v]) return edgeSalome(t, v);
   if (env.AZURE_SPEECH_KEY && env.AZURE_SPEECH_REGION) {
     try {
       const esc = String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
@@ -1097,9 +1101,9 @@ async function pideVoz(env, call, b) {
 async function pideVozMp3(env, call, b, cors, ctx) {
   const t = String(b && b.t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 600);
   if (t.length < 2) return new Response(JSON.stringify({ ok: false, code: 'bad_request' }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
-  const h = await huellaVoz(t);
+  const v = VOCES[b && b.v] ? b.v : '', h = await huellaVoz(v ? v + '|' + t : t);
   // la voz se empieza a grabar mientras se mira si ya existia: se gana casi un viaje
-  const partes = t.length <= 230 ? [t] : partirVoz(t, 200), adel = Promise.all(partes.map(p => salome(env, p))); adel.catch(() => {});
+  const partes = t.length <= 230 ? [t] : partirVoz(t, 200), adel = Promise.all(partes.map(p => salome(env, p, v))); adel.catch(() => {});
   const permiso = call('pre', { tipo: 'voz' });permiso.catch(() => {});
   try {
     const cached = await env.DB.prepare('SELECT b, n FROM lina_voz WHERE h=? AND i=0').bind(h).first();
