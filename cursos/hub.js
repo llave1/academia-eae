@@ -449,7 +449,7 @@
     }
     root.innerHTML =
       '<header class="top"><div class="top-in">' +
-      '<button type="button" class="brand-btn" data-go-hub>' + BOLT_SVG +
+      '<button type="button" class="brand-btn" data-go-hub><img class="bolt lgr" src="fotos/logo-redondo.webp" width="44" height="44" alt="">' +
       '<span class="bt">El Aprendiz<span>Eléctrico</span></span></button>' +
       '<button type="button" class="hbtn hub-tema" id="hubTema"></button>' +
       (s
