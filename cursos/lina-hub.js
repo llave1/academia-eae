@@ -581,7 +581,7 @@
     if (cx.pageText) extraCtx.push({ ref: cx.loc + (cx.pageTitle ? ' · ' + cx.pageTitle : ''), texto: cx.pageText.slice(0, 1100) });
     var ac = new AbortController();
     S.streamAbort = ac;
-    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
+    var payload = { q: q, curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), nombre: (function () { try { return JSON.parse(localStorage.getItem('eaeBridge2_session') || '{}').name || ''; } catch (e) { return ''; } })(), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
     var vq = S.voiceOn ? createVoiceQueue() : null;
     var fullText = '';
     var pending = '';

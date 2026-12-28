@@ -6,6 +6,7 @@
   /* PIDE: a esta pausa ya manda a transcribir por adelantado; CALLA: a esta da por terminado el turno */
   var PIDE = 260, CALLA = 660, LARGA = 1500, MAXIMO = 15 * 60e3, OCIO = 75e3;
   function tok() { try { return (JSON.parse(localStorage.getItem('eaeBridge2_session') || 'null') || {}).token || ''; } catch (e) { return ''; } }
+  function miNombre() { try { var s = JSON.parse(localStorage.getItem('eaeBridge2_session') || '{}'), p = JSON.parse(localStorage.getItem('eaeAcademy1') || '{}'); return s.role === 'instructor' ? 'Jesús' : p.alias || s.name || ''; } catch (e) { return ''; } }
   function css() {
     if (document.getElementById('eaeLlCss')) return; var s = document.createElement('style'); s.id = 'eaeLlCss';
     s.textContent = '#eaeLl{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 30%,#1d3f86,#0f172a 72%);color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}' +
@@ -30,7 +31,7 @@
   function oye(c) { if (C !== c) return; c.pcm = []; c.previo = []; c.hablo = 0; c.dicho = 0; c.pedidos = 0; suelta(c); c.t0 = Date.now(); est(c, c.mudo ? 'mudo' : 'oye'); }
   /* mientras busca, dice algo que va con la pregunta (grabado con la voz de Lina) */
   var TIPOS = ['g1', 'g2', 'g3', 'n1', 'n2', 'c1', 'c2', 'p1', 'p2', 'q1', 'q2', 'i1'];
-  function pideLina(ruta, b, vivo) { return fetch(LINA + ruta, { method: 'POST', keepalive: !!vivo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, body: JSON.stringify(b), signal: vivo || !C ? undefined : C.corta.signal }).then(function (r) { return r.json(); }); }
+  function pideLina(ruta, b, vivo) { return fetch(LINA + ruta, { method: 'POST', keepalive: !!vivo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, body: JSON.stringify(Object.assign({ nombre: miNombre() }, b)), signal: vivo || !C ? undefined : C.corta.signal }).then(function (r) { return r.json(); }); }
   /* PRACTICA: examen oral, ingles de obra con un foreman y entrevista de trabajo */
   var MODOS = { oral: 'Examen oral', ingles: 'Inglés de obra', entrevista: 'Entrevista' };
   function botones(c) {
@@ -79,7 +80,7 @@
   }
   async function piensa(c, q, vuelta, cola) {
     /* la primera frase llega ya con su voz («voz»); mientras tanto no se pide por aparte */
-    var txt = '', pend = '', fin = null, prim = 1, tp = 0, inv = 0, r = await fetch(LINA + '/cerebro-stream', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, signal: c.corta.signal, body: JSON.stringify({ q: q, curso: c.o.curso || 'hub', loc: c.o.loc || 'Llamada', prev: c.prev || '', ctx: [], hist: c.hist.slice(-8), modoVoz: true, modo: 'voz', vozya: true, stream: true }) });
+    var txt = '', pend = '', fin = null, prim = 1, tp = 0, inv = 0, r = await fetch(LINA + '/cerebro-stream', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, signal: c.corta.signal, body: JSON.stringify({ q: q, curso: c.o.curso || 'hub', loc: c.o.loc || 'Llamada', prev: c.prev || '', ctx: [], hist: c.hist.slice(-8), modoVoz: true, modo: 'voz', vozya: true, nombre: miNombre(), stream: true }) });
     var saca = function (todo) { if (prim) { if (!todo) return; prim = 0; } clearTimeout(tp); for (;;) { var m = !cola.n && /^([\s\S]{16,}?[,;:])\s+(?!cari[nñ])/.exec(pend) || /^([\s\S]*?[.!?…]+["”’)]*)(?:\s+|$)/.exec(pend); if (m && m[1].trim().length >= (cola.n ? 25 : 12)) { cola.di(m[1].trim()); pend = pend.slice(m[0].length); continue; } if (!cola.n && pend.length > 66) { var c1 = pend.slice(0, 66), u = Math.max(c1.lastIndexOf(' y '), c1.lastIndexOf(' que '), c1.lastIndexOf(' porque '), c1.lastIndexOf(' para '), c1.lastIndexOf(' con ')); if (u > 20) { cola.di(pend.slice(0, u).trim()); pend = pend.slice(u + 1); continue; } } if (pend.length > 150) { var i = pend.lastIndexOf(',', 140); if (i < 40) i = pend.lastIndexOf(' ', 130); cola.di(pend.slice(0, i + 1).trim()); pend = pend.slice(i + 1).trimStart(); continue; } break; } if (todo && pend.trim()) { cola.di(pend.trim()); pend = ''; } };
     if (r.ok && /event-stream/.test(r.headers.get('content-type') || '') && r.body) {
       var R = r.body.getReader(), D = new TextDecoder(), buf = '', ev = '';

@@ -126,7 +126,7 @@ function secMsGec(nowMs = Date.now()) {
 /* GB-243: voz Salomé generada al vuelo dentro del Worker (Edge TTS, $0). Ya no espera a la PC de Jesús. */
 /* PRONUNCIACION (28-12-2026): la voz es latina y lee el ingles en español. En la pantalla sale bien escrito; a la voz se le manda como suena.
    Cada forma se escogio grabandola y pasandola por un oido en ingles (whisper). «§» es el sonido sh: Valentina (Uruguay) lo dice con «ll»; las demas con «sh». */
-const DI_SIGLAS = `OSHA=o§a|NEC=en i si|EMT=i em ti|GFCIs?=chi ef si ai|AFCIs?=ei ef si ai|AWG=ei dóbliu chi|THHN=ti eich eich en|THWN(-2)?=ti eich dóbliu en|NM-B=en em bi|NM=en em|MC=em si|LED=el i di|UPS=iu-pi-és|PDUs?=pi di iú|AHJ=ei eich chei|HVAC=éich vac|EGC=i chi si|GEC=chi i si`, DI_PAL = `set-?\s?screw=set scrú|heat[- ]shrink=jit §rinc|junction box(es)?=chánkshon bocs|wire strippers?=uáier strípers|wire nuts?=uáier nat|fish tape=fi§ téip|hard hat=jard jat|home ?runs?=jóum ran|low[- ]voltage=lóu vóltich|high[- ]voltage=jái vóltich|load center=lóud sénter|data centers?=déita sénter|fire alarm=fáier alárm|back[- ]to[- ]back=bac tu bac|stub[- ]ups?=stábap|take[- ]up=téikap|rough[- ]in=ráf in|four[- ]way|4-way=fór wei|three[- ]way|3-way=three-way|one[- ]line=uan láin|cable tray=quéibol trei|box offsets?=bocs ófset|receptacles=ricéptacols|receptacle=ricéptacol|wires=guáiers|wire=guáier|grounding=gráunding|ground=gráund|breakers=bréikers|breaker=bréiker|offsets=ófsets|offset=ófset|saddles=sádols|saddle=sádol|shrink=shrínk|boxes=bócses|box=bocs|benders=bénders|bender=bénder|stubs?=stab|gain=guéin|circuits=sérkits|circuit=sérkit|switchgear=suichguir|switches=suíches|switch=suích|lights=láits|light=láit|conduits?=cónduit|couplings?=cáplin|services?=sérvis|drywall=drái uol|studs?=istad|foreman=fórman|journeyman=chérniman|helpers=jélpers|helper=jélper|apprentices?=apréntiss|compression=compré§on|clamps?=klamp|knockouts?=nócaut|locknuts=lócnats|locknut=lócnat|bushings?=bú§in|transformers?=transfórmer|contactors?=contáctor|dimmers?=dímar|layout=léi aut|torque=torc|flexible conduit=fléxibel cónduit|lock-?out=lócaut|tag-?out=tágaut|ballasts?=bálast|pliers=pláiars|lineman|linemans?=láinman|reamers?=rímer|pigtails?=pigtel|staples?=steipols|rack=rac|busway=basuei|raceways?=réisuei|voltage=vóltich|weatherproof=uéder pruf|outlets?=áutlet|feeders?=fíder|relays?=rílei|starters?=stártar|schedules?=squédiul|blueprints?=blúprint|channellocks?=chánel lok|lugs?=lágg|tray=trei|hangers?=jánguer|gloves=glavs`;
+const DI_SIGLAS = `OSHA=o§a|NEC=en i si|EMT=i em ti|GFCIs?=chi ef si ai|AFCIs?=ei ef si ai|AWG=ei dóbliu chi|THHN=ti eich eich en|THWN(-2)?=ti eich dóbliu en|NM-B=en em bi|NM=en em|MC=em si|LED=el i di|UPS=iu-pi-és|PDUs?=pi di iú|AHJ=ei eich chei|HVAC=éich vac|EGC=i chi si|GEC=chi i si|IMC=ai em si|UL=iu el|PPE=pi pi i|LB=el bi|LL=el el|LR=el ar`, DI_PAL = `set-?\s?screw=set scrú|heat[- ]shrink=jit §rinc|junction box(es)?=chánkshon bocs|wire strippers?=uáier strípers|wire nuts?=uáier nat|fish tape=fi§ téip|hard hat=jard jat|home ?runs?=jóum ran|low[- ]voltage=lóu vóltich|high[- ]voltage=jái vóltich|load center=lóud sénter|data centers?=déita sénter|fire alarm=fáier alárm|back[- ]to[- ]back=bac tu bac|stub[- ]ups?=stábap|take[- ]up=téikap|rough[- ]in=ráf in|four[- ]way|4-way=fór wei|three[- ]way|3-way=three-way|one[- ]line=uan láin|cable tray=quéibol trei|box offsets?=bocs ófset|receptacles=ricéptacols|receptacle=ricéptacol|wires=guáiers|wire=guáier|grounding=gráunding|ground=gráund|breakers=bréikers|breaker=bréiker|offsets=ófsets|offset=ófset|saddles=sádols|saddle=sádol|shrink=shrínk|boxes=bócses|box=bocs|benders=bénders|bender=bénder|stubs?=stab|gain=guéin|circuits=sérkits|circuit=sérkit|switchgear=suichguir|switches=suíches|switch=suích|lights=láits|light=láit|conduits?=cónduit|couplings?=cáplin|services?=sérvis|drywall=drái uol|studs?=istad|foreman=fórman|journeyman=chérniman|helpers=jélpers|helper=jélper|apprentices?=apréntiss|compression=compré§on|clamps?=klamp|knockouts?=nócaut|locknuts=lócnats|locknut=lócnat|bushings?=bú§in|transformers?=transfórmer|contactors?=contáctor|dimmers?=dímar|layout=léi aut|torque=torc|flexible conduit=fléxibel cónduit|lock-?out=lócaut|tag-?out=tágaut|ballasts?=bálast|pliers=pláiars|lineman|linemans?=láinman|reamers?=rímer|pigtails?=pigtel|staples?=steipols|rack=rac|busway=basuei|raceways?=réisuei|voltage=vóltich|weatherproof=uéder pruf|outlets?=áutlet|feeders?=fíder|relays?=rílei|starters?=stártar|schedules?=squédiul|blueprints?=blúprint|channellocks?=chánel lok|lugs?=lágg|tray=trei|hangers?=jánguer|gloves=glavs|journeymen=chérnimen|rolling=rólin|springback=sprinbac|dog[- ]?legs?=dog leg|struts?=strat|rigid=ríchid|deduct=didáct|sweeps?=suíp|fittings?=fítin|u-?bend=iu bend|ducts?=dact|stand-?off=stand of`;
 const arma = (L, f) => L.split('|').reduce((a, x, i, T) => { const k = x.split('='); a.p.push(k[0]); if (k.length > 1) { a.r.push([new RegExp('(?<![\\p{L}\\d])(?:' + a.p.join('|') + ')(?![\\p{L}\\d])', f), k[1]]); a.p = []; } return a; }, { p: [], r: [] }).r;
 const DI = [...arma(DI_SIGLAS, 'gu'), ...arma(DI_PAL, 'giu')];
 function comoSuena(t, v) { t = String(t); const sh = v === 'valentina' ? 'll' : 'sh'; for (const [re, x] of DI) t = t.replace(re, x.replace('§', sh)); return t; }
@@ -158,7 +158,7 @@ async function edgeSalome(text, v) {
   });
   const date = new Date().toUTCString();
   ws.send('X-Timestamp:' + date + '\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
-  const esc = (/^foreman/.test(v || '') ? String(text) : comoSuena(text, VOCES[v] ? v : VOZ_LINA)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
+  const esc = (/^foreman/.test(v || '') ? String(text) : comoSuena(text, v || VOZ_LINA)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
   const ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='" + lg + "'><voice name='" + vz + "'><prosody pitch='+0Hz' rate='" + rt + "' volume='+0%'>" + esc + "</prosody></voice></speak>";
   ws.send('X-RequestId:' + cid + '\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:' + date + 'Z\r\nPath:ssml\r\n\r\n' + ssml);
   const why = await done;
@@ -268,7 +268,7 @@ const TILDES = { jesus: 'Jesús', maria: 'María', jose: 'José', angel: 'Ángel
 function nombreDe(x) { const n = String(x || '').trim().split(/[\s,]+/)[0].replace(/[^\p{L}'-]/gu, '').slice(0, 20); if (n.length < 2) return ''; const k = n.toLowerCase(); return TILDES[k] || k[0].toUpperCase() + k.slice(1); }
 function trato(t, n, e) { // e = { v: 1 si en esta respuesta lo nombra }
   return String(t || '').replace(/(\bcon )?(,\s*)?(?<![\p{L}])cariño(?![\p{L}])(,\s*)?/giu, (m, con, a, b, i) => {
-    if (con) return m; if (!n) return m; if (e.v) { e.v = 0; return (a || '') + n + (b || ''); } return a && b ? ', ' : ''; }).replace(/ {2,}/g, ' ').replace(/^(\s*[¡¿]?)(\p{Ll})/u, (m, a, c) => e.ini ? a + c.toUpperCase() : m);
+    if (con || !n || e.v === 2) return m; if (e.v) { e.v = 0; return (a || '') + n + (b || ''); } return a && b ? ', ' : ''; }).replace(/ {2,}/g, ' ').replace(/^(\s*[¡¿]?)(\p{Ll})/u, (m, a, c) => e.ini ? a + c.toUpperCase() : m);
 }
 const SES = new Map(); // sesiones comprobadas hace menos de un minuto (solo memoria)
 export default {
@@ -324,7 +324,7 @@ export default {
       if (!uid && email) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email)); uid = 'u' + [...new Uint8Array(h)].slice(0, 10).map(x => x.toString(16).padStart(2, '0')).join(''); }
       if (!uid) return out({ ok: false, code: 'unauthorized', error: 'No pude identificarte.' }, 401);
       user = { uid, role: String(u.role || me.role || (u.isOwner || me.isOwner ? 'instructor' : 'student')), name: String(u.name || me.name || '').trim().split(/\s+/)[0].slice(0, 30) };
-      if (env.DB) { const f = user.uid === 'instructor' ? { n: 'Jesús' } : await env.DB.prepare("SELECT COALESCE((SELECT json_extract(data,'$.alias') FROM docs WHERE col='progress' AND id=?1), (SELECT name FROM students WHERE uid=?1)) n").bind(user.uid).first().catch(() => null); user.name = nombreDe(f && f.n || user.name); }
+      if (env.DB) { const f = user.uid === 'instructor' ? { n: 'Jesús' } : await env.DB.prepare("SELECT COALESCE((SELECT json_extract(data,'$.alias') FROM docs WHERE col='progress' AND id=?), (SELECT name FROM students WHERE uid=?)) n").bind(user.uid, user.uid).first().catch(() => null); user.name = nombreDe(f && f.n || user.name); }
       if (huella) { if (SES.size > 400) SES.clear(); SES.set(huella, { user, hasta: Date.now() + 60000 }); }
     } catch (e) { return out({ ok: false, code: 'auth_error', error: String(e && e.message || e) }, 502); }
     let body = {}; try { body = await req.json(); } catch (e) {}
@@ -345,9 +345,9 @@ export default {
       if (!env.AI || !env.CER || !env.DB) return out({ ok: false, code: 'no_cerebro', error: 'El cerebro de Lina no está listo.' }, 503);
       const stub = env.CER.get(env.CER.idFromName('main'));
       const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
-      body.nombre = user.name; body.uid = user.uid; return await cerebroStream(env, call, body, cors, ctx);
+      body.nombre = user.name || nombreDe(body.nombre); body.uid = user.uid; return await cerebroStream(env, call, body, cors, ctx);
     }
-    body.nombre = user.name; body.uid = user.uid; const [d, s] = await rutas(env, user, path, body);
+    body.nombre = user.name || nombreDe(body.nombre); body.uid = user.uid; const [d, s] = await rutas(env, user, path, body);
     return out(d, s);
   }
 };
@@ -791,7 +791,9 @@ async function prepararCerebro(env, call, b) {
   const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-8).map(m => ({ role: m && m.role === 'assistant' ? 'assistant' : 'user', content: String(m && m.content || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 420) })).filter(m => m.content);
   const personal = /\b(otra vez|la vez pasada|ayer|el otro dia|hablamos|vimos|recuerdas|acuerdas|segui\w*|falle|fallado|falla[ns]te|en que voy|donde voy|me quede|mi avance|mi progreso|repas\w*|que (me )?(recomiendas|estudio|practico)|como voy)\b/.test(normQ(q));
   if (/\b(olvida|borra)\b.{0,40}\b(hablamos|conversaci|recuerdas|memoria|sabes de mi|te dije|te conte)/.test(normQ(q)) && b.uid) { await env.DB.prepare('DELETE FROM lina_memoria WHERE uid=?').bind(b.uid).run().catch(() => {}); return { instant: { ok: true, charla: true, fuente: '', text: 'Listo, cariño. Ya borré lo que recordaba de nuestras charlas. Tu avance del curso sigue igual.' } }; }
-  const solo = guardable(normQ(q)) && !personal, antes = hist.filter(m => m.role === 'user').slice(-1).map(m => m.content).join(' ');
+  /* «dime la página donde la puedo sacar»: habla de lo que venían diciendo. Se busca junto con lo anterior y esa respuesta no se guarda para otros */
+  const nq = normQ(q), sigue = hist.length > 0 && (/\b(la|lo|las|los|le) (puedo|puede|saco|sacar|compro|hago|hacen|consigo|encuentro|necesito|tomo|pongo|uso|usan|instalo|mido|doblo|corto|conecto|busco|pago|pide|piden|dan|venden|llevo|estudio|quiero|tengo|debo)\b|\w+(ar|er|ir|ando|iendo)(la|lo|las|los)\b|\b(eso|esa|ese|esos|esas|ahi|alla|alli|entonces|tambien|cual|cuales|cuanto cuesta|cuanto vale|la pagina|el link|el enlace)\b|^(y|pero|o sea|ah)\b/.test(nq) || nq.split(' ').length <= 4);
+  const solo = guardable(nq) && !personal && !sigue, antes = hist.slice(sigue ? -4 : -2).filter(m => m.role === 'user' || sigue).map(m => m.content.slice(0, 200)).join(' ');
   /* lo que ya hablaron solo entra cuando pregunta por eso o va siguiendo la charla: asi una respuesta guardada para todos nunca lleva datos de nadie */
   const de = b.uid && !solo ? await leeAlumno(env, b.uid) : null, al = b.alumno && typeof b.alumno === 'object' ? b.alumno : de ? { va: de.va, fallos: de.fallos } : {}, sobre = [b.nombre && /me llamo|mi nombre/i.test(q) ? 'Se llama ' + String(b.nombre).replace(/[^\p{L} ]/gu, '').slice(0, 30) : '', al.va ? 'Va en: ' + String(al.va).replace(/\s+/g, ' ').slice(0, 90) : '', Array.isArray(al.fallos) && al.fallos.length ? 'Ha fallado preguntas de: ' + al.fallos.slice(0, 4).map(x => String(x).replace(/\s+/g, ' ').slice(0, 60)).join('; ') : ''
     , de && de.hechos ? 'Ya terminó: ' + de.hechos : '', de && de.resumen ? 'De charlas anteriores recuerdas: ' + de.resumen : ''].filter(Boolean).join('. ');
@@ -817,6 +819,7 @@ async function prepararCerebro(env, call, b) {
   }
   const cuenta = archivo ? null : calcular(q) || (hist.length && /\d/.test(q) && q.length < 90 ? calcular(q + ' , ' + antes) : null);
   if (cuenta) { ctx.unshift(cuenta); ctx.splice(5); }
+  { const qo = normQ(q + ' ' + (sigue || dep ? antes + ' ' + prev : '')); if (/\bosha\b/.test(qo) && /\b(donde|pagina|sitio|web|link|enlace|linea|internet|sac\w+|curso|cuesta|precio|escuela|hacerl[oa])\b/.test(nq)) ctx.unshift({ ref: 'Guía de la academia · Dónde sacar la OSHA 10', texto: 'La página que recomienda la academia para sacar la tarjeta OSHA 10 es 360training: curso de construcción, en español, en línea y autorizado; al terminar llega la tarjeta oficial del DOL. El botón directo está en la lección «OSHA y tus derechos», módulo Seguridad en la obra. Son 10 horas, mínimo 2 días. El precio cambia: se ve en su página antes de pagar. La academia no vende la tarjeta. Di siempre el nombre 360training.' }); }
   for (const kx of conocimientoExtra(q + ' ' + (dep ? prev : ''))) if (!ctx.some(c => c.ref === kx.ref)) ctx.push(kx);
   if (!largo && !archivo && solo) {
     if (bk) { await env.DB.prepare('UPDATE lina_banco SET veces=veces+1 WHERE id=?').bind(bk.id).run(); const ge = bk.fuente === GENERAL, wi = /^Wikipedia/.test(bk.fuente || ''); return { instant: { ok: true, text: bk.respuesta, fuente: ge ? '' : bk.fuente || '', voz: '', banco: !ge, auto: bk.auto, ...(ge ? { charla: true, general: true } : wi ? { charla: true, investigado: true } : {}) } }; }
@@ -944,7 +947,7 @@ async function primeraVoz(env, call, sendEv, crudo) {
 async function cerebroStream(env, call, b, cors, ctx) {
   const sseHeaders = { ...cors, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no' };
   const enc = new TextEncoder();
-  const prep = await prepararCerebro(env, call, b), nomb = nombreDe(b.nombre), nombra = Math.random() < 0.7 ? 1 : 0, trT = { v: nombra, ini: 1 };
+  const prep = await prepararCerebro(env, call, b), nomb = nombreDe(b.nombre), nombra = (z => z < 0.42 ? 1 : z < 0.72 ? 2 : 0)(Math.random()), trT = { v: nombra, ini: 1 };
   if (prep.instant) {
     if (prep.instant.text) prep.instant.text = trato(prep.instant.text, nomb, { v: nombra, ini: 1 });
     let payload = '';
