@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=48';
+      b.src = 'claude-bridge.js?v=49';
       document.body.appendChild(b);
     }
   }
@@ -346,11 +346,11 @@
         '<button type="button" class="cx-te" data-temario="' + c.action + '">Ver temario</button></div></article>';
     }
     function pronto(c, i) {
-      return '<article class="cx pr" style="--i:' + i + '"><div class="cx-c">' + portada('ind', i) + '</div><div class="cx-b"><h2>' + esc(c.title) + '</h2><p class="cx-d">' + esc(c.desc) + '</p><span class="cx-pr">Próximamente</span></div></article>';
+      return '<article class="cx pr" style="--i:' + i + '"><div class="cx-c">' + portada('ind', i) + '</div><div class="cx-b"><h2>' + esc(c.title) + '</h2><p class="cx-d">' + esc(c.desc) + '</p>' + (EST.libre && !jefe ? '<button type="button" class="cx-go" data-act="planos-industriales" data-title="' + esc(c.title) + '" data-beta="0">Abrir curso</button>' : '<span class="cx-pr">Próximamente</span>') + '</div></article>';
     }
     function temario(c) {
       var k = NV[c.action], o = document.getElementById('eaeCxAviso'); if (o) o.remove(); marcaFoco(); o = document.createElement('div'); o.id = 'eaeCxAviso'; o.className = 'cx-av te'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Temario de ' + c.title);
-      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
+      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor-eae.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
       o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si && estado(c) !== 'lk') { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
       document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true }); escCierra(o);
     }
@@ -488,11 +488,11 @@
         var st = btn.getAttribute('data-st'), k = btn.getAttribute('data-k'), abre = function () { if (act === 'openElec' || act === 'openEmt') { var kk = act === 'openEmt' ? 'emt' : 'elec', sg = ''; try { sg = localStorage.getItem('eaeSig_' + kk) || ''; } catch (e) {} if (st === 'act' && !admin && /^[a-z0-9]+(\/\d+)?$/.test(sg)) { try { history.replaceState(null, '', '#' + sg); } catch (e) {} } openCourse1(kk); } else goCourse(act); };
         if (k) {
           var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales' }, ti = btn.getAttribute('data-title');
-          if (jefe || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
+          if (jefe || EST.libre || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
           var toma = function () { return pideCurso1(k).then(function (r) { if (!getSession()) return; if (!r) { avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); return; } if (r.ok === false) { renderHub(); return; } abre(); }); };
           if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { window.__hubF = 'todos'; try { sessionStorage.removeItem('eaeHubV'); } catch (e) {} renderHub(); var b = root.querySelector('.cx-go[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
-          if (st === 'lk') { avisoCurso('¿Cambiar de curso?', 'Estás en <b>' + T[EST.activo] + '</b>. Todavía puedes cambiar porque no has terminado su primer módulo. Lo que hiciste se guarda.', 'Cambiar a ' + esc(ti), toma, 'Quedarme donde estoy'); return; }
-          avisoCurso('Vas a comenzar ' + esc(ti), 'Los otros cursos se cierran hasta que lo termines. Si te equivocas, puedes cambiar antes de terminar el primer módulo.', 'Comenzar curso', toma, 'Ver los otros');
+          if (st === 'lk') { avisoCurso('¿Cambiar de curso?', 'Estás en <b>' + T[EST.activo] + '</b>. Todavía puedes cambiar porque no has terminado su segundo módulo. Lo que hiciste se guarda.', 'Cambiar a ' + esc(ti), toma, 'Quedarme donde estoy'); return; }
+          avisoCurso('Vas a comenzar ' + esc(ti), 'Los otros cursos se cierran hasta que lo termines. Si te equivocas, puedes cambiar antes de terminar el segundo módulo.', 'Comenzar curso', toma, 'Ver los otros');
           return;
         }
         if (isBeta && !isInstructor()) {
@@ -1195,7 +1195,7 @@
   function goCourse(id) {
     var root = document.getElementById('eaeHubRoot');
     if (!root) return;
-    if (!isInstructor() && id !== 'planos-residenciales') {
+    if (!isInstructor() && id !== 'planos-residenciales' && !(id === 'planos-industriales' && leeCurso1().libre)) {
       renderHub();
       showBetaNotice('Curso en BETA');
       return;

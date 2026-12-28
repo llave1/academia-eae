@@ -27,8 +27,9 @@
     if (bd <= 2 && best) return u + '@' + best; if (!/\./.test(dm)) { MAILD.forEach(function (k) { if (!best || k.split('.')[0] === dm) best = k; }); if (lev(dm, best.split('.')[0]) <= 2) return u + '@' + best; }
     return ''; }
   function wireMailFix(g) { var m = g.querySelector('#egMail'); if (!m) return; var s = document.createElement('div'); s.className = 'egfix'; s.hidden = true; m.insertAdjacentElement('afterend', s);
-    var chk = function (ev) { var f = mailFix(m.value, ev && ev.type === 'input'); if (!f) { s.hidden = true; s.dataset.f = ''; return; } s.hidden = false; if (s.dataset.f === f) return; s.dataset.f = f; s.innerHTML = '¿Quisiste decir <b>' + esc(f) + '</b>? <button type="button" class="egfixb">Sí, corregir</button>'; var bt = s.querySelector('button'); bt.addEventListener('pointerdown', function (e) { e.preventDefault(); }); bt.onclick = function () { m.value = f; s.hidden = true; s.dataset.f = ''; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; }; };
-    m.addEventListener('input', chk); m.addEventListener('blur', chk); }
+    /* el error de escritura se corrige solo al salir del campo; si no era eso, se deshace con un toque */
+    var arregla = function () { var v = norm(m.value), f = mailFix(v); if (!f || s.dataset.no === v) { if (norm(m.value) !== s.dataset.f) s.hidden = true; return; } m.value = f; s.dataset.f = f; s.hidden = false; s.innerHTML = '✓ Corregimos tu correo: <b>' + esc(f) + '</b> <button type="button" class="egfixb">No, dejar como estaba</button>'; s.querySelector('button').onclick = function () { s.dataset.no = v; m.value = v; s.hidden = true; }; var e = g.querySelector('#egErr'); if (e) e.textContent = ''; };
+    m._arregla = arregla; m.addEventListener('blur', arregla); m.addEventListener('change', arregla); m.addEventListener('input', function () { if (norm(m.value) !== s.dataset.f) s.hidden = true; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
 
@@ -37,7 +38,7 @@
   if (session && !session.token) session = null;
   var sessionWaiters = [];
   function eaeCambiaCuenta(uid,email){/* cada alumno con lo suyo: si en este telefono entra otra cuenta, el avance y las marcas de la anterior se guardan aparte y no pasan a la nueva */try{if(!uid)return;var D='eaeDuenoDatos',G='eaeGuard:',prev=localStorage.getItem(D),p=null;if(prev===uid)return;try{p=JSON.parse(localStorage.getItem('eaeAcademy1')||'null')}catch(e){}var n=function(x){return String(x||'').trim().toLowerCase()};if(!prev&&(uid==='instructor'||(p&&p.email&&email&&n(p.email)===n(email)))){localStorage.setItem(D,uid);return}var de=prev||n(p&&p.email)||'antes',R=/^(eaeAcademy1|eaeElecPct|eaeEmtPct|eaeSig_|eaeFinV|eaeCurso1|eaeC1Pct|eaePrac|eaeDiaObra|eaeFalla|eaePlano|eaeStf|eaeAsStu|eae_lncongr|eae_lnlast|eae_iv_|eae_nec_lib|eae_avisos_visto|eae_kitlista|eae_ppecl)/,K=Object.keys(localStorage),i,k;for(i=0;i<K.length;i++){k=K[i];if(R.test(k)){try{localStorage.setItem(G+de+':'+k,localStorage.getItem(k))}catch(e){}localStorage.removeItem(k)}}for(i=0;i<K.length;i++){k=K[i];if(k.indexOf(G+uid+':')===0||(email&&k.indexOf(G+n(email)+':')===0)){localStorage.setItem(k.slice(k.indexOf(':',G.length)+1),localStorage.getItem(k));localStorage.removeItem(k)}}localStorage.setItem(D,uid)}catch(e){}}
-  function saveSession(s) { session = s; if (s && s.uid) eaeCambiaCuenta(s.uid, s.email); if (s) lsSet(K.sess, s); else { try { localStorage.removeItem(K.sess); } catch (e) {} } }
+  function saveSession(s) { session = s; if (s && s.uid) eaeCambiaCuenta(s.uid, s.email); if (s) { lsSet(K.sess, s); if (s.email && s.keep !== false) lsSet('eaeUltCorreo', s.email); } else { try { localStorage.removeItem(K.sess); } catch (e) {} } }
   function releaseSession() { sessionWaiters.splice(0).forEach(function (f) { f(session); }); }
 
   function api(path, opts) {
@@ -290,7 +291,7 @@
       var refSel, refMore; var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), refSel = g.querySelector('#egRef').value, refMore = g.querySelector('#egRefName').value.replace(/\s+/g, ' ').trim(), referrer = (refSel && refMore ? refSel + ': ' + refMore : refSel).slice(0, 80);
       errEl.textContent = '';
       if (name.length < 2) { errEl.textContent = 'Escribe tu nombre o apodo.'; return; }
-      if (mailFix(email)) { errEl.textContent = 'Revisa tu correo: parece que está mal escrito (mira la sugerencia debajo del correo).'; g.querySelector('#egMail').dispatchEvent(new Event('input')); g.querySelector('#egMail').focus(); return; }
+      if (g.querySelector('#egMail')._arregla) { g.querySelector('#egMail')._arregla(); email = norm(g.querySelector('#egMail').value); }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
       if (phone && phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Revisa tu teléfono (ej.: 704 555 1234) o déjalo vacío.'; return; }
       LASTREG = { name: name, email: email, phone: phone, ref: refSel, more: refMore };
@@ -443,8 +444,8 @@
     setTimeout(function () { try { p1.focus({ preventScroll: true }); } catch (e) {} }, 80);
   }
   function loginForm(pre) {
-    if (typeof pre !== 'string') pre = '';
-    var g = openGate(tabs('code') + '<p>Escribe tu correo y tu contraseña.</p>' +
+    if (typeof pre !== 'string') pre = ''; if (!pre) pre = lsGet('eaeUltCorreo', '') || '';
+    var g = openGate(tabs('code') + (/iPhone|iPad/.test(navigator.userAgent) && !enIcono() ? '<p class="egmut">¿Ya habías entrado? Abre la academia desde su <b>ícono</b> en tu pantalla: ahí tu sesión sigue abierta.</p>' : '') + '<p>Escribe tu correo y tu contraseña.</p>' +
       '<label for="egMail">Correo</label><input id="egMail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
       '<label for="egPw">Contraseña</label><div class="egpw"><input id="egPw" type="password" autocomplete="current-password" maxlength="100"><button type="button" class="egeye" aria-label="Mostrar contraseña">👁</button></div>' +
       '<div style="text-align:right"><button class="lnk" id="egForgot" type="button">¿Olvidaste tu contraseña?</button></div>' +
@@ -458,7 +459,7 @@
     g.querySelector('#egForgot').onclick = function () { forgotForm(norm(m.value)); };
     g.querySelector('#egInst').onclick = instructorForm;
     var go = async function () {
-      var email = norm(m.value); errEl.textContent = '';
+      if (m._arregla) m._arregla(); var email = norm(m.value); errEl.textContent = '';
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo.'; return; }
       if (!pw.value) { errEl.textContent = 'Escribe tu contraseña.'; return; }
       btn.disabled = true; btn.textContent = 'Entrando…'; var j;
@@ -569,7 +570,7 @@
     if (location.hash === '#instructor') { instructorForm(); return; }
     var ven = null; try { ven = sessionStorage.getItem('eaeVencio'); sessionStorage.removeItem('eaeVencio'); } catch (e) {}
     if (ven !== null) { loginForm(ven); var ev = document.getElementById('egErr'); if (ev) ev.textContent = 'Tu sesión venció. Escribe tu contraseña para seguir donde ibas.'; return; }
-    if (!vcodeFromLink() && !sigueDondeIba()) welcomeScreen();
+    if (!vcodeFromLink() && !sigueDondeIba()) { if (lsGet('eaeUltCorreo', '')) loginForm(); else welcomeScreen(); }
   }
   if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
 
