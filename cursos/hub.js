@@ -258,7 +258,7 @@
     p2 = (function () { try { return Math.max(0, Math.min(100, Number(localStorage.getItem('eaePlanosPct')) || 0)); } catch (e) { return 0; } })();
     var pl = function (k) { try { return Math.max(0, Math.min(100, Number(localStorage.getItem(k)) || 0)); } catch (e) { return 0; } };
     var courses = [
-      { id: 'c1a', title: 'Electricidad Básica', desc: 'Desde cero: circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
+      { id: 'c1a', title: 'Electricidad Básica', desc: 'Circuitos, seguridad, herramientas, cables, panel, luces, motores, solar y tu primer trabajo.', sub: '8 módulos', pct: pl('eaeElecPct'), action: 'openElec', beta: false, color: '#facc15', ico: 'M27 8 14 27h9l-3 14 15-20h-9l3-13z' },
       { id: 'c1b', title: 'Doblado de Tubo EMT', desc: 'Conceptos, materiales, todos los dobleces, videos, simuladores y la calculadora.', sub: '5 módulos', pct: pl('eaeEmtPct'), action: 'openEmt', beta: false, color: '#fb923c', ico: 'M10 40h12a10 10 0 0 0 10-10V8M10 34h12a4 4 0 0 0 4-4V8M26 8h6' },
       { id: 'c2', title: 'Planos Residenciales', desc: 'Lee los planos de una casa y aprende a instalarla.', sub: '7 módulos', pct: p2, action: 'planos-residenciales', beta: false, color: '#38bdf8', ico: 'M8 22 24 9l16 13M12 20v19h24V20M20 39V28h8v11' },
       { id: 'c3', title: 'Planos Comerciales e Industriales', desc: 'Power plan, one-line, fire alarm y control industrial.', sub: '8 módulos', pct: p3, action: 'planos-industriales', beta: true, color: '#a78bfa', ico: 'M8 40V20l10 7v-7l10 7V9h12v31zM14 33h4M23 33h4M32 33h4' },
@@ -268,25 +268,37 @@
     ];
     /* catalogo (Jesús, 27-12-2026): portada, nivel y avance por curso; un curso a la vez */
     var act = null, EST = admin ? { libre: true } : leeCurso1();
-    var CV = {
-      openElec: '<path d="M0 118H320" stroke="#1e3a6e" stroke-width="2"/><g fill="none" stroke="#334d80" stroke-width="3"><path d="M22 0v44h46M298 0v66h-44"/></g><rect x="222" y="40" width="62" height="86" rx="7" fill="#1e293b" stroke="#64748b" stroke-width="3"/><g fill="#0b1222" stroke="#64748b" stroke-width="1.5"><path d="M232 52h19v11h-19zM255 52h19v11h-19zM232 67h19v11h-19zM255 67h19v11h-19zM232 82h19v11h-19zM255 82h19v11h-19zM232 97h19v11h-19zM255 97h19v11h-19z"/></g><circle cx="118" cy="66" r="48" fill="#facc15" opacity=".16"/><path d="M118 26a34 34 0 0 0-19 62c4 3 6 7 6 12h26c0-5 2-9 6-12a34 34 0 0 0-19-62z" fill="#facc15"/><path d="M122 44l-17 24h11l-4 18 19-26h-12z" fill="#0f172a"/><path d="M107 106h22M109 113h18" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>',
-      openEmt: '<g fill="none" stroke-linecap="round"><path d="M-10 118H86a30 30 0 0 0 30-30V-10" stroke="#475569" stroke-width="21"/><path d="M-10 118H86a30 30 0 0 0 30-30V-10" stroke="#cbd5e1" stroke-width="16"/><path d="M-10 114H86a26 26 0 0 0 26-26V-10" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M150 116h38l46-58h100" stroke="#475569" stroke-width="21"/><path d="M150 116h38l46-58h100" stroke="#cbd5e1" stroke-width="16"/><path d="M150 112h36l46-58h102" stroke="#fff" stroke-width="3" opacity=".8"/></g><g fill="none" stroke="#fb923c" stroke-width="3"><path d="M204 116h52M204 116a52 52 0 0 1 20-41" stroke-dasharray="6 6"/></g><text x="246" y="104" fill="#fdba74" font-family="Montserrat,sans-serif" font-weight="800" font-size="20">45°</text>',
-      'planos-residenciales': '<g stroke="#1d4f7a" stroke-width="1"><path d="M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M40 0V140M80 0V140M120 0V140M160 0V140M200 0V140M240 0V140M280 0V140"/></g><g fill="none" stroke="#e0f2fe" stroke-width="4"><path d="M70 18h180v104H70zM70 70h74M176 70h74M150 18v30M150 70v52"/></g><path d="M144 70a32 32 0 0 1 32 0" fill="none" stroke="#7dd3fc" stroke-width="2"/><g fill="none" stroke="#facc15" stroke-width="2.6"><circle cx="110" cy="44" r="8"/><path d="M104 38l12 12M116 38l-12 12"/><circle cx="212" cy="96" r="8"/><path d="M206 90l12 12M218 90l-12 12"/><path d="M118 44q30 6 40 20" stroke-dasharray="5 5"/></g><g fill="#0b2a45" stroke="#e0f2fe" stroke-width="2.4"><circle cx="82" cy="98" r="6"/><circle cx="238" cy="42" r="6"/></g>'
+    /* [nivel, clave, horas, módulos, lo que ganas] */
+    var NV = {
+      openElec: ['Desde cero', 'elec', 23, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
+      openEmt: ['Desde cero', 'emt', 6, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
+      'planos-residenciales': ['Intermedio', 'planos', 14, ['Planos y símbolos', 'Electricidad y seguridad', 'Switches y lights', 'Receptacles y protección', 'Panel, service y conduit', 'Low voltage', 'Del plano a la inspección']]
     };
-    var NV = { openElec: ['Desde cero', 'elec'], openEmt: ['Desde cero', 'emt'], 'planos-residenciales': ['Intermedio', 'planos'] };
     var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
     var OKI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     function estado(c) { var k = NV[c.action][1]; if (EST.libre) return 'libre'; if (EST.fin && EST.fin[k]) return 'fin'; if (EST.activo === k) return 'act'; return EST.activo ? 'lk' : 'libre'; }
+    function datos(c) { var k = NV[c.action]; return '<span class="cx-m"><span>' + k[0] + '</span><span>' + k[2] + ' horas</span><span>' + esc(c.sub) + '</span></span>'; }
+    function boton(st, pct) { return st === 'fin' ? 'Repasar' : st === 'lk' ? 'Cerrado por ahora' : pct || st === 'act' ? 'Continuar' : 'Empezar'; }
     function tarjeta(c) {
       var st = estado(c), pct = st === 'fin' ? 100 : Math.round(c.pct || 0), k = NV[c.action];
-      var bt = st === 'fin' ? 'Repasar' : st === 'lk' ? 'Cerrado por ahora' : pct || st === 'act' ? 'Continuar' : 'Empezar';
-      return '<article class="cx ' + st + '" style="--hc:' + c.color + '"><button type="button" class="cx-a" data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="0" data-st="' + st + '" data-k="' + k[1] + '">' +
-        '<span class="cx-c"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + CV[c.action] + '</svg>' +
-        (st === 'lk' ? '<i class="cx-k">' + LOCK + '</i>' : st === 'fin' ? '<i class="cx-k ok">' + OKI + '</i>' : '') + '</span>' +
-        '<span class="cx-b"><b>' + esc(c.title) + '</b><span class="cx-d">' + esc(c.desc) + '</span>' +
-        '<span class="cx-m"><span>' + esc(c.sub) + '</span><span>' + k[0] + '</span><span>Examen final</span></span>' +
-        (pct && st !== 'lk' || st === 'act' ? '<span class="cx-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span><span class="cx-n">' + (st === 'fin' ? 'Curso terminado' : pct + '% completado') + '</span>' : '') +
-        '<span class="cx-go">' + bt + '</span></span></button></article>';
+      var at = ' data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="0" data-st="' + st + '" data-k="' + k[1] + '"';
+      return '<article class="cx ' + st + '" style="--hc:' + c.color + '">' +
+        '<div class="cx-c"><img src="fotos/curso-' + k[1] + '.webp" width="960" height="540" alt="">' +
+        (st === 'lk' ? '<i class="cx-k">' + LOCK + '</i>' : st === 'fin' ? '<i class="cx-k ok">' + OKI + '</i>' : '') + '</div>' +
+        '<div class="cx-b"><h3>' + esc(c.title) + '</h3><p class="cx-d">' + esc(c.desc) + '</p>' + datos(c) +
+        '<div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="46" height="46" alt="" loading="lazy"><span>' + (st === 'fin' ? 'Curso terminado' : 'Con certificado e insignia') + '</span></div>' +
+        (st === 'act' || (pct && st === 'libre') ? '<div class="cx-n"><span class="cx-p"><i style="width:' + Math.max(pct, 2) + '%"></i></span>' + pct + '%</div>' : '') +
+        '<button type="button" class="cx-go"' + at + '>' + boton(st, pct) + '</button>' +
+        '<button type="button" class="cx-te" data-temario="' + c.action + '">Ver temario</button></div></article>';
+    }
+    function pronto(c) {
+      return '<article class="cx pr"><div class="cx-c"><img src="fotos/curso-ind.webp" width="960" height="540" alt=""></div><div class="cx-b"><h3>' + esc(c.title) + '</h3><p class="cx-d">' + esc(c.desc) + '</p><span class="cx-pr">Próximamente</span></div></article>';
+    }
+    function temario(c) {
+      var k = NV[c.action], o = document.getElementById('eaeCxAviso'); if (o) o.remove(); o = document.createElement('div'); o.id = 'eaeCxAviso'; o.className = 'cx-av te'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Temario de ' + c.title);
+      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><button type="button" class="si">' + (estado(c) === 'lk' ? 'Entendido' : boton(estado(c), Math.round(c.pct || 0))) + '</button><button type="button" class="no">Cerrar</button></div>';
+      o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si && estado(c) !== 'lk') { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
+      document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true });
     }
     /* inicio sencillo (Jesús, 27-12-2026): sin portada, una fila corta por curso */
     function fila(c) {
@@ -307,15 +319,16 @@
       '</div></header>' +
       '<main class="cwrap hub2 cat">' +
       (function () {
-        var L = courses.slice(0, 3), a = L.filter(function (c) { return estado(c) === 'act'; }), r = L.filter(function (c) { return estado(c) !== 'act'; });
-        if (a.length) return '<h1 class="hub-title">Sigue con tu curso</h1><div class="cx-g uno">' + a.map(tarjeta).join('') + '</div><h2 class="cx-h">Otros cursos</h2><p class="cx-s">Se abren cuando termines ' + esc(a[0].title) + '.</p><div class="cx-g">' + r.map(tarjeta).join('') + '</div>';
-        return '<h1 class="hub-title">Elige tu curso</h1><p class="cx-s">' + (admin ? 'Así ves los tuyos: todos abiertos.' : 'Un curso a la vez. Al terminarlo, abres el siguiente.') + '</p><div class="cx-g">' + r.map(tarjeta).join('') + '</div>';
+        var PR = admin ? '' : pronto(courses[3]), L = courses.slice(0, 3), a = L.filter(function (c) { return estado(c) === 'act'; }), r = L.filter(function (c) { return estado(c) !== 'act'; });
+        if (a.length) return '<h1 class="hub-title">Sigue con tu curso</h1><div class="cx-g uno">' + a.map(tarjeta).join('') + '</div><h2 class="cx-h">Otros cursos</h2><p class="cx-s">Se abren cuando termines ' + esc(a[0].title) + '.</p><div class="cx-g">' + r.map(tarjeta).join('') + PR + '</div>';
+        return '<h1 class="hub-title">Elige tu curso</h1><p class="cx-s">' + (admin ? 'Así ves los tuyos: todos abiertos.' : 'Un curso a la vez. Al terminarlo, abres el siguiente.') + '</p><div class="cx-g">' + r.map(tarjeta).join('') + PR + '</div>';
       })() +
       (admin
         ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>'
-        : '<p class="hf-pro">Próximamente: ' + esc(courses[3].title) + '</p>') +
+        : '') +
       '</main>';
 
+    root.querySelectorAll('[data-temario]').forEach(function (b) { b.addEventListener('click', function () { temario(courses.filter(function (c) { return c.action === b.getAttribute('data-temario'); })[0]); }); });
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-act');
@@ -325,7 +338,7 @@
           var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Planos Residenciales' }, ti = btn.getAttribute('data-title');
           if (admin || !s || !s.token || st === 'act' || st === 'fin') { abre(); return; }
           var toma = function () { return pideCurso1(k).then(function (r) { if (r && r.ok === false) { renderHub(); return; } abre(); }); };
-          if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { var b = root.querySelector('[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
+          if (st === 'lk' && !EST.cambia) { avisoCurso('Primero termina ' + T[EST.activo], 'Vas un curso a la vez. Cuando apruebes su examen final se abre <b>' + esc(ti) + '</b>.', 'Seguir con mi curso', function () { var b = root.querySelector('.cx-go[data-k="' + EST.activo + '"]'); if (b) b.click(); }, 'Cerrar'); return; }
           if (st === 'lk') { avisoCurso('¿Cambiar de curso?', 'Estás en <b>' + T[EST.activo] + '</b>. Todavía puedes cambiar porque no has terminado su primer módulo. Lo que hiciste se guarda.', 'Cambiar a ' + esc(ti), toma, 'Quedarme donde estoy'); return; }
           avisoCurso('Vas a empezar ' + esc(ti), 'Los otros cursos se cierran hasta que lo termines. Si te equivocas, puedes cambiar antes de terminar el primer módulo.', 'Empezar', toma, 'Ver los otros');
           return;
