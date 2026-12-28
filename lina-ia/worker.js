@@ -124,6 +124,12 @@ function secMsGec(nowMs = Date.now()) {
 
 
 /* GB-243: voz Salomé generada al vuelo dentro del Worker (Edge TTS, $0). Ya no espera a la PC de Jesús. */
+/* PRONUNCIACION (28-12-2026): la voz es latina y lee el ingles en español. En la pantalla sale bien escrito; a la voz se le manda como suena.
+   Cada forma se escogio grabandola y pasandola por un oido en ingles (whisper). «§» es el sonido sh: Valentina (Uruguay) lo dice con «ll»; las demas con «sh». */
+const DI_SIGLAS = `OSHA=o§a|NEC=en i si|EMT=i em ti|GFCIs?=chi ef si ai|AFCIs?=ei ef si ai|AWG=ei dóbliu chi|THHN=ti eich eich en|THWN(-2)?=ti eich dóbliu en|NM-B=en em bi|NM=en em|MC=em si|LED=el i di|UPS=iu-pi-és|PDUs?=pi di iú|AHJ=ei eich chei|HVAC=éich vac|EGC=i chi si|GEC=chi i si`, DI_PAL = `set-?\s?screw=set scrú|heat[- ]shrink=jit §rinc|junction box(es)?=chánkshon bocs|wire strippers?=uáier strípers|wire nuts?=uáier nat|fish tape=fi§ téip|hard hat=jard jat|home ?runs?=jóum ran|low[- ]voltage=lóu vóltich|high[- ]voltage=jái vóltich|load center=lóud sénter|data centers?=déita sénter|fire alarm=fáier alárm|back[- ]to[- ]back=bac tu bac|stub[- ]ups?=stábap|take[- ]up=téikap|rough[- ]in=ráf in|four[- ]way|4-way=fór wei|three[- ]way|3-way=three-way|one[- ]line=uan láin|cable tray=quéibol trei|box offsets?=bocs ófset|receptacles=ricéptacols|receptacle=ricéptacol|wires=guáiers|wire=guáier|grounding=gráunding|ground=gráund|breakers=bréikers|breaker=bréiker|offsets=ófsets|offset=ófset|saddles=sádols|saddle=sádol|shrink=shrínk|boxes=bócses|box=bocs|benders=bénders|bender=bénder|stubs?=stab|gain=guéin|circuits=sérkits|circuit=sérkit|switchgear=suichguir|switches=suíches|switch=suích|lights=láits|light=láit|conduits?=cónduit|couplings?=cáplin|services?=sérvis|drywall=drái uol|studs?=istad|foreman=fórman|journeyman=chérniman|helpers=jélpers|helper=jélper|apprentices?=apréntiss|compression=compré§on|clamps?=klamp|knockouts?=nócaut|locknuts=lócnats|locknut=lócnat|bushings?=bú§in|transformers?=transfórmer|contactors?=contáctor|dimmers?=dímar|layout=léi aut|torque=torc|flexible conduit=fléxibel cónduit|lock-?out=lócaut|tag-?out=tágaut|ballasts?=bálast|pliers=pláiars|lineman|linemans?=láinman|reamers?=rímer|pigtails?=pigtel|staples?=steipols|rack=rac|busway=basuei|raceways?=réisuei|voltage=vóltich|weatherproof=uéder pruf|outlets?=áutlet|feeders?=fíder|relays?=rílei|starters?=stártar|schedules?=squédiul|blueprints?=blúprint|channellocks?=chánel lok|lugs?=lágg|tray=trei|hangers?=jánguer|gloves=glavs`;
+const arma = (L, f) => L.split('|').reduce((a, x, i, T) => { const k = x.split('='); a.p.push(k[0]); if (k.length > 1) { a.r.push([new RegExp('(?<![\\p{L}\\d])(?:' + a.p.join('|') + ')(?![\\p{L}\\d])', f), k[1]]); a.p = []; } return a; }, { p: [], r: [] }).r;
+const DI = [...arma(DI_SIGLAS, 'gu'), ...arma(DI_PAL, 'giu')];
+function comoSuena(t, v) { t = String(t); const sh = v === 'valentina' ? 'll' : 'sh'; for (const [re, x] of DI) t = t.replace(re, x.replace('§', sh)); return t; }
 /* voces gratis que se pueden pedir con «v»; sin «v» sigue la de siempre */
 const VOZ_LINA = 'valentina', VOZ_REEMPLAZO = 'salome'; // la escogio Jesus el 28-12-2026
 const VOCES = { salome: ['es-CO-SalomeNeural', '+6%'], valentina: ['es-UY-ValentinaNeural', '+6%'] };
@@ -152,7 +158,7 @@ async function edgeSalome(text, v) {
   });
   const date = new Date().toUTCString();
   ws.send('X-Timestamp:' + date + '\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n');
-  const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
+  const esc = comoSuena(text, VOCES[v] ? v : VOZ_LINA).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ');
   const ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='" + lg + "'><voice name='" + vz + "'><prosody pitch='+0Hz' rate='" + rt + "' volume='+0%'>" + esc + "</prosody></voice></speak>";
   ws.send('X-RequestId:' + cid + '\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:' + date + 'Z\r\nPath:ssml\r\n\r\n' + ssml);
   const why = await done;
@@ -163,7 +169,7 @@ async function edgeSalome(text, v) {
   return out;
 }
 function b64enc(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x2000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x2000)); return btoa(s); }
-async function huellaVoz(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '|' + t)); return [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function huellaVoz(t) { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '2|' + t)); return [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join(''); }
 function limpiarVoz(t) { return String(t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 1500); }
 // Genera y guarda en D1. Devuelve cantidad de trozos.
 function partirVoz(texto, max = 200) {
@@ -1103,7 +1109,7 @@ async function charla(env, call, b) {
 // Pide que la computadora de Jesús grabe un texto con la voz de Lina. Si ya está grabado, contesta de una vez.
 async function pideVoz(env, call, b) {
   const t = String(b.t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 1500); if (t.length < 2) return { ok: false, code: 'bad_request' };
-  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '|' + t)), h = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(VOZ_LINA + '2|' + t)), h = [...new Uint8Array(d)].slice(0, 8).map(x => x.toString(16).padStart(2, '0')).join('');
   let r = await env.DB.prepare('SELECT COUNT(*) hay, MAX(n) n FROM lina_voz WHERE h=?').bind(h).first();
   if (r.hay && r.hay >= r.n) return { ok: true, h, hay: r.hay, n: r.n, vivo: true };
   const pre = await call('pre', { tipo: 'voz' }); if (!pre.ok) return { ok: false, code: 'limite' };
