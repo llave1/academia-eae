@@ -6,6 +6,7 @@ pon('NSCameraUsageDescription', T('Para tomar la foto de tu práctica, de tu per
 pon('NSPhotoLibraryUsageDescription', T('Para escoger la foto de tu práctica, de tu perfil o de algo que quieras preguntarle a Lina.'));
 pon('NSPhotoLibraryAddUsageDescription', T('Para guardar en tus fotos la tarjeta o el certificado que ganaste.'));
 pon('NSMicrophoneUsageDescription', T('Para hablar con Lina y practicar tu inglés. Solo te escucha cuando tocas el botón.'));
+pon('NSMotionUsageDescription', T('Para usar tu teléfono como nivel y medir el ángulo de un tubo.'));
 pon('ITSAppUsesNonExemptEncryption', '<false/>'); pon('UIRequiredDeviceCapabilities', L(['arm64'])); pon('UISupportedInterfaceOrientations', L(['UIInterfaceOrientationPortrait'])); pon('UISupportedInterfaceOrientations~ipad', L(['UIInterfaceOrientationPortrait', 'UIInterfaceOrientationPortraitUpsideDown', 'UIInterfaceOrientationLandscapeLeft', 'UIInterfaceOrientationLandscapeRight']));
 fs.writeFileSync(P, s);
 /* privacidad: lo mismo que se declara en la tienda. Nada se usa para seguir a la persona ni para publicidad */
