@@ -186,7 +186,7 @@
       window.__eaeBridgeLoaded = true;
       borrarCursoCache();
       var b = document.createElement('script');
-      b.src = 'claude-bridge.js?v=54';
+      b.src = 'claude-bridge.js?v=55';
       document.body.appendChild(b);
     }
   }
@@ -385,7 +385,7 @@
         { h: 'clases', tab: 'msg', n: 'msj', t: 'Mensajes con Jesús', s: 'Pregunta tus dudas o manda una foto', i: '<path d="M4 5h16v11H9l-5 4z"/>' },
         { h: 'clases', tab: 'vivo', n: 'vivo', t: 'Clases en vivo', s: 'Entra a la reunión', i: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.500l6-3v9l-6-3z"/>' },
         { h: 'clases', tab: 'avisos', n: 'avi', t: 'Avisos', s: 'Noticias de la academia', i: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' },
-        { u: 'https://wa.me/17042740016?text=' + encodeURIComponent('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Escríbele directo', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' }
+        { u: 'https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Escríbele directo', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
         { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
         { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
@@ -421,7 +421,7 @@
       var tab = function (k, t) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>'; };
       var no = String(leeCurso1().nombre || (s && s.name) || '').trim().split(/\s+/)[0];
       return (jefe ? '' : '<button type="button" class="cx-vivo" data-abre="clases" data-tab="vivo" hidden><i aria-hidden="true"></i><span><b>Jesús está en vivo ahora</b><small>Entra a la clase</small></span><u>Entrar</u></button>') + (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">Mis cursos</h1><div class="cx-tabs" role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
-        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>' + (jefe ? '' : '<div class="cx-wa"><img src="fotos/instructor-eae.webp" width="64" height="64" alt=""><p><b>¿Tienes una duda?</b>Pregúntale a Jesús, tu instructor.</p><a href="https://wa.me/17042740016?text=' + encodeURIComponent('Hola Jesús, soy alumno de la academia y tengo una duda.') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg>Escribir por WhatsApp</a></div>')
+        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>' + (jefe ? '' : '<div class="cx-wa"><img src="fotos/instructor-eae.webp" width="64" height="64" alt=""><p><b>¿Tienes una duda?</b>Pregúntale a Jesús, tu instructor.</p><a href="https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, soy alumno de la academia y tengo una duda.') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg>Escribir por WhatsApp</a></div>')
           : '<div class="cx-v"><p>' + (f === 'prog' ? 'Todavía no has empezado un curso.' : 'Aquí aparecen los cursos que termines.') + '</p><button type="button" data-f="todos">Ver todos los cursos</button></div>') +
         (admin && f === 'todos' ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>' : '');
     }

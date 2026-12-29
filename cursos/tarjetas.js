@@ -3,7 +3,7 @@
 (function () {
   if (window.EAE_TARJETA) return;
   var N = function (t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9#. ]+/g, ' ').replace(/\s+/g, ' ').trim(); };
-  var WA = function () { var a = document.querySelector('a[href*="wa.me/1"]'); return a ? a.href.split('?')[0] : 'https://wa.me/17042740016'; };
+  var WA = function () { var a = document.querySelector('a[href*="wa.me/1"]'); return a ? a.href.split('?')[0] : 'https://wa.me/17047055449'; };
   /* [tema, titulo, de quien es, enlace] */
   var E = [
     [/\bosha\b.{0,60}\b(derecho|derechos|queja|quejar|denunci\w*|reportar)\b|\b(derecho|derechos|queja|quejar|denunci\w*|reportar)\b.{0,60}\bosha\b/, 'OSHA en español', 'osha.gov, página oficial', 'https://www.osha.gov/es'],
