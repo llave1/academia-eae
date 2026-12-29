@@ -533,6 +533,8 @@
       addMsg('ai', 'Tu navegador no permite micrófono aquí. Escribe tu pregunta abajo.');
       return;
     }
+    /* la primera vez se explica para que es el microfono, antes de que pregunte el telefono */
+    try { if (!localStorage.getItem('eaeMicAv')) { localStorage.setItem('eaeMicAv', '1'); addMsg('ai', 'Tu teléfono te va a pedir permiso para el micrófono. Toca «Permitir». Solo te escucho cuando tú tocas el botón.'); } } catch (e) {}
     var p;
     try { p = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
     catch (e) { p = Promise.reject(e); }

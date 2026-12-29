@@ -256,8 +256,8 @@
     injectCss(); var g = gate(); if (!g) { g = document.createElement('div'); g.id = 'eaeGate'; g.setAttribute('role', 'dialog'); g.setAttribute('aria-label', 'Entrar a la academia'); g.setAttribute('aria-modal', 'true'); (document.body || document.documentElement).appendChild(g); }
     document.documentElement.style.overflow = 'hidden';
     if (esPC()) inner = inner.replace(/abierta en este teléfono/g, 'abierta en esta computadora').replace(/desde cualquier teléfono/g, 'desde cualquier teléfono o computadora');
-    g.innerHTML = (/class="egwel"/.test(inner) ? PLN : '') + PCPANEL + '<div class="eg"><div class="eglogo"><img src="fotos/logo-redondo3.webp" width="56" height="56" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '<a class="egwa" target="_blank" rel="noopener" href="https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, necesito ayuda para entrar a la academia.') + '"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg><span>¿Necesitas ayuda? <b>Escríbele a Jesús</b></span></a></div>' + (/class="egwel"/.test(inner) ? PLB : '');
-    g.scrollTop = 0;
+    g.innerHTML = (/class="egwel"/.test(inner) ? PLN : '') + PCPANEL + '<div class="eg">' + (session || !window.EAE_SHELL || /egcode6|new-password/.test(inner) ? '' : '<button type="button" id="egCierra" aria-label="Cerrar y ver los cursos" style="position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:6;width:48px;height:48px;border:0;border-radius:50%;background:rgba(15,23,42,.72);color:#fff;font:700 26px/1 system-ui;cursor:pointer">×</button>') + '<div class="eglogo"><img src="fotos/logo-redondo3.webp" width="56" height="56" alt=""><h2>Academia<br>El Aprendiz Eléctrico</h2></div>' + inner + '<a class="egwa" target="_blank" rel="noopener" href="https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, necesito ayuda para entrar a la academia.') + '"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg><span>¿Necesitas ayuda? <b>Escríbele a Jesús</b></span></a></div>' + (/class="egwel"/.test(inner) ? PLB : '');
+    g.scrollTop = 0; { var xc = g.querySelector('#egCierra'); if (xc) xc.onclick = saleGate; }
     g.onclick = function (e) { var a = e.target.closest && e.target.closest('[data-ir],[data-pl]'); if (!a) return; e.preventDefault(); if (a.dataset.pl) { g.scrollTop = 0; if (a.dataset.pl === 'nuevo') newStudentForm(); else loginForm(); return; } var t = document.getElementById('pl-' + a.dataset.ir); if (t) g.scrollTo({ top: t.offsetTop - 62, behavior: 'smooth' }); };
     try { wireMailFix(g); } catch (e) {}
     return g;
@@ -286,9 +286,9 @@
   var LASTREG = null;
   function newStudentForm() {
     var g = openGate(tabs('new') + '<div class="egstep"><i class="on"></i><i></i><i></i></div><p class="egpl">Paso 1 de 3 · Tus datos</p><h3 class="egh">Crea tu cuenta gratis</h3><p>Con tu nombre y tu correo es suficiente.</p>' +
-      '<label for="egName">Tu nombre o apodo</label><input id="egName" autocomplete="given-name" maxlength="60" placeholder="Ej.: Juan o Juancho">' +
+      '<label for="egName">Tu nombre y apellido</label><input id="egName" autocomplete="name" maxlength="60" placeholder="Ej.: Juan Pérez"><p class="egmut" style="margin:4px 0 0">Así va a salir en tu certificado.</p>' +
       '<label for="egMail">Correo electrónico</label><input id="egMail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="Ej.: juan@gmail.com">' +
-      '<details class="egmas"' + (LASTREG && (LASTREG.phone || LASTREG.ref) ? ' open' : '') + '><summary>Más datos, si quieres</summary><div><label for="egTel">Número de teléfono <small class="egmut">(opcional)</small></label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
+      '<details class="egmas"' + (LASTREG && (LASTREG.phone || LASTREG.ref) ? ' open' : '') + '><summary>Más datos, si quieres</summary><div><label for="egTel">Número de teléfono <small class="egmut">(opcional: sirve para recuperar tu contraseña)</small></label><input id="egTel" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="Ej.: 704 555 1234">' +
       '<label for="egRef">¿Cómo nos conociste? <small class="egmut">(opcional)</small></label><select id="egRef"><option value="" disabled selected>Toca para escoger…</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option><option>Un amigo o familiar</option><option>Un compañero de trabajo</option><option>Google</option><option>Otro</option></select>' +
       '<div id="egRefMore" hidden><label for="egRefName" id="egRefLbl">¿Cómo se llama?</label><input id="egRefName" maxlength="50" placeholder="Ej.: Carlos Gómez"></div></div></details>' +
       '<p class="egerr" id="egErr" aria-live="polite"></p>' +
@@ -305,7 +305,7 @@
     var go = async function () {
       var refSel, refMore; var name = g.querySelector('#egName').value.replace(/\s+/g, ' ').trim(), email = norm(g.querySelector('#egMail').value), phone = g.querySelector('#egTel').value.trim(), refSel = g.querySelector('#egRef').value, refMore = g.querySelector('#egRefName').value.replace(/\s+/g, ' ').trim(), referrer = (refSel && refMore ? refSel + ': ' + refMore : refSel).slice(0, 80);
       errEl.textContent = '';
-      if (name.length < 2) { errEl.textContent = 'Escribe tu nombre o apodo.'; return; }
+      if (name.length < 2) { errEl.textContent = 'Escribe tu nombre.'; return; }
       if (g.querySelector('#egMail')._arregla) { g.querySelector('#egMail')._arregla(); email = norm(g.querySelector('#egMail').value); }
       if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) { errEl.textContent = 'Escribe tu correo completo (ej.: juan@gmail.com).'; return; }
       if (phone && phone.replace(/\D/g, '').length < 7) { errEl.textContent = 'Revisa tu teléfono (ej.: 704 555 1234) o déjalo vacío.'; return; }
@@ -374,10 +374,13 @@
       '<p class="egbig">Aprende el oficio de electricista</p><p class="egsub">Cursos en español para la obra en EE.\u00a0UU.<br>Con simuladores, examen y certificado.</p>' +
       '<ul class="egpts egcur" aria-label="Cursos"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Electricidad Básica</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v9a8 8 0 0 0 8 8h9"/><path d="M8 3v9a4 4 0 0 0 4 4h9"/></svg><b>Doblado de Tubo EMT</b><em>Disponible</em></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 10h7M11 4v9M15 20v-6h5"/></svg><b>Lectura de Planos Residenciales</b><em>Disponible</em></li><li class="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h6v17z"/><path d="M7 18h2M12 18h2M17 18h1"/></svg><b>Lectura de Planos Industriales</b><em>Próximamente</em></li></ul>' +
       '<div class="eglina"><span class="eglf"><img src="fotos/lina2_cara_192.webp" width="64" height="64" alt=""><i>Lina</i></span><p><b>Lina</b>, tu tutora, te acompaña en cada lección.</p></div>' +
-      '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Gratis para empezar, sin tarjeta</p></div>' +
+      '<button class="pri" id="egNew" type="button">Soy nuevo · Crear mi cuenta</button><button class="sec" id="egHave" type="button">Ya tengo cuenta · Entrar</button><p class="egmin">Gratis para empezar, sin tarjeta</p><button class="lnk egsolo" id="egSolo" type="button">Solo quiero ver los cursos ›</button></div>' +
       '<div class="egfoot"><button class="lnk" id="egInst" type="button">Soy el instructor</button></div>');
-    g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm;
+    g.querySelector('#egNew').onclick = newStudentForm; g.querySelector('#egHave').onclick = function () { loginForm(); }; g.querySelector('#egInst').onclick = instructorForm; g.querySelector('#egSolo').onclick = saleGate;
   }
+  /* salir de la entrada sin cuenta: deja ver el catalogo. No se ofrece si ya hay un codigo o una contraseña a medias */
+  function saleGate() { if (session || !gate()) return; try { history.replaceState(null, '', '#hub'); } catch (e) { location.hash = '#hub'; } location.reload(); }
+  document.addEventListener('keydown', function (e) { var g = gate(); if (e.key === 'Escape' && g && g.querySelector('#egCierra')) saleGate(); });
   function wireEnter(g, go) { g.querySelectorAll('input').forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); }); }
   /* abierta desde el icono de la pantalla de inicio: en iPhone el boton del correo abre Safari, que es otra memoria */
   function enIcono() { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
