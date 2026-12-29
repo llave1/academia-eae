@@ -323,8 +323,8 @@
     var act = null, EST = jefe ? { libre: true } : leeCurso1();
     /* [nivel, clave, horas, módulos, lo que ganas] */
     var NV = {
-      openElec: ['Desde cero', 'elec', 16, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo']],
-      openEmt: ['Desde cero', 'emt', 8, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala']],
+      openElec: ['Desde cero', 'elec', 16, ['Electricidad y circuitos', 'Seguridad en la obra', 'Herramientas y multímetro', 'Medidas y matemáticas', 'Cables, panel y ground', 'Switches, receptacles y luces', 'Motores, solar, EV y bajo voltaje', 'Fallas, código y tu trabajo'], ['2 h 15 min', '1 h 35 min', '2 h', '1 h 15 min', '2 h 25 min', '2 h 40 min', '1 h 25 min', '2 h']],
+      openEmt: ['Desde cero', 'emt', 8, ['Conceptos', 'Materiales', 'Taller de dobleces', 'Simulador de doblado', 'Corrige e instala'], ['2 h 10 min', '50 min', '2 h 20 min', '1 h 15 min', '1 h 5 min'], 'Las 8 horas no cuentan la Videoteca: son 17 videos opcionales, 2 h 50 min.'],
       'planos-residenciales': ['Intermedio', 'planos', 13, ['Planos y símbolos', 'Electricidad y seguridad', 'Switches y lights', 'Receptacles y protección', 'Panel, service y conduit', 'Low voltage', 'Del plano a la inspección']]
     };
     var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
@@ -359,7 +359,7 @@
     }
     function temario(c) {
       var k = NV[c.action], o = document.getElementById('eaeCxAviso'); if (o) o.remove(); marcaFoco(); o = document.createElement('div'); o.id = 'eaeCxAviso'; o.className = 'cx-av te'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Temario de ' + c.title);
-      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor-eae.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + boton(estado(c), Math.round(c.pct || 0), k[1]) + '</button><button type="button" class="no">Cerrar</button></div>';
+      o.innerHTML = '<div><h2>' + esc(c.title) + '</h2>' + datos(c) + '<p class="te-d">' + esc(c.desc) + '</p><ol>' + k[3].map(function (m, i) { return '<li>' + esc(m) + (k[4] && k[4][i] ? ' <small style="margin-left:auto;white-space:nowrap;opacity:.7">' + k[4][i] + '</small>' : '') + '</li>'; }).join('') + '</ol>' + (k[5] ? '<p class="te-d">' + k[5] + '</p>' : '') + '<div class="cx-i"><img src="admin/insignia-' + k[1] + '.webp" width="60" height="60" alt=""><span>Al final: examen, práctica, certificado firmado e insignia.</span></div><div class="cx-i te-in"><img src="fotos/instructor-eae.webp" width="60" height="60" alt=""><span><b>Tu instructor: Jesús Moreno</b><br>Le puedes escribir desde Mi cuenta.</span></div><button type="button" class="si">' + boton(estado(c), Math.round(c.pct || 0), k[1]) + '</button><button type="button" class="no">Cerrar</button></div>';
       o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si) { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
       document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true }); escCierra(o);
     }
@@ -389,7 +389,7 @@
       ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
         { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
         { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
-        { u: 'https://elaprendizelectrico.com/privacy.html', t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
+        { u: 'https://elaprendizelectrico.com/privacy.html?lang=es', t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
       ].map(filaU).join('') + '</div>';
     }
     /* mensajes, avisos y clase en vivo sin ver (los mismos datos que usa el curso) */
@@ -444,7 +444,7 @@
       var L = courses.slice(0, 3), n = L.filter(function (c) { return estado(c) === 'fin'; }).length;
       return '<h1 class="hub-title">Mis logros</h1><p class="cx-s">' + (n ? 'Llevas ' + n + ' de 3 insignias.' : 'Aprueba el examen final de un curso y ganas su insignia.') + '</p>' + tarjeton() + '<div class="lg-g">' + L.map(function (c) {
         var k = NV[c.action], fin = estado(c) === 'fin', p = Math.round(c.pct || 0);
-        return '<article class="lg' + (fin ? ' ok' : '') + '"><img src="admin/insignia-' + k[1] + '.webp" width="96" height="96" alt=""><div><h2>' + esc(c.title) + '</h2><p>' + (CE[k[1]] ? 'Insignia y certificado listos' : fin ? 'Insignia ganada. Te falta la práctica para el certificado.' : p ? 'Vas en ' + p + '%' : 'Sin empezar') + '</p>' + (fin ? '<button type="button" data-cert="' + k[1] + '">' + (CE[k[1]] ? 'Ver mi certificado' : 'Ver qué me falta') + '</button>' : '') + (k[1] !== 'planos' && (p || fin) ? '<button type="button" class="lg-m" data-abre="avance" data-cu="' + k[1] + '">Mis medallas</button>' : '') + '</div></article>';
+        return '<article class="lg' + (fin ? ' ok' : '') + '"><img src="admin/insignia-' + k[1] + '.webp" width="96" height="96" alt=""><div><h2>' + esc(c.title) + '</h2><p>' + (CE[k[1]] ? 'Insignia y certificado listos' : fin ? 'Insignia ganada. Te falta la práctica para el certificado.' : (p ? 'Vas en ' + p + '%. ' : '') + 'Se gana al aprobar el examen final.') + '</p>' + (fin ? '<button type="button" data-cert="' + k[1] + '">' + (CE[k[1]] ? 'Ver mi certificado' : 'Ver qué me falta') + '</button>' : '') + (k[1] !== 'planos' && (p || fin) ? '<button type="button" class="lg-m" data-abre="avance" data-cu="' + k[1] + '">Mis medallas</button>' : '') + '</div></article>';
       }).join('') + '</div>';
     }
     /* inicio sencillo (Jesús, 27-12-2026): sin portada, una fila corta por curso */
