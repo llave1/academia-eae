@@ -195,7 +195,7 @@
   /* mientras baja el curso se ve su portada, no una pantalla vacía */
   function cargaCurso(k, id, pagina) {
     var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales', ind: 'Planos Comerciales e Industriales' };
-    return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=2' : '') + '" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
+    return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=3' : '') + '" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
   }
   function openCourse1(curso, pagina, prueba) {
     if (pagina !== 'Tu bienvenida') { try { sessionStorage.removeItem('eaeBienv'); } catch (e) {} }
@@ -335,7 +335,7 @@
     function ruta(k, st) { if (jefe || st !== 'libre' || EST.libre) return ''; var O = ['elec', 'emt', 'planos'], F = EST.fin || {}, n = O.filter(function (x) { return !F[x]; })[0]; return '<span class="cx-ru' + (k === n ? ' uno' : '') + '">' + (k === n ? (F.elec || F.emt || F.planos ? 'Te toca este' : 'Empieza por aquí') : 'Curso ' + (O.indexOf(k) + 1) + ' de la ruta') + '</span>'; }
     function datos(c) { var k = NV[c.action]; return '<span class="cx-m"><span>' + k[0] + '</span><span>' + k[2] + ' horas</span><span>' + esc(c.sub) + '</span></span>'; }
     function boton(st, pct, k) { return st === 'fin' ? 'Repasar curso' : st === 'lk' ? (EST.cambia ? 'Cambiar a este curso' : (((EST.mods || {})[k] || [])[0] ? 'Repasar el módulo 1' : 'Probar el módulo 1')) : pct && (st === 'act' || EST.libre) ? 'Continuar' : 'Comenzar curso'; }
-    function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=2' : '') + '" srcset="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=2' : '') + ' 640w, fotos/portada-' + k + '-1280.webp' + (k === 'emt' ? '?v=2' : '') + ' 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
+    function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=3' : '') + '" srcset="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=3' : '') + ' 640w, fotos/portada-' + k + '-1280.webp' + (k === 'emt' ? '?v=3' : '') + ' 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
     function sigue(c, st, pct) {
       var k = NV[c.action], n = PX[k[1]];
       if (st === 'fin' || st === 'lk' || !pct || n === undefined || n === null) return '';
