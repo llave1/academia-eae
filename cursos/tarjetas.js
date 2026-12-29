@@ -11,7 +11,7 @@
     [/\bnec\b|codigo electrico|nfpa/, 'NEC (NFPA 70)', 'nfpa.org, página oficial', 'https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70'],
     [/licencia|\bboard\b|junta/, 'Licencias eléctricas de Carolina del Norte', 'ncbeec.org, página oficial', 'https://www.ncbeec.org/'],
     [/apprentice\w*|aprendizaje pagado|programa de aprendi\w*/, 'Buscar un apprenticeship', 'apprenticeship.gov, página oficial', 'https://www.apprenticeship.gov/apprenticeship-job-finder'],
-    [/whats ?app|hablar con jesus|escribirle a jesus|contacto|contactar/, 'WhatsApp de la academia', 'Escríbele a Jesús', WA]
+    [/whats ?app|hablar con jesus|escribirle a jesus|contacto|contactar/, 'WhatsApp de la academia', 'Habla con un asesor', WA]
   ];
   var ENL = /\b(enlace|enlaces|link|links|liga|pagina|paginas|sitio|web|url|whats ?app)\b|\bdonde\b.{0,30}\b(sac\w+|hago|hacer\w*|consigo|conseguir\w*|encuentro|encontrar\w*|busco|buscar\w*|compro|comprar\w*|tomo|tomar\w*|escribo|escribir\w*)\b|\b(mand\w+|envi\w+|pas[ae]\w*)\b.{0,20}\b(curso|osha|nec)\b/;
   var FOT = /\b(imagen|imagenes|foto|fotos|dibujo|diagrama|muestra\w*|ensename|como se ve|como luce|quiero ver|ver un|ver una|verlo|verla)\b/;

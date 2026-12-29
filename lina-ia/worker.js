@@ -865,7 +865,7 @@ async function prepararCerebro(env, call, b) {
   const pre = await (adelanto || call('pre', { tipo: 'q', k: archivo || !solo ? '' : k }));
   if (pre.cache) { const c = JSON.parse(pre.cache); return { instant: { ok: true, ...c, cache: true } }; }
   if (pre.agotado) { await guardar({ motivo: 'agotado' }); return { instant: { ok: false, code: 'agotado' } }; }
-  if (pre.limite) return { instant: { ok: false, code: 'limite', error: 'Ya me hiciste muchas preguntas nuevas hoy, cariño (' + pre.lim + ' al día). Mañana seguimos. Mientras tanto, repasa la lección o escríbele a Jesús.' } };
+  if (pre.limite) return { instant: { ok: false, code: 'limite', error: 'Ya me hiciste muchas preguntas nuevas hoy, cariño (' + pre.lim + ' al día). Mañana seguimos. Mientras tanto, repasa la lección o escríbele a un asesor.' } };
   const toque = /\b(me (dio|di[oó] un|agarr[oó]|peg[oó]|peg[oó] un|pas[oó])\b.{0,14}\b(toque|corriente|toqu[eé]|descarga|calambre|shock)|me electrocut|recib[ií] una descarga)/i.test(q);
   const nada = async (x) => { if (toque) return { ok: true, charla: true, fuente: '', text: 'Primero tú, cariño: aléjate de ese cable y siéntate. Si sientes dolor en el pecho, mareo, te quemaste o te desmayaste, llama al 911 ahora mismo. Aunque te sientas bien, que te revise un médico hoy y avísale a tu encargado. No lo arregles tú ni toques nada más: eso lo revisa un electricista calificado, después de cortar la energía y verificar que no hay voltaje. ¿Cómo te sientes ahora?' }; await guardar({ motivo: 'sin_contenido', ...x }); return { ok: false, code: 'sin_contenido' }; };
   const modoVoz = !!b.modoVoz || b.modo === 'voz';
@@ -1418,7 +1418,7 @@ export class Comunidad extends DurableObject {
     let me = this.one('SELECT * FROM perfil WHERE uid=?', uid);
     if (!me && inst) { this.sql.exec("INSERT INTO perfil(uid,nombre,visible,rol,visto,creado) VALUES(?,'Instructor',1,'instructor',?,?)", uid, now, now); me = this.one('SELECT * FROM perfil WHERE uid=?', uid); }
     if (me) this.sql.exec('UPDATE perfil SET visto=?, nombre=COALESCE(NULLIF(?,\'\'),nombre), rol=? WHERE uid=?', now, name, inst ? 'instructor' : 'alumno', uid);
-    if (me && me.vetado && !inst) return J({ ok: false, code: 'vetado', error: 'Tu acceso a la Comunidad está pausado. Escríbele a Jesús.' }, 403);
+    if (me && me.vetado && !inst) return J({ ok: false, code: 'vetado', error: 'Tu acceso a la Comunidad está pausado. Escríbele a un asesor.' }, 403);
     const escribir = ['enviar', 'pregunta', 'responder'].includes(op);
     if (escribir) { const r = (this.rate.get(uid) || []).filter(t => now - t < 60000); if (r.length >= 20) return J({ ok: false, error: 'Vas muy rápido. Espera un minuto.' }, 429); r.push(now); this.rate.set(uid, r); }
     if (escribir && (!me || !me.visible) && !inst) return J({ ok: false, error: 'Primero únete a la Comunidad.' }, 400);

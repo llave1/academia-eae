@@ -131,8 +131,8 @@
 
   /* avisa a la oficina que una respuesta esta mal */
   function botonRep(q, a, f, loc) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'elh-rep'; b.textContent = '¿Está mal? Avísale a Jesús';
-    b.onclick = function () { b.disabled = true; fetch(LINA_BASE + '/reporte', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getTok() }, body: JSON.stringify({ q: q, a: a, fuente: f || '', loc: loc || '' }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; b.textContent = 'Gracias. Jesús la va a revisar.'; }).catch(function () { b.disabled = false; b.textContent = 'No se pudo enviar. Toca otra vez.'; }); };
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'elh-rep'; b.textContent = '¿Está mal? Avísanos';
+    b.onclick = function () { b.disabled = true; fetch(LINA_BASE + '/reporte', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getTok() }, body: JSON.stringify({ q: q, a: a, fuente: f || '', loc: loc || '' }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; b.textContent = 'Gracias. La vamos a revisar.'; }).catch(function () { b.disabled = false; b.textContent = 'No se pudo enviar. Toca otra vez.'; }); };
     return b;
   }
 
