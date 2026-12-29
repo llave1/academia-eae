@@ -388,7 +388,7 @@
       ].map(filaU).join('') + '</div>';
     }
     function cuenta() {
-      return '<h1 class="hub-title">Mi cuenta</h1>' + (s ? '<p class="cx-s">' + esc(s.name || leeCurso1().nombre || (jefe ? 'Instructor' : '')) + (s.email ? '<br>' + esc(s.email) : '') + '</p>' : '') +
+      return '<div id="cxIdi" class="cx-idi"><b data-noidi>Idioma / Language</b></div><h1 class="hub-title">Mi cuenta</h1>' + (s ? '<p class="cx-s">' + esc(s.name || leeCurso1().nombre || (jefe ? 'Instructor' : '')) + (s.email ? '<br>' + esc(s.email) : '') + '</p>' : '') +
         '<h2 class="hu-h">Tu instructor</h2><div class="hu-g">' + [
         { h: 'clases', tab: 'vivo', n: 'vivo', t: 'Clases en vivo', s: 'Entra a la clase o mira cuándo es la próxima', i: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.500l6-3v9l-6-3z"/>' },
         { u: 'https://wa.me/17047055449?text=' + encodeURIComponent('Hola, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Habla con un asesor', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' },
@@ -397,7 +397,7 @@
       ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
         { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
         { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
-        { u: 'https://elaprendizelectrico.com/privacy.html?lang=es', t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
+        { u: 'https://elaprendizelectrico.com/privacy.html?lang=' + (window.EAE_IDIOMA && EAE_IDIOMA.en ? 'en' : 'es'), t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
       ].map(filaU).join('') + '</div>';
     }
     /* mensajes, avisos y clase en vivo sin ver (los mismos datos que usa el curso) */
