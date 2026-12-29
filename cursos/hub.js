@@ -396,6 +396,7 @@
         { h: 'clases', tab: 'avisos', n: 'avi', t: 'Avisos', s: 'Noticias de la academia', i: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
         { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
+        { h: 'permisoia', t: 'Lina y mis datos', s: 'Qué se envía y cómo quitar tu permiso', i: '<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/>' },
         { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
         { u: 'https://elaprendizelectrico.com/privacy.html?lang=' + (window.EAE_IDIOMA && EAE_IDIOMA.en ? 'en' : 'es'), t: 'Privacidad', i: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>' }
       ].map(filaU).join('') + '</div>';
@@ -491,6 +492,7 @@
     root.querySelectorAll('[data-abre]').forEach(function (b) { b.addEventListener('click', function () {
       if (!s || !s.token) { launchBridgeLogin(); return; }
       if (b.getAttribute('data-abre') === 'resume') return abreResume(b);
+      if (b.getAttribute('data-abre') === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; }
       var h = b.getAttribute('data-abre'), k = b.getAttribute('data-cu') || (h === 'calc' ? 'emt' : EST.activo === 'emt' ? 'emt' : 'elec');
       try { sessionStorage.setItem('eaeFuera', h); if (b.getAttribute('data-tab')) sessionStorage.setItem('eaeClTab', b.getAttribute('data-tab')); history.replaceState(null, '', '#' + h); } catch (e) {}
       openCourse1(k, { nec: 'Libro del NEC', calc: 'Calculadora de dobleces', staffing: 'Examen de empresas', ingles: 'Inglés de obra', buscar: 'Diccionario de obra', perfil: 'Mi perfil', clases: 'Mensajes y clases', avance: 'Mis medallas' }[h]);
