@@ -195,7 +195,7 @@
   /* mientras baja el curso se ve su portada, no una pantalla vacía */
   function cargaCurso(k, id, pagina) {
     var T = { elec: 'Electricidad Básica', emt: 'Doblado de Tubo EMT', planos: 'Lectura de Planos Residenciales', ind: 'Planos Comerciales e Industriales' };
-    return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=4' : '') + '" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
+    return '<div class="hub-carga"><div class="hub-carga-in">' + (pagina ? '<h1>' + pagina + '</h1>' : T[k] ? '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=6' : '') + '" width="1280" height="720" alt=""><h1>' + T[k] + '</h1>' : '') + '<p id="' + id + '" role="status">' + (pagina ? 'Abriendo…' : 'Abriendo tu curso…') + '</p><span class="hub-carga-b" aria-hidden="true"><i></i></span><button type="button" onclick="window.EAE_HUB.goHub()">‹ Mis cursos</button></div></div>';
   }
   function openCourse1(curso, pagina, prueba) {
     if (pagina !== 'Tu bienvenida') { try { sessionStorage.removeItem('eaeBienv'); } catch (e) {} }
@@ -335,7 +335,7 @@
     function ruta(k, st) { if (jefe || st !== 'libre' || EST.libre) return ''; var O = ['elec', 'emt', 'planos'], F = EST.fin || {}, n = O.filter(function (x) { return !F[x]; })[0]; return '<span class="cx-ru' + (k === n ? ' uno' : '') + '">' + (k === n ? (F.elec || F.emt || F.planos ? 'Te toca este' : 'Empieza por aquí') : 'Curso ' + (O.indexOf(k) + 1) + ' de la ruta') + '</span>'; }
     function datos(c) { var k = NV[c.action]; return '<span class="cx-m"><span>' + k[0] + '</span><span>' + k[2] + ' horas</span><span>' + esc(c.sub) + '</span></span>'; }
     function boton(st, pct, k) { return st === 'fin' ? 'Repasar curso' : st === 'lk' ? (EST.cambia ? 'Cambiar a este curso' : (((EST.mods || {})[k] || [])[0] ? 'Repasar el módulo 1' : 'Probar el módulo 1')) : pct && (st === 'act' || EST.libre) ? 'Continuar' : 'Comenzar curso'; }
-    function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=4' : '') + '" srcset="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=4' : '') + ' 640w, fotos/portada-' + k + '-1280.webp' + (k === 'emt' ? '?v=4' : '') + ' 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
+    function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=6' : '') + '" srcset="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=6' : '') + ' 640w, fotos/portada-' + k + '-1280.webp' + (k === 'emt' ? '?v=6' : '') + ' 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
     function sigue(c, st, pct) {
       var k = NV[c.action], n = PX[k[1]];
       if (st === 'fin' || st === 'lk' || !pct || n === undefined || n === null) return '';
@@ -382,10 +382,10 @@
     function cuenta() {
       return '<h1 class="hub-title">Mi cuenta</h1>' + (s ? '<p class="cx-s">' + esc(s.name || leeCurso1().nombre || (jefe ? 'Instructor' : '')) + (s.email ? '<br>' + esc(s.email) : '') + '</p>' : '') +
         '<h2 class="hu-h">Tu instructor</h2><div class="hu-g">' + [
-        { h: 'clases', tab: 'msg', n: 'msj', t: 'Mensajes con Jesús', s: 'Pregunta tus dudas o manda una foto', i: '<path d="M4 5h16v11H9l-5 4z"/>' },
-        { h: 'clases', tab: 'vivo', n: 'vivo', t: 'Clases en vivo', s: 'Entra a la reunión', i: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.500l6-3v9l-6-3z"/>' },
-        { h: 'clases', tab: 'avisos', n: 'avi', t: 'Avisos', s: 'Noticias de la academia', i: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' },
-        { u: 'https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Escríbele directo', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' }
+        { h: 'clases', tab: 'vivo', n: 'vivo', t: 'Clases en vivo', s: 'Entra a la clase o mira cuándo es la próxima', i: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10.500l6-3v9l-6-3z"/>' },
+        { u: 'https://wa.me/17047055449?text=' + encodeURIComponent('Hola Jesús, te escribo desde la Academia El Aprendiz Eléctrico.'), t: 'WhatsApp', s: 'Escríbele directo a Jesús', i: '<path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/>' },
+        { h: 'clases', tab: 'msg', n: 'msj', t: 'Mensajes con Jesús', s: 'Tu chat dentro de la academia', i: '<path d="M4 5h16v11H9l-5 4z"/>' },
+        { h: 'clases', tab: 'avisos', n: 'avi', t: 'Avisos', s: 'Noticias de la academia', i: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Tus datos</h2><div class="hu-g">' + [
         { h: 'perfil', t: 'Mi perfil', s: 'Foto, cuaderno, contraseña y recordatorios', i: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>' },
         { u: 'https://elaprendizelectrico.com/terms.html', t: 'Términos', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>' },
