@@ -221,7 +221,7 @@ async function grabarSalome(env, h, t) {
   return { n, mp3 };
 }
 
-const ORIGENES = ['https://academia.elaprendizelectrico.com', 'https://llave1.github.io', 'http://127.0.0.1:8770', 'http://127.0.0.1:8771'];
+const ORIGENES = ['https://academia.elaprendizelectrico.com', 'https://llave1.github.io', 'capacitor://localhost', 'http://127.0.0.1:8770', 'http://127.0.0.1:8771'];
 const ACADEMIA = 'https://academia-eae-api.eae-aprendiz.workers.dev';
 
 const TUTORA = 'Lina'; // GB-239: nombre de la tutora en un solo lugar (cámbialo aquí si Jesús elige Luz, Camila, Sofía o Valeria)

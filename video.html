@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Video</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%;display:block}</style></head><body>
+<script>
+/* la app de iPhone abre aqui los videos de YouTube, porque YouTube pide saber que pagina los muestra */
+var q=new URLSearchParams(location.search),v=q.get('v')||'';
+if(/^[\w-]{6,20}$/.test(v)){var f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video de la academia';f.src='https://www.youtube-nocookie.com/embed/'+v+'?rel=0&modestbranding=1&playsinline=1&enablejsapi=1'+(q.get('autoplay')==='1'?'&autoplay=1':'')+(/^\d{1,5}$/.test(q.get('start')||'')?'&start='+q.get('start'):'');document.body.appendChild(f);
+addEventListener('message',function(e){if(e.source===parent)f.contentWindow.postMessage(e.data,'*');else if(e.source===f.contentWindow)parent.postMessage(e.data,'*')})}
+</script></body></html>

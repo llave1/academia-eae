@@ -1,0 +1,29 @@
+# Arma la app de iPhone en una Mac de GitHub, la enciende en un iPhone simulado y deja las fotos en la rama iphone-fotos.
+# No firma ni manda nada a Apple. Se corre a mano o cuando cambia la app.
+name: iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['app-iphone/**', '.github/workflows/iphone.yml']
+permissions:
+  contents: write
+concurrency: { group: iphone, cancel-in-progress: true }
+jobs:
+  arma:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Armar y encender
+        working-directory: app-iphone
+        run: bash prueba_mac.sh
+      - name: Guardar fotos y registro
+        if: always()
+        run: |
+          mkdir -p /tmp/f && cp -r app-iphone/salida/. /tmp/f/ 2>/dev/null || true
+          cd /tmp/f && git init -q -b iphone-fotos && git config user.name "iphone" && git config user.email "iphone@users.noreply.github.com"
+          git add -A && git commit -qm "Prueba ${GITHUB_RUN_NUMBER}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" iphone-fotos

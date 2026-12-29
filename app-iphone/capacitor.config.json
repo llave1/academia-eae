@@ -1,0 +1,12 @@
+{
+  "appId": "com.elaprendizelectrico.academia",
+  "appName": "Academia EAE",
+  "webDir": "www",
+  "backgroundColor": "#0f172a",
+  "loggingBehavior": "none",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile", "allowsLinkPreview": false },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#0f172a", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#0f172a" }
+  }
+}
