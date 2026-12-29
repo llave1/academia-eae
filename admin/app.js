@@ -221,6 +221,10 @@ var LINA='https://lina-ia.eae-aprendiz.workers.dev/cerebro/admin',LN=null,LT='re
 function linaApi(b){return fetch(LINA,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(S&&S.token||'')},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 async function linaLoad(){try{var j=await linaApi({op:'lista'});if(j.ok){['pend','banco','resp','l'].forEach(function(k){if(k==='pend'&&!Array.isArray(j[k]))j[k]=[]});LN=j;LERR=''}else LERR=j.error||'No pude abrir las preguntas de Lina.'}catch(e){LERR='No pude conectar con Lina. Toca ⟳.'}
   var n=LN?LN.pend.length:0;num('#nbl',n);badge()}
+function linaUsd(c){ // gasto de Claude: sale del credito mensual; el tope lo pone el servidor
+  if(!c)return '';if(!c.on)return '<div class="card lnuso"><div class="lnusot"><b>Lina con Claude</b><b>Apagado</b></div><div class="mut">Falta poner la llave. Mientras tanto contesta con el cerebro gratis.</div></div>';
+  var d=function(x){x=+x||0;return '$'+x.toFixed(x&&x<0.1?4:2)},p=Math.min(100,Math.round(c.hoy/c.tope*100));
+  return '<div class="card lnuso"><div class="lnusot"><b>Lina con Claude</b><b>'+d(c.hoy)+' de $'+c.tope+' hoy</b></div><div class="meter"><i style="width:'+p+'%"></i></div><div class="mut">Este mes: '+d(c.mes)+' en '+(c.usosMes||0)+(c.usosMes===1?' consulta':' consultas')+'. '+(p>=100?'Llegó al tope de hoy: sigue contestando con el cerebro gratis.':'Si llega al tope del día, sigue con el cerebro gratis.')+'</div></div>'}
 function vLina(){
   head('Lina','Tu tutora virtual',1);
   if(!LN){$('#main').innerHTML='<p class="empty">'+esc(LERR||'Cargando…')+'</p>';return}
@@ -228,7 +232,7 @@ function vLina(){
   if(!/^(rev|ban|fal)$/.test(LT))LT='rev';
   var T=[['rev','Por contestar',LN.pend.length],['ban','Lo que sabe',viva.length],['fal','Fallos comunes','']];
   var fl=function(p,tag,cuerpo){return '<details class="card lnfila" data-id="'+p.id+'"><summary><span class="lnfq">'+esc(p.q)+'</span><span class="lnfm">'+tag+' · '+(p.veces>1?p.veces+' veces':'1 vez')+' · '+esc(ago(+(p.ult||p.ts)))+'</span></summary>'+cuerpo+'</details>'};
-  var o='<div class="card lnuso"><div class="lnusot"><b>'+(h.agotado?'Uso de hoy agotado':'Uso gratis de hoy')+'</b><b>'+pc+'%</b></div><div class="meter"><i style="width:'+pc+'%"></i></div><div class="mut">'+(h.preguntas||0)+(h.preguntas===1?' pregunta':' preguntas')+' y '+(h.fotos||0)+(h.fotos===1?' foto':' fotos')+' hoy. Costo: $0</div></div>'+
+  var o='<div class="card lnuso"><div class="lnusot"><b>'+(h.agotado?'Uso de hoy agotado':'Uso gratis de hoy')+'</b><b>'+pc+'%</b></div><div class="meter"><i style="width:'+pc+'%"></i></div><div class="mut">'+(h.preguntas||0)+(h.preguntas===1?' pregunta':' preguntas')+' y '+(h.fotos||0)+(h.fotos===1?' foto':' fotos')+' hoy. Costo: $0</div></div>'+linaUsd(h.claude)+
     '<div class="chips">'+T.map(function(t){return '<button data-lt="'+t[0]+'" class="'+(LT===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' <span class="lnn">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
   var sab=function(p){return fl(p,+p.auto?'La aprendió sola':'La escribiste tú','<div class="lp">'+esc(p.respuesta)+'</div>'+(p.fuente?'<div class="lf">Fuente: '+esc(p.fuente)+'</div>':'')+'<textarea class="ta hide" aria-label="Tu respuesta" style="margin-top:8px">'+esc(p.respuesta)+'</textarea><div class="b3"><button class="btn by" data-a="eb">Corregir</button><button class="btn br" data-a="qu">Quitar</button></div>')};
   if(LT==='rev')o+='<p class="mut lnay">Preguntas que Lina no encontró en el curso. Escribe la respuesta una vez y ella la dará siempre, con su voz.</p>'+(LN.pend.map(function(p){
