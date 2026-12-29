@@ -273,7 +273,7 @@ async function* claudePartes(env, call, messages, piensa) {
   if (!(await call('dolar', { aparta: APARTA_USD })).ok) throw new Error('claude_tope');
   let usd = 0, mal = '', t0 = Date.now(), t1 = 0;
   try {
-    const cliente = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 10000, ...(env.CLAUDE_URL ? { baseURL: env.CLAUDE_URL } : {}) });
+    const cliente = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: piensa ? 12000 : 6000, ...(env.CLAUDE_URL ? { baseURL: env.CLAUDE_URL } : {}) });
     const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n'), m = messages.filter(x => x.role !== 'system'); while (m.length && m[0].role !== 'user') m.shift();
     const corte = system.indexOf('\nAHORA: ');
     const flujo = cliente.messages.stream({ model: CLAUDE, max_tokens: 2000, output_config: { effort: 'low' }, thinking: { type: piensa || env.PIENSA ? 'adaptive' : 'disabled' }, messages: m,
@@ -283,6 +283,7 @@ async function* claudePartes(env, call, messages, piensa) {
     const fin = await flujo.finalMessage(), u = fin.usage || {};
     usd = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * USD_ENTRA + (u.output_tokens || 0) * USD_SALE;
     console.log('claude', JSON.stringify({ entra: u.input_tokens, guarda: u.cache_creation_input_tokens, lee: u.cache_read_input_tokens, sale: u.output_tokens, usd: +usd.toFixed(6), primera: t1 - t0, total: Date.now() - t0, fin: fin.stop_reason }));
+    if (fin.stop_reason === 'max_tokens' || fin.stop_reason === 'refusal') messages.corta = 1;
     if (!hubo) throw new Error('claude_' + (fin.stop_reason || 'vacio'));
   } catch (e) { mal = String(e && e.message || e).slice(0, 160) || 'error'; throw e; }
   finally { await call('dolar', { ajusta: usd - APARTA_USD, mal }).catch(() => {}); }
@@ -300,7 +301,7 @@ function trato(t, n, e) { // e = { v: 1 si en esta respuesta lo nombra }
 const SES = new Map(); // sesiones comprobadas hace menos de un minuto (solo memoria)
 /* Revision automatica: una vez al dia Lina se hace preguntas a si misma dentro del servidor. No usa datos de nadie y no se puede llamar desde afuera.
    Si Claude falla, queda anotado y sale en la Oficina. EXAMEN: la lista larga corre una sola vez por version, para comparar con el cerebro gratis. */
-const EXAMEN = { v: 'e2', q: [
+const EXAMEN = { v: 'e3', q: [
   ['Mi foreman me pidió un offset de 6 pulgadas y el tubo me quedó corto, ¿qué hice mal?', '¿Y si lo hago a 45 en vez de 30?'],
   ['Explícame como si nunca hubiera agarrado una dobladora qué es el take-up'],
   ['¿para qué sirve la estrella del bender?'],
@@ -318,10 +319,10 @@ async function revisa(env) {
   const con = x => Object.create(env, Object.fromEntries(Object.entries(x).map(([k, value]) => [k, { value }])));
   for (let i = 0; i < EXAMEN.q.length; i++) {
     if (!(await llama(env)('turno', { k: 'examen-' + EXAMEN.v + '-' + i })).ok) continue;
-    for (const [n, e] of [['rapida', env], ['pensando', con({ PIENSA: 1 })], ['gratis', con({ ANTHROPIC_API_KEY: '' })]]) { const h = []; for (const q of EXAMEN.q[i]) { const a = await una(e, q, h); console.log('EXAMEN', JSON.stringify({ con: n, q, ...a })); h.push({ role: 'user', content: q }, { role: 'assistant', content: a.text }); } }
+    for (const [n, e] of [['rapida', con({ REVISA: 1 })], ['pensando', con({ REVISA: 1, PIENSA: 1 })], ['gratis', con({ REVISA: 1, ANTHROPIC_API_KEY: '' })]]) { const h = []; for (const q of EXAMEN.q[i]) { const a = await una(e, q, h); console.log('EXAMEN', JSON.stringify({ con: n, q, ...a })); h.push({ role: 'user', content: q }, { role: 'assistant', content: a.text }); } }
     return;
   }
-  if ((await llama(env)('turno', { k: 'dia-' + new Date().toISOString().slice(0, 10) })).ok) console.log('REVISION', JSON.stringify(await una(env, '¿cuántos grados de dobleces puedo tener entre dos cajas? (revisión del ' + new Date().toISOString().slice(0, 10) + ')', [])));
+  if ((await llama(env)('turno', { k: 'dia-' + new Date().toISOString().slice(0, 10) })).ok) console.log('REVISION', JSON.stringify(await una(con({ REVISA: 1 }), '¿cuántos grados de dobleces puedo tener entre dos cajas? (revisión del ' + new Date().toISOString().slice(0, 10) + ')', [])));
 }
 export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(revisa(env).catch(e => console.log('REVISION fallo', String(e && e.message || e)))); },
@@ -722,9 +723,12 @@ function enEspanol(q) {
 function normQ(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9/. ]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); }
 const VACIAS = new Set('el la los las un una unos unas de del en y o a al que es son se me mi te tu para por con como cual cuales cuando donde lo le les ya si hay puedo puede debo quiero saber dime explicame hola lina favor oye esto eso esta este'.split(' '));
 const claves = n => new Set(n.split(' ').filter(w => w && !VACIAS.has(w)).map(w => /\d/.test(w) ? w : w.replace(/(es|s)$/, '')));
+const junta = X => new Set([...X].map(w => w in IGUAL ? IGUAL[w] : w).filter(Boolean));
+/* la misma cosa dicha de otra forma: solo sirve para reconocer una pregunta ya contestada */
+const IGUAL = { dobladora: 'bender', doblador: 'bender', benders: 'bender', tuberia: 'tubo', conduit: 'tubo', pipe: 'tubo', abrazadera: 'strap', grapa: 'strap', cinta: 'tape', cable: 'wire', alambre: 'wire', caja: 'box', interruptor: 'switch', apagador: 'switch', tomacorriente: 'receptacle', enchufe: 'receptacle', outlet: 'receptacle', conector: 'connector', cople: 'coupling', tierra: 'ground', neutro: 'neutral', doblez: 'doblar', dobleces: 'doblar', doblec: 'doblar', dobl: 'doblar', doblo: 'doblar', sirve: 'servir', funciona: 'servir', pulgada: '', pulg: '', grado: '', significa: '', quiere: '', decir: '', exactamente: '', bien: '' };
 function misma(a, b) { // misma pregunta con otras palabras: iguales los números y casi todas las palabras clave
-  const A = claves(a), B = claves(b); if (A.size < 2 || B.size < 2) return false;
-  const nu = X => [...X].filter(w => /\d/.test(w)).sort().join(); if (nu(A) !== nu(B) || A.has('no') !== B.has('no')) return false;
+  const A = junta(claves(a)), B = junta(claves(b)); if (A.size < 2 || B.size < 2) return false;
+  const nu = X => [...X].filter(w => /\d/.test(w)).sort().join(); if (nu(A) !== nu(B)) return false; for (const w of ['no', 'sin', 'nunca', 'menos', 'mas', 'antes', 'despues', 'minimo', 'maximo', 'corto', 'largo']) if (A.has(w) !== B.has(w)) return false;
   let c = 0; A.forEach(w => { if (B.has(w)) c++; }); return c / (A.size + B.size - c) >= 0.8;
 }
 const GENERAL = 'Explicación general';
@@ -893,8 +897,8 @@ async function prepararCerebro(env, call, b) {
   const ctx = (Array.isArray(b.ctx) ? b.ctx : []).slice(0, 8).map(c => ({ ref: String(c && c.ref || '').slice(0, 160), texto: String(c && c.texto || '').replace(/\s+/g, ' ').slice(0, c && c.archivo ? 6000 : 1200) })).filter(c => c.ref && c.texto);
   const archivo = (b.ctx || []).some(c => c && c.archivo);
   const cursoId = normCursoId(b.curso);
-  const antesQ = dep ? prev : !solo ? antes : '', saludo = SALUDO.test(q), ver = !largo && !archivo && solo;
-  const hablada = (!!b.modoVoz || b.modo === 'voz') && !largo && !archivo, k = 'v13|' + qn + '|' + (largo ? 1 : 0);
+  const antesQ = dep ? prev : !solo ? antes : '', saludo = SALUDO.test(q), ver = !largo && !archivo && solo && !env.REVISA;
+  const hablada = (!!b.modoVoz || b.modo === 'voz') && !largo && !archivo, k = (env.REVISA ? 'rev' + Date.now() : 'v14') + '|' + qn + '|' + (largo ? 1 : 0);
   const adelanto = hablada ? call('pre', { tipo: 'q', k: solo ? k : '' }) : null; if (adelanto) adelanto.catch(() => {});
   // todo a la vez: palabras, significado, banco y pendientes
   const [exactos, d1Hits, porSentido, bk, pr] = await Promise.all([
@@ -918,7 +922,7 @@ async function prepararCerebro(env, call, b) {
     if (bk) { await env.DB.prepare('UPDATE lina_banco SET veces=veces+1 WHERE id=?').bind(bk.id).run(); const ge = bk.fuente === GENERAL, wi = /^Wikipedia/.test(bk.fuente || ''); return { instant: { ok: true, text: bk.respuesta, fuente: ge ? '' : bk.fuente || '', voz: '', banco: !ge, auto: bk.auto, ...(ge ? { charla: true, general: true } : wi ? { charla: true, investigado: true } : {}) } }; }
     if (pr && pr.estado === 'rechazada') { await anotar(env, { q, qn, loc, motivo: 'sin_contenido' }); return { instant: { ok: false, code: 'sin_contenido' } }; }
   }
-  const guardar = x => archivo || largo || !solo ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
+  const guardar = x => archivo || largo || !solo || env.REVISA ? null : anotar(env, { q, qn, loc: dep ? (loc + (prev ? ' · antes preguntó: ' + prev : '')) : loc, ...x });
   const pre = await (adelanto || call('pre', { tipo: 'q', k: archivo || !solo ? '' : k }));
   if (pre.cache) { const c = JSON.parse(pre.cache); return { instant: { ok: true, ...c, cache: true } }; }
   if (pre.agotado) { await guardar({ motivo: 'agotado' }); return { instant: { ok: false, code: 'agotado' } }; }
@@ -963,7 +967,7 @@ async function prepararCerebro(env, call, b) {
 const sinFrag = x => String(x).replace(/\b(el|en el|los|en los|del|de los) fragmentos?(?: \[?\d+\]?)?(?: del curso)?/gi, (m, a) => /^en/i.test(a) ? 'en el curso' : /^de/i.test(a) ? 'del curso' : 'el curso');
 /* toda respuesta buena se guarda sola en el banco: la proxima vez sale al instante. Nada espera aprobacion */
 async function guardaSola(env, call, prep, res, modelo, neu) {
-  const sola = !prep.archivo && !prep.dep && prep.solo && !/\b(como te (dije|expliqu)|hace un (rato|momento)|tu pregunta anterior|otra vez te)/i.test(res.text);
+  const sola = !prep.archivo && !prep.dep && prep.solo && !prep.messages.corta && !(env.ANTHROPIC_API_KEY && modelo !== 'claude' && modelo !== 'calculadora') && !env.REVISA && !/\b(como te (dije|expliqu)|hace un (rato|momento)|tu pregunta anterior|otra vez te)/i.test(res.text);
   if (sola && !prep.hist.length) await call('cache', { k: prep.k, texto: JSON.stringify(res) });
   if (sola && !prep.en && !prep.largo && (!prep.hist.length || claves(prep.qn).size >= 3)) {
     await env.DB.prepare("INSERT INTO lina_banco(q,qn,respuesta,fuente,voz,auto,veces,ts) VALUES(?,?,?,?,'',1,1,?) ON CONFLICT(qn) DO UPDATE SET respuesta=excluded.respuesta, fuente=excluded.fuente, ts=excluded.ts, voz='' WHERE lina_banco.auto=1").bind(prep.q, prep.qn, res.text, res.fuente || '', Date.now()).run();
@@ -1427,6 +1431,7 @@ export class Cerebro extends DurableObject {
       CREATE TABLE IF NOT EXISTS cache2(k TEXT PRIMARY KEY, texto TEXT, ts INTEGER);
       CREATE TABLE IF NOT EXISTS pend(id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT, nombre TEXT, q TEXT, qn TEXT, motivo TEXT, ts INTEGER, estado TEXT DEFAULT 'pend');`);
   }
+  async hayClaude(dia, now) { return this.usd(dia) + APARTA_USD <= TOPE_USD && !(((await this.ctx.storage.get('pausa')) || 0) > now); }
   usd(dia) { return (this.sql.exec('SELECT usd FROM dolar WHERE dia=?', dia).toArray()[0] || { usd: 0 }).usd; }
   one(s, ...a) { return this.sql.exec(s, ...a).toArray()[0] || null; }
   async fetch(req) {
@@ -1438,21 +1443,23 @@ export class Cerebro extends DurableObject {
       case 'pre': {
         if (b.k) { const c = this.one('SELECT texto FROM cache2 WHERE k=? AND ts>?', b.k, now - 14 * 864e5); if (c) return J({ cache: c.texto }); }
         const t = TIPOS[b.tipo], lim = b.role === 'instructor' ? t.al * 10 : t.al;
-        if (b.tipo !== 'voz' && !(b.cl && ['q', 'charla', 'memo', 'prac'].includes(b.tipo) && this.usd(dia) + APARTA_USD < TOPE_USD) && (g.agotado || g.neu + t.res > b.techo)) return J({ agotado: true });
+        if (b.tipo !== 'voz' && !(b.cl && ['q', 'charla', 'memo', 'prac'].includes(b.tipo) && await this.hayClaude(dia, now)) && (g.agotado || g.neu + t.res > b.techo)) return J({ agotado: true });
         if (n(b.uid + ':' + b.tipo) >= lim || n('*:' + b.tipo) >= t.tot) return J({ limite: true, lim });
         for (const u of [b.uid + ':' + b.tipo, '*:' + b.tipo]) this.sql.exec('INSERT INTO uso(uid,dia,n) VALUES(?,?,1) ON CONFLICT(uid,dia) DO UPDATE SET n=n+1', u, dia);
         mas(t.res); return J({ ok: true, neu: g.neu });
       }
       case 'turno': { if (await this.ctx.storage.get('t:' + b.k)) return J({ ok: false }); await this.ctx.storage.put('t:' + b.k, now); return J({ ok: true }); }
       case 'dolar': {
+        /* sin saldo, tope del mes o llave mala: Claude descansa 20 minutos y contesta la gratis sin perder tiempo; saturado o lento: 45 segundos. Despues prueba solo */
+        if (b.mal) { const largo = /credit balance|usage limit|spend|\b40[13]\b|authentication|permission/i.test(b.mal), corto = /\b(429|5\d\d)\b|overloaded|timed? ?out|connection|network|fetch/i.test(b.mal); if (largo || corto) await this.ctx.storage.put('pausa', now + (largo ? 1200e3 : 45e3)); }
         if (b.ajusta != null) await this.ctx.storage.put(b.mal ? 'claudeMal' : 'claudeBien', { ts: now, e: b.mal || '' });
-        const x = b.ajusta != null ? +b.ajusta || 0 : +b.aparta || 0; if (b.aparta != null && this.usd(dia) + x > TOPE_USD) return J({ ok: false });
+        const x = b.ajusta != null ? +b.ajusta || 0 : +b.aparta || 0; if (b.aparta != null && !(await this.hayClaude(dia, now))) return J({ ok: false });
         this.sql.exec('INSERT INTO dolar(dia,usd,n) VALUES(?,?,?) ON CONFLICT(dia) DO UPDATE SET usd=usd+excluded.usd, n=n+excluded.n', dia, x, b.aparta != null ? 1 : 0); return J({ ok: true });
       }
       case 'uso': mas(+b.neu || 0); return J({ ok: true });
       case 'cache': this.sql.exec('INSERT OR REPLACE INTO cache2(k,texto,ts) VALUES(?,?,?)', b.k, b.texto, now); return J({ ok: true });
       case 'agotar': this.sql.exec('INSERT INTO gasto(dia,agotado) VALUES(?,1) ON CONFLICT(dia) DO UPDATE SET agotado=1', dia); return J({ ok: true });
-      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), claude: { on: !!b.cl, bien: (await this.ctx.storage.get('claudeBien')) || null, mal: (await this.ctx.storage.get('claudeMal')) || null, hoy: +this.usd(dia).toFixed(4), tope: TOPE_USD, mes: +((this.one('SELECT SUM(usd) s, SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).s || 0).toFixed(4), usosMes: (this.one('SELECT SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).n || 0 }, fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
+      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), claude: { on: !!b.cl, pausa: (await this.ctx.storage.get('pausa')) || 0, bien: (await this.ctx.storage.get('claudeBien')) || null, mal: (await this.ctx.storage.get('claudeMal')) || null, hoy: +this.usd(dia).toFixed(4), tope: TOPE_USD, mes: +((this.one('SELECT SUM(usd) s, SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).s || 0).toFixed(4), usosMes: (this.one('SELECT SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).n || 0 }, fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
       case 'viejas': return J({ lista: this.sql.exec("SELECT q,qn,motivo,ts FROM pend WHERE estado='pend' LIMIT 100").toArray() });
       case 'viejas_ok': this.sql.exec("UPDATE pend SET estado='panel' WHERE estado='pend'"); return J({ ok: true });
     }

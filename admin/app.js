@@ -224,7 +224,7 @@ async function linaLoad(){try{var j=await linaApi({op:'lista'});if(j.ok){['pend'
 function linaUsd(c){ // gasto de Claude: sale del credito mensual; el tope lo pone el servidor
   if(!c)return '';if(!c.on)return '<div class="card lnuso"><div class="lnusot"><b>Lina con Claude</b><b>Apagado</b></div><div class="mut">Falta poner la llave. Mientras tanto contesta con el cerebro gratis.</div></div>';
   var d=function(x){x=+x||0;return '$'+x.toFixed(x&&x<0.1?4:2)},p=Math.min(100,Math.round(c.hoy/c.tope*100));
-  return '<div class="card lnuso"><div class="lnusot"><b>Lina con Claude</b><b>'+d(c.hoy)+' de $'+c.tope+' hoy</b></div><div class="meter"><i style="width:'+p+'%"></i></div><div class="mut">Este mes: '+d(c.mes)+' en '+(c.usosMes||0)+(c.usosMes===1?' consulta':' consultas')+'. '+(p>=100?'Llegó al tope de hoy: sigue contestando con el cerebro gratis.':'Si llega al tope del día, sigue con el cerebro gratis.')+'</div></div>'}
+  return '<div class="card lnuso"><div class="lnusot"><b>Lina con Claude</b><b>'+d(c.hoy)+' de $'+c.tope+' hoy</b></div><div class="meter"><i style="width:'+p+'%"></i></div><div class="mut">Este mes: '+d(c.mes)+' en '+(c.usosMes||0)+(c.usosMes===1?' consulta':' consultas')+'. '+(p>=100?'Llegó al tope de hoy: sigue contestando con el cerebro gratis.':'Si llega al tope del día, sigue con el cerebro gratis.')+(c.pausa>Date.now()?'<br><b>Claude está en pausa.</b> Contesta la gratis y vuelve a probar sola. Motivo: '+esc((c.mal&&c.mal.e||'').slice(0,90)):c.bien?'<br>Claude contestó por última vez '+esc(ago(+c.bien.ts))+'.':'')+'</div></div>'}
 function vLina(){
   head('Lina','Tu tutora virtual',1);
   if(!LN){$('#main').innerHTML='<p class="empty">'+esc(LERR||'Cargando…')+'</p>';return}
