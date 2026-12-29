@@ -264,7 +264,7 @@ const TECHO_DIA = 8000;  // de 10,000 gratis; Whisper tiene aparte 1,500 en acad
 // Límites diarios por alumno y para toda la academia; "res" = neuronas apartadas antes de llamar
 /* ===== Claude: la version mas barata, con tope. Precio por millon de tokens de claude-haiku-5-5 (prompts de hasta 100 mil): 0.10 entrada, 0.50 salida ===== */
 const CLAUDE = 'claude-haiku-5-5', USD_ENTRA = 0.10 / 1e6, USD_SALE = 0.50 / 1e6;
-const TOPE_USD = 3;        // por dia: 31 dias x 3 = 93, menos que los 100 de credito del mes
+const TOPE_USD = 2.5;      // por dia: 31 dias x 2.5 = 77.5, menos que los 80 al mes que puso Jesus en el espacio «lina ai»
 const APARTA_USD = 0.002;  // lo que se aparta antes de cada pregunta; al terminar se ajusta a lo real
 /* contesta por partes. Tira error si no hay llave, si ya se llego al tope o si Claude no pudo: quien llama usa el cerebro gratis */
 async function* claudePartes(env, call, messages, cuenta) {
