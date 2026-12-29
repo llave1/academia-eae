@@ -1470,6 +1470,9 @@ export class Cerebro extends DurableObject {
 
 /* ================= Comunidad: perfiles, amigos, mensajes privados, preguntas al grupo =================
    Durable Object con SQLite (plan gratis). Nunca guarda teléfono ni correo. */
+/* filtro antes de publicar (regla 1.2 de Apple, 29-12-2026): groserias fuertes, insultos de odio y sexuales, en español e ingles. Mira palabras completas para no bloquear palabras de la obra */
+const FEAS = new RegExp('(^|[^a-zñ])(' + ['put[oa]s?', 'hij[oa]s? de (la )?(gran )?puta', 'hdp', 'hijueputas?', 'malparid[oa]s?', 'gonorreas?', 'pendej[oa]s?', 'cabron(es|a|as)?', 'ching(a|ar|ate|ada|ados|adas|uen) (tu|a tu|su) madre', 'chinga tu', 'culer[oa]s?', 'maric(a|as|on|ones)', 'joto', 'jotos', 'zorras?', 'perr[oa] de mierda', 'mierda', 'vergas?', 'pinga', 'coño', 'follar(te)?', 'cog(er)?te', 'violarte', 'te voy a matar', 'matate', 'suicidate', 'porno?', 'nudes?', 'desnud[oa]s?', 'nigg(er|a)s?', 'fag(got)?s?', 'fuck(ing|er|ers|ed)?', 'motherfucker', 'bitch(es)?', 'cunt', 'whore', 'kill yourself', 'kys', 'rape', 'sudaca', 'mojad[oa]s? de mierda', 'negr[oa] de mierda'].join('|') + ')(?![a-zñ])', 'i');
+const fea = t => FEAS.test(String(t || '').toLowerCase().replace(/ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'ñ').replace(/[@4]/g, 'a').replace(/3/g, 'e').replace(/[1!]/g, 'i').replace(/0/g, 'o').replace(/\$/g, 's').replace(/(.)\1{2,}/g, '$1'));
 export class Comunidad extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -1503,6 +1506,7 @@ export class Comunidad extends DurableObject {
     const escribir = ['enviar', 'pregunta', 'responder'].includes(op);
     if (escribir) { const r = (this.rate.get(uid) || []).filter(t => now - t < 60000); if (r.length >= 20) return J({ ok: false, error: 'Vas muy rápido. Espera un minuto.' }, 429); r.push(now); this.rate.set(uid, r); }
     if (escribir && (!me || !me.visible) && !inst) return J({ ok: false, error: 'Primero únete a la Comunidad.' }, 400);
+    if ((escribir && fea(b.texto)) || (op === 'perfil' && fea([b.apodo, b.frase, b.meta, b.ciudad].join(' . ')))) return J({ ok: false, code: 'filtro', error: 'Ese texto tiene palabras que no se permiten aquí. Cámbialas y vuelve a enviarlo.' });
     switch (op) {
       case 'yo': {
         const nl = this.one('SELECT COUNT(*) n FROM msg WHERE para=? AND leido=0 AND de NOT IN (SELECT otro FROM bloq WHERE uid=?)', uid, uid).n;

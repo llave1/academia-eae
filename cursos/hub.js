@@ -371,18 +371,20 @@
     }
     /* mi resume (29-12-2026): se arma en español y sale en inglés; el archivo se baja solo al abrirlo */
     var RESU = { h: 'resume', t: 'Mi resume en inglés', s: 'Marca lo que sabes y sale el PDF para mandar', i: '<path d="M6 3h9l4 4v14H6zM15 3v4h4"/><circle cx="10.500" cy="10.500" r="1.800"/><path d="M8 15.500c.5-1.700 4.500-1.700 5 0M15 12h1.500M9 18.500h7"/>' };
+    /* sin cuenta: calculadora, nivel e ingles de obra (cursos/invitado.js) */
+    function abreInv(b, t) { var ya = window.EAE_INV ? Promise.resolve() : new Promise(function (r, j) { var e = document.createElement('script'); e.src = 'cursos/invitado.js?v=1'; e.onload = r; e.onerror = j; document.head.appendChild(e); }); ya.then(function () { EAE_INV.abre(t); }).catch(function () { avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); }); }
     function abreResume(b) {
       var ya = window.eaeResume ? Promise.resolve() : new Promise(function (r, j) { var e = document.createElement('script'); e.src = 'cursos/resume.js?v=1'; e.onload = r; e.onerror = j; document.head.appendChild(e); });
-      b.disabled = true; ya.then(function () { b.disabled = false; window.eaeResume({ nombre: String(s.name || leeCurso1().nombre || '').trim().slice(0, 60), correo: s.email || '', hechos: jefe ? {} : MO || {}, fin: jefe ? {} : EST.fin || {} }); }).catch(function () { b.disabled = false; avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); });
+      b.disabled = true; ya.then(function () { b.disabled = false; window.eaeResume({ nombre: String((s || {}).name || leeCurso1().nombre || '').trim().slice(0, 60), correo: (s || {}).email || '', hechos: jefe ? {} : MO || {}, fin: jefe ? {} : EST.fin || {} }); }).catch(function () { b.disabled = false; avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); });
     }
     function herramientas() {
-      return '<h1 class="hub-title">Herramientas</h1><h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
+      return '<h1 class="hub-title">Herramientas</h1>' + (s ? '' : '<p class="cx-s">Sin cuenta puedes usar la calculadora, el nivel, el inglés de obra y tu resume.</p>') + '<h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
         { h: 'ingles', t: 'Inglés de obra', s: 'Oye la frase, dila tú y Lina te corrige', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' },
         { h: 'buscar', t: 'Diccionario de obra', s: 'Busca en inglés o español y escúchalo', i: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Para trabajar</h2><div class="hu-g">' + [
         { h: 'nec', t: 'Libro del NEC', s: 'Artículos y tablas explicados en español', i: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a1 1 0 0 0-1 1M14 20a2 2 0 0 1 2-2h4V4"/>' },
         { h: 'calc', t: 'Calculadora de dobleces', s: 'Marcas, shrink y deduct para tubo EMT', i: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.1M12 12h.1M15.500 12h.1M8.500 16h.1M12 16h.1M15.500 16h.1"/>' }
-      ].map(filaU).join('') + '</div><h2 class="hu-h">Para conseguir trabajo</h2><div class="hu-g">' + [
+      ].concat(s ? [] : [{ h: 'invitado', t: 'El teléfono como nivel', s: 'Apóyalo en el tubo y lee los grados', i: '<rect x="3" y="9" width="18" height="6" rx="2"/><path d="M10 9v6M14 9v6"/>' }]).map(filaU).join('') + '</div><h2 class="hu-h">Para conseguir trabajo</h2><div class="hu-g">' + [
         RESU,
         { h: 'staffing', t: 'Examen de empresas', s: 'Lo que te preguntan para contratarte, en inglés', i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10h7M8.500 14h7M8.500 17.500h4"/>' }
       ].map(filaU).join('') + '</div>';
@@ -490,7 +492,8 @@
     root.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { window.__hubF = b.getAttribute('data-f'); renderHub(); }); });
     root.querySelectorAll('.hub-nav [data-v]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); if (v === 'lina') { var l = document.getElementById('eaeLinaFab'); if (l) l.click(); return; } try { sessionStorage.setItem('eaeHubV', v); } catch (e) {} renderHub(); }); });
     root.querySelectorAll('[data-abre]').forEach(function (b) { b.addEventListener('click', function () {
-      if (!s || !s.token) { launchBridgeLogin(); return; }
+      if (b.getAttribute('data-abre') === 'invitado') return abreInv(b, 'nivel');
+      if (!s || !s.token) { var q = b.getAttribute('data-abre'); if (q === 'calc' || q === 'ingles') return abreInv(b, q); if (q === 'resume') return abreResume(b); if (q === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; } launchBridgeLogin(); return; }
       if (b.getAttribute('data-abre') === 'resume') return abreResume(b);
       if (b.getAttribute('data-abre') === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; }
       var h = b.getAttribute('data-abre'), k = b.getAttribute('data-cu') || (h === 'calc' ? 'emt' : EST.activo === 'emt' ? 'emt' : 'elec');
@@ -1328,6 +1331,7 @@
     esc: esc,
     fmtBold: fmtBold,
     isInstructor: isInstructor,
+    entrar: launchBridgeLogin,
     openLightbox: openLightbox,
     openSvgLightbox: openSvgLightbox,
     mountCourse: mountCourse,
