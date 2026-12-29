@@ -16,7 +16,7 @@
     listening: false,
     talking: false,
     conv: false,
-    voiceOn: true,
+    voiceOn: (function () { try { return localStorage.getItem('eaeLinaVoz') === '1'; } catch (e) { return false; } })(), /* escribes: contesta escrito; le hablas: te habla. El boton la deja siempre con voz */
     stream: null,
     ac: null,
     vad: null,
@@ -75,8 +75,8 @@
       ".elh-wave{display:none;align-items:center;gap:2px;height:12px}.elh-wave i{display:block;width:3px;height:6px;background:#facc15;border-radius:2px;animation:elhW .7s ease-in-out infinite}.elh-wave i:nth-child(2){animation-delay:.15s}.elh-wave i:nth-child(3){animation-delay:.3s}#eaeLinaBox.listening .elh-wave,#eaeLinaBox.talking .elh-wave{display:inline-flex}@keyframes elhW{0%,100%{height:4px}50%{height:12px}}",
       ".elh-card button{font-family:inherit;cursor:pointer}.elh-btn{width:46px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--c);color:var(--t)}.elh-btn svg,.elh-mic svg,.elh-sugs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#elhClose{background:#facc15;color:#0f172a}#elhTel{background:#15803d;color:#fff}",
       ".elh-end{width:auto;padding:0 14px;border-radius:23px;background:#dc2626;color:#fff;font-weight:700;font-size:14px}.elh-btn[hidden]{display:none}",
-      ".elh-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}",
-      ".elh-ini{margin:auto 0 0;text-align:center;padding:20px 0 14px}.elh-ini img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#facc15}.elh-ini h2{margin:14px 0 2px;font:800 28px/1.2 Montserrat,system-ui,sans-serif;color:var(--t)}.elh-ini p{margin:0;font-size:18px;color:var(--m)}",
+      ".elh-msgs{flex:1;min-width:0;overflow-x:hidden;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}",
+      ".elh-ini{margin:auto 0 0;text-align:center;padding:20px 0 14px}.elh-ini img{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#facc15}.elh-ini h2{margin:14px 0 2px;font:800 28px/1.2 Montserrat,system-ui,sans-serif;color:var(--t)}.elh-ini p{margin:0;font-size:18px;color:var(--m)}.elh-ini .elh-ia{max-width:32ch;margin:8px auto 0;font-size:14px;line-height:1.4}.elh-m.ai{overflow-wrap:anywhere}.elh-rep{display:block;min-height:44px;margin:4px 0 -8px;padding:0;border:0;background:none;color:var(--m);font-size:14px;font-weight:600;text-decoration:underline}",
       ".elh-sugs{display:grid;gap:9px;margin:0 0 auto}.elh-sugs button{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;text-align:left;background:var(--b);color:var(--t);border:1px solid var(--l);border-radius:20px}.elh-sugs svg{flex:none;color:#b45309}[data-theme=dark] .elh-sugs svg{color:#facc15}.elh-sugs b{display:block;font-size:15.5px;line-height:1.3}.elh-sugs small{display:block;margin-top:2px;font-size:14px;color:var(--m)}",
       ".elh-m{max-width:88%;padding:12px 15px;border-radius:18px;font-size:16.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}.elh-m.ai{align-self:flex-start;background:var(--c);color:var(--t);border-bottom-left-radius:6px}.elh-m.me{align-self:flex-end;background:#facc15;color:#0f172a;font-weight:600;border-bottom-right-radius:6px}.elh-m small{display:block;margin-top:6px;font-size:13px;color:var(--m)}",
       ".elh-ft{display:flex;align-items:center;gap:8px;margin:8px 12px calc(10px + env(safe-area-inset-bottom));padding:7px 7px 7px 20px;background:var(--c);border:1px solid #94a3b8;border-radius:40px}.elh-ft:focus-within{border-color:#facc15}",
@@ -127,6 +127,13 @@
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
     return d;
+  }
+
+  /* avisa a la oficina que una respuesta esta mal */
+  function botonRep(q, a, f, loc) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'elh-rep'; b.textContent = '¿Está mal? Avísale a Jesús';
+    b.onclick = function () { b.disabled = true; fetch(LINA_BASE + '/reporte', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getTok() }, body: JSON.stringify({ q: q, a: a, fuente: f || '', loc: loc || '' }) }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw 0; b.textContent = 'Gracias. Jesús la va a revisar.'; }).catch(function () { b.disabled = false; b.textContent = 'No se pudo enviar. Toca otra vez.'; }); };
+    return b;
   }
 
   var SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
@@ -226,7 +233,7 @@
     var doneResolve = null;
     var donePromise = new Promise(function (res) { doneResolve = res; });
 
-    function alive() { return myTok === S.seqTok && S.voiceOn && !document.hidden; }
+    function alive() { return myTok === S.seqTok && (S.voiceOn || S.porVoz) && !document.hidden; }
     function maybeFinish() {
       if (!playing && finished && queue.length === 0) {
         if (myTok === S.seqTok) { S.talking = false; ui(); }
@@ -325,7 +332,7 @@
   }
 
   async function playSalome(text) {
-    if (!S.voiceOn || !text) return;
+    if (!(S.voiceOn || S.porVoz) || !text) return;
     var vq = createVoiceQueue();
     var parts = String(text).replace(/\s+/g, ' ').trim().match(/[^.!?…]+[.!?…]*["”’)]*\s*/g) || [text];
     var acc = '';
@@ -584,7 +591,7 @@
     S.streamAbort = ac;
     var tj = window.EAE_TARJETA ? window.EAE_TARJETA(q, S.prevQ, (S.hist[S.hist.length - 1] || {}).content) : null;
     var payload = { q: q, img: tj && !tj.url ? tj.t : '', enlace: tj && tj.url ? tj.t + ' (' + tj.nota + ')' : '', curso: cx.curso, loc: cx.loc, prev: S.prevQ, ctx: extraCtx, hist: S.hist.slice(-8), nombre: (function () { try { return JSON.parse(localStorage.getItem('eaeBridge2_session') || '{}').name || ''; } catch (e) { return ''; } })(), modoVoz: !!modoVoz, modo: modoVoz ? 'voz' : 'texto', stream: true };
-    var vq = S.voiceOn ? createVoiceQueue() : null;
+    S.porVoz = !!modoVoz; var vq = S.voiceOn || modoVoz ? createVoiceQueue() : null;
     var fullText = '';
     var pending = '';
     var doneData = null;
@@ -653,6 +660,7 @@
             msgEl.appendChild(sm);
           }
           if (tj) msgEl.appendChild(window.EAE_TARJETA_EL(tj));
+          if (!doneData.charla) msgEl.appendChild(botonRep(q, finalText, doneData.fuente, cx.loc));
         }
         var msgsBox2 = document.getElementById('elhMsgs');
         if (msgsBox2) msgsBox2.scrollTop = msgsBox2.scrollHeight;
@@ -730,7 +738,7 @@
         S.greeted = true;
         var no = nombre(), mb = document.getElementById('elhMsgs'), ini = document.createElement('div');
         ini.className = 'elh-ini';
-        ini.innerHTML = '<img src="fotos/lina2_b_base.webp" alt=""><h2></h2><p>¿En qué te ayudo?</p>';
+        ini.innerHTML = '<img src="fotos/lina2_b_base.webp" alt=""><h2></h2><p>¿En qué te ayudo?</p><p class="elh-ia">Soy una tutora con inteligencia artificial y puedo equivocarme. En la obra manda tu foreman.</p>';
         ini.querySelector('h2').textContent = no ? 'Hola, ' + no : 'Hola';
         mb.appendChild(ini);
         var wrap = document.createElement('div');
@@ -764,7 +772,7 @@
     window.addEventListener('pagehide', killAllOnHide);
     window.addEventListener('beforeunload', killAllOnHide);
     document.addEventListener('freeze', killAllOnHide);
-    document.getElementById('elhVoz').onclick = function () { S.voiceOn = !S.voiceOn; if (!S.voiceOn) stopVoice(); ui(); };
+    document.getElementById('elhVoz').onclick = function () { S.voiceOn = !S.voiceOn; S.porVoz = false; try { localStorage.setItem('eaeLinaVoz', S.voiceOn ? '1' : '0'); } catch (e) {} if (!S.voiceOn) stopVoice(); ui(); };
     document.getElementById('elhMic').onclick = toggleMic;
     document.getElementById('elhForm').onsubmit = function (e) {
       e.preventDefault();

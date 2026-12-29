@@ -360,6 +360,12 @@ async function rutas(env, user, path, body) {
   try {
     if (path === '/voz') return [await pideVoz(env, call, body)];
     if (path === '/memoria') return [await memoria(env, call, body)];
+    if (path === '/reporte') { // el alumno avisa que una respuesta esta mal: queda en la oficina y la respuesta automatica guardada se descarta
+      const q = String(body.q || '').trim().slice(0, 400), a = String(body.a || '').trim().slice(0, 1200), qn = normQ(q); if (!qn || !a) return [{ ok: false }, 400];
+      await anotar(env, { q, qn, loc: String(body.loc || '').slice(0, 80), propuesta: a, fuente: String(body.fuente || '').slice(0, 160), aviso: '', motivo: 'reporte' });
+      await env.DB.batch([env.DB.prepare("UPDATE lina_pend SET estado='pend' WHERE qn=?").bind(qn), env.DB.prepare('DELETE FROM lina_banco WHERE qn=? AND auto=1').bind(qn)]);
+      return [{ ok: true }];
+    }
     if (path === '/practica') return [await practica(env, call, body)];
     if (path === '/cerebro/admin') return user.role === 'instructor' ? [await panel(env, call, body)] : [{ ok: false, code: 'forbidden' }, 403];
     if (path === '/cerebro/foto') return [await foto(env, call, body)];
@@ -650,6 +656,16 @@ function esIngles(q) {
   let a = 0, z = 0; for (const x of w) { if (x === 'no' || x === 'me') continue; if (EN.has(x)) a++; if (ES.has(x)) z++; }
   return a >= 2 && a > z * 2;
 }
+/* la busqueda del curso es en español: a la pregunta en inglés se le agregan las palabras equivalentes */
+function enEspanol(q) {
+  if (!esIngles(q)) return q;
+  const T = [['bend|bending', 'cómo doblar, pasos para doblar'], ['stub|stubs|stub-up', 'stub-up de 90, medida, take-up, flecha del bender'], ['offset|offsets', 'offset, marcas, shrink'], ['saddle|saddles', 'saddle, marcas'], ['tools?', 'herramientas'], ['spacing|apart|space', 'separación entre tubos'], ['support|supports|strap|straps', 'soportes, cada cuántos pies'], ['wire|wires', 'cable, calibre'], ['box|boxes', 'caja'], ['breaker', 'breaker'], ['ground|grounding', 'tierra, ground'], ['measure|tape', 'medir, cinta'], ['cut|ream', 'cortar, limar por dentro'], ['fix|wrong|mistake', 'corregir doblez malo'], ['test|voltage', 'probar voltaje, multímetro'], ['trapeze|hang|rack', 'trapeze, colgar tubos']];
+  const si = r => new RegExp('\\b(?:' + r + ')\\b', 'i').test(q);
+  if (si('tools?') && si('bend|bending|conduit|emt')) return 'Qué herramientas necesito para doblar EMT';
+  if (si('fix|wrong|over|short|kink|kinked|crushed') && si('bend|bent|90|pipe|conduit')) return 'Mi doblez salió mal, se salva o se bota';
+  if (si('stub|stubs|stub-up') || (si('bend') && si('90'))) return 'cómo doblar un stub-up de 90 paso a paso: medir, restar el take-up, marcar, flecha del bender, doblar';
+  const E = T.filter(x => si(x[0])).map(x => x[1]).join('. '); return E ? E + '. ' + q : q;
+}
 function normQ(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9/. ]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); }
 const VACIAS = new Set('el la los las un una unos unas de del en y o a al que es son se me mi te tu para por con como cual cuales cuando donde lo le les ya si hay puedo puede debo quiero saber dime explicame hola lina favor oye esto eso esta este'.split(' '));
 const claves = n => new Set(n.split(' ').filter(w => w && !VACIAS.has(w)).map(w => /\d/.test(w) ? w : w.replace(/(es|s)$/, '')));
@@ -710,7 +726,7 @@ const SALUDO = /^\s*[¡¿]*(hola|buen[oa]s( d[ií]as| tardes| noches)?|qu[eé] t
 const MAPA = 'Misión de la academia: la creó Jesús Moreno para que helpers y aprendices hispanos en Estados Unidos, y quien empieza desde cero, lleguen a la obra preparados, seguros y con confianza, en español y con los nombres en inglés. Certificado: módulos, examen final, prueba práctica y firma de Jesús; se verifica en verify.elaprendizelectrico.com; no es licencia. La academia tiene tres cursos abiertos, y se hace uno a la vez: al aprobar el examen final se abre el siguiente. «Electricidad Básica»: ¿Qué es la electricidad?, Seguridad en la obra, Herramientas y materiales, Medidas y matemáticas (tape measure), Cables, panel y ground, Aparatos (receptacles y switches), Bajo voltaje, y Buscar fallas. «Doblado de Tubo EMT»: Conceptos de EMT, Materiales y herramientas, Taller de dobleces (cinta y marcas, 90°, offset, saddles, back to back, combinados y examen de obra), Doblado (stub-up, back-to-back, offset, kick, saddles) y Más del EMT. «Lectura de Planos Residenciales»: Planos y símbolos, Electricidad y seguridad, Switches y lights, Receptacles y protección, Panel, service y conduit, Low voltage, y Del plano a la inspección. El de Planos Comerciales e Industriales está en preparación. Además: calculadora de dobleces, simulador, inglés de obra, el Libro del NEC 2023 explicado (165 artículos y sus tablas), examen, prácticas con fotos y certificado.';
 /* suma los grados de una corrida: «tres 90 y dos offsets de 30» (29-12-2026) */
 function sumaGrados(t) {
-  const N = '(\\d{1,2}|' + Object.keys(CN).slice(0, 11).join('|') + ')', num = (x) => CN[x] || +x, P = []; let tot = 0, r = t;
+  const N = '(\\d{1,2}|' + Object.keys(CN).slice(0, 11).join('|') + ')', num = (x) => CN[x] || +x, P = []; let tot = 0, r = t.replace(/\bnoventas?\b/g, '90');
   const saca = (re, f) => { r = r.replace(re, (...m) => { const x = f(m); if (x && x.n > 0 && x.n <= 12 && x.g <= 360) { P.push(x.n + ' ' + x.q + ' = ' + x.n * x.g + '°'); tot += x.n * x.g; } return ' ; '; }); };
   const A = '(?:\\s*(?:de|a|at|of))?\\s*(10|15|22\\.5|22|30|45|60)\\b(?!\\s*(?:pulg|"|in\\b))(?:\\s*(?:°|grados?))?';
   saca(new RegExp('\\b' + N + '\\s+(?:offsets?|kicks?|rolling offsets?)' + A, 'g'), (m) => { const g = +m[2], k = /kick/.test(m[0]) ? 1 : 2; return { n: num(m[1]), g: g * k, q: k === 1 ? 'kick de ' + g + '°' : 'offset de ' + g + '° (son 2 curvas, ' + 2 * g + '° cada offset)' }; });
@@ -826,8 +842,8 @@ async function prepararCerebro(env, call, b) {
   // todo a la vez: palabras, significado, banco y pendientes
   const [exactos, d1Hits, porSentido, bk, pr] = await Promise.all([
     archivo || saludo ? [] : buscarArticulo(env, q),
-    archivo || saludo ? [] : buscarCursosD1(env, q, cursoId, antesQ, loc),
-    archivo || saludo ? [] : buscarSentido(env, (antesQ ? antesQ + '. ' : '') + q, cursoId, hablada ? 520 : 900),
+    archivo || saludo ? [] : buscarCursosD1(env, enEspanol(q), cursoId, antesQ, loc),
+    archivo || saludo ? [] : buscarSentido(env, (antesQ ? antesQ + '. ' : '') + enEspanol(q), cursoId, hablada ? 520 : 900),
     ver ? enBanco(env, qn, dep) : null,
     ver ? env.DB.prepare('SELECT estado FROM lina_pend WHERE qn=?').bind(qn).first() : null
   ]);
