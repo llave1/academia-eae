@@ -1,7 +1,9 @@
-// Lina IA: servidor pequeño de Cloudflare (plan gratis). Todo corre en Workers AI; no hay OpenRouter ni ningún servicio de pago.
+// Lina IA: servidor pequeño de Cloudflare (plan gratis). Contesta Claude Haiku 5.5 con tope diario en dolares (29-12-2026);
+// sin llave, sin saldo o si falla, contesta sola con Workers AI, que es gratis.
 // Bindings: AI (Workers AI), Api (academia-eae-api, comprueba la sesión), DB (D1: preguntas y banco), CER y COM (Durable Objects).
-// No tiene llaves ni secretos.
+// La llave de Claude vive SOLO como secreto de Cloudflare (ANTHROPIC_API_KEY). Nunca en este archivo ni en el repositorio.
 import { DurableObject } from 'cloudflare:workers';
+import Anthropic from '@anthropic-ai/sdk';
 
 const M = 0xFFFFFFFF;
 const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
@@ -260,6 +262,27 @@ const RESPALDO = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';  // pregunta difíc
 const NEU = { [LIGERO]: [5500, 36400], [VISION]: [9091, 27273], [RESPALDO]: [26668, 204805] };
 const TECHO_DIA = 8000;  // de 10,000 gratis; Whisper tiene aparte 1,500 en academia-eae-api
 // Límites diarios por alumno y para toda la academia; "res" = neuronas apartadas antes de llamar
+/* ===== Claude: la version mas barata, con tope. Precio por millon de tokens de claude-haiku-5-5 (prompts de hasta 100 mil): 0.10 entrada, 0.50 salida ===== */
+const CLAUDE = 'claude-haiku-5-5', USD_ENTRA = 0.10 / 1e6, USD_SALE = 0.50 / 1e6;
+const TOPE_USD = 3;        // por dia: 31 dias x 3 = 93, menos que los 100 de credito del mes
+const APARTA_USD = 0.002;  // lo que se aparta antes de cada pregunta; al terminar se ajusta a lo real
+/* contesta por partes. Tira error si no hay llave, si ya se llego al tope o si Claude no pudo: quien llama usa el cerebro gratis */
+async function* claudePartes(env, call, messages, cuenta) {
+  if (!env.ANTHROPIC_API_KEY) throw new Error('claude_sin_llave');
+  if (!(await call('dolar', { aparta: APARTA_USD })).ok) throw new Error('claude_tope');
+  let usd = 0;
+  try {
+    const cliente = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, timeout: 25000, ...(env.CLAUDE_URL ? { baseURL: env.CLAUDE_URL } : {}) });
+    const system = messages.filter(m => m.role === 'system').map(m => m.content).join('\n\n'), m = messages.filter(x => x.role !== 'system'); while (m.length && m[0].role !== 'user') m.shift();
+    const flujo = cliente.messages.stream({ model: CLAUDE, max_tokens: 2000, output_config: { effort: 'low' }, system, messages: m });
+    let hubo = false;
+    for await (const ev of flujo) if (ev.type === 'content_block_delta' && ev.delta.type === 'text_delta' && ev.delta.text) { hubo = true; yield ev.delta.text; }
+    const fin = await flujo.finalMessage(), u = fin.usage || {};
+    usd = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * USD_ENTRA + (u.output_tokens || 0) * USD_SALE;
+    if (cuenta) { cuenta.usd = usd; cuenta.entra = u.input_tokens; cuenta.sale = u.output_tokens; }
+    if (!hubo) throw new Error('claude_' + (fin.stop_reason || 'vacio'));
+  } finally { await call('dolar', { ajusta: usd - APARTA_USD }).catch(() => {}); }
+}
 const TIPOS = { q: { al: 40, tot: 1e6, res: 35 }, foto: { al: 6, tot: 60, res: 20 }, charla: { al: 30, tot: 200, res: 30 }, voz: { al: 300, tot: 6000, res: 0 }, prac: { al: 45, tot: 1200, res: 25 }, memo: { al: 12, tot: 400, res: 15 }, llama: { al: 3, tot: 15, res: 90 } };
 
 /* COMO LE HABLA (Jesus, 28-12-2026): por su nombre, no «cariño». El cerebro sigue escribiendo «cariño» donde iria el nombre; aqui se cambia al salir,
@@ -338,13 +361,13 @@ export default {
     if (path === '/voz/mp3') {
       if (!env.CER || !env.DB) return out({ ok: false, code: 'no_cerebro' }, 503);
       const stub = env.CER.get(env.CER.idFromName('main'));
-      const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
+      const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, cl: !!env.ANTHROPIC_API_KEY, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
       return await pideVozMp3(env, call, body, cors, ctx);
     }
     if (path === '/cerebro-stream' || (path === '/cerebro' && body && body.stream === true)) {
       if (!env.AI || !env.CER || !env.DB) return out({ ok: false, code: 'no_cerebro', error: 'El cerebro de Lina no está listo.' }, 503);
       const stub = env.CER.get(env.CER.idFromName('main'));
-      const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
+      const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, cl: !!env.ANTHROPIC_API_KEY, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
       body.nombre = user.name || nombreDe(body.nombre); body.uid = user.uid; return await cerebroStream(env, call, body, cors, ctx);
     }
     body.nombre = user.name || nombreDe(body.nombre); body.uid = user.uid; const [d, s] = await rutas(env, user, path, body);
@@ -356,7 +379,7 @@ export default {
 async function rutas(env, user, path, body) {
   if (!env.AI || !env.CER || !env.DB) return [{ ok: false, code: 'no_cerebro', error: 'El cerebro de Lina no está listo.' }, 503];
   const stub = env.CER.get(env.CER.idFromName('main'));
-  const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
+  const call = (op, x) => stub.fetch('https://cer/', { method: 'POST', body: JSON.stringify({ op, uid: user.uid, role: user.role, cl: !!env.ANTHROPIC_API_KEY, techo: Math.min(TECHO_DIA, +env.TECHO_PRUEBA || TECHO_DIA), ...x }) }).then(r => r.json());
   try {
     if (path === '/voz') return [await pideVoz(env, call, body)];
     if (path === '/memoria') return [await memoria(env, call, body)];
@@ -688,6 +711,10 @@ async function anotar(env, x) { // una fila por pregunta; si se repite, sube el 
 }
 const sinCuota = m => /4006|neuron|allocation|quota/i.test(m);
 async function pensar(env, call, modelo, res, messages, max) {
+  if ((modelo === CEREBRO || modelo === LIGERO) && env.ANTHROPIC_API_KEY) {
+    try { let t = ''; for await (const x of claudePartes(env, call, messages)) t += x; t = t.replace(/\*\*?/g, '').replace(/^#+\s*/gm, '').trim(); if (t) { await call('uso', { neu: -res }); return { text: t, neu: 0, claude: 1 }; } }
+    catch (e) { console.log('claude no contesto', e && e.status || '', String(e && e.message || e).slice(0, 120)); }
+  }
   const r = await env.AI.run(modelo, { messages, max_tokens: max, temperature: 0.2, ...(modelo === RESPALDO ? {} : { chat_template_kwargs: { enable_thinking: false } }) });
   const ch = r && r.choices && r.choices[0], us = (r && r.usage) || {}, p = NEU[modelo];
   const text = String((ch && ch.message && ch.message.content) || (r && r.response) || '').replace(/<think>[\s\S]*?<\/think>/g, '').replace(/\*\*?/g, '').replace(/^#+\s*/gm, '').trim();
@@ -960,7 +987,7 @@ async function cerebro(env, call, b) {
   const prep = await prepararCerebro(env, call, b);
   if (prep.instant) return prep.instant;
   let r = null, modelo = 'glm', fallo = '';
-  try { r = await pensar(env, call, prep.modelo, TIPOS.q.res, prep.messages, prep.max); } catch (e) { fallo = String(e && e.message || e); }
+  try { r = await pensar(env, call, prep.modelo, TIPOS.q.res, prep.messages, prep.max); if (r && r.claude) modelo = 'claude'; } catch (e) { fallo = String(e && e.message || e); }
   if (fallo && sinCuota(fallo)) { await call('agotar', {}); await prep.guardar({ motivo: 'agotado' }); return { ok: false, code: 'agotado' }; }
   if (fallo || !r.text || (/NO_ESTA/.test(r.text) && claves(normQ(prep.q)).size >= 9)) {
     const p2 = await call('pre', { tipo: 'llama' });
@@ -1050,7 +1077,12 @@ async function cerebroStream(env, call, b, cors, ctx) {
       await sendEv('delta', { t: c });
       if (b.vozya && !pri.ya) { pri.t += c; const m = trozoUno(pri.t); if (m) { pri.ya = 1; pri.p = primeraVoz(env, call, sendEv, m); } }
     };
-    try {
+    let conClaude = false;
+    if (env.ANTHROPIC_API_KEY) {
+      try { for await (const tok of claudePartes(env, call, prep.messages)) { rawFull += tok; if (!stopEmit) { hold += tok; await flushSafe(false); } } await flushSafe(true); conClaude = true; modelo = 'claude'; estNeu = 0; await call('uso', { neu: -TIPOS.q.res }); }
+      catch (e) { console.log('claude no contesto', e && e.status || '', String(e && e.message || e).slice(0, 120)); if (emitted > 0) { conClaude = true; modelo = 'claude'; estNeu = 0; } else { rawFull = ''; hold = ''; inThink = false; stopEmit = false; et0 = false; } }
+    }
+    if (!conClaude) try {
       const aiStream = await env.AI.run(prep.modelo, {
         messages: prep.messages,
         max_tokens: prep.max,
@@ -1358,9 +1390,11 @@ export class Cerebro extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS uso(uid TEXT, dia TEXT, n INTEGER DEFAULT 0, PRIMARY KEY(uid,dia));
       CREATE TABLE IF NOT EXISTS gasto(dia TEXT PRIMARY KEY, neu REAL DEFAULT 0, agotado INTEGER DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS dolar(dia TEXT PRIMARY KEY, usd REAL DEFAULT 0, n INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS cache2(k TEXT PRIMARY KEY, texto TEXT, ts INTEGER);
       CREATE TABLE IF NOT EXISTS pend(id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT, nombre TEXT, q TEXT, qn TEXT, motivo TEXT, ts INTEGER, estado TEXT DEFAULT 'pend');`);
   }
+  usd(dia) { return (this.sql.exec('SELECT usd FROM dolar WHERE dia=?', dia).toArray()[0] || { usd: 0 }).usd; }
   one(s, ...a) { return this.sql.exec(s, ...a).toArray()[0] || null; }
   async fetch(req) {
     const J = d => new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } });
@@ -1371,15 +1405,19 @@ export class Cerebro extends DurableObject {
       case 'pre': {
         if (b.k) { const c = this.one('SELECT texto FROM cache2 WHERE k=? AND ts>?', b.k, now - 14 * 864e5); if (c) return J({ cache: c.texto }); }
         const t = TIPOS[b.tipo], lim = b.role === 'instructor' ? t.al * 10 : t.al;
-        if (b.tipo !== 'voz' && (g.agotado || g.neu + t.res > b.techo)) return J({ agotado: true });
+        if (b.tipo !== 'voz' && !(b.cl && ['q', 'charla', 'memo', 'prac'].includes(b.tipo) && this.usd(dia) + APARTA_USD < TOPE_USD) && (g.agotado || g.neu + t.res > b.techo)) return J({ agotado: true });
         if (n(b.uid + ':' + b.tipo) >= lim || n('*:' + b.tipo) >= t.tot) return J({ limite: true, lim });
         for (const u of [b.uid + ':' + b.tipo, '*:' + b.tipo]) this.sql.exec('INSERT INTO uso(uid,dia,n) VALUES(?,?,1) ON CONFLICT(uid,dia) DO UPDATE SET n=n+1', u, dia);
         mas(t.res); return J({ ok: true, neu: g.neu });
       }
+      case 'dolar': {
+        const x = b.ajusta != null ? +b.ajusta || 0 : +b.aparta || 0; if (b.aparta != null && this.usd(dia) + x > TOPE_USD) return J({ ok: false });
+        this.sql.exec('INSERT INTO dolar(dia,usd,n) VALUES(?,?,?) ON CONFLICT(dia) DO UPDATE SET usd=usd+excluded.usd, n=n+excluded.n', dia, x, b.aparta != null ? 1 : 0); return J({ ok: true });
+      }
       case 'uso': mas(+b.neu || 0); return J({ ok: true });
       case 'cache': this.sql.exec('INSERT OR REPLACE INTO cache2(k,texto,ts) VALUES(?,?,?)', b.k, b.texto, now); return J({ ok: true });
       case 'agotar': this.sql.exec('INSERT INTO gasto(dia,agotado) VALUES(?,1) ON CONFLICT(dia) DO UPDATE SET agotado=1', dia); return J({ ok: true });
-      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
+      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), claude: { on: !!b.cl, hoy: +this.usd(dia).toFixed(4), tope: TOPE_USD, mes: +((this.one('SELECT SUM(usd) s, SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).s || 0).toFixed(4), usosMes: (this.one('SELECT SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).n || 0 }, fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
       case 'viejas': return J({ lista: this.sql.exec("SELECT q,qn,motivo,ts FROM pend WHERE estado='pend' LIMIT 100").toArray() });
       case 'viejas_ok': this.sql.exec("UPDATE pend SET estado='panel' WHERE estado='pend'"); return J({ ok: true });
     }
