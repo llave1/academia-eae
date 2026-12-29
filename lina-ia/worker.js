@@ -357,7 +357,7 @@ export default {
       }
       if (!r) return out({ ok: false }, 404);
       const bin = Uint8Array.from(atob(r.b), c => c.charCodeAt(0));
-      return new Response(bin, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
+      return new Response(masVolumen(bin), { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'Accept-Ranges': 'none' } });
     }
     if (req.method !== 'POST') return out({ ok: true, service: 'lina-ia', ai: !!env.AI, api: !!(env.API || env.Api || env.api), com: !!env.COM, cer: !!env.CER, db: !!env.DB, vec: !!env.VEC, kb: 11, openrouter: false });
 
@@ -1351,6 +1351,20 @@ async function pideVoz(env, call, b) {
     return { ok: true, h, hay: r.hay | 0, n: r.n | 0 };
   }
 }
+/* Sube el volumen del MP3 sin volver a comprimirlo: cada paso suma 1.5 dB en el campo global_gain de cada cuadro (como mp3gain). La voz sale del servicio unos 5 dB mas baja que las lecciones.
+   Solo toca MPEG-2/2.5 capa 3 en mono sin CRC, que es lo que usamos (24 kHz, 48 kb/s); cualquier otra cosa sale igual que entro. */
+export function masVolumen(bin, pasos = 3) {
+  const BR = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160], b = new Uint8Array(bin); let i = 0;
+  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) i = 10 + ((b[6] & 127) << 21 | (b[7] & 127) << 14 | (b[8] & 127) << 7 | b[9] & 127);
+  while (i + 12 < b.length) {
+    if (b[i] !== 0xff || (b[i + 1] & 0xe0) !== 0xe0) { i++; continue; }
+    const ver = b[i + 1] >> 3 & 3, capa = b[i + 1] >> 1 & 3, crc = !(b[i + 1] & 1), br = BR[b[i + 2] >> 4], sr = [22050, 24000, 16000][b[i + 2] >> 2 & 3] / (ver === 0 ? 2 : 1), pad = b[i + 2] >> 1 & 1, mono = b[i + 3] >> 6 === 3;
+    if (ver === 1 || ver === 3 || capa !== 1 || !br || !(sr > 0)) { i++; continue; }
+    if (mono && !crc) { /* informacion lateral: 8+1+12+9 = 30 bits antes de global_gain (8 bits) */ const o = i + 4 + 3, v = (b[o] & 3) << 6 | b[o + 1] >> 2; if (v) { const n = Math.min(255, v + pasos * 1); b[o] = b[o] & 252 | n >> 6; b[o + 1] = b[o + 1] & 3 | (n & 63) << 2; } }
+    i += Math.floor(72000 * br / sr) + pad;
+  }
+  return b;
+}
 /* GB-245: Salomé directo en 1 solo viaje HTTP (audio/mpeg), caché D1 en segundo plano via waitUntil */
 async function pideVozMp3(env, call, b, cors, ctx) {
   const t = String(b && b.t || '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 600);
@@ -1363,7 +1377,7 @@ async function pideVozMp3(env, call, b, cors, ctx) {
     const cached = await env.DB.prepare('SELECT b, n FROM lina_voz WHERE h=? AND i=0').bind(h).first();
     if (cached && cached.b && cached.n === 1) {
       const bin = Uint8Array.from(atob(cached.b), c => c.charCodeAt(0));
-      return new Response(bin, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Voz-Cache': 'hit' } });
+      return new Response(masVolumen(bin), { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Voz-Cache': 'hit' } });
     }
   } catch (e) {}
   const pre = await permiso;
@@ -1384,7 +1398,7 @@ async function pideVozMp3(env, call, b, cors, ctx) {
         } catch (e) {}
       })());
     }
-    return new Response(mp3, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store', 'X-Voz-Cache': 'miss' } });
+    return new Response(masVolumen(mp3), { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store', 'X-Voz-Cache': 'miss' } });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, code: 'voz_error', error: String(e && e.message || e).slice(0, 120) }), { status: 502, headers: { ...cors, 'Content-Type': 'application/json' } });
   }
