@@ -294,6 +294,18 @@ Certificado e insignia = Certificate and badge
 Comenzar curso = Start course
 Seguir curso = Continue course
 Ver temario = See course outline
+Aprende el oficio de = Learn the trade of an
+En español, desde tu teléfono y practicando en 3D antes de llegar a la obra. = In Spanish, on your phone, practicing in 3D before you get to the job site.
+Empezar gratis = Start free
+Toca un curso para ver su temario. = Tap a course to see its outline.
+Lo que más nos preguntan. = What people ask us most.
+¿Es gratis? = Is it free?
+No. El curso está en español. Los materiales y las herramientas se enseñan con su nombre en inglés, porque así los llaman en la obra. = No. The course is in Spanish. Materials and tools are taught with their English names, because that is what they are called on the job.
+Para ayudantes que quieren crecer y para quien empieza desde cero en Estados Unidos. = For helpers who want to grow and for anyone starting from zero in the United States.
+Verificar un certificado = Verify a certificate
+8 módulos · 16 horas = 8 modules · 16 hours
+5 módulos · 8 horas = 5 modules · 8 hours
+7 módulos · 13 horas = 7 modules · 13 hours
 Crear cuenta gratis = Create free account
 Estas las puedes usar sin cuenta. = You can use these without an account.
 Frases para escuchar y repetir = Phrases to listen to and repeat
@@ -600,7 +612,7 @@ Sin conexión con Lina ahora mismo. Intenta otra vez. = No connection with Lina 
   }
   /* el botón: en la entrada y en la barra del panel */
   function pon() {
-    [['#eaeGate .eg', 'g'], ['#cxIdi', 'c']].forEach(function (x) {
+    [['#eaeGate .eg', 'g'], ['#cxIdi', 'c'], ['#ptIdi', 'p']].forEach(function (x) {
       var c = document.querySelector(x[0]); if (!c || c.querySelector('.idi')) return;
       var b = document.createElement('div'); b.className = 'idi idi-' + x[1]; b.setAttribute('data-noidi', ''); b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Idioma / Language');
       b.innerHTML = '<button type="button" lang="es" data-l="es" aria-pressed="' + !en + '" aria-label="Español">ES</button><button type="button" lang="en" data-l="en" aria-pressed="' + en + '" aria-label="English">EN</button>';

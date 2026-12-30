@@ -78,7 +78,7 @@ if (Capacitor.isNativePlatform() && !window.EAE_NATIVO) {
   /* ---------- 5. detalles de una app de verdad ---------- */
   try { Object.defineProperty(navigator, 'standalone', { configurable: true, get: () => true }); } catch (e) {} // no pide «agregar a la pantalla de inicio»
   StatusBar.setStyle({ style: Style.Dark }).catch(nada);
-  const lista1 = setInterval(() => { if (document.querySelector('#eaeGate .eg,.cat,.view.on')) { clearInterval(lista1); SplashScreen.hide({ fadeOutDuration: 250 }).catch(nada); } }, 80); setTimeout(() => SplashScreen.hide().catch(nada), 6000);
+  const lista1 = setInterval(() => { if (document.querySelector('#eaeGate .eg,#eaeGate .pt,.cat,.view.on')) { clearInterval(lista1); SplashScreen.hide({ fadeOutDuration: 250 }).catch(nada); } }, 80); setTimeout(() => SplashScreen.hide().catch(nada), 6000);
   addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.pri,.cx-go,.lsgo,.pgn'); if (b) Haptics.impact({ style: ImpactStyle.Light }).catch(nada);
     const a = e.target.closest && e.target.closest('a[href^="https://elaprendizelectrico.com/"],a[href^="https://verify.elaprendizelectrico.com/"]'); if (a) { e.preventDefault(); Browser.open({ url: a.href, toolbarColor: '#0f172a' }).catch(nada); }
