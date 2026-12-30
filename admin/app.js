@@ -217,22 +217,24 @@ function vFicha(uid){
 }
 
 /* ---------- Lina: preguntas por aprobar, voz Dora pendiente y banco ---------- */
-var LINA='https://lina-ia.eae-aprendiz.workers.dev/cerebro/admin',LN=null,LT='rev',LERR='';
+var LINA='https://lina-ia.eae-aprendiz.workers.dev/cerebro/admin',LN=null,LT='rev',LERR='',LPR=false;
 function linaApi(b){return fetch(LINA,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(S&&S.token||'')},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 async function linaLoad(){try{var j=await linaApi({op:'lista'});if(j.ok){['pend','banco','resp','l'].forEach(function(k){if(k==='pend'&&!Array.isArray(j[k]))j[k]=[]});LN=j;LERR=''}else LERR=j.error||'No pude abrir las preguntas de Lina.'}catch(e){LERR='No pude conectar con Lina. Toca ⟳.'}
   var n=LN?LN.pend.length:0;num('#nbl',n);badge()}
 function usd(x){x=+x||0;return '$'+x.toFixed(x&&x<0.1?4:2)}
 /* consumo de Lina: el cerebro gratis (Cloudflare) y el de la API de Claude. La API va primero; al llegar al tope del dia contesta el gratis */
-function linaCons(h){var c=h.claude||{},pg=Math.min(100,Math.round((h.neu||0)/(h.techo||8000)*100)),pa=Math.min(100,Math.round((c.hoy||0)/(c.tope||1)*100)),tm=c.topeMes||80,pm=Math.min(100,Math.round((c.mes||0)/tm*100));
+function linaCons(h){var c=h.claude||{},pg=Math.min(100,Math.round((h.neu||0)/(h.techo||8000)*100)),pa=Math.min(100,Math.round((c.hoy||0)/(c.tope||1)*100)),tm=c.topeMes||100,pm=Math.min(100,Math.round((c.mes||0)/tm*100));
   var fila=function(t,v,p,s,k){return '<div class="lcf '+k+'"><div class="lnusot"><b>'+t+'</b><b>'+v+'</b></div><div class="meter"><i style="width:'+Math.max(p?2:0,p)+'%"></i></div><div class="mut">'+s+'</div></div>'};
   var hoy=new Date(),D=[];for(var i=6;i>=0;i--){var f=new Date(hoy-i*864e5),k=f.toISOString().slice(0,10),r=(c.dias||[]).filter(function(x){return x.dia===k})[0]||{};D.push([['D','L','M','M','J','V','S'][f.getUTCDay()],+r.usd||0,+r.neu||0])}
   var mx=Math.max.apply(null,D.map(function(d){return d[1]}).concat(0.01)),mn=Math.max.apply(null,D.map(function(d){return d[2]}).concat(1));
-  return '<div class="card lnuso lcon"><h3 style="margin:0 0 12px">Consumo de Lina</h3>'+
+  return '<div class="card lnuso lcon"><h3 style="margin:0 0 12px;display:flex;align-items:center;gap:8px">Consumo de Lina<span class="lvi">En vivo</span></h3>'+
     fila('API hoy',c.on?usd(c.hoy)+' de $'+c.tope:'Apagada',pa,c.on?(pa>=100?'Llegó al tope de hoy. Sigue contestando la gratis.':'Es la que contesta primero.'):'Falta la llave. Contesta la gratis.','api')+
     (c.on?fila('API este mes',usd(c.mes)+' de $'+tm,pm,(c.usosMes||0)+(c.usosMes===1?' consulta':' consultas')+(c.usosMes?', unos '+usd(c.mes/c.usosMes)+' cada una':'')+'. Sale del crédito de tu plan.','api'):'')+
     fila('Gratis hoy',(h.agotado?100:pg)+'%',h.agotado?100:pg,(h.preguntas||0)+(h.preguntas===1?' pregunta':' preguntas')+' y '+(h.fotos||0)+(h.fotos===1?' foto':' fotos')+'. Costo: $0. Vuelve a cero cada día.','gra')+
     '<div class="lcg" role="img" aria-label="Consumo de los últimos siete días">'+D.map(function(d){return '<span><i class="a" style="height:'+(d[1]?Math.max(4,d[1]/mx*54):0)+'px"></i><i class="g" style="height:'+(d[2]?Math.max(4,d[2]/mn*54):0)+'px"></i><b>'+d[0]+'</b></span>'}).join('')+'</div><div class="lcl"><span><i class="a"></i>API</span><span><i class="g"></i>Gratis</span><small>Últimos 7 días</small></div>'+
     (c.pausa>Date.now()?'<p class="mut"><b>Claude está en pausa.</b> Contesta la gratis y vuelve a probar sola. Motivo: '+esc((c.mal&&c.mal.e||'').slice(0,90))+'</p>':'')+'</div>'}
+/* en vivo: mientras la pantalla de Lina este abierta, el consumo se pide cada 10 segundos y solo cambia su tarjeta */
+setInterval(async function(){if(document.hidden||!/^#lina/.test(location.hash)||!$('.lcon'))return;try{var j=await linaApi({op:'lista'});if(j&&j.ok&&LN&&$('.lcon')){LN.hoy=j.hoy;$('.lcon').outerHTML=linaCons(j.hoy||{})}}catch(e){}},10000);
 function vLina(){
   head('Lina','Tu tutora virtual',1);
   if(!LN){$('#main').innerHTML='<p class="empty">'+esc(LERR||'Cargando…')+'</p>';return}
@@ -241,7 +243,7 @@ function vLina(){
   var T=[['rev','Por contestar',LN.pend.length],['ban','Lo que sabe',viva.length],['fal','Fallos comunes','']];
   var fl=function(p,tag,cuerpo){return '<details class="card lnfila" data-id="'+p.id+'"><summary><span class="lnfq">'+esc(p.q)+'</span><span class="lnfm">'+tag+' · '+(p.veces>1?p.veces+' veces':'1 vez')+' · '+esc(ago(+(p.ult||p.ts)))+'</span></summary>'+cuerpo+'</details>'};
   var o=linaCons(h)+
-    '<div class="chips">'+T.map(function(t){return '<button data-lt="'+t[0]+'" class="'+(LT===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' <span class="lnn">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
+    '<details class="card lnpr" id="lnpr"'+(LPR?' open':'')+'><summary><b>Preguntas y respuestas</b><span class="lnfm">Guardadas aquí. Ábrelas cuando quieras verlas.</span></summary><div class="chips">'+T.map(function(t){return '<button data-lt="'+t[0]+'" class="'+(LT===t[0]?'on':'')+'">'+t[1]+(t[2]!==''?' <span class="lnn">'+t[2]+'</span>':'')+'</button>'}).join('')+'</div>';
   var sab=function(p){return fl(p,+p.auto?'La aprendió sola':'La escribiste tú','<div class="lp">'+esc(p.respuesta)+'</div>'+(p.fuente?'<div class="lf">Fuente: '+esc(p.fuente)+'</div>':'')+'<textarea class="ta hide" aria-label="Tu respuesta" style="margin-top:8px">'+esc(p.respuesta)+'</textarea><div class="b3"><button class="btn by" data-a="eb">Corregir</button><button class="btn br" data-a="qu">Quitar</button></div>')};
   if(LT==='rev')o+='<p class="mut lnay">Preguntas que Lina no encontró en el curso. Escribe la respuesta una vez y ella la dará siempre, con su voz.</p>'+(LN.pend.map(function(p){
     return fl(p,p.motivo==='reporte'?'Un alumno dice que está mal':p.propuesta?(p.fuente==='Conocimiento general'?'Contestó con conocimiento general':'Revisa su respuesta'):(p.motivo==='agotado'?'Sin cuota ese día':'Sin respuesta'),(p.loc?'<div class="lf">Estaba en: '+esc(p.loc)+'</div>':'')+
@@ -250,7 +252,8 @@ function vLina(){
       '<div class="b3">'+(p.propuesta?'<button class="btn bg" data-a="ok">Aprobar</button><button class="btn by" data-a="ed">Corregir</button>':'<button class="btn bg" data-a="ok" style="grid-column:span 2">Guardar</button>')+'<button class="btn br" data-a="no">Descartar</button></div>')}).join('')||'<p class="empty">No hay preguntas por contestar.</p>');
   else if(LT==='fal')o+=fallosHtml();
   else o+=(viva.map(sab).join('')||'<p class="empty">Aquí aparece lo que Lina va aprendiendo.</p>')+(vie.length?'<details class="card lnvie"><summary><b>Respuestas viejas que ya no usa</b><span class="lnfm">'+vie.length+' guardadas por el cerebro anterior. Lina las ignora.</span></summary><div>'+vie.map(sab).join('')+'</div></details>':'');
-  $('#main').innerHTML=o;
+  $('#main').innerHTML=o+'</details>';
+  $('#lnpr').addEventListener('toggle',function(e){if(e.target===this)LPR=this.open});
   document.querySelectorAll('[data-lt]').forEach(function(b){b.onclick=function(){LT=b.dataset.lt;vLina()}});
   document.querySelectorAll('.lnfila [data-a]').forEach(function(b){b.onclick=async function(){var c=b.closest('.lnfila'),id=+c.dataset.id,a=b.dataset.a,t=$('textarea',c);
     if((a==='ed'||a==='eb')&&t.classList.contains('hide')){t.classList.remove('hide');$('.lp',c).classList.add('hide');b.textContent=a==='eb'?'Guardar':'Cancelar';if(a==='ed')$('[data-a=ok]',c).textContent='Guardar y aprobar';t.focus();return}

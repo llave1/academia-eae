@@ -264,7 +264,7 @@ const TECHO_DIA = 8000;  // de 10,000 gratis; Whisper tiene aparte 1,500 en acad
 // Límites diarios por alumno y para toda la academia; "res" = neuronas apartadas antes de llamar
 /* ===== Claude: la version mas barata, con tope. Precio por millon de tokens de claude-haiku-5-5 (prompts de hasta 100 mil): 0.10 entrada, 0.50 salida ===== */
 const CLAUDE = 'claude-haiku-5-5', USD_ENTRA = 0.10 / 1e6, USD_SALE = 0.50 / 1e6;
-const TOPE_USD = 2.5;      // por dia: 31 dias x 2.5 = 77.5, menos que los 80 al mes que puso Jesus en el espacio «lina ai»
+const TOPE_USD = 3.2;      // por dia: 31 dias x 3.2 = 99.2, menos que los 100 al mes que puso Jesus en el espacio «lina ai»
 const APARTA_USD = 0.002;  // lo que se aparta antes de cada pregunta; al terminar se ajusta a lo real
 /* contesta por partes. Tira error si no hay llave, si ya se llego al tope o si Claude no pudo: quien llama usa el cerebro gratis */
 /* piensa: por defecto no; asi la primera palabra sale en medio segundo en vez de cuatro (medido el 29-12-2026). Solo piensa en el segundo intento */
@@ -1474,7 +1474,7 @@ export class Cerebro extends DurableObject {
       case 'uso': mas(+b.neu || 0); return J({ ok: true });
       case 'cache': this.sql.exec('INSERT OR REPLACE INTO cache2(k,texto,ts) VALUES(?,?,?)', b.k, b.texto, now); return J({ ok: true });
       case 'agotar': this.sql.exec('INSERT INTO gasto(dia,agotado) VALUES(?,1) ON CONFLICT(dia) DO UPDATE SET agotado=1', dia); return J({ ok: true });
-      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), claude: { on: !!b.cl, pausa: (await this.ctx.storage.get('pausa')) || 0, bien: (await this.ctx.storage.get('claudeBien')) || null, mal: (await this.ctx.storage.get('claudeMal')) || null, hoy: +this.usd(dia).toFixed(4), tope: TOPE_USD, topeMes: 80, dias: this.sql.exec('SELECT g.dia dia, g.neu neu, COALESCE(d.usd,0) usd, COALESCE(d.n,0) n FROM gasto g LEFT JOIN dolar d ON d.dia=g.dia WHERE g.dia>=? ORDER BY g.dia', new Date(now - 6 * 864e5).toISOString().slice(0, 10)).toArray(), mes: +((this.one('SELECT SUM(usd) s, SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).s || 0).toFixed(4), usosMes: (this.one('SELECT SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).n || 0 }, fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
+      case 'estado': return J({ neu: Math.round(g.neu), techo: b.techo, agotado: !!g.agotado, preguntas: n('*:q'), claude: { on: !!b.cl, pausa: (await this.ctx.storage.get('pausa')) || 0, bien: (await this.ctx.storage.get('claudeBien')) || null, mal: (await this.ctx.storage.get('claudeMal')) || null, hoy: +this.usd(dia).toFixed(4), tope: TOPE_USD, topeMes: 100, dias: this.sql.exec('SELECT g.dia dia, g.neu neu, COALESCE(d.usd,0) usd, COALESCE(d.n,0) n FROM gasto g LEFT JOIN dolar d ON d.dia=g.dia WHERE g.dia>=? ORDER BY g.dia', new Date(now - 6 * 864e5).toISOString().slice(0, 10)).toArray(), mes: +((this.one('SELECT SUM(usd) s, SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).s || 0).toFixed(4), usosMes: (this.one('SELECT SUM(n) n FROM dolar WHERE dia>=?', dia.slice(0, 7) + '-01') || {}).n || 0 }, fotos: n('*:foto'), topeFotos: TIPOS.foto.tot });
       case 'viejas': return J({ lista: this.sql.exec("SELECT q,qn,motivo,ts FROM pend WHERE estado='pend' LIMIT 100").toArray() });
       case 'viejas_ok': this.sql.exec("UPDATE pend SET estado='panel' WHERE estado='pend'"); return J({ ok: true });
     }
