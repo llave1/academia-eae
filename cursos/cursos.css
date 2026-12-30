@@ -1483,3 +1483,13 @@ body:has(.hub-carga) #eaeLinaFab { display: none; }
 .rs-hoja * { margin: 0 !important; font-family: Helvetica, Arial, sans-serif !important; } .rs-hoja .rn { font-size: 25px; line-height: 1.15; color: #0f172a; } .rs-hoja .rp { margin-top: 3px !important; font-size: 15px; color: #1e3a8a; } .rs-hoja .rh { margin: 14px 0 6px !important; padding-bottom: 3px; border-bottom: 2px solid #facc15; font-size: 13px; color: #0f172a; } .rs-hoja .rj { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px !important; font-size: 14px; } .rs-hoja .rj span { flex: none; font-weight: 400; } .rs-hoja .rs { position: static; overflow: visible; background: none; color: #475569; } .rs-hoja .rb { padding-left: 14px; text-indent: -10px; } .rs-hoja .rb::before { content: "• "; }
 .rs button:focus-visible, .rs input:focus-visible, .rs select:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 [data-theme=dark] .rs { --tarjeta: #16213a; --texto2: #b6c2d4; --borde: #2c3d5e; background: #0b1220; color: #f1f5f9; } [data-theme=dark] .rs-ok { color: #86efac; } [data-theme=dark] .rs-jh button { color: #fca5a5; }
+
+/* sin cuenta (29-12-2026): se ve que todavia no has entrado */
+.sin-cuenta .hub-nav{grid-template-columns:repeat(3,1fr)}
+.cx-sc{margin:22px 0 8px;padding:20px;border-radius:20px;background:#0f172a;color:#f8fafc;border:2px solid #facc15}
+.cx-sc h2{margin:0 0 6px;font:400 26px/1.15 Anton,sans-serif;color:#facc15}
+.cx-sc p{margin:0 0 14px;color:#e2e8f0;font-size:16px;line-height:1.45}
+.cx-sc .cx-go,.cx-sc .cx-te{display:block;width:100%}
+.cx-sc .cx-te{color:#93c5fd;margin-top:6px;min-height:44px;background:none;border:0;font:700 16px Montserrat,sans-serif}
+html:has(.sin-cuenta) #eaeLinaFab{display:none!important}
+.cx-tabs[hidden]{display:none!important}

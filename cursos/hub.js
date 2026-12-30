@@ -334,7 +334,7 @@
     /* ruta recomendada: solo mientras escoge curso */
     function ruta(k, st) { if (jefe || st !== 'libre' || EST.libre) return ''; var O = ['elec', 'emt', 'planos'], F = EST.fin || {}, n = O.filter(function (x) { return !F[x]; })[0]; return '<span class="cx-ru' + (k === n ? ' uno' : '') + '">' + (k === n ? (F.elec || F.emt || F.planos ? 'Te toca este' : 'Empieza por aquí') : 'Curso ' + (O.indexOf(k) + 1) + ' de la ruta') + '</span>'; }
     function datos(c) { var k = NV[c.action]; return '<span class="cx-m"><span>' + k[0] + '</span><span>' + k[2] + ' horas</span><span>' + esc(c.sub) + '</span></span>'; }
-    function boton(st, pct, k) { return st === 'fin' ? 'Repasar curso' : st === 'lk' ? (EST.cambia ? 'Cambiar a este curso' : (((EST.mods || {})[k] || [])[0] ? 'Repasar el módulo 1' : 'Probar el módulo 1')) : pct && (st === 'act' || EST.libre) ? 'Continuar' : 'Comenzar curso'; }
+    function boton(st, pct, k) { return !s ? 'Crear cuenta gratis' : st === 'fin' ? 'Repasar curso' : st === 'lk' ? (EST.cambia ? 'Cambiar a este curso' : (((EST.mods || {})[k] || [])[0] ? 'Repasar el módulo 1' : 'Probar el módulo 1')) : pct && (st === 'act' || EST.libre) ? 'Continuar' : 'Comenzar curso'; }
     function portada(k, i) { return '<img src="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=6' : '') + '" srcset="fotos/portada-' + k + '-640.webp' + (k === 'emt' ? '?v=6' : '') + ' 640w, fotos/portada-' + k + '-1280.webp' + (k === 'emt' ? '?v=6' : '') + ' 1280w" sizes="(min-width:1024px) 400px, (min-width:700px) 48vw, 94vw" width="1280" height="720" alt=""' + (i > 1 ? ' loading="lazy"' : '') + '>'; }
     function sigue(c, st, pct) {
       var k = NV[c.action], n = PX[k[1]];
@@ -342,7 +342,7 @@
       return '<p class="cx-si"><b>Sigue:</b> ' + (k[3][n] ? 'Módulo ' + (n + 1) + ' · ' + esc(k[3][n]) : 'Examen final') + '</p>';
     }
     function CourseCard(c, i) {
-      var st = estado(c), pct = st === 'fin' ? 100 : st === 'act' || EST.libre ? Math.min(99, Math.round(c.pct || 0)) : 0, k = NV[c.action];
+      var st = estado(c), pct = !s ? 0 : st === 'fin' ? 100 : st === 'act' || EST.libre ? Math.min(99, Math.round(c.pct || 0)) : 0, k = NV[c.action];
       var at = ' data-act="' + c.action + '" data-title="' + esc(c.title) + '" data-beta="0" data-st="' + st + '" data-k="' + k[1] + '"';
       return '<article class="cx ' + st + '" style="--i:' + i + '">' +
         '<div class="cx-c">' + portada(k[1], i) +
@@ -363,7 +363,7 @@
       o.addEventListener('click', function (e) { var si = e.target.className === 'si'; if (e.target !== o && !si && e.target.className !== 'no') return; o.remove(); if (si) { var b = root.querySelector('.cx-go[data-act="' + c.action + '"]'); if (b) b.click(); } });
       document.body.appendChild(o); var d1 = o.firstChild; d1.tabIndex = -1; d1.style.outline = 'none'; d1.focus({ preventScroll: true }); escCierra(o);
     }
-    var VI = window.__hubV || 'cursos';
+    var VI = window.__hubV || 'cursos'; if (!s && VI !== 'herr') VI = 'cursos'; /* sin cuenta no hay logros, ni Lina, ni Mi cuenta: solo ver los cursos y las herramientas libres */
     /* lo que es de toda la academia vive afuera; cada fila abre su pagina y el Atras vuelve aqui */
     function filaU(d) {
       var t = '<svg viewBox="0 0 24 24" aria-hidden="true">' + d.i + '</svg><span class="hu-t"><b>' + d.t + '</b>' + (d.s ? '<small>' + d.s + '</small>' : '') + '</span>' + (d.n ? '<b class="hub-n hu-n" data-n="' + d.n + '" hidden></b>' : '') + '<svg class="hu-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -377,14 +377,20 @@
       var ya = window.eaeResume ? Promise.resolve() : new Promise(function (r, j) { var e = document.createElement('script'); e.src = 'cursos/resume.js?v=1'; e.onload = r; e.onerror = j; document.head.appendChild(e); });
       b.disabled = true; ya.then(function () { b.disabled = false; window.eaeResume({ nombre: String((s || {}).name || leeCurso1().nombre || '').trim().slice(0, 60), correo: (s || {}).email || '', hechos: jefe ? {} : MO || {}, fin: jefe ? {} : EST.fin || {} }); }).catch(function () { b.disabled = false; avisoCurso('No se pudo abrir', 'Revisa tu internet y vuelve a intentar.', 'Entendido', function () {}, 'Cerrar'); });
     }
+    function sinCuenta() { return '<section class="cx-sc"><h2>Crea tu cuenta gratis</h2><p>Con tu cuenta abres los cursos completos, hablas con Lina y guardas tu avance.</p><button type="button" class="cx-go" data-login>Crear mi cuenta</button><button type="button" class="cx-te" data-login>Ya tengo cuenta</button></section>'; }
     function herramientas() {
-      return '<h1 class="hub-title">Herramientas</h1>' + (s ? '' : '<p class="cx-s">Sin cuenta puedes usar la calculadora, el nivel, el inglés de obra y tu resume.</p>') + '<h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
+      if (!s) return '<h1 class="hub-title">Herramientas gratis</h1><p class="cx-s">Estas las puedes usar sin cuenta.</p><div class="hu-g">' + [
+        { h: 'calc', t: 'Calculadora de dobleces', s: 'Marcas, shrink y deduct para tubo EMT', i: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.1M12 12h.1M15.500 12h.1M8.500 16h.1M12 16h.1M15.500 16h.1"/>' },
+        { h: 'invitado', t: 'El teléfono como nivel', s: 'Apóyalo en el tubo y lee los grados', i: '<rect x="3" y="9" width="18" height="6" rx="2"/><path d="M10 9v6M14 9v6"/>' },
+        { h: 'ingles', t: 'Inglés de obra', s: 'Frases para escuchar y repetir', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' }, RESU
+      ].map(filaU).join('') + '</div>' + sinCuenta();
+      return '<h1 class="hub-title">Herramientas</h1>' + '<h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
         { h: 'ingles', t: 'Inglés de obra', s: 'Oye la frase, dila tú y Lina te corrige', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' },
         { h: 'buscar', t: 'Diccionario de obra', s: 'Busca en inglés o español y escúchalo', i: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Para trabajar</h2><div class="hu-g">' + [
         { h: 'nec', t: 'Libro del NEC', s: 'Artículos y tablas explicados en español', i: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a1 1 0 0 0-1 1M14 20a2 2 0 0 1 2-2h4V4"/>' },
         { h: 'calc', t: 'Calculadora de dobleces', s: 'Marcas, shrink y deduct para tubo EMT', i: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.1M12 12h.1M15.500 12h.1M8.500 16h.1M12 16h.1M15.500 16h.1"/>' }
-      ].concat(s ? [] : [{ h: 'invitado', t: 'El teléfono como nivel', s: 'Apóyalo en el tubo y lee los grados', i: '<rect x="3" y="9" width="18" height="6" rx="2"/><path d="M10 9v6M14 9v6"/>' }]).map(filaU).join('') + '</div><h2 class="hu-h">Para conseguir trabajo</h2><div class="hu-g">' + [
+      ].map(filaU).join('') + '</div><h2 class="hu-h">Para conseguir trabajo</h2><div class="hu-g">' + [
         RESU,
         { h: 'staffing', t: 'Examen de empresas', s: 'Lo que te preguntan para contratarte, en inglés', i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.500 10h7M8.500 14h7M8.500 17.500h4"/>' }
       ].map(filaU).join('') + '</div>';
@@ -431,8 +437,8 @@
       var V = L.filter(va).map(function (c, i) { return [c, i]; }).sort(function (a, b) { return O[estado(a[0])] - O[estado(b[0])] || a[1] - b[1]; }).map(function (x) { return x[0]; });
       var tab = function (k, t) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (f === k) + '">' + t + '</button>'; };
       var no = String(leeCurso1().nombre || (s && s.name) || '').trim().split(/\s+/)[0];
-      return (jefe ? '' : '<button type="button" class="cx-vivo" data-abre="clases" data-tab="vivo" hidden><i aria-hidden="true"></i><span><b>Jesús está en vivo ahora</b><small>Entra a la clase</small></span><u>Entrar</u></button>') + (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">Mis cursos</h1><div class="cx-tabs" role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
-        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>' + (jefe ? '' : '<div class="cx-wa"><img src="fotos/logo-redondo3.webp" width="64" height="64" alt=""><p><b>¿Tienes una duda?</b>Habla con un asesor.</p><a href="https://wa.me/17047055449?text=' + encodeURIComponent('Hola, soy alumno de la academia y tengo una duda.') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg>Escribir por WhatsApp</a></div>')
+      return (jefe ? '' : '<button type="button" class="cx-vivo" data-abre="clases" data-tab="vivo" hidden><i aria-hidden="true"></i><span><b>Jesús está en vivo ahora</b><small>Entra a la clase</small></span><u>Entrar</u></button>') + (no && !admin ? '<p class="cx-h">Hola, ' + esc(no) + '</p>' : '') + '<h1 class="hub-title">' + (s ? 'Mis cursos' : 'Cursos') + '</h1>' + (s ? '' : '<p class="cx-s">Mira lo que vas a aprender. Para entrar a las lecciones crea tu cuenta gratis.</p>') + '<div class="cx-tabs"' + (s ? '' : ' hidden') + ' role="group" aria-label="Filtrar cursos">' + tab('todos', 'Todos') + tab('prog', 'En progreso') + tab('fin', 'Completados') + '</div>' +
+        (V.length || f === 'todos' ? '<div class="cx-g">' + V.map(CourseCard).join('') + (f === 'todos' && !admin ? pronto(courses[3], 3) : '') + '</div>' + (jefe ? '' : '<div class="cx-wa"><img src="fotos/logo-redondo3.webp" width="64" height="64" alt=""><p><b>¿Tienes una duda?</b>Habla con un asesor.</p><a href="https://wa.me/17047055449?text=' + encodeURIComponent('Hola, soy alumno de la academia y tengo una duda.') + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3zM9 8.500c0 4 2.500 6.500 6.500 6.500"/></svg>Escribir por WhatsApp</a></div>') + (s ? '' : sinCuenta())
           : '<div class="cx-v"><p>' + (f === 'prog' ? 'Todavía no has empezado un curso.' : 'Aquí aparecen los cursos que termines.') + '</p><button type="button" data-f="todos">Ver todos los cursos</button></div>') +
         (admin && f === 'todos' ? '<details class="hf-mas"><summary>En preparación <span>Solo los ves tú</span></summary>' + courses.slice(3).map(fila).join('') + '</details>' : '');
     }
@@ -483,14 +489,15 @@
         ['herr', 'Herramientas', '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20.500 5.500a7 7 0 0 0-6.800 9L5 23.200a2.700 2.700 0 0 0 3.800 3.800l8.700-8.700a7 7 0 0 0 9-6.800l-.3-2.200-4 4-3.600-.9-.9-3.600 4-4z"/></svg>'],
         ['lina', 'Lina', '<img src="fotos/lina2_cara.webp" alt="">'],
         ['cuenta', 'Mi cuenta', '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="6"/><path d="M4.500 27.500c1.500-6 6-8.500 11.500-8.500s10 2.500 11.500 8.500"/></svg>']
-      ].map(function (b) { return '<button type="button" data-v="' + b[0] + '"' + (VI === b[0] ? ' aria-current="page"' : '') + '>' + b[2] + '<span>' + b[1] + '</span>' + (b[0] === 'cuenta' ? '<b class="hub-n" hidden></b>' : '') + '</button>'; }).join('') + '</nav>';
+      ].filter(function (b) { return s || b[0] === 'cursos' || b[0] === 'herr'; }).concat(s ? [] : [['login', 'Entrar', '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 5h8v22h-8M5 16h14M14 10l6 6-6 6"/></svg>']]).map(function (b) { return '<button type="button" data-v="' + b[0] + '"' + (VI === b[0] ? ' aria-current="page"' : '') + '>' + b[2] + '<span>' + b[1] + '</span>' + (b[0] === 'cuenta' ? '<b class="hub-n" hidden></b>' : '') + '</button>'; }).join('') + '</nav>';
 
+    root.classList.toggle('sin-cuenta', !s); root.querySelectorAll('[data-login]').forEach(function (b) { b.addEventListener('click', launchBridgeLogin); });
     temaHub();
     document.getElementById('hubTema').addEventListener('click', function () { try { localStorage.setItem('eaeTema', (temaGuard() === 'dark' ? 'light' : 'dark') + '|' + temaSlot()); } catch (e) {} temaHub(); });
     window.__hubYa = (window.__hubV || '') + (window.__hubF || '');
     if (!admin) festeja();
     root.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { window.__hubF = b.getAttribute('data-f'); renderHub(); }); });
-    root.querySelectorAll('.hub-nav [data-v]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); if (v === 'lina') { var l = document.getElementById('eaeLinaFab'); if (l) l.click(); return; } try { sessionStorage.setItem('eaeHubV', v); } catch (e) {} renderHub(); }); });
+    root.querySelectorAll('.hub-nav [data-v]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-v'); if (v === 'login') { launchBridgeLogin(); return; } if (v === 'lina') { var l = document.getElementById('eaeLinaFab'); if (l) l.click(); return; } try { sessionStorage.setItem('eaeHubV', v); } catch (e) {} renderHub(); }); });
     root.querySelectorAll('[data-abre]').forEach(function (b) { b.addEventListener('click', function () {
       if (b.getAttribute('data-abre') === 'invitado') return abreInv(b, 'nivel');
       if (!s || !s.token) { var q = b.getAttribute('data-abre'); if (q === 'calc' || q === 'ingles') return abreInv(b, q); if (q === 'resume') return abreResume(b); if (q === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; } launchBridgeLogin(); return; }
@@ -506,7 +513,7 @@
     root.querySelectorAll('[data-temario]').forEach(function (b) { b.addEventListener('click', function () { temario(courses.filter(function (c) { return c.action === b.getAttribute('data-temario'); })[0]); }); });
     root.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var act = btn.getAttribute('data-act');
+        var act = btn.getAttribute('data-act'); if (!s || !s.token) { launchBridgeLogin(); return; }
         var isBeta = btn.getAttribute('data-beta') === '1';
         var st = btn.getAttribute('data-st'), k = btn.getAttribute('data-k'), abre = function () { if (act === 'openElec' || act === 'openEmt') { var kk = act === 'openEmt' ? 'emt' : 'elec', sg = ''; try { sg = localStorage.getItem('eaeSig_' + kk) || ''; } catch (e) {} if (st === 'act' && !admin && /^[a-z0-9]+(\/\d+)?$/.test(sg)) { try { history.replaceState(null, '', '#' + sg); } catch (e) {} } openCourse1(kk); } else goCourse(act); };
         if (k) {

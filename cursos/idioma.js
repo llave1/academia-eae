@@ -294,6 +294,11 @@ Certificado e insignia = Certificate and badge
 Comenzar curso = Start course
 Seguir curso = Continue course
 Ver temario = See course outline
+Crear cuenta gratis = Create free account
+Estas las puedes usar sin cuenta. = You can use these without an account.
+Frases para escuchar y repetir = Phrases to listen to and repeat
+Mira lo que vas a aprender. Para entrar a las lecciones crea tu cuenta gratis. = See what you will learn. Create your free account to open the lessons.
+Con tu cuenta abres los cursos completos, hablas con Lina y guardas tu avance. = With your account you open the full courses, talk to Lina and save your progress.
 Aprende a medir, calcular y realizar dobleces de tubería EMT mediante lecciones prácticas, simuladores interactivos y calculadoras. = Learn to measure, calculate and bend EMT conduit with hands-on lessons, interactive simulators and calculators.
 Se abre cuando termines = Opens when you finish
 Cambiar a este curso = Switch to this course
@@ -611,7 +616,7 @@ Sin conexión con Lina ahora mismo. Intenta otra vez. = No connection with Lina 
   st.textContent = '.idi{display:inline-flex;flex:none;border:1.5px solid #64748b;border-radius:999px;padding:2px;gap:2px;background:#0b1222}' +
     '.idi button{font:800 12px Montserrat,system-ui,sans-serif!important;min-width:32px;min-height:32px!important;width:auto!important;margin:0!important;padding:3px 7px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#cbd5e1!important;cursor:pointer}' +
     '.idi button[aria-pressed=true]{background:#facc15!important;color:#0f172a!important}.idi button:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}' +
-    '#eaeGate .eg{position:relative}.idi-g{display:flex;width:max-content;margin:0 0 12px}#eaeGate .eg:has(.egwel) .idi-g{position:absolute;top:10px;left:10px;z-index:3;margin:0}@media(max-width:560px){.idi-h{display:none}}.cx-idi{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font:800 15px Montserrat,system-ui,sans-serif}.idi-c button{min-width:52px;min-height:40px!important;font-size:14px!important}' +
+    '#eaeGate .eg{position:relative}.idi-g{display:flex;width:max-content;margin:0 0 12px}#eaeGate .eg:has(.egwel) .idi-g{position:absolute;top:10px;left:10px;z-index:3;margin:0}@media(max-width:560px){.idi-h{display:none}}html .cx-idi b{color:inherit!important}html[data-theme=dark] .cx-idi,.hub-mode[data-theme=dark] .cx-idi{color:#e2e8f0!important}.cx-idi{color:var(--ink,#0f172a);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;font:800 15px Montserrat,system-ui,sans-serif}.idi-c button{min-width:52px;min-height:40px!important;font-size:14px!important}' +
     '.idi-nota{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fef9c3;color:#422006;font:700 14px/1.4 Montserrat,system-ui,sans-serif}';
   document.head.appendChild(st);
   function arranca() {
