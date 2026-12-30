@@ -384,7 +384,7 @@
         { h: 'invitado', t: 'El teléfono como nivel', s: 'Apóyalo en el tubo y lee los grados', i: '<rect x="3" y="9" width="18" height="6" rx="2"/><path d="M10 9v6M14 9v6"/>' },
         { h: 'ingles', t: 'Inglés de obra', s: 'Frases para escuchar y repetir', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' }, RESU
       ].map(filaU).join('') + '</div>' + sinCuenta();
-      return '<h1 class="hub-title">Herramientas</h1>' + '<h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
+      return '<h1 class="hub-title">Herramientas</h1>' + '<h2 class="hu-h">Practica en 3D</h2><div class="hu-g">' + filaU({ h: 'taller3d', t: 'Taller EMT', s: 'Dobla tubo en 3D con Lina, como en un juego', i: '<path d="M3 20h8q6 0 6-6V4"/><path d="M14 7h6M14 11h6"/>' }) + '</div><h2 class="hu-h">Inglés para la obra</h2><div class="hu-g">' + [
         { h: 'ingles', t: 'Inglés de obra', s: 'Oye la frase, dila tú y Lina te corrige', i: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9 13l2.500-5.500L14 13M10 11.300h3"/>' },
         { h: 'buscar', t: 'Diccionario de obra', s: 'Busca en inglés o español y escúchalo', i: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/>' }
       ].map(filaU).join('') + '</div><h2 class="hu-h">Para trabajar</h2><div class="hu-g">' + [
@@ -503,7 +503,7 @@
       if (!s || !s.token) { var q = b.getAttribute('data-abre'); if (q === 'calc' || q === 'ingles') return abreInv(b, q); if (q === 'resume') return abreResume(b); if (q === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; } launchBridgeLogin(); return; }
       if (b.getAttribute('data-abre') === 'resume') return abreResume(b);
       if (b.getAttribute('data-abre') === 'permisoia') { if (window.EAE_IA) EAE_IA.pide(); return; }
-      var h = b.getAttribute('data-abre'), k = b.getAttribute('data-cu') || (h === 'calc' ? 'emt' : EST.activo === 'emt' ? 'emt' : 'elec');
+      var h = b.getAttribute('data-abre'), k = b.getAttribute('data-cu') || (h === 'calc' || h === 'taller3d' ? 'emt' : EST.activo === 'emt' ? 'emt' : 'elec');
       try { sessionStorage.setItem('eaeFuera', h); if (b.getAttribute('data-tab')) sessionStorage.setItem('eaeClTab', b.getAttribute('data-tab')); history.replaceState(null, '', '#' + h); } catch (e) {}
       openCourse1(k, { nec: 'Libro del NEC', calc: 'Calculadora de dobleces', staffing: 'Examen de empresas', ingles: 'Inglés de obra', buscar: 'Diccionario de obra', perfil: 'Mi perfil', clases: 'Mensajes y clases', avance: 'Mis medallas' }[h]);
     }); });
