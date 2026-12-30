@@ -1,0 +1,51 @@
+{
+ "paso": 4,
+ "pantalla entrada": {
+  "titulo": "Curso de electricidad gratis en español",
+  "ancho": 0,
+  "fotosRotas": [],
+  "errores": []
+ },
+ "version": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+ "origen": "capacitor://localhost",
+ "caches": "FALLA Request url is not HTTP/HTTPS",
+ "servidor": "200 {\"ok\":true,\"service\":\"academia-eae-api\"}",
+ "servidor con permiso": 401,
+ "lina": "401 {\"ok\":false,\"code\":\"unauthorized\",\"error\":\"Tu sesión venció. Vuelve a entrar.\"}",
+ "voz de internet": "suena 28.2s, va en 1.4 desde https://academia.elaprendizelectrico.com/audio",
+ "guardar voz": "169293 bytes en 180 ms",
+ "voz guardada": "suena 28.2s, va en 1.5 desde capacitor://localhost/_capacitor_file_/Users/r",
+ "quitar voz": "{}",
+ "video de introduccion": "1062x876 44s",
+ "microfono y camara": "true function reconocer voz true",
+ "recordatorios": "{\"display\":\"prompt\"} default",
+ "letras": "",
+ "compartir": "function true",
+ "orientacion": "function pide permiso function",
+ "pantalla cursos": {
+  "titulo": "Mis cursos",
+  "ancho": 0,
+  "fotosRotas": [],
+  "errores": []
+ },
+ "pantalla herramientas": {
+  "titulo": "Herramientas",
+  "ancho": 0,
+  "fotosRotas": [],
+  "errores": []
+ },
+ "pantalla logros": {
+  "titulo": "Mis logros",
+  "ancho": 0,
+  "fotosRotas": [],
+  "errores": []
+ },
+ "pantalla cuenta": {
+  "titulo": "Mi cuenta",
+  "ancho": 0,
+  "fotosRotas": [],
+  "errores": []
+ },
+ "video de youtube": "https://academia.elaprendizelectrico.com/video.html?v=y_lnUvarUxx&rel=",
+ "fin": 1
+}
